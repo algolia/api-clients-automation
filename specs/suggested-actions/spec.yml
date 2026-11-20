@@ -57,10 +57,16 @@ security:
   - appId: []
     apiKey: []
 tags:
+  - name: goals
+    x-displayName: Goals
+    description: Create, update and delete the goals of an index, and link suggestions to them.
   - name: suggestions
     x-displayName: Suggestions
     description: Retrieve, create and dismiss suggested actions for an application.
 x-tagGroups:
+  - name: Goals
+    tags:
+      - goals
   - name: Suggestions
     tags:
       - suggestions
@@ -79,6 +85,13 @@ paths:
     $ref: 'paths/dismissSuggestion.yml'
   /2/suggested-actions/{suggestionID}:undoDismiss:
     $ref: 'paths/undoSuggestionDismissal.yml'
+
+  /2/goals:
+    $ref: 'paths/goals.yml'
+  /2/goals/{goalID}:
+    $ref: 'paths/goal.yml'
+  /2/goals/{goalID}/suggestions:
+    $ref: 'paths/goalSuggestions.yml'
 
   # ###############
   # ### Helpers ###

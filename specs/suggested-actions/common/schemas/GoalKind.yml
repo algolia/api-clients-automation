@@ -1,0 +1,9 @@
+type: string
+description: |
+  Kind of goal.
+  `USER` goals are created by users.
+  The other kinds are the default goals of every index, which can't be changed or deleted.
+enum:
+  - GOAL_KIND_USER
+  - GOAL_KIND_INCREASE_CVR
+  - GOAL_KIND_REDUCE_NO_RESULTS_RATE

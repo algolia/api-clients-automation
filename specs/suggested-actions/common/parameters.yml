@@ -43,3 +43,31 @@ SuggestionID:
   schema:
     type: string
     format: uuid
+
+GoalID:
+  name: goalID
+  in: path
+  required: true
+  description: Unique identifier of the goal.
+  schema:
+    type: string
+    format: uuid
+
+GoalAppId:
+  name: appId
+  in: query
+  required: true
+  description: Algolia application ID of the goals.
+  schema:
+    type: string
+    minLength: 1
+    pattern: ^[a-zA-Z0-9_-]+$
+
+GoalIndex:
+  name: index
+  in: query
+  required: true
+  description: Name of the index of the goals.
+  schema:
+    type: string
+    minLength: 1

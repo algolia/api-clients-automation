@@ -1,0 +1,29 @@
+type: object
+additionalProperties: false
+description: The fields to change. The fields you leave out keep their value. A value can't be cleared.
+properties:
+  originalGoal:
+    type: string
+    minLength: 1
+    maxLength: 1000
+    description: The user's input, as written.
+  refinedGoal:
+    type: string
+    minLength: 1
+    maxLength: 1000
+    description: The goal after AI refinement.
+  metric:
+    type: string
+    minLength: 1
+    maxLength: 200
+    description: Metric the goal targets.
+  target:
+    type: string
+    minLength: 1
+    maxLength: 200
+    description: Target value of the metric.
+  timeframe:
+    type: string
+    minLength: 1
+    maxLength: 200
+    description: Timeframe to reach the target in.

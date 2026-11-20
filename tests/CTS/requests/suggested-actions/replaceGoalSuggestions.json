@@ -1,0 +1,22 @@
+[
+  {
+    "testName": "replaceGoalSuggestions",
+    "parameters": {
+      "goalID": "76710f1b-8231-42e5-b0d1-f43aac618e15",
+      "replaceGoalSuggestionsParams": {
+        "suggestionIds": [
+          "0c4bca5e-0b52-4a2a-9f3b-7f5f0a5b1c11"
+        ]
+      }
+    },
+    "request": {
+      "path": "/2/goals/76710f1b-8231-42e5-b0d1-f43aac618e15/suggestions",
+      "method": "PUT",
+      "body": {
+        "suggestionIds": [
+          "0c4bca5e-0b52-4a2a-9f3b-7f5f0a5b1c11"
+        ]
+      }
+    }
+  }
+]

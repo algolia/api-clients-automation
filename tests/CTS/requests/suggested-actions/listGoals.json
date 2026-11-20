@@ -1,0 +1,17 @@
+[
+  {
+    "testName": "listGoals",
+    "parameters": {
+      "appId": "MY_APP_ID",
+      "index": "products"
+    },
+    "request": {
+      "path": "/2/goals",
+      "method": "GET",
+      "queryParameters": {
+        "appId": "MY_APP_ID",
+        "index": "products"
+      }
+    }
+  }
+]

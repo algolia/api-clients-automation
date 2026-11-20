@@ -1,0 +1,58 @@
+get:
+  tags:
+    - goals
+  operationId: listGoals
+  x-mcp-tool: true
+  # TODO: provisional ACL, from the sact service. Confirm with the sact team.
+  x-acl:
+    - settings
+  summary: List goals
+  description: 'Lists the active goals of an index: its 2 default goals and up to 3 user goals.'
+  parameters:
+    - $ref: '../common/parameters.yml#/GoalAppId'
+    - $ref: '../common/parameters.yml#/GoalIndex'
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: '../common/schemas/ListGoalsResponse.yml'
+    '400':
+      $ref: '../common/responses/BadRequest.yml'
+    '401':
+      $ref: '../common/responses/Unauthorized.yml'
+    '403':
+      $ref: '../common/responses/Forbidden.yml'
+post:
+  tags:
+    - goals
+  operationId: createGoal
+  x-mcp-tool: true
+  # TODO: provisional ACL, from the sact service. Confirm with the sact team.
+  x-acl:
+    - editSettings
+  summary: Create a goal
+  description: |
+    Creates a user goal for an index.
+    An index has at most 3 user goals, shared by all its users.
+    Past that limit, the request fails with a `400` status.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../common/schemas/CreateGoalParams.yml'
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: '../common/schemas/Goal.yml'
+    '400':
+      $ref: '../common/responses/BadRequest.yml'
+    '401':
+      $ref: '../common/responses/Unauthorized.yml'
+    '403':
+      $ref: '../common/responses/Forbidden.yml'

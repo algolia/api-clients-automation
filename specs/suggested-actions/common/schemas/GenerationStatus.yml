@@ -1,0 +1,8 @@
+type: string
+description: |
+  Outcome of the latest generation of the goal's suggestions.
+  `PENDING` means the goal is new or changed, and its suggestions are yet to be generated.
+enum:
+  - GENERATION_STATUS_PENDING
+  - GENERATION_STATUS_SUCCEEDED
+  - GENERATION_STATUS_FAILED
