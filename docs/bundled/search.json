@@ -325,6 +325,12 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/searchParams"
+              },
+              "example": {
+                "query": "myQuery",
+                "facetFilters": [
+                  "tags:algolia"
+                ]
               }
             }
           }
@@ -397,6 +403,25 @@
                 "required": [
                   "requests"
                 ]
+              },
+              "example": {
+                "requests": [
+                  {
+                    "indexName": "theIndexName",
+                    "type": "facet",
+                    "facet": "theFacet",
+                    "facetQuery": "theFacetQuery",
+                    "query": "theQuery",
+                    "maxFacetHits": 50
+                  },
+                  {
+                    "indexName": "theIndexName",
+                    "query": "myQuery",
+                    "hitsPerPage": 50,
+                    "type": "default"
+                  }
+                ],
+                "strategy": "stopIfEnoughMatches"
               }
             }
           }
@@ -490,6 +515,9 @@
                     "$ref": "#/components/schemas/maxFacetHits"
                   }
                 }
+              },
+              "example": {
+                "facetQuery": "stephen"
               }
             }
           }
@@ -547,6 +575,12 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/browseParams"
+              },
+              "example": {
+                "query": "myQuery",
+                "facetFilters": [
+                  "tags:algolia"
+                ]
               }
             }
           }
@@ -1384,6 +1418,23 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/indexSettings"
+              },
+              "example": {
+                "searchableAttributes": [
+                  "brand",
+                  "name",
+                  "categories",
+                  "unordered(description)"
+                ],
+                "customRanking": [
+                  "desc(popularity)"
+                ],
+                "attributesForFaceting": [
+                  "searchable(brand)",
+                  "type",
+                  "categories",
+                  "price"
+                ]
               }
             }
           }

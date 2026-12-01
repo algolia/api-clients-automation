@@ -359,6 +359,19 @@ paths:
                   $ref: '#/components/schemas/searchStrategy'
               required:
                 - requests
+            example:
+              requests:
+                - indexName: theIndexName
+                  type: facet
+                  facet: theFacet
+                  facetQuery: theFacetQuery
+                  query: theQuery
+                  maxFacetHits: 50
+                - indexName: theIndexName
+                  query: myQuery
+                  hitsPerPage: 50
+                  type: default
+              strategy: stopIfEnoughMatches
       responses:
         '200':
           description: OK

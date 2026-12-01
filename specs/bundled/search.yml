@@ -417,6 +417,10 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/searchParams'
+            example:
+              query: myQuery
+              facetFilters:
+                - tags:algolia
       responses:
         '200':
           description: OK
@@ -482,6 +486,19 @@ paths:
                   $ref: '#/components/schemas/searchStrategy'
               required:
                 - requests
+            example:
+              requests:
+                - indexName: theIndexName
+                  type: facet
+                  facet: theFacet
+                  facetQuery: theFacetQuery
+                  query: theQuery
+                  maxFacetHits: 50
+                - indexName: theIndexName
+                  query: myQuery
+                  hitsPerPage: 50
+                  type: default
+              strategy: stopIfEnoughMatches
       responses:
         '200':
           description: OK
@@ -554,6 +571,8 @@ paths:
                   $ref: '#/components/schemas/facetQuery'
                 maxFacetHits:
                   $ref: '#/components/schemas/maxFacetHits'
+            example:
+              facetQuery: stephen
       responses:
         '200':
           description: OK
@@ -636,6 +655,10 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/browseParams'
+            example:
+              query: myQuery
+              facetFilters:
+                - tags:algolia
       responses:
         '200':
           description: OK
@@ -1390,6 +1413,19 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/indexSettings'
+            example:
+              searchableAttributes:
+                - brand
+                - name
+                - categories
+                - unordered(description)
+              customRanking:
+                - desc(popularity)
+              attributesForFaceting:
+                - searchable(brand)
+                - type
+                - categories
+                - price
       responses:
         '200':
           $ref: '#/components/responses/UpdatedAt'
