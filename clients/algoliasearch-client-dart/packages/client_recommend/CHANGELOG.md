@@ -1,3 +1,11 @@
+## [1.59.1](https://github.com/algolia/algoliasearch-client-dart/compare/1.59.0...1.59.1)
+
+- [9b61f611bc](https://github.com/algolia/api-clients-automation/commit/9b61f611bc) fix(specs): sync agent-studio OpenAPI from conversational-ai ([#7132](https://github.com/algolia/api-clients-automation/pull/7132)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+- [4828557271](https://github.com/algolia/api-clients-automation/commit/4828557271) fix(specs): add allowReRankingOnPersonalization to search params ([#7330](https://github.com/algolia/api-clients-automation/pull/7330)) by [@Fluf22](https://github.com/Fluf22/)
+- [d69da33a7e](https://github.com/algolia/api-clients-automation/commit/d69da33a7e) fix(specs): add deprecated pendingTask to getTask response ([#7395](https://github.com/algolia/api-clients-automation/pull/7395)) by [@kai687](https://github.com/kai687/)
+- [90f6d4bce7](https://github.com/algolia/api-clients-automation/commit/90f6d4bce7) fix(clients): never move the tmp index in replaceAllObjectsWithTransformation when ingestion fails ([#7397](https://github.com/algolia/api-clients-automation/pull/7397)) by [@Fluf22](https://github.com/Fluf22/)
+- [d3bbecb0ff](https://github.com/algolia/api-clients-automation/commit/d3bbecb0ff) chore(deps): dependencies 2026-11-02 ([#7211](https://github.com/algolia/api-clients-automation/pull/7211)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+
 ## [1.59.0](https://github.com/algolia/algoliasearch-client-dart/compare/1.58.0...1.59.0)
 
 - [ebfd070ba0](https://github.com/algolia/api-clients-automation/commit/ebfd070ba0) feat(specs): update Recommend rules to support trending-items [PRED-5025] ([#7188](https://github.com/algolia/api-clients-automation/pull/7188)) by [@raed667](https://github.com/raed667/)
