@@ -52,6 +52,19 @@ put:
       application/json:
         schema:
           $ref: '../../../common/schemas/IndexSettings.yml#/indexSettings'
+        example:
+          searchableAttributes:
+            - brand
+            - name
+            - categories
+            - unordered(description)
+          customRanking:
+            - desc(popularity)
+          attributesForFaceting:
+            - searchable(brand)
+            - type
+            - categories
+            - price
   responses:
     '200':
       $ref: '../../../common/responses/UpdatedAt.yml'

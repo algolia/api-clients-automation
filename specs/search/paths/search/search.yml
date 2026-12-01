@@ -35,6 +35,15 @@ post:
               $ref: '../../common/enums.yml#/searchStrategy'
           required:
             - requests
+        example:
+          requests:
+            - indexName: theIndexName
+            - indexName: theIndexName2
+              type: facet
+              facet: theFacet
+            - indexName: theIndexName
+              type: default
+          strategy: stopIfEnoughMatches
   responses:
     '200':
       description: OK
