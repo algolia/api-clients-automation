@@ -38,10 +38,14 @@ post:
         example:
           requests:
             - indexName: theIndexName
-            - indexName: theIndexName2
               type: facet
               facet: theFacet
+              facetQuery: theFacetQuery
+              query: theQuery
+              maxFacetHits: 50
             - indexName: theIndexName
+              query: myQuery
+              hitsPerPage: 50
               type: default
           strategy: stopIfEnoughMatches
   responses:
