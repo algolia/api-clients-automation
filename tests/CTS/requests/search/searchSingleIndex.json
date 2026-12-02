@@ -2852,6 +2852,24 @@
     }
   },
   {
+    "testName": "set_disable_neural_search",
+    "parameters": {
+      "indexName": "indexName",
+      "searchParams": {
+        "query": "query",
+        "disableNeuralSearch": true
+      }
+    },
+    "request": {
+      "path": "/1/indexes/indexName/query",
+      "method": "POST",
+      "body": {
+        "query": "query",
+        "disableNeuralSearch": true
+      }
+    }
+  },
+  {
     "testName": "with algolia user id",
     "parameters": {
       "indexName": "indexName",
