@@ -2970,7 +2970,45 @@ class SearchTest {
   }
 
   @Test
-  fun `query match12`() = runTest {
+  fun `disable neural search in consequence params12`() = runTest {
+    client.runTest(
+      call = {
+        saveRule(
+          indexName = "indexName",
+          objectID = "neural-rule",
+          rule =
+            Rule(
+              objectID = "neural-rule",
+              conditions =
+                listOf(
+                  Condition(
+                    pattern = "neural",
+                    anchoring = Anchoring.entries.first { it.value == "startsWith" },
+                  ),
+                ),
+              consequence =
+                Consequence(
+                  params =
+                    ConsequenceParams(
+                      disableNeuralSearch = true,
+                    ),
+                ),
+            ),
+        )
+      },
+      intercept = {
+        assertEquals("/1/indexes/indexName/rules/neural-rule".toPathSegments(), it.url.pathSegments)
+        assertEquals(HttpMethod.parse("PUT"), it.method)
+        assertJsonBody(
+          """{"objectID":"neural-rule","conditions":[{"pattern":"neural","anchoring":"startsWith"}],"consequence":{"params":{"disableNeuralSearch":true}}}""",
+          it.body,
+        )
+      },
+    )
+  }
+
+  @Test
+  fun `query match13`() = runTest {
     client.runTest(
       call = {
         saveRule(
@@ -3024,7 +3062,7 @@ class SearchTest {
   }
 
   @Test
-  fun `dynamic filtering13`() = runTest {
+  fun `dynamic filtering14`() = runTest {
     client.runTest(
       call = {
         saveRule(
@@ -3071,7 +3109,7 @@ class SearchTest {
   }
 
   @Test
-  fun `hide hits14`() = runTest {
+  fun `hide hits15`() = runTest {
     client.runTest(
       call = {
         saveRule(
@@ -3111,7 +3149,7 @@ class SearchTest {
   }
 
   @Test
-  fun `one rule per facet15`() = runTest {
+  fun `one rule per facet16`() = runTest {
     client.runTest(
       call = {
         saveRule(
@@ -3153,7 +3191,7 @@ class SearchTest {
   }
 
   @Test
-  fun `numerical filters16`() = runTest {
+  fun `numerical filters17`() = runTest {
     client.runTest(
       call = {
         saveRule(
@@ -3195,7 +3233,7 @@ class SearchTest {
   }
 
   @Test
-  fun `negative filters17`() = runTest {
+  fun `negative filters18`() = runTest {
     client.runTest(
       call = {
         saveRule(
@@ -3246,7 +3284,7 @@ class SearchTest {
   }
 
   @Test
-  fun `positive filters18`() = runTest {
+  fun `positive filters19`() = runTest {
     client.runTest(
       call = {
         saveRule(
@@ -3294,7 +3332,7 @@ class SearchTest {
   }
 
   @Test
-  fun `conditionless19`() = runTest {
+  fun `conditionless20`() = runTest {
     client.runTest(
       call = {
         saveRule(
@@ -3335,7 +3373,7 @@ class SearchTest {
   }
 
   @Test
-  fun `contextual20`() = runTest {
+  fun `contextual21`() = runTest {
     client.runTest(
       call = {
         saveRule(
@@ -3372,7 +3410,7 @@ class SearchTest {
   }
 
   @Test
-  fun `saveRule always active rule21`() = runTest {
+  fun `saveRule always active rule22`() = runTest {
     client.runTest(
       call = {
         saveRule(
@@ -3410,7 +3448,7 @@ class SearchTest {
   }
 
   @Test
-  fun `one sided validity22`() = runTest {
+  fun `one sided validity23`() = runTest {
     client.runTest(
       call = {
         saveRule(
@@ -7799,7 +7837,28 @@ class SearchTest {
   }
 
   @Test
-  fun `with algolia user id135`() = runTest {
+  fun `set_disable_neural_search135`() = runTest {
+    client.runTest(
+      call = {
+        searchSingleIndex(
+          indexName = "indexName",
+          searchParams =
+            SearchParamsObject(
+              query = "query",
+              disableNeuralSearch = true,
+            ),
+        )
+      },
+      intercept = {
+        assertEquals("/1/indexes/indexName/query".toPathSegments(), it.url.pathSegments)
+        assertEquals(HttpMethod.parse("POST"), it.method)
+        assertJsonBody("""{"query":"query","disableNeuralSearch":true}""", it.body)
+      },
+    )
+  }
+
+  @Test
+  fun `with algolia user id136`() = runTest {
     client.runTest(
       call = {
         searchSingleIndex(
@@ -7826,7 +7885,7 @@ class SearchTest {
   }
 
   @Test
-  fun `mcm with algolia user id136`() = runTest {
+  fun `mcm with algolia user id137`() = runTest {
     client.runTest(
       call = {
         searchSingleIndex(

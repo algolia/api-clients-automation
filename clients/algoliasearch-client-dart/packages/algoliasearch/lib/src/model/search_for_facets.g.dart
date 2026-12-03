@@ -163,6 +163,8 @@ SearchForFacets _$SearchForFacetsFromJson(Map<String, dynamic> json) =>
               $checkedConvert('reRankingApplyFilter', (v) => v),
           allowReRankingOnPersonalization: $checkedConvert(
               'allowReRankingOnPersonalization', (v) => v as bool?),
+          disableNeuralSearch:
+              $checkedConvert('disableNeuralSearch', (v) => v as bool?),
           facet: $checkedConvert('facet', (v) => v as String),
           indexName: $checkedConvert('indexName', (v) => v as String),
           facetQuery: $checkedConvert('facetQuery', (v) => v as String?),
@@ -273,6 +275,7 @@ Map<String, dynamic> _$SearchForFacetsToJson(SearchForFacets instance) {
   writeNotNull('reRankingApplyFilter', instance.reRankingApplyFilter);
   writeNotNull('allowReRankingOnPersonalization',
       instance.allowReRankingOnPersonalization);
+  writeNotNull('disableNeuralSearch', instance.disableNeuralSearch);
   val['facet'] = instance.facet;
   val['indexName'] = instance.indexName;
   writeNotNull('facetQuery', instance.facetQuery);

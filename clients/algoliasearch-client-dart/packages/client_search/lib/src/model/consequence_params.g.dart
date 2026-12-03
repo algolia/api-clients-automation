@@ -166,6 +166,8 @@ ConsequenceParams _$ConsequenceParamsFromJson(Map<String, dynamic> json) =>
               $checkedConvert('automaticOptionalFacetFilters', (v) => v),
           allowReRankingOnPersonalization: $checkedConvert(
               'allowReRankingOnPersonalization', (v) => v as bool?),
+          disableNeuralSearch:
+              $checkedConvert('disableNeuralSearch', (v) => v as bool?),
         );
         return val;
       },
@@ -271,6 +273,7 @@ Map<String, dynamic> _$ConsequenceParamsToJson(ConsequenceParams instance) {
       'automaticOptionalFacetFilters', instance.automaticOptionalFacetFilters);
   writeNotNull('allowReRankingOnPersonalization',
       instance.allowReRankingOnPersonalization);
+  writeNotNull('disableNeuralSearch', instance.disableNeuralSearch);
   return val;
 }
 

@@ -2820,8 +2820,35 @@ end
 
 # Snippet for the saveRule method.
 #
-# query match
+# disable neural search in consequence params
 def snippet_for_save_rule12
+  # >SEPARATOR saveRule disable neural search in consequence params
+  # Initialize the client
+  client = Algolia::SearchClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+  # Call the API
+  response = client.save_rule(
+    "<YOUR_INDEX_NAME>",
+    "neural-rule",
+    Algolia::Search::Rule.new(
+      algolia_object_id: "neural-rule",
+      conditions: [Algolia::Search::Condition.new(pattern: "neural", anchoring: "startsWith")],
+      consequence: Algolia::Search::Consequence.new(
+        params: Algolia::Search::ConsequenceParams.new(disable_neural_search: true)
+      )
+    )
+  )
+
+  # >LOG
+  # print the response
+  puts(response)
+  # SEPARATOR<
+end
+
+# Snippet for the saveRule method.
+#
+# query match
+def snippet_for_save_rule13
   # >SEPARATOR saveRule query match
   # Initialize the client
   client = Algolia::SearchClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
@@ -2854,7 +2881,7 @@ end
 # Snippet for the saveRule method.
 #
 # dynamic filtering
-def snippet_for_save_rule13
+def snippet_for_save_rule14
   # >SEPARATOR saveRule dynamic filtering
   # Initialize the client
   client = Algolia::SearchClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
@@ -2883,7 +2910,7 @@ end
 # Snippet for the saveRule method.
 #
 # hide hits
-def snippet_for_save_rule14
+def snippet_for_save_rule15
   # >SEPARATOR saveRule hide hits
   # Initialize the client
   client = Algolia::SearchClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
@@ -2910,7 +2937,7 @@ end
 # Snippet for the saveRule method.
 #
 # one rule per facet
-def snippet_for_save_rule15
+def snippet_for_save_rule16
   # >SEPARATOR saveRule one rule per facet
   # Initialize the client
   client = Algolia::SearchClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
@@ -2940,7 +2967,7 @@ end
 # Snippet for the saveRule method.
 #
 # numerical filters
-def snippet_for_save_rule16
+def snippet_for_save_rule17
   # >SEPARATOR saveRule numerical filters
   # Initialize the client
   client = Algolia::SearchClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
@@ -2970,7 +2997,7 @@ end
 # Snippet for the saveRule method.
 #
 # negative filters
-def snippet_for_save_rule17
+def snippet_for_save_rule18
   # >SEPARATOR saveRule negative filters
   # Initialize the client
   client = Algolia::SearchClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
@@ -3002,7 +3029,7 @@ end
 # Snippet for the saveRule method.
 #
 # positive filters
-def snippet_for_save_rule18
+def snippet_for_save_rule19
   # >SEPARATOR saveRule positive filters
   # Initialize the client
   client = Algolia::SearchClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
@@ -3034,7 +3061,7 @@ end
 # Snippet for the saveRule method.
 #
 # conditionless
-def snippet_for_save_rule19
+def snippet_for_save_rule20
   # >SEPARATOR saveRule conditionless
   # Initialize the client
   client = Algolia::SearchClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
@@ -3065,7 +3092,7 @@ end
 # Snippet for the saveRule method.
 #
 # contextual
-def snippet_for_save_rule20
+def snippet_for_save_rule21
   # >SEPARATOR saveRule contextual
   # Initialize the client
   client = Algolia::SearchClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
@@ -3092,7 +3119,7 @@ end
 # Snippet for the saveRule method.
 #
 # saveRule always active rule
-def snippet_for_save_rule21
+def snippet_for_save_rule22
   # >SEPARATOR saveRule saveRule always active rule
   # Initialize the client
   client = Algolia::SearchClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
@@ -3117,7 +3144,7 @@ end
 # Snippet for the saveRule method.
 #
 # one sided validity
-def snippet_for_save_rule22
+def snippet_for_save_rule23
   # >SEPARATOR saveRule one sided validity
   # Initialize the client
   client = Algolia::SearchClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
@@ -6861,8 +6888,28 @@ end
 
 # Snippet for the searchSingleIndex method.
 #
-# with algolia user id
+# set_disable_neural_search
 def snippet_for_search_single_index135
+  # >SEPARATOR searchSingleIndex set_disable_neural_search
+  # Initialize the client
+  client = Algolia::SearchClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+  # Call the API
+  response = client.search_single_index(
+    "<YOUR_INDEX_NAME>",
+    Algolia::Search::SearchParamsObject.new(query: "query", disable_neural_search: true)
+  )
+
+  # >LOG
+  # print the response
+  puts(response)
+  # SEPARATOR<
+end
+
+# Snippet for the searchSingleIndex method.
+#
+# with algolia user id
+def snippet_for_search_single_index136
   # >SEPARATOR searchSingleIndex with algolia user id
   # Initialize the client
   client = Algolia::SearchClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
@@ -6883,7 +6930,7 @@ end
 # Snippet for the searchSingleIndex method.
 #
 # mcm with algolia user id
-def snippet_for_search_single_index136
+def snippet_for_search_single_index137
   # >SEPARATOR searchSingleIndex mcm with algolia user id
   # Initialize the client
   client = Algolia::SearchClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")

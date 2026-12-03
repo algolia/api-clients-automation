@@ -1779,8 +1779,34 @@ class TestSearchClient < Test::Unit::TestCase
     )
   end
 
-  # query match
+  # disable neural search in consequence params
   def test_save_rule12
+    req = @client.save_rule_with_http_info(
+      "indexName",
+      "neural-rule",
+      Algolia::Search::Rule.new(
+        algolia_object_id: "neural-rule",
+        conditions: [Algolia::Search::Condition.new(pattern: "neural", anchoring: "startsWith")],
+        consequence: Algolia::Search::Consequence.new(
+          params: Algolia::Search::ConsequenceParams.new(disable_neural_search: true)
+        )
+      )
+    )
+
+    assert_equal(:put, req.method)
+    assert_equal("/1/indexes/indexName/rules/neural-rule", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(
+      JSON.parse(
+        "{\"objectID\":\"neural-rule\",\"conditions\":[{\"pattern\":\"neural\",\"anchoring\":\"startsWith\"}],\"consequence\":{\"params\":{\"disableNeuralSearch\":true}}}"
+      ),
+      JSON.parse(req.body)
+    )
+  end
+
+  # query match
+  def test_save_rule13
     req = @client.save_rule_with_http_info(
       "indexName",
       "tagged-brand-rule",
@@ -1812,7 +1838,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # dynamic filtering
-  def test_save_rule13
+  def test_save_rule14
     req = @client.save_rule_with_http_info(
       "indexName",
       "color-facets",
@@ -1840,7 +1866,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # hide hits
-  def test_save_rule14
+  def test_save_rule15
     req = @client.save_rule_with_http_info(
       "indexName",
       "hide-12345",
@@ -1866,7 +1892,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # one rule per facet
-  def test_save_rule15
+  def test_save_rule16
     req = @client.save_rule_with_http_info(
       "indexName",
       "red-color",
@@ -1895,7 +1921,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # numerical filters
-  def test_save_rule16
+  def test_save_rule17
     req = @client.save_rule_with_http_info(
       "indexName",
       "cheap",
@@ -1924,7 +1950,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # negative filters
-  def test_save_rule17
+  def test_save_rule18
     req = @client.save_rule_with_http_info(
       "indexName",
       "gluten-free-rule",
@@ -1955,7 +1981,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # positive filters
-  def test_save_rule18
+  def test_save_rule19
     req = @client.save_rule_with_http_info(
       "indexName",
       "diet-rule",
@@ -1986,7 +2012,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # conditionless
-  def test_save_rule19
+  def test_save_rule20
     req = @client.save_rule_with_http_info(
       "indexName",
       "diet-rule",
@@ -2016,7 +2042,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # contextual
-  def test_save_rule20
+  def test_save_rule21
     req = @client.save_rule_with_http_info(
       "indexName",
       "a-rule-id",
@@ -2042,7 +2068,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # saveRule always active rule
-  def test_save_rule21
+  def test_save_rule22
     req = @client.save_rule_with_http_info(
       "indexName",
       "a-rule-id",
@@ -2068,7 +2094,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # one sided validity
-  def test_save_rule22
+  def test_save_rule23
     req = @client.save_rule_with_http_info(
       "indexName",
       "a-rule-id",
@@ -5132,8 +5158,22 @@ class TestSearchClient < Test::Unit::TestCase
     assert_equal(JSON.parse("{\"query\":\"query\",\"enableReRanking\":false}"), JSON.parse(req.body))
   end
 
-  # with algolia user id
+  # set_disable_neural_search
   def test_search_single_index135
+    req = @client.search_single_index_with_http_info(
+      "indexName",
+      Algolia::Search::SearchParamsObject.new(query: "query", disable_neural_search: true)
+    )
+
+    assert_equal(:post, req.method)
+    assert_equal("/1/indexes/indexName/query", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(JSON.parse("{\"query\":\"query\",\"disableNeuralSearch\":true}"), JSON.parse(req.body))
+  end
+
+  # with algolia user id
+  def test_search_single_index136
     req = @client.search_single_index_with_http_info(
       "indexName",
       Algolia::Search::SearchParamsObject.new(query: "query"),
@@ -5148,7 +5188,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # mcm with algolia user id
-  def test_search_single_index136
+  def test_search_single_index137
     req = @client.search_single_index_with_http_info(
       "playlists",
       Algolia::Search::SearchParamsObject.new(query: "peace"),

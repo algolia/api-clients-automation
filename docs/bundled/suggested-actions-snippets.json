@@ -7,6 +7,10 @@
     "import": {
       "default": "import { suggestedActionsClient } from '@algolia/suggested-actions';"
     },
+    "createGoal": {
+      "createGoal with required parameters": "const response = await client.createGoal({\n  appId: 'MY_APP_ID',\n  index: 'products',\n  originalGoal: 'Sell more shoes',\n  refinedGoal: 'Increase the conversion rate of shoes',\n  createdBy: '42',\n});",
+      "createGoal with all parameters": "const response = await client.createGoal({\n  appId: 'MY_APP_ID',\n  index: 'products',\n  originalGoal: 'Sell more shoes',\n  refinedGoal: 'Increase the conversion rate of shoes',\n  createdBy: '42',\n  metric: 'conversion rate',\n  target: '5%',\n  timeframe: '3 months',\n});"
+    },
     "createSuggestion": {
       "createSuggestion with required parameters": "const response = await client.createSuggestion({ type: 'ACTIVATE_NEURAL_SEARCH', target: { appId: 'MY_APP_ID' } });",
       "createSuggestion with all parameters": "const response = await client.createSuggestion({\n  type: 'UPDATE_INDEX_SETTINGS',\n  target: { appId: 'MY_APP_ID', index: 'products' },\n  validFor: '3600s',\n  title: 'Rank in stock products first',\n  description: 'Adds inStock to the custom ranking.',\n  payload: { settings: { customRanking: ['desc(inStock)'] } },\n  metadata: { origin: 'assist' },\n  creation: { createdBy: '42', source: 'ASSIST' },\n});"
@@ -37,21 +41,39 @@
       "allow put method for a custom path with minimal parameters": "const response = await client.customPut({ path: 'test/minimal' });",
       "allow put method for a custom path with all parameters": "const response = await client.customPut({\n  path: 'test/all',\n  parameters: { query: 'parameters' },\n  body: { body: 'parameters' },\n});"
     },
+    "deleteGoal": {
+      "default": "const response = await client.deleteGoal({ goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15' });"
+    },
     "dismissSuggestion": {
       "default": "const response = await client.dismissSuggestion({\n  suggestionID: '76710f1b-8231-42e5-b0d1-f43aac618e15',\n  userParams: { userId: '42' },\n});"
+    },
+    "getGoal": {
+      "default": "const response = await client.getGoal({ goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15' });"
     },
     "getSuggestion": {
       "default": "const response = await client.getSuggestion({ suggestionID: '76710f1b-8231-42e5-b0d1-f43aac618e15' });"
     },
+    "listGoalSuggestions": {
+      "default": "const response = await client.listGoalSuggestions({ goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15' });"
+    },
+    "listGoals": {
+      "default": "const response = await client.listGoals({ appId: 'MY_APP_ID', index: 'products' });"
+    },
     "listSuggestions": {
       "listSuggestions with required parameters": "const response = await client.listSuggestions({ targetAppId: 'MY_APP_ID' });",
       "listSuggestions with all parameters": "const response = await client.listSuggestions({\n  targetAppId: 'MY_APP_ID',\n  targetIndex: 'products',\n  userId: '42',\n  excludeDismissed: true,\n});"
+    },
+    "replaceGoalSuggestions": {
+      "default": "const response = await client.replaceGoalSuggestions({\n  goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15',\n  replaceGoalSuggestionsParams: { suggestionIds: ['0c4bca5e-0b52-4a2a-9f3b-7f5f0a5b1c11'] },\n});"
     },
     "setClientApiKey": {
       "default": "client.setClientApiKey({ apiKey: 'updated-api-key' });"
     },
     "undoSuggestionDismissal": {
       "default": "const response = await client.undoSuggestionDismissal({\n  suggestionID: '76710f1b-8231-42e5-b0d1-f43aac618e15',\n  userParams: { userId: '42' },\n});"
+    },
+    "updateGoal": {
+      "default": "const response = await client.updateGoal({\n  goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15',\n  updateGoalParams: { refinedGoal: 'Increase the conversion rate of shoes by 5%', target: '5%' },\n});"
     },
     "init": {
       "default": "// Replace 'us' with your Algolia Application Region\nconst client = suggestedActionsClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY', 'us');"

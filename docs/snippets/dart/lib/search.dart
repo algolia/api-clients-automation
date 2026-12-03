@@ -3020,8 +3020,42 @@ void snippetForsaveRule11() async {
 
 // Snippet for the saveRule method.
 //
-// query match
+// disable neural search in consequence params
 void snippetForsaveRule12() async {
+  // >SEPARATOR saveRule disable neural search in consequence params
+  // Initialize the client
+  final client =
+      SearchClient(appId: 'ALGOLIA_APPLICATION_ID', apiKey: 'ALGOLIA_API_KEY');
+
+  // Call the API
+  final response = await client.saveRule(
+    indexName: "<YOUR_INDEX_NAME>",
+    objectID: "neural-rule",
+    rule: Rule(
+      objectID: "neural-rule",
+      conditions: [
+        Condition(
+          pattern: "neural",
+          anchoring: Anchoring.fromJson("startsWith"),
+        ),
+      ],
+      consequence: Consequence(
+        params: ConsequenceParams(
+          disableNeuralSearch: true,
+        ),
+      ),
+    ),
+  );
+  // >LOG
+  // print the response
+  print(response);
+  // SEPARATOR<
+}
+
+// Snippet for the saveRule method.
+//
+// query match
+void snippetForsaveRule13() async {
   // >SEPARATOR saveRule query match
   // Initialize the client
   final client =
@@ -3067,7 +3101,7 @@ void snippetForsaveRule12() async {
 // Snippet for the saveRule method.
 //
 // dynamic filtering
-void snippetForsaveRule13() async {
+void snippetForsaveRule14() async {
   // >SEPARATOR saveRule dynamic filtering
   // Initialize the client
   final client =
@@ -3104,7 +3138,7 @@ void snippetForsaveRule13() async {
 // Snippet for the saveRule method.
 //
 // hide hits
-void snippetForsaveRule14() async {
+void snippetForsaveRule15() async {
   // >SEPARATOR saveRule hide hits
   // Initialize the client
   final client =
@@ -3140,7 +3174,7 @@ void snippetForsaveRule14() async {
 // Snippet for the saveRule method.
 //
 // one rule per facet
-void snippetForsaveRule15() async {
+void snippetForsaveRule16() async {
   // >SEPARATOR saveRule one rule per facet
   // Initialize the client
   final client =
@@ -3179,7 +3213,7 @@ void snippetForsaveRule15() async {
 // Snippet for the saveRule method.
 //
 // numerical filters
-void snippetForsaveRule16() async {
+void snippetForsaveRule17() async {
   // >SEPARATOR saveRule numerical filters
   // Initialize the client
   final client =
@@ -3218,7 +3252,7 @@ void snippetForsaveRule16() async {
 // Snippet for the saveRule method.
 //
 // negative filters
-void snippetForsaveRule17() async {
+void snippetForsaveRule18() async {
   // >SEPARATOR saveRule negative filters
   // Initialize the client
   final client =
@@ -3260,7 +3294,7 @@ void snippetForsaveRule17() async {
 // Snippet for the saveRule method.
 //
 // positive filters
-void snippetForsaveRule18() async {
+void snippetForsaveRule19() async {
   // >SEPARATOR saveRule positive filters
   // Initialize the client
   final client =
@@ -3302,7 +3336,7 @@ void snippetForsaveRule18() async {
 // Snippet for the saveRule method.
 //
 // conditionless
-void snippetForsaveRule19() async {
+void snippetForsaveRule20() async {
   // >SEPARATOR saveRule conditionless
   // Initialize the client
   final client =
@@ -3338,7 +3372,7 @@ void snippetForsaveRule19() async {
 // Snippet for the saveRule method.
 //
 // contextual
-void snippetForsaveRule20() async {
+void snippetForsaveRule21() async {
   // >SEPARATOR saveRule contextual
   // Initialize the client
   final client =
@@ -3371,7 +3405,7 @@ void snippetForsaveRule20() async {
 // Snippet for the saveRule method.
 //
 // saveRule always active rule
-void snippetForsaveRule21() async {
+void snippetForsaveRule22() async {
   // >SEPARATOR saveRule saveRule always active rule
   // Initialize the client
   final client =
@@ -3405,7 +3439,7 @@ void snippetForsaveRule21() async {
 // Snippet for the saveRule method.
 //
 // one sided validity
-void snippetForsaveRule22() async {
+void snippetForsaveRule23() async {
   // >SEPARATOR saveRule one sided validity
   // Initialize the client
   final client =
@@ -7911,8 +7945,31 @@ void snippetForsearchSingleIndex134() async {
 
 // Snippet for the searchSingleIndex method.
 //
-// with algolia user id
+// set_disable_neural_search
 void snippetForsearchSingleIndex135() async {
+  // >SEPARATOR searchSingleIndex set_disable_neural_search
+  // Initialize the client
+  final client =
+      SearchClient(appId: 'ALGOLIA_APPLICATION_ID', apiKey: 'ALGOLIA_API_KEY');
+
+  // Call the API
+  final response = await client.searchSingleIndex(
+    indexName: "<YOUR_INDEX_NAME>",
+    searchParams: SearchParamsObject(
+      query: "query",
+      disableNeuralSearch: true,
+    ),
+  );
+  // >LOG
+  // print the response
+  print(response);
+  // SEPARATOR<
+}
+
+// Snippet for the searchSingleIndex method.
+//
+// with algolia user id
+void snippetForsearchSingleIndex136() async {
   // >SEPARATOR searchSingleIndex with algolia user id
   // Initialize the client
   final client =
@@ -7939,7 +7996,7 @@ void snippetForsearchSingleIndex135() async {
 // Snippet for the searchSingleIndex method.
 //
 // mcm with algolia user id
-void snippetForsearchSingleIndex136() async {
+void snippetForsearchSingleIndex137() async {
   // >SEPARATOR searchSingleIndex mcm with algolia user id
   // Initialize the client
   final client =

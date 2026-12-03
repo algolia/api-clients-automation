@@ -88,6 +88,7 @@ import 'package:algoliasearch/src/model/search_hits.dart';
 import 'package:algoliasearch/src/model/search_method_params.dart';
 import 'package:algoliasearch/src/model/search_pagination.dart';
 import 'package:algoliasearch/src/model/search_params_allow_re_ranking.dart';
+import 'package:algoliasearch/src/model/search_params_disable_neural_search.dart';
 import 'package:algoliasearch/src/model/search_params_object.dart';
 import 'package:algoliasearch/src/model/search_params_query.dart';
 import 'package:algoliasearch/src/model/search_params_string.dart';
@@ -366,6 +367,9 @@ ReturnType deserialize<ReturnType, BaseType>(dynamic value, String targetType,
     case 'SearchParamsAllowReRanking':
       return SearchParamsAllowReRanking.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'SearchParamsDisableNeuralSearch':
+      return SearchParamsDisableNeuralSearch.fromJson(
+          value as Map<String, dynamic>) as ReturnType;
     case 'SearchParamsObject':
       return SearchParamsObject.fromJson(value as Map<String, dynamic>)
           as ReturnType;

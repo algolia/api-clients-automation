@@ -97,6 +97,7 @@ final class SearchForHits {
     this.enableReRanking,
     this.reRankingApplyFilter,
     this.allowReRankingOnPersonalization,
+    this.disableNeuralSearch,
     required this.indexName,
     this.type,
     this.extensions,
@@ -442,6 +443,10 @@ final class SearchForHits {
   @JsonKey(name: r'allowReRankingOnPersonalization')
   final bool? allowReRankingOnPersonalization;
 
+  /// Whether to disable NeuralSearch for this search.
+  @JsonKey(name: r'disableNeuralSearch')
+  final bool? disableNeuralSearch;
+
   /// Index name (case-sensitive).
   @JsonKey(name: r'indexName')
   final String indexName;
@@ -536,6 +541,7 @@ final class SearchForHits {
           other.reRankingApplyFilter == reRankingApplyFilter &&
           other.allowReRankingOnPersonalization ==
               allowReRankingOnPersonalization &&
+          other.disableNeuralSearch == disableNeuralSearch &&
           other.indexName == indexName &&
           other.type == type &&
           other.extensions == extensions;
@@ -619,6 +625,7 @@ final class SearchForHits {
       enableReRanking.hashCode +
       (reRankingApplyFilter == null ? 0 : reRankingApplyFilter.hashCode) +
       allowReRankingOnPersonalization.hashCode +
+      disableNeuralSearch.hashCode +
       indexName.hashCode +
       type.hashCode +
       extensions.hashCode;

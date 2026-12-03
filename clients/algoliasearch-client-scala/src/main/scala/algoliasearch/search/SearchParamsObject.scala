@@ -289,6 +289,8 @@ import algoliasearch.search.SupportedLanguage._
   *   Whether [Dynamic Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking) runs concurrently with
   *   Personalization. Dynamic Re-Ranking isn't applied when `distinct` > 1, even if `allowReRankingOnPersonalization`
   *   is `true`.
+  * @param disableNeuralSearch
+  *   Whether to disable NeuralSearch for this search.
   */
 case class SearchParamsObject(
     query: Option[String] = scala.None,
@@ -365,5 +367,6 @@ case class SearchParamsObject(
     renderingContent: Option[RenderingContent] = scala.None,
     enableReRanking: Option[Boolean] = scala.None,
     reRankingApplyFilter: Option[ReRankingApplyFilter] = scala.None,
-    allowReRankingOnPersonalization: Option[Boolean] = scala.None
+    allowReRankingOnPersonalization: Option[Boolean] = scala.None,
+    disableNeuralSearch: Option[Boolean] = scala.None
 ) extends SearchParamsTrait

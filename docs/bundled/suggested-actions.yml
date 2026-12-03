@@ -74,6 +74,11 @@ security:
   - appId: []
     apiKey: []
 tags:
+  - name: goals
+    x-displayName: Goals
+    description: >-
+      Create, update and delete the goals of an index, and link suggestions to
+      them.
   - name: suggestions
     x-displayName: Suggestions
     description: Retrieve, create and dismiss suggested actions for an application.
@@ -623,6 +628,470 @@ paths:
               --header 'x-algolia-api-key: ALGOLIA_API_KEY' \
               --header 'x-algolia-application-id: ALGOLIA_APPLICATION_ID' \
               --data '{"userId":"lorem"}'
+  /2/goals:
+    get:
+      tags:
+        - goals
+      operationId: listGoals
+      x-mcp-tool: true
+      x-acl:
+        - settings
+      summary: List goals
+      description: >-
+        Lists the active goals of an index: its 2 default goals and up to 3 user
+        goals.
+      parameters:
+        - $ref: '#/components/parameters/GoalAppId'
+        - $ref: '#/components/parameters/GoalIndex'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListGoalsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest-2'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      x-codeSamples:
+        - lang: javascript
+          label: JavaScript
+          source: >-
+            // Initialize the client
+
+            // Replace 'us' with your Algolia Application Region
+
+            const client = suggestedActionsClient('ALGOLIA_APPLICATION_ID',
+            'ALGOLIA_API_KEY', 'us');
+
+
+            // Call the API
+
+            const response = await client.listGoals({ appId: 'MY_APP_ID', index:
+            'products' });
+
+
+
+            // print the response
+
+            console.log(response);
+        - lang: cURL
+          label: curl
+          source: |-
+            curl --request GET \
+              --url 'https://sact.us.algolia.com/2/goals?appId=a&index=lorem' \
+              --header 'accept: application/json' \
+              --header 'x-algolia-api-key: ALGOLIA_API_KEY' \
+              --header 'x-algolia-application-id: ALGOLIA_APPLICATION_ID'
+    post:
+      tags:
+        - goals
+      operationId: createGoal
+      x-mcp-tool: true
+      x-acl:
+        - editSettings
+      summary: Create a goal
+      description: |
+        Creates a user goal for an index.
+        An index has at most 3 user goals, shared by all its users.
+        Past that limit, the request fails with a `400` status.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateGoalParams'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Goal'
+        '400':
+          $ref: '#/components/responses/BadRequest-2'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      x-codeSamples:
+        - lang: javascript
+          label: JavaScript
+          source: >-
+            // Initialize the client
+
+            // Replace 'us' with your Algolia Application Region
+
+            const client = suggestedActionsClient('ALGOLIA_APPLICATION_ID',
+            'ALGOLIA_API_KEY', 'us');
+
+
+            // Call the API
+
+            const response = await client.createGoal({
+              appId: 'MY_APP_ID',
+              index: 'products',
+              originalGoal: 'Sell more shoes',
+              refinedGoal: 'Increase the conversion rate of shoes',
+              createdBy: '42',
+            });
+
+
+
+            // print the response
+
+            console.log(response);
+        - lang: cURL
+          label: curl
+          source: |-
+            curl --request POST \
+              --url https://sact.us.algolia.com/2/goals \
+              --header 'accept: application/json' \
+              --header 'content-type: application/json' \
+              --header 'x-algolia-api-key: ALGOLIA_API_KEY' \
+              --header 'x-algolia-application-id: ALGOLIA_APPLICATION_ID' \
+              --data '
+            {
+              "appId": "a",
+              "index": "lorem",
+              "originalGoal": "lorem",
+              "refinedGoal": "lorem",
+              "metric": "lorem",
+              "target": "lorem",
+              "timeframe": "lorem",
+              "createdBy": "lorem"
+            }
+            '
+  /2/goals/{goalID}:
+    get:
+      tags:
+        - goals
+      operationId: getGoal
+      x-mcp-tool: true
+      x-acl:
+        - settings
+      summary: Retrieve a goal
+      description: Retrieves a goal by its ID.
+      parameters:
+        - $ref: '#/components/parameters/GoalID'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Goal'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      x-codeSamples:
+        - lang: javascript
+          label: JavaScript
+          source: >-
+            // Initialize the client
+
+            // Replace 'us' with your Algolia Application Region
+
+            const client = suggestedActionsClient('ALGOLIA_APPLICATION_ID',
+            'ALGOLIA_API_KEY', 'us');
+
+
+            // Call the API
+
+            const response = await client.getGoal({ goalID:
+            '76710f1b-8231-42e5-b0d1-f43aac618e15' });
+
+
+
+            // print the response
+
+            console.log(response);
+        - lang: cURL
+          label: curl
+          source: |-
+            curl --request GET \
+              --url https://sact.us.algolia.com/2/goals/fbdf5a53-161e-4460-98ad-0e39408d8689 \
+              --header 'accept: application/json' \
+              --header 'x-algolia-api-key: ALGOLIA_API_KEY' \
+              --header 'x-algolia-application-id: ALGOLIA_APPLICATION_ID'
+    patch:
+      tags:
+        - goals
+      operationId: updateGoal
+      x-mcp-tool: true
+      x-acl:
+        - editSettings
+      summary: Update a goal
+      description: >
+        Updates the given fields of a user goal and marks its suggestions as
+        pending generation.
+
+        Default goals can't be updated.
+      parameters:
+        - $ref: '#/components/parameters/GoalID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateGoalParams'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Goal'
+        '400':
+          $ref: '#/components/responses/BadRequest-2'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      x-codeSamples:
+        - lang: javascript
+          label: JavaScript
+          source: >-
+            // Initialize the client
+
+            // Replace 'us' with your Algolia Application Region
+
+            const client = suggestedActionsClient('ALGOLIA_APPLICATION_ID',
+            'ALGOLIA_API_KEY', 'us');
+
+
+            // Call the API
+
+            const response = await client.updateGoal({
+              goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15',
+              updateGoalParams: { refinedGoal: 'Increase the conversion rate of shoes by 5%', target: '5%' },
+            });
+
+
+
+            // print the response
+
+            console.log(response);
+        - lang: cURL
+          label: curl
+          source: |-
+            curl --request PATCH \
+              --url https://sact.us.algolia.com/2/goals/fbdf5a53-161e-4460-98ad-0e39408d8689 \
+              --header 'accept: application/json' \
+              --header 'content-type: application/json' \
+              --header 'x-algolia-api-key: ALGOLIA_API_KEY' \
+              --header 'x-algolia-application-id: ALGOLIA_APPLICATION_ID' \
+              --data '
+            {
+              "originalGoal": "lorem",
+              "refinedGoal": "lorem",
+              "metric": "lorem",
+              "target": "lorem",
+              "timeframe": "lorem"
+            }
+            '
+    delete:
+      tags:
+        - goals
+      operationId: deleteGoal
+      x-mcp-tool: true
+      x-acl:
+        - editSettings
+      summary: Delete a goal
+      description: >
+        Deletes a user goal and unlinks its suggestions, which stay available to
+        other goals.
+
+        Default goals can't be deleted.
+      parameters:
+        - $ref: '#/components/parameters/GoalID'
+      responses:
+        '200':
+          description: The goal as deleted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Goal'
+        '400':
+          $ref: '#/components/responses/BadRequest-2'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      x-codeSamples:
+        - lang: javascript
+          label: JavaScript
+          source: >-
+            // Initialize the client
+
+            // Replace 'us' with your Algolia Application Region
+
+            const client = suggestedActionsClient('ALGOLIA_APPLICATION_ID',
+            'ALGOLIA_API_KEY', 'us');
+
+
+            // Call the API
+
+            const response = await client.deleteGoal({ goalID:
+            '76710f1b-8231-42e5-b0d1-f43aac618e15' });
+
+
+
+            // print the response
+
+            console.log(response);
+        - lang: cURL
+          label: curl
+          source: |-
+            curl --request DELETE \
+              --url https://sact.us.algolia.com/2/goals/fbdf5a53-161e-4460-98ad-0e39408d8689 \
+              --header 'accept: application/json' \
+              --header 'x-algolia-api-key: ALGOLIA_API_KEY' \
+              --header 'x-algolia-application-id: ALGOLIA_APPLICATION_ID'
+  /2/goals/{goalID}/suggestions:
+    get:
+      tags:
+        - goals
+      operationId: listGoalSuggestions
+      x-mcp-tool: true
+      x-acl:
+        - settings
+      summary: List the suggestions of a goal
+      description: Lists the suggestions linked to a goal.
+      parameters:
+        - $ref: '#/components/parameters/GoalID'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListSuggestionsResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      x-codeSamples:
+        - lang: javascript
+          label: JavaScript
+          source: >-
+            // Initialize the client
+
+            // Replace 'us' with your Algolia Application Region
+
+            const client = suggestedActionsClient('ALGOLIA_APPLICATION_ID',
+            'ALGOLIA_API_KEY', 'us');
+
+
+            // Call the API
+
+            const response = await client.listGoalSuggestions({ goalID:
+            '76710f1b-8231-42e5-b0d1-f43aac618e15' });
+
+
+
+            // print the response
+
+            console.log(response);
+        - lang: cURL
+          label: curl
+          source: |-
+            curl --request GET \
+              --url https://sact.us.algolia.com/2/goals/fbdf5a53-161e-4460-98ad-0e39408d8689/suggestions \
+              --header 'accept: application/json' \
+              --header 'x-algolia-api-key: ALGOLIA_API_KEY' \
+              --header 'x-algolia-application-id: ALGOLIA_APPLICATION_ID'
+    put:
+      tags:
+        - goals
+      operationId: replaceGoalSuggestions
+      x-mcp-tool: true
+      x-acl:
+        - editSettings
+      summary: Replace the suggestions of a goal
+      description: >
+        Replaces the suggestions linked to a goal, and records that they were
+        just generated.
+
+        The suggestions must already exist, must not be withdrawn, and must
+        belong to the goal's application and index, or to no index.
+
+        If one doesn't qualify, the request fails and nothing changes.
+      parameters:
+        - $ref: '#/components/parameters/GoalID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReplaceGoalSuggestionsParams'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReplaceGoalSuggestionsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest-2'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      x-codeSamples:
+        - lang: javascript
+          label: JavaScript
+          source: >-
+            // Initialize the client
+
+            // Replace 'us' with your Algolia Application Region
+
+            const client = suggestedActionsClient('ALGOLIA_APPLICATION_ID',
+            'ALGOLIA_API_KEY', 'us');
+
+
+            // Call the API
+
+            const response = await client.replaceGoalSuggestions({
+              goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15',
+              replaceGoalSuggestionsParams: { suggestionIds: ['0c4bca5e-0b52-4a2a-9f3b-7f5f0a5b1c11'] },
+            });
+
+
+
+            // print the response
+
+            console.log(response);
+        - lang: cURL
+          label: curl
+          source: |-
+            curl --request PUT \
+              --url https://sact.us.algolia.com/2/goals/fbdf5a53-161e-4460-98ad-0e39408d8689/suggestions \
+              --header 'accept: application/json' \
+              --header 'content-type: application/json' \
+              --header 'x-algolia-api-key: ALGOLIA_API_KEY' \
+              --header 'x-algolia-application-id: ALGOLIA_APPLICATION_ID' \
+              --data '
+            {
+              "suggestionIds": [
+                "fbdf5a53-161e-4460-98ad-0e39408d8689"
+              ]
+            }
+            '
 components:
   securitySchemes:
     appId:
@@ -698,6 +1167,31 @@ components:
       in: path
       required: true
       description: Unique identifier of the suggestion.
+      schema:
+        type: string
+        format: uuid
+    GoalAppId:
+      name: appId
+      in: query
+      required: true
+      description: Algolia application ID of the goals.
+      schema:
+        type: string
+        minLength: 1
+        pattern: ^[a-zA-Z0-9_-]+$
+    GoalIndex:
+      name: index
+      in: query
+      required: true
+      description: Name of the index of the goals.
+      schema:
+        type: string
+        minLength: 1
+    GoalID:
+      name: goalID
+      in: path
+      required: true
+      description: Unique identifier of the goal.
       schema:
         type: string
         format: uuid
@@ -1015,6 +1509,202 @@ components:
       type: object
       additionalProperties: false
       description: Empty response body.
+    GoalKind:
+      type: string
+      description: >
+        Kind of goal.
+
+        `USER` goals are created by users.
+
+        The other kinds are the default goals of every index, which can't be
+        changed or deleted.
+      enum:
+        - GOAL_KIND_USER
+        - GOAL_KIND_INCREASE_CVR
+        - GOAL_KIND_REDUCE_NO_RESULTS_RATE
+    GoalStatus:
+      type: string
+      description: Status of the goal.
+      enum:
+        - GOAL_STATUS_ACTIVE
+        - GOAL_STATUS_DELETED
+    GenerationStatus:
+      type: string
+      description: >
+        Outcome of the latest generation of the goal's suggestions.
+
+        `PENDING` means the goal is new or changed, and its suggestions are yet
+        to be generated.
+      enum:
+        - GENERATION_STATUS_PENDING
+        - GENERATION_STATUS_SUCCEEDED
+        - GENERATION_STATUS_FAILED
+    Goal:
+      type: object
+      description: A goal for an index, with the suggestions that help to reach it.
+      additionalProperties: false
+      properties:
+        appId:
+          type: string
+          description: Algolia application ID of the goal.
+        createdAt:
+          $ref: '#/components/schemas/Timestamp'
+        createdBy:
+          type: string
+          description: >
+            Who created the goal, for attribution only: any user with write
+            access manages it.
+
+            Not set for a default goal.
+        deletedAt:
+          $ref: '#/components/schemas/Timestamp'
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier of the goal.
+        index:
+          type: string
+          description: Name of the index of the goal.
+        kind:
+          $ref: '#/components/schemas/GoalKind'
+        metric:
+          type: string
+          description: Metric the goal targets.
+        originalGoal:
+          type: string
+          description: The user's input, as written.
+        refinedGoal:
+          type: string
+          description: The goal after AI refinement.
+        status:
+          $ref: '#/components/schemas/GoalStatus'
+        suggestionsGeneratedAt:
+          description: When the suggestions of the goal were last generated.
+          $ref: '#/components/schemas/Timestamp'
+        suggestionsGenerationStatus:
+          $ref: '#/components/schemas/GenerationStatus'
+        target:
+          type: string
+          description: Target value of the metric.
+        timeframe:
+          type: string
+          description: Timeframe to reach the target in.
+        updatedAt:
+          $ref: '#/components/schemas/Timestamp'
+    ListGoalsResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        goals:
+          type: array
+          description: Default goals first, then user goals from oldest to newest.
+          items:
+            $ref: '#/components/schemas/Goal'
+    CreateGoalParams:
+      type: object
+      additionalProperties: false
+      required:
+        - appId
+        - index
+        - originalGoal
+        - refinedGoal
+        - createdBy
+      properties:
+        appId:
+          type: string
+          minLength: 1
+          pattern: ^[a-zA-Z0-9_-]+$
+          description: Algolia application ID of the goal.
+        createdBy:
+          type: string
+          minLength: 1
+          maxLength: 256
+          description: The user's ID or login, for attribution.
+        index:
+          type: string
+          minLength: 1
+          description: Name of the index of the goal.
+        originalGoal:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          description: The user's input, as written.
+        refinedGoal:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          description: The goal after AI refinement.
+        metric:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Metric the goal targets.
+        target:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Target value of the metric.
+        timeframe:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Timeframe to reach the target in.
+    UpdateGoalParams:
+      type: object
+      additionalProperties: false
+      description: >-
+        The fields to change. The fields you leave out keep their value. A value
+        can't be cleared.
+      properties:
+        metric:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Metric the goal targets.
+        originalGoal:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          description: The user's input, as written.
+        refinedGoal:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          description: The goal after AI refinement.
+        target:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Target value of the metric.
+        timeframe:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Timeframe to reach the target in.
+    ReplaceGoalSuggestionsParams:
+      type: object
+      additionalProperties: false
+      properties:
+        suggestionIds:
+          type: array
+          description: >-
+            Unique IDs of the suggestions to link to the goal. Leave empty to
+            unlink all of them.
+          maxItems: 20
+          items:
+            type: string
+            format: uuid
+    ReplaceGoalSuggestionsResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        goal:
+          $ref: '#/components/schemas/Goal'
+        suggestions:
+          type: array
+          description: The suggestions linked to the goal.
+          items:
+            $ref: '#/components/schemas/Suggestion'
   responses:
     BadRequest:
       description: Bad request or request arguments.
@@ -1078,6 +1768,9 @@ components:
             message: Not found.
 x-beta: true
 x-tagGroups:
+  - name: Goals
+    tags:
+      - goals
   - name: Suggestions
     tags:
       - suggestions

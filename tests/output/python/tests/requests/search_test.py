@@ -2306,6 +2306,37 @@ class TestSearchClient:
 
     async def test_save_rule_12(self):
         """
+        disable neural search in consequence params
+        """
+        _req = await self._client.save_rule_with_http_info(
+            index_name="indexName",
+            object_id="neural-rule",
+            rule={
+                "objectID": "neural-rule",
+                "conditions": [
+                    {
+                        "pattern": "neural",
+                        "anchoring": "startsWith",
+                    },
+                ],
+                "consequence": {
+                    "params": {
+                        "disableNeuralSearch": True,
+                    },
+                },
+            },
+        )
+
+        assert _req.path == "/1/indexes/indexName/rules/neural-rule"
+        assert _req.verb == "PUT"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"objectID":"neural-rule","conditions":[{"pattern":"neural","anchoring":"startsWith"}],"consequence":{"params":{"disableNeuralSearch":true}}}"""
+        )
+
+    async def test_save_rule_13(self):
+        """
         query match
         """
         _req = await self._client.save_rule_with_http_info(
@@ -2347,7 +2378,7 @@ class TestSearchClient:
             """{"conditions":[{"pattern":"brand: {facet:brand}","anchoring":"contains","alternatives":false}],"consequence":{"params":{"automaticFacetFilters":[{"facet":"brand"}],"query":{"remove":["brand:","{facet:brand}"]}}},"description":"filter on brand: {brand}","objectID":"tagged-brand-rule"}"""
         )
 
-    async def test_save_rule_13(self):
+    async def test_save_rule_14(self):
         """
         dynamic filtering
         """
@@ -2381,7 +2412,7 @@ class TestSearchClient:
             """{"objectID":"color-facets","conditions":[{"pattern":"{facet:color}"}],"consequence":{"params":{"automaticFacetFilters":[{"facet":"color"}]}}}"""
         )
 
-    async def test_save_rule_14(self):
+    async def test_save_rule_15(self):
         """
         hide hits
         """
@@ -2414,7 +2445,7 @@ class TestSearchClient:
             """{"objectID":"hide-12345","conditions":[{"pattern":"cheap","anchoring":"contains"}],"consequence":{"hide":[{"objectID":"to-hide-12345"}]}}"""
         )
 
-    async def test_save_rule_15(self):
+    async def test_save_rule_16(self):
         """
         one rule per facet
         """
@@ -2450,7 +2481,7 @@ class TestSearchClient:
             """{"objectID":"red-color","conditions":[{"pattern":"red","anchoring":"contains"}],"consequence":{"params":{"query":{"remove":["red"]},"filters":"color:red"}}}"""
         )
 
-    async def test_save_rule_16(self):
+    async def test_save_rule_17(self):
         """
         numerical filters
         """
@@ -2486,7 +2517,7 @@ class TestSearchClient:
             """{"objectID":"cheap","conditions":[{"pattern":"cheap","anchoring":"contains"}],"consequence":{"params":{"query":{"remove":["cheap"]},"filters":"price < 10"}}}"""
         )
 
-    async def test_save_rule_17(self):
+    async def test_save_rule_18(self):
         """
         negative filters
         """
@@ -2525,7 +2556,7 @@ class TestSearchClient:
             """{"objectID":"gluten-free-rule","conditions":[{"pattern":"gluten-free","anchoring":"contains"}],"consequence":{"params":{"filters":"NOT allergens:gluten","query":{"edits":[{"type":"remove","delete":"gluten-free"}]}}}}"""
         )
 
-    async def test_save_rule_18(self):
+    async def test_save_rule_19(self):
         """
         positive filters
         """
@@ -2564,7 +2595,7 @@ class TestSearchClient:
             """{"objectID":"diet-rule","conditions":[{"pattern":"diet","anchoring":"contains"}],"consequence":{"params":{"filters":"'low-carb' OR 'low-fat'","query":{"edits":[{"type":"remove","delete":"diet"}]}}}}"""
         )
 
-    async def test_save_rule_19(self):
+    async def test_save_rule_20(self):
         """
         conditionless
         """
@@ -2597,7 +2628,7 @@ class TestSearchClient:
             """{"objectID":"diet-rule","consequence":{"params":{"filters":"'low-carb' OR 'low-fat'","query":{"edits":[{"type":"remove","delete":"diet"}]}}}}"""
         )
 
-    async def test_save_rule_20(self):
+    async def test_save_rule_21(self):
         """
         contextual
         """
@@ -2627,7 +2658,7 @@ class TestSearchClient:
             """{"objectID":"a-rule-id","conditions":[{"context":"mobile"}],"consequence":{"params":{"filters":"release_date >= 1577836800"}}}"""
         )
 
-    async def test_save_rule_21(self):
+    async def test_save_rule_22(self):
         """
         saveRule always active rule
         """
@@ -2658,7 +2689,7 @@ class TestSearchClient:
             """{"objectID":"a-rule-id","consequence":{"params":{"aroundRadius":1000}},"validity":[{"from":1577836800,"until":1577836800}]}"""
         )
 
-    async def test_save_rule_22(self):
+    async def test_save_rule_23(self):
         """
         one sided validity
         """
@@ -6595,6 +6626,26 @@ class TestSearchClient:
 
     async def test_search_single_index_135(self):
         """
+        set_disable_neural_search
+        """
+        _req = await self._client.search_single_index_with_http_info(
+            index_name="indexName",
+            search_params={
+                "query": "query",
+                "disableNeuralSearch": True,
+            },
+        )
+
+        assert _req.path == "/1/indexes/indexName/query"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"query":"query","disableNeuralSearch":true}"""
+        )
+
+    async def test_search_single_index_136(self):
+        """
         with algolia user id
         """
         _req = await self._client.search_single_index_with_http_info(
@@ -6613,7 +6664,7 @@ class TestSearchClient:
         assert _req.headers.items() >= {}.items()
         assert loads(_req.data) == loads("""{"query":"query"}""")
 
-    async def test_search_single_index_136(self):
+    async def test_search_single_index_137(self):
         """
         mcm with algolia user id
         """
@@ -11894,6 +11945,37 @@ class TestSearchClientSync:
 
     def test_save_rule_12(self):
         """
+        disable neural search in consequence params
+        """
+        _req = self._client.save_rule_with_http_info(
+            index_name="indexName",
+            object_id="neural-rule",
+            rule={
+                "objectID": "neural-rule",
+                "conditions": [
+                    {
+                        "pattern": "neural",
+                        "anchoring": "startsWith",
+                    },
+                ],
+                "consequence": {
+                    "params": {
+                        "disableNeuralSearch": True,
+                    },
+                },
+            },
+        )
+
+        assert _req.path == "/1/indexes/indexName/rules/neural-rule"
+        assert _req.verb == "PUT"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"objectID":"neural-rule","conditions":[{"pattern":"neural","anchoring":"startsWith"}],"consequence":{"params":{"disableNeuralSearch":true}}}"""
+        )
+
+    def test_save_rule_13(self):
+        """
         query match
         """
         _req = self._client.save_rule_with_http_info(
@@ -11935,7 +12017,7 @@ class TestSearchClientSync:
             """{"conditions":[{"pattern":"brand: {facet:brand}","anchoring":"contains","alternatives":false}],"consequence":{"params":{"automaticFacetFilters":[{"facet":"brand"}],"query":{"remove":["brand:","{facet:brand}"]}}},"description":"filter on brand: {brand}","objectID":"tagged-brand-rule"}"""
         )
 
-    def test_save_rule_13(self):
+    def test_save_rule_14(self):
         """
         dynamic filtering
         """
@@ -11969,7 +12051,7 @@ class TestSearchClientSync:
             """{"objectID":"color-facets","conditions":[{"pattern":"{facet:color}"}],"consequence":{"params":{"automaticFacetFilters":[{"facet":"color"}]}}}"""
         )
 
-    def test_save_rule_14(self):
+    def test_save_rule_15(self):
         """
         hide hits
         """
@@ -12002,7 +12084,7 @@ class TestSearchClientSync:
             """{"objectID":"hide-12345","conditions":[{"pattern":"cheap","anchoring":"contains"}],"consequence":{"hide":[{"objectID":"to-hide-12345"}]}}"""
         )
 
-    def test_save_rule_15(self):
+    def test_save_rule_16(self):
         """
         one rule per facet
         """
@@ -12038,7 +12120,7 @@ class TestSearchClientSync:
             """{"objectID":"red-color","conditions":[{"pattern":"red","anchoring":"contains"}],"consequence":{"params":{"query":{"remove":["red"]},"filters":"color:red"}}}"""
         )
 
-    def test_save_rule_16(self):
+    def test_save_rule_17(self):
         """
         numerical filters
         """
@@ -12074,7 +12156,7 @@ class TestSearchClientSync:
             """{"objectID":"cheap","conditions":[{"pattern":"cheap","anchoring":"contains"}],"consequence":{"params":{"query":{"remove":["cheap"]},"filters":"price < 10"}}}"""
         )
 
-    def test_save_rule_17(self):
+    def test_save_rule_18(self):
         """
         negative filters
         """
@@ -12113,7 +12195,7 @@ class TestSearchClientSync:
             """{"objectID":"gluten-free-rule","conditions":[{"pattern":"gluten-free","anchoring":"contains"}],"consequence":{"params":{"filters":"NOT allergens:gluten","query":{"edits":[{"type":"remove","delete":"gluten-free"}]}}}}"""
         )
 
-    def test_save_rule_18(self):
+    def test_save_rule_19(self):
         """
         positive filters
         """
@@ -12152,7 +12234,7 @@ class TestSearchClientSync:
             """{"objectID":"diet-rule","conditions":[{"pattern":"diet","anchoring":"contains"}],"consequence":{"params":{"filters":"'low-carb' OR 'low-fat'","query":{"edits":[{"type":"remove","delete":"diet"}]}}}}"""
         )
 
-    def test_save_rule_19(self):
+    def test_save_rule_20(self):
         """
         conditionless
         """
@@ -12185,7 +12267,7 @@ class TestSearchClientSync:
             """{"objectID":"diet-rule","consequence":{"params":{"filters":"'low-carb' OR 'low-fat'","query":{"edits":[{"type":"remove","delete":"diet"}]}}}}"""
         )
 
-    def test_save_rule_20(self):
+    def test_save_rule_21(self):
         """
         contextual
         """
@@ -12215,7 +12297,7 @@ class TestSearchClientSync:
             """{"objectID":"a-rule-id","conditions":[{"context":"mobile"}],"consequence":{"params":{"filters":"release_date >= 1577836800"}}}"""
         )
 
-    def test_save_rule_21(self):
+    def test_save_rule_22(self):
         """
         saveRule always active rule
         """
@@ -12246,7 +12328,7 @@ class TestSearchClientSync:
             """{"objectID":"a-rule-id","consequence":{"params":{"aroundRadius":1000}},"validity":[{"from":1577836800,"until":1577836800}]}"""
         )
 
-    def test_save_rule_22(self):
+    def test_save_rule_23(self):
         """
         one sided validity
         """
@@ -16183,6 +16265,26 @@ class TestSearchClientSync:
 
     def test_search_single_index_135(self):
         """
+        set_disable_neural_search
+        """
+        _req = self._client.search_single_index_with_http_info(
+            index_name="indexName",
+            search_params={
+                "query": "query",
+                "disableNeuralSearch": True,
+            },
+        )
+
+        assert _req.path == "/1/indexes/indexName/query"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"query":"query","disableNeuralSearch":true}"""
+        )
+
+    def test_search_single_index_136(self):
+        """
         with algolia user id
         """
         _req = self._client.search_single_index_with_http_info(
@@ -16201,7 +16303,7 @@ class TestSearchClientSync:
         assert _req.headers.items() >= {}.items()
         assert loads(_req.data) == loads("""{"query":"query"}""")
 
-    def test_search_single_index_136(self):
+    def test_search_single_index_137(self):
         """
         mcm with algolia user id
         """

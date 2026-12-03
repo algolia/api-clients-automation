@@ -94,6 +94,7 @@ final class SearchParamsObject {
     this.enableReRanking,
     this.reRankingApplyFilter,
     this.allowReRankingOnPersonalization,
+    this.disableNeuralSearch,
   });
 
   /// Search query.
@@ -432,6 +433,10 @@ final class SearchParamsObject {
   @JsonKey(name: r'allowReRankingOnPersonalization')
   final bool? allowReRankingOnPersonalization;
 
+  /// Whether to disable NeuralSearch for this search.
+  @JsonKey(name: r'disableNeuralSearch')
+  final bool? disableNeuralSearch;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -514,7 +519,8 @@ final class SearchParamsObject {
           other.enableReRanking == enableReRanking &&
           other.reRankingApplyFilter == reRankingApplyFilter &&
           other.allowReRankingOnPersonalization ==
-              allowReRankingOnPersonalization;
+              allowReRankingOnPersonalization &&
+          other.disableNeuralSearch == disableNeuralSearch;
 
   @override
   int get hashCode =>
@@ -593,7 +599,8 @@ final class SearchParamsObject {
       renderingContent.hashCode +
       enableReRanking.hashCode +
       (reRankingApplyFilter == null ? 0 : reRankingApplyFilter.hashCode) +
-      allowReRankingOnPersonalization.hashCode;
+      allowReRankingOnPersonalization.hashCode +
+      disableNeuralSearch.hashCode;
 
   factory SearchParamsObject.fromJson(Map<String, dynamic> json) =>
       _$SearchParamsObjectFromJson(json);

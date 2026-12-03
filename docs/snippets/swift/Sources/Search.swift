@@ -2783,8 +2783,32 @@ final class SearchClientSnippet {
 
     /// Snippet for the saveRule method.
     ///
-    /// query match
+    /// disable neural search in consequence params
     func snippetForSaveRule12() async throws {
+        // >SEPARATOR saveRule disable neural search in consequence params
+        // Initialize the client
+        let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client.saveRule(
+            indexName: "<YOUR_INDEX_NAME>",
+            objectID: "neural-rule",
+            rule: Rule(
+                objectID: "neural-rule",
+                conditions: [SearchCondition(pattern: "neural", anchoring: SearchAnchoring.startsWith)],
+                consequence: SearchConsequence(params: SearchConsequenceParams(disableNeuralSearch: true))
+            )
+        )
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the saveRule method.
+    ///
+    /// query match
+    func snippetForSaveRule13() async throws {
         // >SEPARATOR saveRule query match
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -2820,7 +2844,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// dynamic filtering
-    func snippetForSaveRule13() async throws {
+    func snippetForSaveRule14() async throws {
         // >SEPARATOR saveRule dynamic filtering
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -2847,7 +2871,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// hide hits
-    func snippetForSaveRule14() async throws {
+    func snippetForSaveRule15() async throws {
         // >SEPARATOR saveRule hide hits
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -2871,7 +2895,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// one rule per facet
-    func snippetForSaveRule15() async throws {
+    func snippetForSaveRule16() async throws {
         // >SEPARATOR saveRule one rule per facet
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -2899,7 +2923,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// numerical filters
-    func snippetForSaveRule16() async throws {
+    func snippetForSaveRule17() async throws {
         // >SEPARATOR saveRule numerical filters
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -2927,7 +2951,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// negative filters
-    func snippetForSaveRule17() async throws {
+    func snippetForSaveRule18() async throws {
         // >SEPARATOR saveRule negative filters
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -2958,7 +2982,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// positive filters
-    func snippetForSaveRule18() async throws {
+    func snippetForSaveRule19() async throws {
         // >SEPARATOR saveRule positive filters
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -2989,7 +3013,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// conditionless
-    func snippetForSaveRule19() async throws {
+    func snippetForSaveRule20() async throws {
         // >SEPARATOR saveRule conditionless
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -3019,7 +3043,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// contextual
-    func snippetForSaveRule20() async throws {
+    func snippetForSaveRule21() async throws {
         // >SEPARATOR saveRule contextual
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -3043,7 +3067,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// saveRule always active rule
-    func snippetForSaveRule21() async throws {
+    func snippetForSaveRule22() async throws {
         // >SEPARATOR saveRule saveRule always active rule
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -3068,7 +3092,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// one sided validity
-    func snippetForSaveRule22() async throws {
+    func snippetForSaveRule23() async throws {
         // >SEPARATOR saveRule one sided validity
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -6954,8 +6978,30 @@ final class SearchClientSnippet {
 
     /// Snippet for the searchSingleIndex method.
     ///
-    /// with algolia user id
+    /// set_disable_neural_search
     func snippetForSearchSingleIndex135() async throws {
+        // >SEPARATOR searchSingleIndex set_disable_neural_search
+        // Initialize the client
+        let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response: SearchResponse<Hit> = try await client.searchSingleIndex(
+            indexName: "<YOUR_INDEX_NAME>",
+            searchParams: SearchSearchParams.searchSearchParamsObject(SearchSearchParamsObject(
+                query: "query",
+                disableNeuralSearch: true
+            ))
+        )
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the searchSingleIndex method.
+    ///
+    /// with algolia user id
+    func snippetForSearchSingleIndex136() async throws {
         // >SEPARATOR searchSingleIndex with algolia user id
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -6977,7 +7023,7 @@ final class SearchClientSnippet {
     /// Snippet for the searchSingleIndex method.
     ///
     /// mcm with algolia user id
-    func snippetForSearchSingleIndex136() async throws {
+    func snippetForSearchSingleIndex137() async throws {
         // >SEPARATOR searchSingleIndex mcm with algolia user id
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")

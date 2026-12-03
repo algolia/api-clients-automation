@@ -4,6 +4,57 @@
 import { suggestedActionsClient } from '@algolia/suggested-actions';
 // IMPORT<
 
+// Snippet for the createGoal method.
+//
+// createGoal with required parameters
+export async function snippetForCreateGoal(): Promise<void> {
+  // >SEPARATOR createGoal createGoal with required parameters
+  // Initialize the client
+  // Replace 'us' with your Algolia Application Region
+  const client = suggestedActionsClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY', 'us');
+
+  // Call the API
+  const response = await client.createGoal({
+    appId: 'MY_APP_ID',
+    index: 'products',
+    originalGoal: 'Sell more shoes',
+    refinedGoal: 'Increase the conversion rate of shoes',
+    createdBy: '42',
+  });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
+// Snippet for the createGoal method.
+//
+// createGoal with all parameters
+export async function snippetForCreateGoal1(): Promise<void> {
+  // >SEPARATOR createGoal createGoal with all parameters
+  // Initialize the client
+  // Replace 'us' with your Algolia Application Region
+  const client = suggestedActionsClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY', 'us');
+
+  // Call the API
+  const response = await client.createGoal({
+    appId: 'MY_APP_ID',
+    index: 'products',
+    originalGoal: 'Sell more shoes',
+    refinedGoal: 'Increase the conversion rate of shoes',
+    createdBy: '42',
+    metric: 'conversion rate',
+    target: '5%',
+    timeframe: '3 months',
+  });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
 // Snippet for the createSuggestion method.
 //
 // createSuggestion with required parameters
@@ -432,6 +483,24 @@ export async function snippetForCustomPut1(): Promise<void> {
   // SEPARATOR<
 }
 
+// Snippet for the deleteGoal method.
+//
+// deleteGoal
+export async function snippetForDeleteGoal(): Promise<void> {
+  // >SEPARATOR deleteGoal default
+  // Initialize the client
+  // Replace 'us' with your Algolia Application Region
+  const client = suggestedActionsClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY', 'us');
+
+  // Call the API
+  const response = await client.deleteGoal({ goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15' });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
 // Snippet for the dismissSuggestion method.
 //
 // dismissSuggestion
@@ -453,6 +522,24 @@ export async function snippetForDismissSuggestion(): Promise<void> {
   // SEPARATOR<
 }
 
+// Snippet for the getGoal method.
+//
+// getGoal
+export async function snippetForGetGoal(): Promise<void> {
+  // >SEPARATOR getGoal default
+  // Initialize the client
+  // Replace 'us' with your Algolia Application Region
+  const client = suggestedActionsClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY', 'us');
+
+  // Call the API
+  const response = await client.getGoal({ goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15' });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
 // Snippet for the getSuggestion method.
 //
 // getSuggestion
@@ -464,6 +551,42 @@ export async function snippetForGetSuggestion(): Promise<void> {
 
   // Call the API
   const response = await client.getSuggestion({ suggestionID: '76710f1b-8231-42e5-b0d1-f43aac618e15' });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
+// Snippet for the listGoalSuggestions method.
+//
+// listGoalSuggestions
+export async function snippetForListGoalSuggestions(): Promise<void> {
+  // >SEPARATOR listGoalSuggestions default
+  // Initialize the client
+  // Replace 'us' with your Algolia Application Region
+  const client = suggestedActionsClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY', 'us');
+
+  // Call the API
+  const response = await client.listGoalSuggestions({ goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15' });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
+// Snippet for the listGoals method.
+//
+// listGoals
+export async function snippetForListGoals(): Promise<void> {
+  // >SEPARATOR listGoals default
+  // Initialize the client
+  // Replace 'us' with your Algolia Application Region
+  const client = suggestedActionsClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY', 'us');
+
+  // Call the API
+  const response = await client.listGoals({ appId: 'MY_APP_ID', index: 'products' });
 
   // >LOG
   // print the response
@@ -512,6 +635,27 @@ export async function snippetForListSuggestions1(): Promise<void> {
   // SEPARATOR<
 }
 
+// Snippet for the replaceGoalSuggestions method.
+//
+// replaceGoalSuggestions
+export async function snippetForReplaceGoalSuggestions(): Promise<void> {
+  // >SEPARATOR replaceGoalSuggestions default
+  // Initialize the client
+  // Replace 'us' with your Algolia Application Region
+  const client = suggestedActionsClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY', 'us');
+
+  // Call the API
+  const response = await client.replaceGoalSuggestions({
+    goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15',
+    replaceGoalSuggestionsParams: { suggestionIds: ['0c4bca5e-0b52-4a2a-9f3b-7f5f0a5b1c11'] },
+  });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
 // Snippet for the setClientApiKey method.
 //
 // switch API key
@@ -541,6 +685,27 @@ export async function snippetForUndoSuggestionDismissal(): Promise<void> {
   const response = await client.undoSuggestionDismissal({
     suggestionID: '76710f1b-8231-42e5-b0d1-f43aac618e15',
     userParams: { userId: '42' },
+  });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
+// Snippet for the updateGoal method.
+//
+// updateGoal
+export async function snippetForUpdateGoal(): Promise<void> {
+  // >SEPARATOR updateGoal default
+  // Initialize the client
+  // Replace 'us' with your Algolia Application Region
+  const client = suggestedActionsClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY', 'us');
+
+  // Call the API
+  const response = await client.updateGoal({
+    goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15',
+    updateGoalParams: { refinedGoal: 'Increase the conversion rate of shoes by 5%', target: '5%' },
   });
 
   // >LOG

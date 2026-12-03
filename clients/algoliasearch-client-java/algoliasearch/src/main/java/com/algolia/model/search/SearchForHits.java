@@ -241,6 +241,9 @@ public class SearchForHits implements SearchQuery {
   @JsonProperty("allowReRankingOnPersonalization")
   private Boolean allowReRankingOnPersonalization;
 
+  @JsonProperty("disableNeuralSearch")
+  private Boolean disableNeuralSearch;
+
   @JsonProperty("indexName")
   private String indexName;
 
@@ -1449,6 +1452,17 @@ public class SearchForHits implements SearchQuery {
     return allowReRankingOnPersonalization;
   }
 
+  public SearchForHits setDisableNeuralSearch(Boolean disableNeuralSearch) {
+    this.disableNeuralSearch = disableNeuralSearch;
+    return this;
+  }
+
+  /** Whether to disable NeuralSearch for this search. */
+  @javax.annotation.Nullable
+  public Boolean getDisableNeuralSearch() {
+    return disableNeuralSearch;
+  }
+
   public SearchForHits setIndexName(String indexName) {
     this.indexName = indexName;
     return this;
@@ -1568,6 +1582,7 @@ public class SearchForHits implements SearchQuery {
       Objects.equals(this.enableReRanking, searchForHits.enableReRanking) &&
       Objects.equals(this.reRankingApplyFilter, searchForHits.reRankingApplyFilter) &&
       Objects.equals(this.allowReRankingOnPersonalization, searchForHits.allowReRankingOnPersonalization) &&
+      Objects.equals(this.disableNeuralSearch, searchForHits.disableNeuralSearch) &&
       Objects.equals(this.indexName, searchForHits.indexName) &&
       Objects.equals(this.type, searchForHits.type) &&
       Objects.equals(this.extensions, searchForHits.extensions)
@@ -1653,6 +1668,7 @@ public class SearchForHits implements SearchQuery {
       enableReRanking,
       reRankingApplyFilter,
       allowReRankingOnPersonalization,
+      disableNeuralSearch,
       indexName,
       type,
       extensions
@@ -1741,6 +1757,7 @@ public class SearchForHits implements SearchQuery {
     sb.append("    enableReRanking: ").append(toIndentedString(enableReRanking)).append("\n");
     sb.append("    reRankingApplyFilter: ").append(toIndentedString(reRankingApplyFilter)).append("\n");
     sb.append("    allowReRankingOnPersonalization: ").append(toIndentedString(allowReRankingOnPersonalization)).append("\n");
+    sb.append("    disableNeuralSearch: ").append(toIndentedString(disableNeuralSearch)).append("\n");
     sb.append("    indexName: ").append(toIndentedString(indexName)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    extensions: ").append(toIndentedString(extensions)).append("\n");

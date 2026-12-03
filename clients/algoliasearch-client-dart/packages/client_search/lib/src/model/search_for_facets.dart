@@ -96,6 +96,7 @@ final class SearchForFacets {
     this.enableReRanking,
     this.reRankingApplyFilter,
     this.allowReRankingOnPersonalization,
+    this.disableNeuralSearch,
     required this.facet,
     required this.indexName,
     this.facetQuery,
@@ -443,6 +444,10 @@ final class SearchForFacets {
   @JsonKey(name: r'allowReRankingOnPersonalization')
   final bool? allowReRankingOnPersonalization;
 
+  /// Whether to disable NeuralSearch for this search.
+  @JsonKey(name: r'disableNeuralSearch')
+  final bool? disableNeuralSearch;
+
   /// Facet name.
   @JsonKey(name: r'facet')
   final String facet;
@@ -547,6 +552,7 @@ final class SearchForFacets {
           other.reRankingApplyFilter == reRankingApplyFilter &&
           other.allowReRankingOnPersonalization ==
               allowReRankingOnPersonalization &&
+          other.disableNeuralSearch == disableNeuralSearch &&
           other.facet == facet &&
           other.indexName == indexName &&
           other.facetQuery == facetQuery &&
@@ -632,6 +638,7 @@ final class SearchForFacets {
       enableReRanking.hashCode +
       (reRankingApplyFilter == null ? 0 : reRankingApplyFilter.hashCode) +
       allowReRankingOnPersonalization.hashCode +
+      disableNeuralSearch.hashCode +
       facet.hashCode +
       indexName.hashCode +
       facetQuery.hashCode +

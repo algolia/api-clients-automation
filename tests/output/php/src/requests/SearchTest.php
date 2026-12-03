@@ -2426,8 +2426,36 @@ class SearchTest extends TestCase implements HttpClientInterface
         ]);
     }
 
-    #[TestDox('query match')]
+    #[TestDox('disable neural search in consequence params')]
     public function testSaveRule12(): void
+    {
+        $client = $this->getClient();
+        $client->saveRule(
+            'indexName',
+            'neural-rule',
+            ['objectID' => 'neural-rule',
+                'conditions' => [
+                    ['pattern' => 'neural',
+                        'anchoring' => 'startsWith',
+                    ],
+                ],
+                'consequence' => ['params' => ['disableNeuralSearch' => true,
+                ],
+                ],
+            ],
+        );
+
+        $this->assertRequests([
+            [
+                'path' => '/1/indexes/indexName/rules/neural-rule',
+                'method' => 'PUT',
+                'body' => json_decode('{"objectID":"neural-rule","conditions":[{"pattern":"neural","anchoring":"startsWith"}],"consequence":{"params":{"disableNeuralSearch":true}}}'),
+            ],
+        ]);
+    }
+
+    #[TestDox('query match')]
+    public function testSaveRule13(): void
     {
         $client = $this->getClient();
         $client->saveRule(
@@ -2466,7 +2494,7 @@ class SearchTest extends TestCase implements HttpClientInterface
     }
 
     #[TestDox('dynamic filtering')]
-    public function testSaveRule13(): void
+    public function testSaveRule14(): void
     {
         $client = $this->getClient();
         $client->saveRule(
@@ -2496,7 +2524,7 @@ class SearchTest extends TestCase implements HttpClientInterface
     }
 
     #[TestDox('hide hits')]
-    public function testSaveRule14(): void
+    public function testSaveRule15(): void
     {
         $client = $this->getClient();
         $client->saveRule(
@@ -2526,7 +2554,7 @@ class SearchTest extends TestCase implements HttpClientInterface
     }
 
     #[TestDox('one rule per facet')]
-    public function testSaveRule15(): void
+    public function testSaveRule16(): void
     {
         $client = $this->getClient();
         $client->saveRule(
@@ -2558,7 +2586,7 @@ class SearchTest extends TestCase implements HttpClientInterface
     }
 
     #[TestDox('numerical filters')]
-    public function testSaveRule16(): void
+    public function testSaveRule17(): void
     {
         $client = $this->getClient();
         $client->saveRule(
@@ -2590,7 +2618,7 @@ class SearchTest extends TestCase implements HttpClientInterface
     }
 
     #[TestDox('negative filters')]
-    public function testSaveRule17(): void
+    public function testSaveRule18(): void
     {
         $client = $this->getClient();
         $client->saveRule(
@@ -2624,7 +2652,7 @@ class SearchTest extends TestCase implements HttpClientInterface
     }
 
     #[TestDox('positive filters')]
-    public function testSaveRule18(): void
+    public function testSaveRule19(): void
     {
         $client = $this->getClient();
         $client->saveRule(
@@ -2658,7 +2686,7 @@ class SearchTest extends TestCase implements HttpClientInterface
     }
 
     #[TestDox('conditionless')]
-    public function testSaveRule19(): void
+    public function testSaveRule20(): void
     {
         $client = $this->getClient();
         $client->saveRule(
@@ -2687,7 +2715,7 @@ class SearchTest extends TestCase implements HttpClientInterface
     }
 
     #[TestDox('contextual')]
-    public function testSaveRule20(): void
+    public function testSaveRule21(): void
     {
         $client = $this->getClient();
         $client->saveRule(
@@ -2714,7 +2742,7 @@ class SearchTest extends TestCase implements HttpClientInterface
     }
 
     #[TestDox('saveRule always active rule')]
-    public function testSaveRule21(): void
+    public function testSaveRule22(): void
     {
         $client = $this->getClient();
         $client->saveRule(
@@ -2742,7 +2770,7 @@ class SearchTest extends TestCase implements HttpClientInterface
     }
 
     #[TestDox('one sided validity')]
-    public function testSaveRule22(): void
+    public function testSaveRule23(): void
     {
         $client = $this->getClient();
         $client->saveRule(
@@ -6835,8 +6863,28 @@ class SearchTest extends TestCase implements HttpClientInterface
         ]);
     }
 
-    #[TestDox('with algolia user id')]
+    #[TestDox('set_disable_neural_search')]
     public function testSearchSingleIndex135(): void
+    {
+        $client = $this->getClient();
+        $client->searchSingleIndex(
+            'indexName',
+            ['query' => 'query',
+                'disableNeuralSearch' => true,
+            ],
+        );
+
+        $this->assertRequests([
+            [
+                'path' => '/1/indexes/indexName/query',
+                'method' => 'POST',
+                'body' => json_decode('{"query":"query","disableNeuralSearch":true}'),
+            ],
+        ]);
+    }
+
+    #[TestDox('with algolia user id')]
+    public function testSearchSingleIndex136(): void
     {
         $client = $this->getClient();
         $client->searchSingleIndex(
@@ -6860,7 +6908,7 @@ class SearchTest extends TestCase implements HttpClientInterface
     }
 
     #[TestDox('mcm with algolia user id')]
-    public function testSearchSingleIndex136(): void
+    public function testSearchSingleIndex137(): void
     {
         $client = $this->getClient();
         $client->searchSingleIndex(

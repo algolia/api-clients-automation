@@ -11795,7 +11795,8 @@ paths:
                       "disjunctive": false
                     }
                   ],
-                  "allowReRankingOnPersonalization": false
+                  "allowReRankingOnPersonalization": false,
+                  "disableNeuralSearch": false
                 },
                 "promote": [
                   {
@@ -12884,7 +12885,8 @@ paths:
                         "disjunctive": false
                       }
                     ],
-                    "allowReRankingOnPersonalization": false
+                    "allowReRankingOnPersonalization": false,
+                    "disableNeuralSearch": false
                   },
                   "promote": [
                     {
@@ -22508,6 +22510,18 @@ components:
       properties:
         allowReRankingOnPersonalization:
           $ref: '#/components/schemas/allowReRankingOnPersonalization'
+    disableNeuralSearch:
+      type: boolean
+      description: Whether to disable NeuralSearch for this search.
+      default: false
+      x-categories:
+        - Query strategy
+    searchParamsDisableNeuralSearch:
+      type: object
+      additionalProperties: false
+      properties:
+        disableNeuralSearch:
+          $ref: '#/components/schemas/disableNeuralSearch'
     searchParamsObject:
       type: object
       properties:
@@ -22551,6 +22565,8 @@ components:
           $ref: '#/components/schemas/decompoundQuery'
         disableExactOnAttributes:
           $ref: '#/components/schemas/disableExactOnAttributes'
+        disableNeuralSearch:
+          $ref: '#/components/schemas/disableNeuralSearch'
         disableTypoToleranceOnAttributes:
           $ref: '#/components/schemas/disableTypoToleranceOnAttributes'
         distinct:
@@ -23623,6 +23639,8 @@ components:
           $ref: '#/components/schemas/decompoundQuery'
         disableExactOnAttributes:
           $ref: '#/components/schemas/disableExactOnAttributes'
+        disableNeuralSearch:
+          $ref: '#/components/schemas/disableNeuralSearch'
         disableTypoToleranceOnAttributes:
           $ref: '#/components/schemas/disableTypoToleranceOnAttributes'
         distinct:
@@ -26278,6 +26296,8 @@ components:
           $ref: '#/components/schemas/decompoundQuery'
         disableExactOnAttributes:
           $ref: '#/components/schemas/disableExactOnAttributes'
+        disableNeuralSearch:
+          $ref: '#/components/schemas/disableNeuralSearch'
         disableTypoToleranceOnAttributes:
           $ref: '#/components/schemas/disableTypoToleranceOnAttributes'
         distinct:

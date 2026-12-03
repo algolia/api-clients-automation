@@ -238,6 +238,9 @@ public class BrowseParamsObject implements BrowseParams {
   @JsonProperty("allowReRankingOnPersonalization")
   private Boolean allowReRankingOnPersonalization;
 
+  @JsonProperty("disableNeuralSearch")
+  private Boolean disableNeuralSearch;
+
   @JsonProperty("cursor")
   private String cursor;
 
@@ -1429,6 +1432,17 @@ public class BrowseParamsObject implements BrowseParams {
     return allowReRankingOnPersonalization;
   }
 
+  public BrowseParamsObject setDisableNeuralSearch(Boolean disableNeuralSearch) {
+    this.disableNeuralSearch = disableNeuralSearch;
+    return this;
+  }
+
+  /** Whether to disable NeuralSearch for this search. */
+  @javax.annotation.Nullable
+  public Boolean getDisableNeuralSearch() {
+    return disableNeuralSearch;
+  }
+
   public BrowseParamsObject setCursor(String cursor) {
     this.cursor = cursor;
     return this;
@@ -1529,6 +1543,7 @@ public class BrowseParamsObject implements BrowseParams {
       Objects.equals(this.enableReRanking, browseParamsObject.enableReRanking) &&
       Objects.equals(this.reRankingApplyFilter, browseParamsObject.reRankingApplyFilter) &&
       Objects.equals(this.allowReRankingOnPersonalization, browseParamsObject.allowReRankingOnPersonalization) &&
+      Objects.equals(this.disableNeuralSearch, browseParamsObject.disableNeuralSearch) &&
       Objects.equals(this.cursor, browseParamsObject.cursor)
     );
   }
@@ -1611,6 +1626,7 @@ public class BrowseParamsObject implements BrowseParams {
       enableReRanking,
       reRankingApplyFilter,
       allowReRankingOnPersonalization,
+      disableNeuralSearch,
       cursor
     );
   }
@@ -1696,6 +1712,7 @@ public class BrowseParamsObject implements BrowseParams {
     sb.append("    enableReRanking: ").append(toIndentedString(enableReRanking)).append("\n");
     sb.append("    reRankingApplyFilter: ").append(toIndentedString(reRankingApplyFilter)).append("\n");
     sb.append("    allowReRankingOnPersonalization: ").append(toIndentedString(allowReRankingOnPersonalization)).append("\n");
+    sb.append("    disableNeuralSearch: ").append(toIndentedString(disableNeuralSearch)).append("\n");
     sb.append("    cursor: ").append(toIndentedString(cursor)).append("\n");
     sb.append("}");
     return sb.toString();

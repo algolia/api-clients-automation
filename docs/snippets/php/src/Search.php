@@ -3903,9 +3903,42 @@ class SnippetSearchClient
     /**
      * Snippet for the SaveRule method.
      *
-     * query match
+     * disable neural search in consequence params
      */
     public function snippetForSaveRule12(): void
+    {
+        // >SEPARATOR saveRule disable neural search in consequence params
+        // Initialize the client
+        $client = SearchClient::create('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+        // Call the API
+        $response = $client->saveRule(
+            '<YOUR_INDEX_NAME>',
+            'neural-rule',
+            ['objectID' => 'neural-rule',
+                'conditions' => [
+                    ['pattern' => 'neural',
+                        'anchoring' => 'startsWith',
+                    ],
+                ],
+                'consequence' => ['params' => ['disableNeuralSearch' => true,
+                ],
+                ],
+            ],
+        );
+
+        // >LOG
+        // print the response
+        var_dump($response);
+        // SEPARATOR<
+    }
+
+    /**
+     * Snippet for the SaveRule method.
+     *
+     * query match
+     */
+    public function snippetForSaveRule13(): void
     {
         // >SEPARATOR saveRule query match
         // Initialize the client
@@ -3949,7 +3982,7 @@ class SnippetSearchClient
      *
      * dynamic filtering
      */
-    public function snippetForSaveRule13(): void
+    public function snippetForSaveRule14(): void
     {
         // >SEPARATOR saveRule dynamic filtering
         // Initialize the client
@@ -3984,7 +4017,7 @@ class SnippetSearchClient
      *
      * hide hits
      */
-    public function snippetForSaveRule14(): void
+    public function snippetForSaveRule15(): void
     {
         // >SEPARATOR saveRule hide hits
         // Initialize the client
@@ -4019,7 +4052,7 @@ class SnippetSearchClient
      *
      * one rule per facet
      */
-    public function snippetForSaveRule15(): void
+    public function snippetForSaveRule16(): void
     {
         // >SEPARATOR saveRule one rule per facet
         // Initialize the client
@@ -4056,7 +4089,7 @@ class SnippetSearchClient
      *
      * numerical filters
      */
-    public function snippetForSaveRule16(): void
+    public function snippetForSaveRule17(): void
     {
         // >SEPARATOR saveRule numerical filters
         // Initialize the client
@@ -4093,7 +4126,7 @@ class SnippetSearchClient
      *
      * negative filters
      */
-    public function snippetForSaveRule17(): void
+    public function snippetForSaveRule18(): void
     {
         // >SEPARATOR saveRule negative filters
         // Initialize the client
@@ -4132,7 +4165,7 @@ class SnippetSearchClient
      *
      * positive filters
      */
-    public function snippetForSaveRule18(): void
+    public function snippetForSaveRule19(): void
     {
         // >SEPARATOR saveRule positive filters
         // Initialize the client
@@ -4171,7 +4204,7 @@ class SnippetSearchClient
      *
      * conditionless
      */
-    public function snippetForSaveRule19(): void
+    public function snippetForSaveRule20(): void
     {
         // >SEPARATOR saveRule conditionless
         // Initialize the client
@@ -4205,7 +4238,7 @@ class SnippetSearchClient
      *
      * contextual
      */
-    public function snippetForSaveRule20(): void
+    public function snippetForSaveRule21(): void
     {
         // >SEPARATOR saveRule contextual
         // Initialize the client
@@ -4237,7 +4270,7 @@ class SnippetSearchClient
      *
      * saveRule always active rule
      */
-    public function snippetForSaveRule21(): void
+    public function snippetForSaveRule22(): void
     {
         // >SEPARATOR saveRule saveRule always active rule
         // Initialize the client
@@ -4270,7 +4303,7 @@ class SnippetSearchClient
      *
      * one sided validity
      */
-    public function snippetForSaveRule22(): void
+    public function snippetForSaveRule23(): void
     {
         // >SEPARATOR saveRule one sided validity
         // Initialize the client
@@ -9180,9 +9213,34 @@ class SnippetSearchClient
     /**
      * Snippet for the SearchSingleIndex method.
      *
-     * with algolia user id
+     * set_disable_neural_search
      */
     public function snippetForSearchSingleIndex135(): void
+    {
+        // >SEPARATOR searchSingleIndex set_disable_neural_search
+        // Initialize the client
+        $client = SearchClient::create('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+        // Call the API
+        $response = $client->searchSingleIndex(
+            '<YOUR_INDEX_NAME>',
+            ['query' => 'query',
+                'disableNeuralSearch' => true,
+            ],
+        );
+
+        // >LOG
+        // print the response
+        var_dump($response);
+        // SEPARATOR<
+    }
+
+    /**
+     * Snippet for the SearchSingleIndex method.
+     *
+     * with algolia user id
+     */
+    public function snippetForSearchSingleIndex136(): void
     {
         // >SEPARATOR searchSingleIndex with algolia user id
         // Initialize the client
@@ -9211,7 +9269,7 @@ class SnippetSearchClient
      *
      * mcm with algolia user id
      */
-    public function snippetForSearchSingleIndex136(): void
+    public function snippetForSearchSingleIndex137(): void
     {
         // >SEPARATOR searchSingleIndex mcm with algolia user id
         // Initialize the client

@@ -4212,6 +4212,39 @@ func SnippetForSaveRuleOfSearch12() {
 	/*
 	   Snippet for the saveRule method.
 
+	   disable neural search in consequence params
+	*/
+
+	// >SEPARATOR saveRule disable neural search in consequence params
+	// Initialize the client
+	client, err := search.NewClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+	if err != nil {
+		// The client can fail to initialize if you pass an invalid parameter.
+		panic(err)
+	}
+
+	// Call the API
+	response, err := client.SaveRule(client.NewApiSaveRuleRequest(
+		"<YOUR_INDEX_NAME>", "neural-rule",
+		search.NewEmptyRule().SetObjectID("neural-rule").SetConditions(
+			[]search.Condition{*search.NewEmptyCondition().SetPattern("neural").SetAnchoring(search.Anchoring("startsWith"))}).SetConsequence(
+			search.NewEmptyConsequence().SetParams(
+				search.NewEmptyConsequenceParams().SetDisableNeuralSearch(true)))))
+	if err != nil {
+		// handle the eventual error
+		panic(err)
+	}
+
+	// >LOG
+	// print the response
+	print(response)
+	// SEPARATOR<
+}
+
+func SnippetForSaveRuleOfSearch13() {
+	/*
+	   Snippet for the saveRule method.
+
 	   query match
 	*/
 
@@ -4250,7 +4283,7 @@ func SnippetForSaveRuleOfSearch12() {
 	// SEPARATOR<
 }
 
-func SnippetForSaveRuleOfSearch13() {
+func SnippetForSaveRuleOfSearch14() {
 	/*
 	   Snippet for the saveRule method.
 
@@ -4284,7 +4317,7 @@ func SnippetForSaveRuleOfSearch13() {
 	// SEPARATOR<
 }
 
-func SnippetForSaveRuleOfSearch14() {
+func SnippetForSaveRuleOfSearch15() {
 	/*
 	   Snippet for the saveRule method.
 
@@ -4317,7 +4350,7 @@ func SnippetForSaveRuleOfSearch14() {
 	// SEPARATOR<
 }
 
-func SnippetForSaveRuleOfSearch15() {
+func SnippetForSaveRuleOfSearch16() {
 	/*
 	   Snippet for the saveRule method.
 
@@ -4352,7 +4385,7 @@ func SnippetForSaveRuleOfSearch15() {
 	// SEPARATOR<
 }
 
-func SnippetForSaveRuleOfSearch16() {
+func SnippetForSaveRuleOfSearch17() {
 	/*
 	   Snippet for the saveRule method.
 
@@ -4387,7 +4420,7 @@ func SnippetForSaveRuleOfSearch16() {
 	// SEPARATOR<
 }
 
-func SnippetForSaveRuleOfSearch17() {
+func SnippetForSaveRuleOfSearch18() {
 	/*
 	   Snippet for the saveRule method.
 
@@ -4422,7 +4455,7 @@ func SnippetForSaveRuleOfSearch17() {
 	// SEPARATOR<
 }
 
-func SnippetForSaveRuleOfSearch18() {
+func SnippetForSaveRuleOfSearch19() {
 	/*
 	   Snippet for the saveRule method.
 
@@ -4457,7 +4490,7 @@ func SnippetForSaveRuleOfSearch18() {
 	// SEPARATOR<
 }
 
-func SnippetForSaveRuleOfSearch19() {
+func SnippetForSaveRuleOfSearch20() {
 	/*
 	   Snippet for the saveRule method.
 
@@ -4491,7 +4524,7 @@ func SnippetForSaveRuleOfSearch19() {
 	// SEPARATOR<
 }
 
-func SnippetForSaveRuleOfSearch20() {
+func SnippetForSaveRuleOfSearch21() {
 	/*
 	   Snippet for the saveRule method.
 
@@ -4524,7 +4557,7 @@ func SnippetForSaveRuleOfSearch20() {
 	// SEPARATOR<
 }
 
-func SnippetForSaveRuleOfSearch21() {
+func SnippetForSaveRuleOfSearch22() {
 	/*
 	   Snippet for the saveRule method.
 
@@ -4557,7 +4590,7 @@ func SnippetForSaveRuleOfSearch21() {
 	// SEPARATOR<
 }
 
-func SnippetForSaveRuleOfSearch22() {
+func SnippetForSaveRuleOfSearch23() {
 	/*
 	   Snippet for the saveRule method.
 
@@ -9757,6 +9790,36 @@ func SnippetForSearchSingleIndexOfSearch135() {
 	/*
 	   Snippet for the searchSingleIndex method.
 
+	   set_disable_neural_search
+	*/
+
+	// >SEPARATOR searchSingleIndex set_disable_neural_search
+	// Initialize the client
+	client, err := search.NewClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+	if err != nil {
+		// The client can fail to initialize if you pass an invalid parameter.
+		panic(err)
+	}
+
+	// Call the API
+	response, err := client.SearchSingleIndex(client.NewApiSearchSingleIndexRequest(
+		"<YOUR_INDEX_NAME>").WithSearchParams(search.SearchParamsObjectAsSearchParams(
+		search.NewEmptySearchParamsObject().SetQuery("query").SetDisableNeuralSearch(true))))
+	if err != nil {
+		// handle the eventual error
+		panic(err)
+	}
+
+	// >LOG
+	// print the response
+	print(response)
+	// SEPARATOR<
+}
+
+func SnippetForSearchSingleIndexOfSearch136() {
+	/*
+	   Snippet for the searchSingleIndex method.
+
 	   with algolia user id
 	*/
 
@@ -9783,7 +9846,7 @@ func SnippetForSearchSingleIndexOfSearch135() {
 	// SEPARATOR<
 }
 
-func SnippetForSearchSingleIndexOfSearch136() {
+func SnippetForSearchSingleIndexOfSearch137() {
 	/*
 	   Snippet for the searchSingleIndex method.
 

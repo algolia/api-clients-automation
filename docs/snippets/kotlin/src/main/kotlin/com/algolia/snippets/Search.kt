@@ -3417,6 +3417,38 @@ class SnippetSearchClient {
   }
 
   suspend fun snippetForSaveRule12() {
+    // >SEPARATOR saveRule disable neural search in consequence params
+    // Initialize the client
+    val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
+
+    // Call the API
+    var response =
+      client.saveRule(
+        indexName = "<YOUR_INDEX_NAME>",
+        objectID = "neural-rule",
+        rule =
+          Rule(
+            objectID = "neural-rule",
+            conditions =
+              listOf(
+                Condition(
+                  pattern = "neural",
+                  anchoring = Anchoring.entries.first { it.value == "startsWith" },
+                )
+              ),
+            consequence = Consequence(params = ConsequenceParams(disableNeuralSearch = true)),
+          ),
+      )
+
+    // >LOG
+    // print the response
+    println(response)
+    // SEPARATOR<
+
+    exitProcess(0)
+  }
+
+  suspend fun snippetForSaveRule13() {
     // >SEPARATOR saveRule query match
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -3460,7 +3492,7 @@ class SnippetSearchClient {
     exitProcess(0)
   }
 
-  suspend fun snippetForSaveRule13() {
+  suspend fun snippetForSaveRule14() {
     // >SEPARATOR saveRule dynamic filtering
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -3495,7 +3527,7 @@ class SnippetSearchClient {
     exitProcess(0)
   }
 
-  suspend fun snippetForSaveRule14() {
+  suspend fun snippetForSaveRule15() {
     // >SEPARATOR saveRule hide hits
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -3527,7 +3559,7 @@ class SnippetSearchClient {
     exitProcess(0)
   }
 
-  suspend fun snippetForSaveRule15() {
+  suspend fun snippetForSaveRule16() {
     // >SEPARATOR saveRule one rule per facet
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -3566,7 +3598,7 @@ class SnippetSearchClient {
     exitProcess(0)
   }
 
-  suspend fun snippetForSaveRule16() {
+  suspend fun snippetForSaveRule17() {
     // >SEPARATOR saveRule numerical filters
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -3605,7 +3637,7 @@ class SnippetSearchClient {
     exitProcess(0)
   }
 
-  suspend fun snippetForSaveRule17() {
+  suspend fun snippetForSaveRule18() {
     // >SEPARATOR saveRule negative filters
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -3653,7 +3685,7 @@ class SnippetSearchClient {
     exitProcess(0)
   }
 
-  suspend fun snippetForSaveRule18() {
+  suspend fun snippetForSaveRule19() {
     // >SEPARATOR saveRule positive filters
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -3701,7 +3733,7 @@ class SnippetSearchClient {
     exitProcess(0)
   }
 
-  suspend fun snippetForSaveRule19() {
+  suspend fun snippetForSaveRule20() {
     // >SEPARATOR saveRule conditionless
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -3742,7 +3774,7 @@ class SnippetSearchClient {
     exitProcess(0)
   }
 
-  suspend fun snippetForSaveRule20() {
+  suspend fun snippetForSaveRule21() {
     // >SEPARATOR saveRule contextual
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -3769,7 +3801,7 @@ class SnippetSearchClient {
     exitProcess(0)
   }
 
-  suspend fun snippetForSaveRule21() {
+  suspend fun snippetForSaveRule22() {
     // >SEPARATOR saveRule saveRule always active rule
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -3796,7 +3828,7 @@ class SnippetSearchClient {
     exitProcess(0)
   }
 
-  suspend fun snippetForSaveRule22() {
+  suspend fun snippetForSaveRule23() {
     // >SEPARATOR saveRule one sided validity
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -8009,6 +8041,26 @@ class SnippetSearchClient {
   }
 
   suspend fun snippetForSearchSingleIndex135() {
+    // >SEPARATOR searchSingleIndex set_disable_neural_search
+    // Initialize the client
+    val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
+
+    // Call the API
+    var response =
+      client.searchSingleIndex(
+        indexName = "<YOUR_INDEX_NAME>",
+        searchParams = SearchParamsObject(query = "query", disableNeuralSearch = true),
+      )
+
+    // >LOG
+    // print the response
+    println(response)
+    // SEPARATOR<
+
+    exitProcess(0)
+  }
+
+  suspend fun snippetForSearchSingleIndex136() {
     // >SEPARATOR searchSingleIndex with algolia user id
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -8029,7 +8081,7 @@ class SnippetSearchClient {
     exitProcess(0)
   }
 
-  suspend fun snippetForSearchSingleIndex136() {
+  suspend fun snippetForSearchSingleIndex137() {
     // >SEPARATOR searchSingleIndex mcm with algolia user id
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")

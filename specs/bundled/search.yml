@@ -6386,6 +6386,18 @@ components:
       properties:
         allowReRankingOnPersonalization:
           $ref: '#/components/schemas/allowReRankingOnPersonalization'
+    disableNeuralSearch:
+      type: boolean
+      description: Whether to disable NeuralSearch for this search.
+      default: false
+      x-categories:
+        - Query strategy
+    searchParamsDisableNeuralSearch:
+      type: object
+      additionalProperties: false
+      properties:
+        disableNeuralSearch:
+          $ref: '#/components/schemas/disableNeuralSearch'
     searchParamsObject:
       title: Search parameters as object
       description: >-
@@ -6395,6 +6407,7 @@ components:
         - $ref: '#/components/schemas/baseSearchParams'
         - $ref: '#/components/schemas/indexSettingsAsSearchParams'
         - $ref: '#/components/schemas/searchParamsAllowReRanking'
+        - $ref: '#/components/schemas/searchParamsDisableNeuralSearch'
     searchParams:
       oneOf:
         - $ref: '#/components/schemas/searchParamsString'
@@ -8365,6 +8378,7 @@ components:
         - $ref: '#/components/schemas/indexSettingsAsSearchParams'
         - $ref: '#/components/schemas/params'
         - $ref: '#/components/schemas/searchParamsAllowReRanking'
+        - $ref: '#/components/schemas/searchParamsDisableNeuralSearch'
     promotePosition:
       type: integer
       description: >-

@@ -238,6 +238,9 @@ public class SearchParamsObject implements SearchParams {
   @JsonProperty("allowReRankingOnPersonalization")
   private Boolean allowReRankingOnPersonalization;
 
+  @JsonProperty("disableNeuralSearch")
+  private Boolean disableNeuralSearch;
+
   public SearchParamsObject setQuery(String query) {
     this.query = query;
     return this;
@@ -1426,6 +1429,17 @@ public class SearchParamsObject implements SearchParams {
     return allowReRankingOnPersonalization;
   }
 
+  public SearchParamsObject setDisableNeuralSearch(Boolean disableNeuralSearch) {
+    this.disableNeuralSearch = disableNeuralSearch;
+    return this;
+  }
+
+  /** Whether to disable NeuralSearch for this search. */
+  @javax.annotation.Nullable
+  public Boolean getDisableNeuralSearch() {
+    return disableNeuralSearch;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -1510,7 +1524,8 @@ public class SearchParamsObject implements SearchParams {
       Objects.equals(this.renderingContent, searchParamsObject.renderingContent) &&
       Objects.equals(this.enableReRanking, searchParamsObject.enableReRanking) &&
       Objects.equals(this.reRankingApplyFilter, searchParamsObject.reRankingApplyFilter) &&
-      Objects.equals(this.allowReRankingOnPersonalization, searchParamsObject.allowReRankingOnPersonalization)
+      Objects.equals(this.allowReRankingOnPersonalization, searchParamsObject.allowReRankingOnPersonalization) &&
+      Objects.equals(this.disableNeuralSearch, searchParamsObject.disableNeuralSearch)
     );
   }
 
@@ -1591,7 +1606,8 @@ public class SearchParamsObject implements SearchParams {
       renderingContent,
       enableReRanking,
       reRankingApplyFilter,
-      allowReRankingOnPersonalization
+      allowReRankingOnPersonalization,
+      disableNeuralSearch
     );
   }
 
@@ -1676,6 +1692,7 @@ public class SearchParamsObject implements SearchParams {
     sb.append("    enableReRanking: ").append(toIndentedString(enableReRanking)).append("\n");
     sb.append("    reRankingApplyFilter: ").append(toIndentedString(reRankingApplyFilter)).append("\n");
     sb.append("    allowReRankingOnPersonalization: ").append(toIndentedString(allowReRankingOnPersonalization)).append("\n");
+    sb.append("    disableNeuralSearch: ").append(toIndentedString(disableNeuralSearch)).append("\n");
     sb.append("}");
     return sb.toString();
   }

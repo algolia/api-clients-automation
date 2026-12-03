@@ -1906,6 +1906,21 @@ func TestSearch_SaveRule(t *testing.T) {
 		jsonassert.New(t).
 			Assertf(*echo.Body, "%s", `{"objectID":"article-rule","conditions":[{"pattern":"article","anchoring":"startsWith"}],"consequence":{"params":{"query":{"edits":[{"type":"remove","delete":"article"}]},"restrictSearchableAttributes":["title","book_id"]}}}`)
 	})
+	t.Run("disable neural search in consequence params", func(t *testing.T) {
+		_, err := client.SaveRule(client.NewApiSaveRuleRequest(
+			"indexName", "neural-rule",
+			search.NewEmptyRule().SetObjectID("neural-rule").SetConditions(
+				[]search.Condition{*search.NewEmptyCondition().SetPattern("neural").SetAnchoring(search.Anchoring("startsWith"))}).SetConsequence(
+				search.NewEmptyConsequence().SetParams(
+					search.NewEmptyConsequenceParams().SetDisableNeuralSearch(true)))))
+		require.NoError(t, err)
+
+		require.Equal(t, "/1/indexes/indexName/rules/neural-rule", echo.Path)
+		require.Equal(t, "PUT", echo.Method)
+
+		jsonassert.New(t).
+			Assertf(*echo.Body, "%s", `{"objectID":"neural-rule","conditions":[{"pattern":"neural","anchoring":"startsWith"}],"consequence":{"params":{"disableNeuralSearch":true}}}`)
+	})
 	t.Run("query match", func(t *testing.T) {
 		_, err := client.SaveRule(client.NewApiSaveRuleRequest(
 			"indexName", "tagged-brand-rule",
@@ -4283,6 +4298,17 @@ func TestSearch_SearchSingleIndex(t *testing.T) {
 		require.Equal(t, "POST", echo.Method)
 
 		jsonassert.New(t).Assertf(*echo.Body, "%s", `{"query":"query","enableReRanking":false}`)
+	})
+	t.Run("set_disable_neural_search", func(t *testing.T) {
+		_, err := client.SearchSingleIndex(client.NewApiSearchSingleIndexRequest(
+			"indexName").WithSearchParams(search.SearchParamsObjectAsSearchParams(
+			search.NewEmptySearchParamsObject().SetQuery("query").SetDisableNeuralSearch(true))))
+		require.NoError(t, err)
+
+		require.Equal(t, "/1/indexes/indexName/query", echo.Path)
+		require.Equal(t, "POST", echo.Method)
+
+		jsonassert.New(t).Assertf(*echo.Body, "%s", `{"query":"query","disableNeuralSearch":true}`)
 	})
 	t.Run("with algolia user id", func(t *testing.T) {
 		_, err := client.SearchSingleIndex(client.NewApiSearchSingleIndexRequest(

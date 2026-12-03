@@ -2835,8 +2835,33 @@ export async function snippetForSaveRule11(): Promise<void> {
 
 // Snippet for the saveRule method.
 //
-// query match
+// disable neural search in consequence params
 export async function snippetForSaveRule12(): Promise<void> {
+  // >SEPARATOR saveRule disable neural search in consequence params
+  // Initialize the client
+  const client = algoliasearch('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+  // Call the API
+  const response = await client.saveRule({
+    indexName: 'indexName',
+    objectID: 'neural-rule',
+    rule: {
+      objectID: 'neural-rule',
+      conditions: [{ pattern: 'neural', anchoring: 'startsWith' }],
+      consequence: { params: { disableNeuralSearch: true } },
+    },
+  });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
+// Snippet for the saveRule method.
+//
+// query match
+export async function snippetForSaveRule13(): Promise<void> {
   // >SEPARATOR saveRule query match
   // Initialize the client
   const client = algoliasearch('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
@@ -2864,7 +2889,7 @@ export async function snippetForSaveRule12(): Promise<void> {
 // Snippet for the saveRule method.
 //
 // dynamic filtering
-export async function snippetForSaveRule13(): Promise<void> {
+export async function snippetForSaveRule14(): Promise<void> {
   // >SEPARATOR saveRule dynamic filtering
   // Initialize the client
   const client = algoliasearch('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
@@ -2889,7 +2914,7 @@ export async function snippetForSaveRule13(): Promise<void> {
 // Snippet for the saveRule method.
 //
 // hide hits
-export async function snippetForSaveRule14(): Promise<void> {
+export async function snippetForSaveRule15(): Promise<void> {
   // >SEPARATOR saveRule hide hits
   // Initialize the client
   const client = algoliasearch('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
@@ -2914,7 +2939,7 @@ export async function snippetForSaveRule14(): Promise<void> {
 // Snippet for the saveRule method.
 //
 // one rule per facet
-export async function snippetForSaveRule15(): Promise<void> {
+export async function snippetForSaveRule16(): Promise<void> {
   // >SEPARATOR saveRule one rule per facet
   // Initialize the client
   const client = algoliasearch('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
@@ -2939,7 +2964,7 @@ export async function snippetForSaveRule15(): Promise<void> {
 // Snippet for the saveRule method.
 //
 // numerical filters
-export async function snippetForSaveRule16(): Promise<void> {
+export async function snippetForSaveRule17(): Promise<void> {
   // >SEPARATOR saveRule numerical filters
   // Initialize the client
   const client = algoliasearch('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
@@ -2964,7 +2989,7 @@ export async function snippetForSaveRule16(): Promise<void> {
 // Snippet for the saveRule method.
 //
 // negative filters
-export async function snippetForSaveRule17(): Promise<void> {
+export async function snippetForSaveRule18(): Promise<void> {
   // >SEPARATOR saveRule negative filters
   // Initialize the client
   const client = algoliasearch('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
@@ -2991,7 +3016,7 @@ export async function snippetForSaveRule17(): Promise<void> {
 // Snippet for the saveRule method.
 //
 // positive filters
-export async function snippetForSaveRule18(): Promise<void> {
+export async function snippetForSaveRule19(): Promise<void> {
   // >SEPARATOR saveRule positive filters
   // Initialize the client
   const client = algoliasearch('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
@@ -3018,7 +3043,7 @@ export async function snippetForSaveRule18(): Promise<void> {
 // Snippet for the saveRule method.
 //
 // conditionless
-export async function snippetForSaveRule19(): Promise<void> {
+export async function snippetForSaveRule20(): Promise<void> {
   // >SEPARATOR saveRule conditionless
   // Initialize the client
   const client = algoliasearch('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
@@ -3044,7 +3069,7 @@ export async function snippetForSaveRule19(): Promise<void> {
 // Snippet for the saveRule method.
 //
 // contextual
-export async function snippetForSaveRule20(): Promise<void> {
+export async function snippetForSaveRule21(): Promise<void> {
   // >SEPARATOR saveRule contextual
   // Initialize the client
   const client = algoliasearch('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
@@ -3069,7 +3094,7 @@ export async function snippetForSaveRule20(): Promise<void> {
 // Snippet for the saveRule method.
 //
 // saveRule always active rule
-export async function snippetForSaveRule21(): Promise<void> {
+export async function snippetForSaveRule22(): Promise<void> {
   // >SEPARATOR saveRule saveRule always active rule
   // Initialize the client
   const client = algoliasearch('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
@@ -3094,7 +3119,7 @@ export async function snippetForSaveRule21(): Promise<void> {
 // Snippet for the saveRule method.
 //
 // one sided validity
-export async function snippetForSaveRule22(): Promise<void> {
+export async function snippetForSaveRule23(): Promise<void> {
   // >SEPARATOR saveRule one sided validity
   // Initialize the client
   const client = algoliasearch('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
@@ -6649,8 +6674,28 @@ export async function snippetForSearchSingleIndex134(): Promise<void> {
 
 // Snippet for the searchSingleIndex method.
 //
-// with algolia user id
+// set_disable_neural_search
 export async function snippetForSearchSingleIndex135(): Promise<void> {
+  // >SEPARATOR searchSingleIndex set_disable_neural_search
+  // Initialize the client
+  const client = algoliasearch('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+  // Call the API
+  const response = await client.searchSingleIndex({
+    indexName: 'indexName',
+    searchParams: { query: 'query', disableNeuralSearch: true },
+  });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
+// Snippet for the searchSingleIndex method.
+//
+// with algolia user id
+export async function snippetForSearchSingleIndex136(): Promise<void> {
   // >SEPARATOR searchSingleIndex with algolia user id
   // Initialize the client
   const client = algoliasearch('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
@@ -6672,7 +6717,7 @@ export async function snippetForSearchSingleIndex135(): Promise<void> {
 // Snippet for the searchSingleIndex method.
 //
 // mcm with algolia user id
-export async function snippetForSearchSingleIndex136(): Promise<void> {
+export async function snippetForSearchSingleIndex137(): Promise<void> {
   // >SEPARATOR searchSingleIndex mcm with algolia user id
   // Initialize the client
   const client = algoliasearch('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');

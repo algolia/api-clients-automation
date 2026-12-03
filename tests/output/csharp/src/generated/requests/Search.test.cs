@@ -2471,8 +2471,38 @@ public class SearchClientRequestTests
     );
   }
 
-  [Fact(DisplayName = "query match")]
+  [Fact(DisplayName = "disable neural search in consequence params")]
   public async Task SaveRuleTest12()
+  {
+    await client.SaveRuleAsync(
+      "indexName",
+      "neural-rule",
+      new Rule
+      {
+        ObjectID = "neural-rule",
+        Conditions = new List<Condition>
+        {
+          new Condition { Pattern = "neural", Anchoring = Enum.Parse<Anchoring>("StartsWith") },
+        },
+        Consequence = new Consequence
+        {
+          Params = new ConsequenceParams { DisableNeuralSearch = true },
+        },
+      }
+    );
+
+    var req = _echo.LastResponse;
+    Assert.Equal("/1/indexes/indexName/rules/neural-rule", req.Path);
+    Assert.Equal("PUT", req.Method.ToString());
+    JsonAssert.EqualOverrideDefault(
+      "{\"objectID\":\"neural-rule\",\"conditions\":[{\"pattern\":\"neural\",\"anchoring\":\"startsWith\"}],\"consequence\":{\"params\":{\"disableNeuralSearch\":true}}}",
+      req.Body,
+      new JsonDiffConfig(false)
+    );
+  }
+
+  [Fact(DisplayName = "query match")]
+  public async Task SaveRuleTest13()
   {
     await client.SaveRuleAsync(
       "indexName",
@@ -2519,7 +2549,7 @@ public class SearchClientRequestTests
   }
 
   [Fact(DisplayName = "dynamic filtering")]
-  public async Task SaveRuleTest13()
+  public async Task SaveRuleTest14()
   {
     await client.SaveRuleAsync(
       "indexName",
@@ -2551,7 +2581,7 @@ public class SearchClientRequestTests
   }
 
   [Fact(DisplayName = "hide hits")]
-  public async Task SaveRuleTest14()
+  public async Task SaveRuleTest15()
   {
     await client.SaveRuleAsync(
       "indexName",
@@ -2581,7 +2611,7 @@ public class SearchClientRequestTests
   }
 
   [Fact(DisplayName = "one rule per facet")]
-  public async Task SaveRuleTest15()
+  public async Task SaveRuleTest16()
   {
     await client.SaveRuleAsync(
       "indexName",
@@ -2617,7 +2647,7 @@ public class SearchClientRequestTests
   }
 
   [Fact(DisplayName = "numerical filters")]
-  public async Task SaveRuleTest16()
+  public async Task SaveRuleTest17()
   {
     await client.SaveRuleAsync(
       "indexName",
@@ -2653,7 +2683,7 @@ public class SearchClientRequestTests
   }
 
   [Fact(DisplayName = "negative filters")]
-  public async Task SaveRuleTest17()
+  public async Task SaveRuleTest18()
   {
     await client.SaveRuleAsync(
       "indexName",
@@ -2695,7 +2725,7 @@ public class SearchClientRequestTests
   }
 
   [Fact(DisplayName = "positive filters")]
-  public async Task SaveRuleTest18()
+  public async Task SaveRuleTest19()
   {
     await client.SaveRuleAsync(
       "indexName",
@@ -2737,7 +2767,7 @@ public class SearchClientRequestTests
   }
 
   [Fact(DisplayName = "conditionless")]
-  public async Task SaveRuleTest19()
+  public async Task SaveRuleTest20()
   {
     await client.SaveRuleAsync(
       "indexName",
@@ -2775,7 +2805,7 @@ public class SearchClientRequestTests
   }
 
   [Fact(DisplayName = "contextual")]
-  public async Task SaveRuleTest20()
+  public async Task SaveRuleTest21()
   {
     await client.SaveRuleAsync(
       "indexName",
@@ -2802,7 +2832,7 @@ public class SearchClientRequestTests
   }
 
   [Fact(DisplayName = "saveRule always active rule")]
-  public async Task SaveRuleTest21()
+  public async Task SaveRuleTest22()
   {
     await client.SaveRuleAsync(
       "indexName",
@@ -2832,7 +2862,7 @@ public class SearchClientRequestTests
   }
 
   [Fact(DisplayName = "one sided validity")]
-  public async Task SaveRuleTest22()
+  public async Task SaveRuleTest23()
   {
     await client.SaveRuleAsync(
       "indexName",
@@ -7125,8 +7155,26 @@ public class SearchClientRequestTests
     );
   }
 
-  [Fact(DisplayName = "with algolia user id")]
+  [Fact(DisplayName = "set_disable_neural_search")]
   public async Task SearchSingleIndexTest135()
+  {
+    await client.SearchSingleIndexAsync<Hit>(
+      "indexName",
+      new SearchParams(new SearchParamsObject { Query = "query", DisableNeuralSearch = true })
+    );
+
+    var req = _echo.LastResponse;
+    Assert.Equal("/1/indexes/indexName/query", req.Path);
+    Assert.Equal("POST", req.Method.ToString());
+    JsonAssert.EqualOverrideDefault(
+      "{\"query\":\"query\",\"disableNeuralSearch\":true}",
+      req.Body,
+      new JsonDiffConfig(false)
+    );
+  }
+
+  [Fact(DisplayName = "with algolia user id")]
+  public async Task SearchSingleIndexTest136()
   {
     await client.SearchSingleIndexAsync<Hit>(
       "indexName",
@@ -7141,7 +7189,7 @@ public class SearchClientRequestTests
   }
 
   [Fact(DisplayName = "mcm with algolia user id")]
-  public async Task SearchSingleIndexTest136()
+  public async Task SearchSingleIndexTest137()
   {
     await client.SearchSingleIndexAsync<Hit>(
       "playlists",

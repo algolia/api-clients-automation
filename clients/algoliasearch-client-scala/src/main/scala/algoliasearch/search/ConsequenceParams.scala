@@ -287,6 +287,8 @@ import algoliasearch.search.SupportedLanguage._
   *   Whether [Dynamic Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking) runs concurrently with
   *   Personalization. Dynamic Re-Ranking isn't applied when `distinct` > 1, even if `allowReRankingOnPersonalization`
   *   is `true`.
+  * @param disableNeuralSearch
+  *   Whether to disable NeuralSearch for this search.
   */
 case class ConsequenceParams(
     similarQuery: Option[String] = scala.None,
@@ -365,5 +367,6 @@ case class ConsequenceParams(
     query: Option[ConsequenceQuery] = scala.None,
     automaticFacetFilters: Option[AutomaticFacetFilters] = scala.None,
     automaticOptionalFacetFilters: Option[AutomaticFacetFilters] = scala.None,
-    allowReRankingOnPersonalization: Option[Boolean] = scala.None
+    allowReRankingOnPersonalization: Option[Boolean] = scala.None,
+    disableNeuralSearch: Option[Boolean] = scala.None
 )

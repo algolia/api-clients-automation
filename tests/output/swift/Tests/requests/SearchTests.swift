@@ -3305,8 +3305,44 @@ final class SearchClientRequestsTests: XCTestCase {
         XCTAssertNil(echoResponse.queryParameters)
     }
 
-    /// query match
+    /// disable neural search in consequence params
     func testSaveRuleTest12() async throws {
+        let configuration = try SearchClientConfiguration(
+            appID: SearchClientRequestsTests.APPLICATION_ID,
+            apiKey: SearchClientRequestsTests.API_KEY
+        )
+        let transporter = Transporter(configuration: configuration, requestBuilder: EchoRequestBuilder())
+        let client = SearchClient(configuration: configuration, transporter: transporter)
+
+        let response = try await client.saveRuleWithHTTPInfo(
+            indexName: "indexName",
+            objectID: "neural-rule",
+            rule: Rule(
+                objectID: "neural-rule",
+                conditions: [SearchCondition(pattern: "neural", anchoring: SearchAnchoring.startsWith)],
+                consequence: SearchConsequence(params: SearchConsequenceParams(disableNeuralSearch: true))
+            )
+        )
+        let responseBodyData = try XCTUnwrap(response.bodyData)
+        let echoResponse = try CodableHelper.jsonDecoder.decode(EchoResponse.self, from: responseBodyData)
+
+        let echoResponseBodyData = try XCTUnwrap(echoResponse.originalBodyData)
+        let echoResponseBodyJSON = try XCTUnwrap(echoResponseBodyData.jsonString)
+
+        let expectedBodyData = "{\"objectID\":\"neural-rule\",\"conditions\":[{\"pattern\":\"neural\",\"anchoring\":\"startsWith\"}],\"consequence\":{\"params\":{\"disableNeuralSearch\":true}}}"
+            .data(using: .utf8)
+        let expectedBodyJSON = try XCTUnwrap(expectedBodyData?.jsonString)
+
+        XCTAssertEqual(echoResponseBodyJSON, expectedBodyJSON)
+
+        XCTAssertEqual(echoResponse.path, "/1/indexes/indexName/rules/neural-rule")
+        XCTAssertEqual(echoResponse.method, HTTPMethod.put)
+
+        XCTAssertNil(echoResponse.queryParameters)
+    }
+
+    /// query match
+    func testSaveRuleTest13() async throws {
         let configuration = try SearchClientConfiguration(
             appID: SearchClientRequestsTests.APPLICATION_ID,
             apiKey: SearchClientRequestsTests.API_KEY
@@ -3354,7 +3390,7 @@ final class SearchClientRequestsTests: XCTestCase {
     }
 
     /// dynamic filtering
-    func testSaveRuleTest13() async throws {
+    func testSaveRuleTest14() async throws {
         let configuration = try SearchClientConfiguration(
             appID: SearchClientRequestsTests.APPLICATION_ID,
             apiKey: SearchClientRequestsTests.API_KEY
@@ -3393,7 +3429,7 @@ final class SearchClientRequestsTests: XCTestCase {
     }
 
     /// hide hits
-    func testSaveRuleTest14() async throws {
+    func testSaveRuleTest15() async throws {
         let configuration = try SearchClientConfiguration(
             appID: SearchClientRequestsTests.APPLICATION_ID,
             apiKey: SearchClientRequestsTests.API_KEY
@@ -3429,7 +3465,7 @@ final class SearchClientRequestsTests: XCTestCase {
     }
 
     /// one rule per facet
-    func testSaveRuleTest15() async throws {
+    func testSaveRuleTest16() async throws {
         let configuration = try SearchClientConfiguration(
             appID: SearchClientRequestsTests.APPLICATION_ID,
             apiKey: SearchClientRequestsTests.API_KEY
@@ -3469,7 +3505,7 @@ final class SearchClientRequestsTests: XCTestCase {
     }
 
     /// numerical filters
-    func testSaveRuleTest16() async throws {
+    func testSaveRuleTest17() async throws {
         let configuration = try SearchClientConfiguration(
             appID: SearchClientRequestsTests.APPLICATION_ID,
             apiKey: SearchClientRequestsTests.API_KEY
@@ -3509,7 +3545,7 @@ final class SearchClientRequestsTests: XCTestCase {
     }
 
     /// negative filters
-    func testSaveRuleTest17() async throws {
+    func testSaveRuleTest18() async throws {
         let configuration = try SearchClientConfiguration(
             appID: SearchClientRequestsTests.APPLICATION_ID,
             apiKey: SearchClientRequestsTests.API_KEY
@@ -3552,7 +3588,7 @@ final class SearchClientRequestsTests: XCTestCase {
     }
 
     /// positive filters
-    func testSaveRuleTest18() async throws {
+    func testSaveRuleTest19() async throws {
         let configuration = try SearchClientConfiguration(
             appID: SearchClientRequestsTests.APPLICATION_ID,
             apiKey: SearchClientRequestsTests.API_KEY
@@ -3595,7 +3631,7 @@ final class SearchClientRequestsTests: XCTestCase {
     }
 
     /// conditionless
-    func testSaveRuleTest19() async throws {
+    func testSaveRuleTest20() async throws {
         let configuration = try SearchClientConfiguration(
             appID: SearchClientRequestsTests.APPLICATION_ID,
             apiKey: SearchClientRequestsTests.API_KEY
@@ -3637,7 +3673,7 @@ final class SearchClientRequestsTests: XCTestCase {
     }
 
     /// contextual
-    func testSaveRuleTest20() async throws {
+    func testSaveRuleTest21() async throws {
         let configuration = try SearchClientConfiguration(
             appID: SearchClientRequestsTests.APPLICATION_ID,
             apiKey: SearchClientRequestsTests.API_KEY
@@ -3673,7 +3709,7 @@ final class SearchClientRequestsTests: XCTestCase {
     }
 
     /// saveRule always active rule
-    func testSaveRuleTest21() async throws {
+    func testSaveRuleTest22() async throws {
         let configuration = try SearchClientConfiguration(
             appID: SearchClientRequestsTests.APPLICATION_ID,
             apiKey: SearchClientRequestsTests.API_KEY
@@ -3710,7 +3746,7 @@ final class SearchClientRequestsTests: XCTestCase {
     }
 
     /// one sided validity
-    func testSaveRuleTest22() async throws {
+    func testSaveRuleTest23() async throws {
         let configuration = try SearchClientConfiguration(
             appID: SearchClientRequestsTests.APPLICATION_ID,
             apiKey: SearchClientRequestsTests.API_KEY
@@ -9546,8 +9582,41 @@ final class SearchClientRequestsTests: XCTestCase {
         XCTAssertNil(echoResponse.queryParameters)
     }
 
-    /// with algolia user id
+    /// set_disable_neural_search
     func testSearchSingleIndexTest135() async throws {
+        let configuration = try SearchClientConfiguration(
+            appID: SearchClientRequestsTests.APPLICATION_ID,
+            apiKey: SearchClientRequestsTests.API_KEY
+        )
+        let transporter = Transporter(configuration: configuration, requestBuilder: EchoRequestBuilder())
+        let client = SearchClient(configuration: configuration, transporter: transporter)
+
+        let response: Response<SearchResponse<Hit>> = try await client.searchSingleIndexWithHTTPInfo(
+            indexName: "indexName",
+            searchParams: SearchSearchParams.searchSearchParamsObject(SearchSearchParamsObject(
+                query: "query",
+                disableNeuralSearch: true
+            ))
+        )
+        let responseBodyData = try XCTUnwrap(response.bodyData)
+        let echoResponse = try CodableHelper.jsonDecoder.decode(EchoResponse.self, from: responseBodyData)
+
+        let echoResponseBodyData = try XCTUnwrap(echoResponse.originalBodyData)
+        let echoResponseBodyJSON = try XCTUnwrap(echoResponseBodyData.jsonString)
+
+        let expectedBodyData = "{\"query\":\"query\",\"disableNeuralSearch\":true}".data(using: .utf8)
+        let expectedBodyJSON = try XCTUnwrap(expectedBodyData?.jsonString)
+
+        XCTAssertEqual(echoResponseBodyJSON, expectedBodyJSON)
+
+        XCTAssertEqual(echoResponse.path, "/1/indexes/indexName/query")
+        XCTAssertEqual(echoResponse.method, HTTPMethod.post)
+
+        XCTAssertNil(echoResponse.queryParameters)
+    }
+
+    /// with algolia user id
+    func testSearchSingleIndexTest136() async throws {
         let configuration = try SearchClientConfiguration(
             appID: SearchClientRequestsTests.APPLICATION_ID,
             apiKey: SearchClientRequestsTests.API_KEY
@@ -9580,7 +9649,7 @@ final class SearchClientRequestsTests: XCTestCase {
     }
 
     /// mcm with algolia user id
-    func testSearchSingleIndexTest136() async throws {
+    func testSearchSingleIndexTest137() async throws {
         let configuration = try SearchClientConfiguration(
             appID: SearchClientRequestsTests.APPLICATION_ID,
             apiKey: SearchClientRequestsTests.API_KEY

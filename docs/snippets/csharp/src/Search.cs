@@ -3541,9 +3541,43 @@ public class SnippetSearchClient
   /// <summary>
   /// Snippet for the SaveRule method.
   ///
-  /// query match
+  /// disable neural search in consequence params
   /// </summary>
   public async Task SnippetForSearchClientSaveRule12()
+  {
+    // >SEPARATOR saveRule disable neural search in consequence params
+    // Initialize the client
+    var client = new SearchClient(new SearchConfig("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY"));
+
+    // Call the API
+    var response = await client.SaveRuleAsync(
+      "<YOUR_INDEX_NAME>",
+      "neural-rule",
+      new Rule
+      {
+        ObjectID = "neural-rule",
+        Conditions = new List<Condition>
+        {
+          new Condition { Pattern = "neural", Anchoring = Enum.Parse<Anchoring>("StartsWith") },
+        },
+        Consequence = new Consequence
+        {
+          Params = new ConsequenceParams { DisableNeuralSearch = true },
+        },
+      }
+    );
+    // >LOG
+    // print the response
+    Console.WriteLine(response);
+    // SEPARATOR<
+  }
+
+  /// <summary>
+  /// Snippet for the SaveRule method.
+  ///
+  /// query match
+  /// </summary>
+  public async Task SnippetForSearchClientSaveRule13()
   {
     // >SEPARATOR saveRule query match
     // Initialize the client
@@ -3594,7 +3628,7 @@ public class SnippetSearchClient
   ///
   /// dynamic filtering
   /// </summary>
-  public async Task SnippetForSearchClientSaveRule13()
+  public async Task SnippetForSearchClientSaveRule14()
   {
     // >SEPARATOR saveRule dynamic filtering
     // Initialize the client
@@ -3630,7 +3664,7 @@ public class SnippetSearchClient
   ///
   /// hide hits
   /// </summary>
-  public async Task SnippetForSearchClientSaveRule14()
+  public async Task SnippetForSearchClientSaveRule15()
   {
     // >SEPARATOR saveRule hide hits
     // Initialize the client
@@ -3664,7 +3698,7 @@ public class SnippetSearchClient
   ///
   /// one rule per facet
   /// </summary>
-  public async Task SnippetForSearchClientSaveRule15()
+  public async Task SnippetForSearchClientSaveRule16()
   {
     // >SEPARATOR saveRule one rule per facet
     // Initialize the client
@@ -3704,7 +3738,7 @@ public class SnippetSearchClient
   ///
   /// numerical filters
   /// </summary>
-  public async Task SnippetForSearchClientSaveRule16()
+  public async Task SnippetForSearchClientSaveRule17()
   {
     // >SEPARATOR saveRule numerical filters
     // Initialize the client
@@ -3744,7 +3778,7 @@ public class SnippetSearchClient
   ///
   /// negative filters
   /// </summary>
-  public async Task SnippetForSearchClientSaveRule17()
+  public async Task SnippetForSearchClientSaveRule18()
   {
     // >SEPARATOR saveRule negative filters
     // Initialize the client
@@ -3790,7 +3824,7 @@ public class SnippetSearchClient
   ///
   /// positive filters
   /// </summary>
-  public async Task SnippetForSearchClientSaveRule18()
+  public async Task SnippetForSearchClientSaveRule19()
   {
     // >SEPARATOR saveRule positive filters
     // Initialize the client
@@ -3836,7 +3870,7 @@ public class SnippetSearchClient
   ///
   /// conditionless
   /// </summary>
-  public async Task SnippetForSearchClientSaveRule19()
+  public async Task SnippetForSearchClientSaveRule20()
   {
     // >SEPARATOR saveRule conditionless
     // Initialize the client
@@ -3878,7 +3912,7 @@ public class SnippetSearchClient
   ///
   /// contextual
   /// </summary>
-  public async Task SnippetForSearchClientSaveRule20()
+  public async Task SnippetForSearchClientSaveRule21()
   {
     // >SEPARATOR saveRule contextual
     // Initialize the client
@@ -3909,7 +3943,7 @@ public class SnippetSearchClient
   ///
   /// saveRule always active rule
   /// </summary>
-  public async Task SnippetForSearchClientSaveRule21()
+  public async Task SnippetForSearchClientSaveRule22()
   {
     // >SEPARATOR saveRule saveRule always active rule
     // Initialize the client
@@ -3943,7 +3977,7 @@ public class SnippetSearchClient
   ///
   /// one sided validity
   /// </summary>
-  public async Task SnippetForSearchClientSaveRule22()
+  public async Task SnippetForSearchClientSaveRule23()
   {
     // >SEPARATOR saveRule one sided validity
     // Initialize the client
@@ -8860,9 +8894,31 @@ public class SnippetSearchClient
   /// <summary>
   /// Snippet for the SearchSingleIndex method.
   ///
-  /// with algolia user id
+  /// set_disable_neural_search
   /// </summary>
   public async Task SnippetForSearchClientSearchSingleIndex135()
+  {
+    // >SEPARATOR searchSingleIndex set_disable_neural_search
+    // Initialize the client
+    var client = new SearchClient(new SearchConfig("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY"));
+
+    // Call the API
+    var response = await client.SearchSingleIndexAsync<Hit>(
+      "<YOUR_INDEX_NAME>",
+      new SearchParams(new SearchParamsObject { Query = "query", DisableNeuralSearch = true })
+    );
+    // >LOG
+    // print the response
+    Console.WriteLine(response);
+    // SEPARATOR<
+  }
+
+  /// <summary>
+  /// Snippet for the SearchSingleIndex method.
+  ///
+  /// with algolia user id
+  /// </summary>
+  public async Task SnippetForSearchClientSearchSingleIndex136()
   {
     // >SEPARATOR searchSingleIndex with algolia user id
     // Initialize the client
@@ -8885,7 +8941,7 @@ public class SnippetSearchClient
   ///
   /// mcm with algolia user id
   /// </summary>
-  public async Task SnippetForSearchClientSearchSingleIndex136()
+  public async Task SnippetForSearchClientSearchSingleIndex137()
   {
     // >SEPARATOR searchSingleIndex mcm with algolia user id
     // Initialize the client

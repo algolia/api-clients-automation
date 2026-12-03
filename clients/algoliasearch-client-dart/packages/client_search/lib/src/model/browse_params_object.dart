@@ -94,6 +94,7 @@ final class BrowseParamsObject {
     this.enableReRanking,
     this.reRankingApplyFilter,
     this.allowReRankingOnPersonalization,
+    this.disableNeuralSearch,
     this.cursor,
   });
 
@@ -433,6 +434,10 @@ final class BrowseParamsObject {
   @JsonKey(name: r'allowReRankingOnPersonalization')
   final bool? allowReRankingOnPersonalization;
 
+  /// Whether to disable NeuralSearch for this search.
+  @JsonKey(name: r'disableNeuralSearch')
+  final bool? disableNeuralSearch;
+
   /// Cursor to get the next page of the response.  The parameter must match the value returned in the response of a previous request. The last page of the response does not return a `cursor` attribute.
   @JsonKey(name: r'cursor')
   final String? cursor;
@@ -520,6 +525,7 @@ final class BrowseParamsObject {
           other.reRankingApplyFilter == reRankingApplyFilter &&
           other.allowReRankingOnPersonalization ==
               allowReRankingOnPersonalization &&
+          other.disableNeuralSearch == disableNeuralSearch &&
           other.cursor == cursor;
 
   @override
@@ -600,6 +606,7 @@ final class BrowseParamsObject {
       enableReRanking.hashCode +
       (reRankingApplyFilter == null ? 0 : reRankingApplyFilter.hashCode) +
       allowReRankingOnPersonalization.hashCode +
+      disableNeuralSearch.hashCode +
       cursor.hashCode;
 
   factory BrowseParamsObject.fromJson(Map<String, dynamic> json) =>

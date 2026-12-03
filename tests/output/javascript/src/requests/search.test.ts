@@ -1586,6 +1586,27 @@ describe('saveRule', () => {
     expect(req.searchParams).toStrictEqual(undefined);
   });
 
+  test('disable neural search in consequence params', async () => {
+    const req = (await client.saveRule({
+      indexName: 'indexName',
+      objectID: 'neural-rule',
+      rule: {
+        objectID: 'neural-rule',
+        conditions: [{ pattern: 'neural', anchoring: 'startsWith' }],
+        consequence: { params: { disableNeuralSearch: true } },
+      },
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/indexes/indexName/rules/neural-rule');
+    expect(req.method).toEqual('PUT');
+    expect(req.data).toEqual({
+      objectID: 'neural-rule',
+      conditions: [{ pattern: 'neural', anchoring: 'startsWith' }],
+      consequence: { params: { disableNeuralSearch: true } },
+    });
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+
   test('query match', async () => {
     const req = (await client.saveRule({
       indexName: 'indexName',
@@ -4429,6 +4450,18 @@ describe('searchSingleIndex', () => {
     expect(req.path).toEqual('/1/indexes/indexName/query');
     expect(req.method).toEqual('POST');
     expect(req.data).toEqual({ query: 'query', enableReRanking: false });
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+
+  test('set_disable_neural_search', async () => {
+    const req = (await client.searchSingleIndex({
+      indexName: 'indexName',
+      searchParams: { query: 'query', disableNeuralSearch: true },
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/indexes/indexName/query');
+    expect(req.method).toEqual('POST');
+    expect(req.data).toEqual({ query: 'query', disableNeuralSearch: true });
     expect(req.searchParams).toStrictEqual(undefined);
   });
 

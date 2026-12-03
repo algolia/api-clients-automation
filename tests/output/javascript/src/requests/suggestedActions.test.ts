@@ -11,6 +11,56 @@ const apiKey = process.env.ALGOLIA_SEARCH_KEY || 'test_api_key';
 // this makes sure the types are correctly exported
 const client = suggestedActionsClient(appId, apiKey, 'us', { requester: nodeEchoRequester() });
 
+describe('createGoal', () => {
+  test('createGoal with required parameters', async () => {
+    const req = (await client.createGoal({
+      appId: 'MY_APP_ID',
+      index: 'products',
+      originalGoal: 'Sell more shoes',
+      refinedGoal: 'Increase the conversion rate of shoes',
+      createdBy: '42',
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/2/goals');
+    expect(req.method).toEqual('POST');
+    expect(req.data).toEqual({
+      appId: 'MY_APP_ID',
+      index: 'products',
+      originalGoal: 'Sell more shoes',
+      refinedGoal: 'Increase the conversion rate of shoes',
+      createdBy: '42',
+    });
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+
+  test('createGoal with all parameters', async () => {
+    const req = (await client.createGoal({
+      appId: 'MY_APP_ID',
+      index: 'products',
+      originalGoal: 'Sell more shoes',
+      refinedGoal: 'Increase the conversion rate of shoes',
+      createdBy: '42',
+      metric: 'conversion rate',
+      target: '5%',
+      timeframe: '3 months',
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/2/goals');
+    expect(req.method).toEqual('POST');
+    expect(req.data).toEqual({
+      appId: 'MY_APP_ID',
+      index: 'products',
+      originalGoal: 'Sell more shoes',
+      refinedGoal: 'Increase the conversion rate of shoes',
+      createdBy: '42',
+      metric: 'conversion rate',
+      target: '5%',
+      timeframe: '3 months',
+    });
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+});
+
 describe('createSuggestion', () => {
   test('createSuggestion with required parameters', async () => {
     const req = (await client.createSuggestion({
@@ -293,6 +343,19 @@ describe('customPut', () => {
   });
 });
 
+describe('deleteGoal', () => {
+  test('deleteGoal', async () => {
+    const req = (await client.deleteGoal({
+      goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15',
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/2/goals/76710f1b-8231-42e5-b0d1-f43aac618e15');
+    expect(req.method).toEqual('DELETE');
+    expect(req.data).toEqual(undefined);
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+});
+
 describe('dismissSuggestion', () => {
   test('dismissSuggestion', async () => {
     const req = (await client.dismissSuggestion({
@@ -307,6 +370,17 @@ describe('dismissSuggestion', () => {
   });
 });
 
+describe('getGoal', () => {
+  test('getGoal', async () => {
+    const req = (await client.getGoal({ goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15' })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/2/goals/76710f1b-8231-42e5-b0d1-f43aac618e15');
+    expect(req.method).toEqual('GET');
+    expect(req.data).toEqual(undefined);
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+});
+
 describe('getSuggestion', () => {
   test('getSuggestion', async () => {
     const req = (await client.getSuggestion({
@@ -317,6 +391,30 @@ describe('getSuggestion', () => {
     expect(req.method).toEqual('GET');
     expect(req.data).toEqual(undefined);
     expect(req.searchParams).toStrictEqual(undefined);
+  });
+});
+
+describe('listGoalSuggestions', () => {
+  test('listGoalSuggestions', async () => {
+    const req = (await client.listGoalSuggestions({
+      goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15',
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/2/goals/76710f1b-8231-42e5-b0d1-f43aac618e15/suggestions');
+    expect(req.method).toEqual('GET');
+    expect(req.data).toEqual(undefined);
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+});
+
+describe('listGoals', () => {
+  test('listGoals', async () => {
+    const req = (await client.listGoals({ appId: 'MY_APP_ID', index: 'products' })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/2/goals');
+    expect(req.method).toEqual('GET');
+    expect(req.data).toEqual(undefined);
+    expect(req.searchParams).toStrictEqual({ appId: 'MY_APP_ID', index: 'products' });
   });
 });
 
@@ -350,6 +448,20 @@ describe('listSuggestions', () => {
   });
 });
 
+describe('replaceGoalSuggestions', () => {
+  test('replaceGoalSuggestions', async () => {
+    const req = (await client.replaceGoalSuggestions({
+      goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15',
+      replaceGoalSuggestionsParams: { suggestionIds: ['0c4bca5e-0b52-4a2a-9f3b-7f5f0a5b1c11'] },
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/2/goals/76710f1b-8231-42e5-b0d1-f43aac618e15/suggestions');
+    expect(req.method).toEqual('PUT');
+    expect(req.data).toEqual({ suggestionIds: ['0c4bca5e-0b52-4a2a-9f3b-7f5f0a5b1c11'] });
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+});
+
 describe('undoSuggestionDismissal', () => {
   test('undoSuggestionDismissal', async () => {
     const req = (await client.undoSuggestionDismissal({
@@ -360,6 +472,20 @@ describe('undoSuggestionDismissal', () => {
     expect(req.path).toEqual('/2/suggested-actions/76710f1b-8231-42e5-b0d1-f43aac618e15:undoDismiss');
     expect(req.method).toEqual('POST');
     expect(req.data).toEqual({ userId: '42' });
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+});
+
+describe('updateGoal', () => {
+  test('updateGoal', async () => {
+    const req = (await client.updateGoal({
+      goalID: '76710f1b-8231-42e5-b0d1-f43aac618e15',
+      updateGoalParams: { refinedGoal: 'Increase the conversion rate of shoes by 5%', target: '5%' },
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/2/goals/76710f1b-8231-42e5-b0d1-f43aac618e15');
+    expect(req.method).toEqual('PATCH');
+    expect(req.data).toEqual({ refinedGoal: 'Increase the conversion rate of shoes by 5%', target: '5%' });
     expect(req.searchParams).toStrictEqual(undefined);
   });
 });

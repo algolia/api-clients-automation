@@ -2937,6 +2937,42 @@ void main() {
 
   // saveRule
   test(
+    'disable neural search in consequence params',
+    () => runTest(
+      builder: (requester) => SearchClient(
+        appId: 'appId',
+        apiKey: 'apiKey',
+        options: ClientOptions(requester: requester),
+      ),
+      call: (client) => client.saveRule(
+        indexName: "indexName",
+        objectID: "neural-rule",
+        rule: Rule(
+          objectID: "neural-rule",
+          conditions: [
+            Condition(
+              pattern: "neural",
+              anchoring: Anchoring.fromJson("startsWith"),
+            ),
+          ],
+          consequence: Consequence(
+            params: ConsequenceParams(
+              disableNeuralSearch: true,
+            ),
+          ),
+        ),
+      ),
+      intercept: (request) {
+        expectPath(request.path, '/1/indexes/indexName/rules/neural-rule');
+        expect(request.method, 'put');
+        expectBody(request.body,
+            """{"objectID":"neural-rule","conditions":[{"pattern":"neural","anchoring":"startsWith"}],"consequence":{"params":{"disableNeuralSearch":true}}}""");
+      },
+    ),
+  );
+
+  // saveRule
+  test(
     'query match',
     () => runTest(
       builder: (requester) => SearchClient(
@@ -8146,6 +8182,31 @@ void main() {
         expect(request.method, 'post');
         expectBody(
             request.body, """{"query":"query","enableReRanking":false}""");
+      },
+    ),
+  );
+
+  // searchSingleIndex
+  test(
+    'set_disable_neural_search',
+    () => runTest(
+      builder: (requester) => SearchClient(
+        appId: 'appId',
+        apiKey: 'apiKey',
+        options: ClientOptions(requester: requester),
+      ),
+      call: (client) => client.searchSingleIndex(
+        indexName: "indexName",
+        searchParams: SearchParamsObject(
+          query: "query",
+          disableNeuralSearch: true,
+        ),
+      ),
+      intercept: (request) {
+        expectPath(request.path, '/1/indexes/indexName/query');
+        expect(request.method, 'post');
+        expectBody(
+            request.body, """{"query":"query","disableNeuralSearch":true}""");
       },
     ),
   );

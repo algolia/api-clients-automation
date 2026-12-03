@@ -308,6 +308,8 @@ import algoliasearch.search.TypoTolerance
   *   Whether [Dynamic Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking) runs concurrently with
   *   Personalization. Dynamic Re-Ranking isn't applied when `distinct` > 1, even if `allowReRankingOnPersonalization`
   *   is `true`.
+  * @param disableNeuralSearch
+  *   Whether to disable NeuralSearch for this search.
   * @param indexName
   *   Index name (case-sensitive).
   */
@@ -388,6 +390,7 @@ case class SearchForHits(
     enableReRanking: Option[Boolean] = scala.None,
     reRankingApplyFilter: Option[ReRankingApplyFilter] = scala.None,
     allowReRankingOnPersonalization: Option[Boolean] = scala.None,
+    disableNeuralSearch: Option[Boolean] = scala.None,
     indexName: String,
     `type`: Option[SearchTypeDefault] = scala.None,
     extensions: Option[SearchExtensions] = scala.None

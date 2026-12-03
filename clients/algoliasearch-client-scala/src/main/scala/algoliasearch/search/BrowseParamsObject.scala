@@ -289,6 +289,8 @@ import algoliasearch.search.SupportedLanguage._
   *   Whether [Dynamic Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking) runs concurrently with
   *   Personalization. Dynamic Re-Ranking isn't applied when `distinct` > 1, even if `allowReRankingOnPersonalization`
   *   is `true`.
+  * @param disableNeuralSearch
+  *   Whether to disable NeuralSearch for this search.
   * @param cursor
   *   Cursor to get the next page of the response. The parameter must match the value returned in the response of a
   *   previous request. The last page of the response does not return a `cursor` attribute.
@@ -369,5 +371,6 @@ case class BrowseParamsObject(
     enableReRanking: Option[Boolean] = scala.None,
     reRankingApplyFilter: Option[ReRankingApplyFilter] = scala.None,
     allowReRankingOnPersonalization: Option[Boolean] = scala.None,
+    disableNeuralSearch: Option[Boolean] = scala.None,
     cursor: Option[String] = scala.None
 ) extends BrowseParamsTrait

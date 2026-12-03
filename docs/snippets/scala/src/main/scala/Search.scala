@@ -3771,9 +3771,50 @@ class SnippetSearchClient {
 
   /** Snippet for the saveRule method.
     *
-    * query match
+    * disable neural search in consequence params
     */
   def snippetForSearchClientSaveRule12(): Unit = {
+    // >SEPARATOR saveRule disable neural search in consequence params
+    // Initialize the client
+    val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
+
+    // Call the API
+    val response = Await.result(
+      client.saveRule(
+        indexName = "<YOUR_INDEX_NAME>",
+        objectID = "neural-rule",
+        rule = Rule(
+          objectID = "neural-rule",
+          conditions = Some(
+            Seq(
+              Condition(
+                pattern = Some("neural"),
+                anchoring = Some(Anchoring.withName("startsWith"))
+              )
+            )
+          ),
+          consequence = Consequence(
+            params = Some(
+              ConsequenceParams(
+                disableNeuralSearch = Some(true)
+              )
+            )
+          )
+        )
+      ),
+      Duration(100, "sec")
+    )
+    // >LOG
+    // print the response
+    println(response)
+    // SEPARATOR<
+  }
+
+  /** Snippet for the saveRule method.
+    *
+    * query match
+    */
+  def snippetForSearchClientSaveRule13(): Unit = {
     // >SEPARATOR saveRule query match
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -3829,7 +3870,7 @@ class SnippetSearchClient {
     *
     * dynamic filtering
     */
-  def snippetForSearchClientSaveRule13(): Unit = {
+  def snippetForSearchClientSaveRule14(): Unit = {
     // >SEPARATOR saveRule dynamic filtering
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -3877,7 +3918,7 @@ class SnippetSearchClient {
     *
     * hide hits
     */
-  def snippetForSearchClientSaveRule14(): Unit = {
+  def snippetForSearchClientSaveRule15(): Unit = {
     // >SEPARATOR saveRule hide hits
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -3920,7 +3961,7 @@ class SnippetSearchClient {
     *
     * one rule per facet
     */
-  def snippetForSearchClientSaveRule15(): Unit = {
+  def snippetForSearchClientSaveRule16(): Unit = {
     // >SEPARATOR saveRule one rule per facet
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -3966,7 +4007,7 @@ class SnippetSearchClient {
     *
     * numerical filters
     */
-  def snippetForSearchClientSaveRule16(): Unit = {
+  def snippetForSearchClientSaveRule17(): Unit = {
     // >SEPARATOR saveRule numerical filters
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -4012,7 +4053,7 @@ class SnippetSearchClient {
     *
     * negative filters
     */
-  def snippetForSearchClientSaveRule17(): Unit = {
+  def snippetForSearchClientSaveRule18(): Unit = {
     // >SEPARATOR saveRule negative filters
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -4065,7 +4106,7 @@ class SnippetSearchClient {
     *
     * positive filters
     */
-  def snippetForSearchClientSaveRule18(): Unit = {
+  def snippetForSearchClientSaveRule19(): Unit = {
     // >SEPARATOR saveRule positive filters
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -4118,7 +4159,7 @@ class SnippetSearchClient {
     *
     * conditionless
     */
-  def snippetForSearchClientSaveRule19(): Unit = {
+  def snippetForSearchClientSaveRule20(): Unit = {
     // >SEPARATOR saveRule conditionless
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -4163,7 +4204,7 @@ class SnippetSearchClient {
     *
     * contextual
     */
-  def snippetForSearchClientSaveRule20(): Unit = {
+  def snippetForSearchClientSaveRule21(): Unit = {
     // >SEPARATOR saveRule contextual
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -4203,7 +4244,7 @@ class SnippetSearchClient {
     *
     * saveRule always active rule
     */
-  def snippetForSearchClientSaveRule21(): Unit = {
+  def snippetForSearchClientSaveRule22(): Unit = {
     // >SEPARATOR saveRule saveRule always active rule
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -4244,7 +4285,7 @@ class SnippetSearchClient {
     *
     * one sided validity
     */
-  def snippetForSearchClientSaveRule22(): Unit = {
+  def snippetForSearchClientSaveRule23(): Unit = {
     // >SEPARATOR saveRule one sided validity
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -9362,9 +9403,37 @@ class SnippetSearchClient {
 
   /** Snippet for the searchSingleIndex method.
     *
-    * with algolia user id
+    * set_disable_neural_search
     */
   def snippetForSearchClientSearchSingleIndex135(): Unit = {
+    // >SEPARATOR searchSingleIndex set_disable_neural_search
+    // Initialize the client
+    val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
+
+    // Call the API
+    val response = Await.result(
+      client.searchSingleIndex(
+        indexName = "<YOUR_INDEX_NAME>",
+        searchParams = Some(
+          SearchParamsObject(
+            query = Some("query"),
+            disableNeuralSearch = Some(true)
+          )
+        )
+      ),
+      Duration(100, "sec")
+    )
+    // >LOG
+    // print the response
+    println(response)
+    // SEPARATOR<
+  }
+
+  /** Snippet for the searchSingleIndex method.
+    *
+    * with algolia user id
+    */
+  def snippetForSearchClientSearchSingleIndex136(): Unit = {
     // >SEPARATOR searchSingleIndex with algolia user id
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -9397,7 +9466,7 @@ class SnippetSearchClient {
     *
     * mcm with algolia user id
     */
-  def snippetForSearchClientSearchSingleIndex136(): Unit = {
+  def snippetForSearchClientSearchSingleIndex137(): Unit = {
     // >SEPARATOR searchSingleIndex mcm with algolia user id
     // Initialize the client
     val client = SearchClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
