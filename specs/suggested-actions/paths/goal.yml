@@ -1,0 +1,89 @@
+get:
+  tags:
+    - goals
+  operationId: getGoal
+  x-mcp-tool: true
+  # TODO: provisional ACL, from the sact service. Confirm with the sact team.
+  x-acl:
+    - settings
+  summary: Retrieve a goal
+  description: Retrieves a goal by its ID.
+  parameters:
+    - $ref: '../common/parameters.yml#/GoalID'
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: '../common/schemas/Goal.yml'
+    '401':
+      $ref: '../common/responses/Unauthorized.yml'
+    '403':
+      $ref: '../common/responses/Forbidden.yml'
+    '404':
+      $ref: '../common/responses/NotFound.yml'
+patch:
+  tags:
+    - goals
+  operationId: updateGoal
+  x-mcp-tool: true
+  # TODO: provisional ACL, from the sact service. Confirm with the sact team.
+  x-acl:
+    - editSettings
+  summary: Update a goal
+  description: |
+    Updates the given fields of a user goal and marks its suggestions as pending generation.
+    Default goals can't be updated.
+  parameters:
+    - $ref: '../common/parameters.yml#/GoalID'
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../common/schemas/UpdateGoalParams.yml'
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: '../common/schemas/Goal.yml'
+    '400':
+      $ref: '../common/responses/BadRequest.yml'
+    '401':
+      $ref: '../common/responses/Unauthorized.yml'
+    '403':
+      $ref: '../common/responses/Forbidden.yml'
+    '404':
+      $ref: '../common/responses/NotFound.yml'
+delete:
+  tags:
+    - goals
+  operationId: deleteGoal
+  x-mcp-tool: true
+  # TODO: provisional ACL, from the sact service. Confirm with the sact team.
+  x-acl:
+    - editSettings
+  summary: Delete a goal
+  description: |
+    Deletes a user goal and unlinks its suggestions, which stay available to other goals.
+    Default goals can't be deleted.
+  parameters:
+    - $ref: '../common/parameters.yml#/GoalID'
+  responses:
+    '200':
+      description: The goal as deleted.
+      content:
+        application/json:
+          schema:
+            $ref: '../common/schemas/Goal.yml'
+    '400':
+      $ref: '../common/responses/BadRequest.yml'
+    '401':
+      $ref: '../common/responses/Unauthorized.yml'
+    '403':
+      $ref: '../common/responses/Forbidden.yml'
+    '404':
+      $ref: '../common/responses/NotFound.yml'
