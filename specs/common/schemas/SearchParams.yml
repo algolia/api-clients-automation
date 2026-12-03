@@ -10,6 +10,7 @@ searchParamsObject:
     - $ref: '#/baseSearchParams'
     - $ref: '../../common/schemas/IndexSettings.yml#/indexSettingsAsSearchParams'
     - $ref: '#/searchParamsAllowReRanking'
+    - $ref: '#/searchParamsDisableNeuralSearch'
 
 searchParamsAllowReRanking:
   type: object
@@ -17,6 +18,13 @@ searchParamsAllowReRanking:
   properties:
     allowReRankingOnPersonalization:
       $ref: '#/allowReRankingOnPersonalization'
+
+searchParamsDisableNeuralSearch:
+  type: object
+  additionalProperties: false
+  properties:
+    disableNeuralSearch:
+      $ref: '#/disableNeuralSearch'
 
 baseSearchParams:
   allOf:
@@ -236,6 +244,13 @@ enableABTest:
   default: true
   x-categories:
     - Advanced
+
+disableNeuralSearch:
+  type: boolean
+  description: Whether to disable NeuralSearch for this search.
+  default: false
+  x-categories:
+    - Query strategy
 
 facetFilters:
   description: |

@@ -164,6 +164,7 @@ consequenceParams:
     - $ref: '../../../../common/schemas/IndexSettings.yml#/indexSettingsAsSearchParams'
     - $ref: '#/params'
     - $ref: '../../../../common/schemas/SearchParams.yml#/searchParamsAllowReRanking'
+    - $ref: '../../../../common/schemas/SearchParams.yml#/searchParamsDisableNeuralSearch'
 
 promote:
   oneOf:
