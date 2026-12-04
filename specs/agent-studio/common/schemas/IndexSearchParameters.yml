@@ -25,6 +25,10 @@ IndexSearchParameters:
       oneOf:
         - $ref: 'FacetsParam.yml#/FacetsParam'
         - type: 'null'
+    filters:
+      oneOf:
+        - $ref: 'FiltersParam.yml#/FiltersParam'
+        - type: 'null'
     custom:
       oneOf:
         - additionalProperties: true
