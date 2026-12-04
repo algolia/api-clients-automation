@@ -8717,6 +8717,18 @@
             "type": "string",
             "description": "Filters that trigger the rule.\n\nYou can add filters using the syntax `facet:value` so that the rule is triggered, when the specific filter is selected.\nYou can use `filters` on its own or combine it with the `pattern` parameter.\nYou can't combine multiple filters with `OR` and you can't use numeric filters.\n",
             "example": "genre:comedy"
+          },
+          "excludeContexts": {
+            "type": "array",
+            "maxItems": 25,
+            "description": "Rule contexts that stop the condition from matching.\n\nIf the search's `ruleContexts` include one of these values, the condition doesn't match, even if `context` matches.\nRequires `context`.\n",
+            "items": {
+              "type": "string",
+              "pattern": "[A-Za-z0-9_-]+"
+            },
+            "example": [
+              "womens_sale"
+            ]
           }
         }
       },
