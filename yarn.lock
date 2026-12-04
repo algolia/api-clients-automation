@@ -137,7 +137,7 @@ __metadata:
     "@redocly/cli": "npm:2.27.0"
     eslint: "npm:10.15.0"
     eslint-plugin-automation-custom: "npm:1.0.0"
-    eslint-plugin-yml: "npm:3.10.0"
+    eslint-plugin-yml: "npm:3.10.1"
     husky: "npm:9.1.7"
     lint-staged: "npm:17.6.2"
     oxlint: "npm:1.95.0"
@@ -4996,7 +4996,7 @@ __metadata:
     "@types/eslint": "npm:9.6.1"
     esbuild: "npm:0.28.2"
     eslint: "npm:10.15.0"
-    eslint-plugin-yml: "npm:3.10.0"
+    eslint-plugin-yml: "npm:3.10.1"
     eslint-vitest-rule-tester: "npm:3.2.0"
     typescript: "npm:6.0.3"
     vitest: "npm:4.1.12"
@@ -5028,9 +5028,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-yml@npm:3.10.0":
-  version: 3.10.0
-  resolution: "eslint-plugin-yml@npm:3.10.0"
+"eslint-plugin-yml@npm:3.10.1":
+  version: 3.10.1
+  resolution: "eslint-plugin-yml@npm:3.10.1"
   dependencies:
     "@eslint/core": "npm:^1.0.1"
     "@eslint/plugin-kit": "npm:^0.7.0"
@@ -5041,7 +5041,7 @@ __metadata:
     yaml-eslint-parser: "npm:^2.0.0"
   peerDependencies:
     eslint: ">=9.38.0"
-  checksum: 10/d3c7242e118a5bcb673af80bfd01c01a2c305403f2aafa08cc3064825e4d792154dbb965b5e92ec4cc345750d93cca23b3d2ddd9c659deab21e453c369be3003
+  checksum: 10/432ba59a63fb8157e7a66f0ee4e460fd56bb68c21c17909386ad67ca6736ca147631f0d5b2f566a825803bdc30beec09c35266b8d9e6455ce1b071bb70eb30ac
   languageName: node
   linkType: hard
 
