@@ -16,6 +16,7 @@ public struct IndexSearchParameters: Codable, JSONEncodable {
     public var responseFields: StringArrayParam?
     public var distinct: BooleanParam?
     public var facets: FacetsParam?
+    public var filters: FiltersParam?
     public var custom: [String: AnyCodable]?
 
     public init(
@@ -26,6 +27,7 @@ public struct IndexSearchParameters: Codable, JSONEncodable {
         responseFields: StringArrayParam? = nil,
         distinct: BooleanParam? = nil,
         facets: FacetsParam? = nil,
+        filters: FiltersParam? = nil,
         custom: [String: AnyCodable]? = nil
     ) {
         self.query = query
@@ -35,6 +37,7 @@ public struct IndexSearchParameters: Codable, JSONEncodable {
         self.responseFields = responseFields
         self.distinct = distinct
         self.facets = facets
+        self.filters = filters
         self.custom = custom
     }
 
@@ -46,6 +49,7 @@ public struct IndexSearchParameters: Codable, JSONEncodable {
         case responseFields
         case distinct
         case facets
+        case filters
         case custom
     }
 
@@ -60,6 +64,7 @@ public struct IndexSearchParameters: Codable, JSONEncodable {
         try container.encodeIfPresent(self.responseFields, forKey: .responseFields)
         try container.encodeIfPresent(self.distinct, forKey: .distinct)
         try container.encodeIfPresent(self.facets, forKey: .facets)
+        try container.encodeIfPresent(self.filters, forKey: .filters)
         try container.encodeIfPresent(self.custom, forKey: .custom)
     }
 }
@@ -75,6 +80,7 @@ extension IndexSearchParameters: Hashable {
         hasher.combine(self.responseFields?.hashValue)
         hasher.combine(self.distinct?.hashValue)
         hasher.combine(self.facets?.hashValue)
+        hasher.combine(self.filters?.hashValue)
         hasher.combine(self.custom?.hashValue)
     }
 }

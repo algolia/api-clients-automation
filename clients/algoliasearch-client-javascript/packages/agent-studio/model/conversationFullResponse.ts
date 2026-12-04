@@ -25,6 +25,8 @@ export type ConversationFullResponse = {
 
   isFromDashboard?: boolean | undefined;
 
+  isEphemeral?: boolean | undefined;
+
   messageCount?: number | undefined;
 
   totalInputTokens?: number | undefined;
@@ -42,6 +44,4 @@ export type ConversationFullResponse = {
   messages: Array<MessageResponse>;
 
   analyticsDegraded?: boolean | undefined;
-
-  isEphemeral?: boolean | undefined;
 };

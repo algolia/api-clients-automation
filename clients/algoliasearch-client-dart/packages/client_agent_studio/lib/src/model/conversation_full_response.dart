@@ -21,6 +21,7 @@ final class ConversationFullResponse {
     this.lastActivityAt,
     this.userToken,
     this.isFromDashboard,
+    this.isEphemeral,
     this.messageCount,
     this.totalInputTokens,
     this.totalOutputTokens,
@@ -30,7 +31,6 @@ final class ConversationFullResponse {
     this.impactAnalytics,
     required this.messages,
     this.analyticsDegraded,
-    this.isEphemeral,
   });
 
   @JsonKey(name: r'id')
@@ -56,6 +56,9 @@ final class ConversationFullResponse {
 
   @JsonKey(name: r'isFromDashboard')
   final bool? isFromDashboard;
+
+  @JsonKey(name: r'isEphemeral')
+  final bool? isEphemeral;
 
   @JsonKey(name: r'messageCount')
   final int? messageCount;
@@ -84,9 +87,6 @@ final class ConversationFullResponse {
   @JsonKey(name: r'analyticsDegraded')
   final bool? analyticsDegraded;
 
-  @JsonKey(name: r'isEphemeral')
-  final bool? isEphemeral;
-
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -99,6 +99,7 @@ final class ConversationFullResponse {
           other.lastActivityAt == lastActivityAt &&
           other.userToken == userToken &&
           other.isFromDashboard == isFromDashboard &&
+          other.isEphemeral == isEphemeral &&
           other.messageCount == messageCount &&
           other.totalInputTokens == totalInputTokens &&
           other.totalOutputTokens == totalOutputTokens &&
@@ -107,8 +108,7 @@ final class ConversationFullResponse {
           other.feedback == feedback &&
           other.impactAnalytics == impactAnalytics &&
           other.messages == messages &&
-          other.analyticsDegraded == analyticsDegraded &&
-          other.isEphemeral == isEphemeral;
+          other.analyticsDegraded == analyticsDegraded;
 
   @override
   int get hashCode =>
@@ -121,6 +121,7 @@ final class ConversationFullResponse {
       (lastActivityAt == null ? 0 : lastActivityAt.hashCode) +
       (userToken == null ? 0 : userToken.hashCode) +
       isFromDashboard.hashCode +
+      isEphemeral.hashCode +
       messageCount.hashCode +
       totalInputTokens.hashCode +
       totalOutputTokens.hashCode +
@@ -129,8 +130,7 @@ final class ConversationFullResponse {
       (feedback == null ? 0 : feedback.hashCode) +
       (impactAnalytics == null ? 0 : impactAnalytics.hashCode) +
       messages.hashCode +
-      analyticsDegraded.hashCode +
-      isEphemeral.hashCode;
+      analyticsDegraded.hashCode;
 
   factory ConversationFullResponse.fromJson(Map<String, dynamic> json) =>
       _$ConversationFullResponseFromJson(json);

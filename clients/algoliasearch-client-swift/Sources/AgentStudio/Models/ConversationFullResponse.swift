@@ -16,6 +16,7 @@ public struct ConversationFullResponse: Codable, JSONEncodable {
     public var lastActivityAt: String?
     public var userToken: String?
     public var isFromDashboard: Bool?
+    public var isEphemeral: Bool?
     public var messageCount: Int?
     public var totalInputTokens: Int?
     public var totalOutputTokens: Int?
@@ -25,7 +26,6 @@ public struct ConversationFullResponse: Codable, JSONEncodable {
     public var impactAnalytics: ImpactAnalytics?
     public var messages: [MessageResponse]
     public var analyticsDegraded: Bool?
-    public var isEphemeral: Bool?
 
     public init(
         id: String,
@@ -36,6 +36,7 @@ public struct ConversationFullResponse: Codable, JSONEncodable {
         lastActivityAt: String? = nil,
         userToken: String? = nil,
         isFromDashboard: Bool? = nil,
+        isEphemeral: Bool? = nil,
         messageCount: Int? = nil,
         totalInputTokens: Int? = nil,
         totalOutputTokens: Int? = nil,
@@ -44,8 +45,7 @@ public struct ConversationFullResponse: Codable, JSONEncodable {
         feedback: [FeedbackResponse]? = nil,
         impactAnalytics: ImpactAnalytics? = nil,
         messages: [MessageResponse],
-        analyticsDegraded: Bool? = nil,
-        isEphemeral: Bool? = nil
+        analyticsDegraded: Bool? = nil
     ) {
         self.id = id
         self.agentId = agentId
@@ -55,6 +55,7 @@ public struct ConversationFullResponse: Codable, JSONEncodable {
         self.lastActivityAt = lastActivityAt
         self.userToken = userToken
         self.isFromDashboard = isFromDashboard
+        self.isEphemeral = isEphemeral
         self.messageCount = messageCount
         self.totalInputTokens = totalInputTokens
         self.totalOutputTokens = totalOutputTokens
@@ -64,7 +65,6 @@ public struct ConversationFullResponse: Codable, JSONEncodable {
         self.impactAnalytics = impactAnalytics
         self.messages = messages
         self.analyticsDegraded = analyticsDegraded
-        self.isEphemeral = isEphemeral
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -76,6 +76,7 @@ public struct ConversationFullResponse: Codable, JSONEncodable {
         case lastActivityAt
         case userToken
         case isFromDashboard
+        case isEphemeral
         case messageCount
         case totalInputTokens
         case totalOutputTokens
@@ -85,7 +86,6 @@ public struct ConversationFullResponse: Codable, JSONEncodable {
         case impactAnalytics
         case messages
         case analyticsDegraded
-        case isEphemeral
     }
 
     // Encodable protocol methods
@@ -100,6 +100,7 @@ public struct ConversationFullResponse: Codable, JSONEncodable {
         try container.encodeIfPresent(self.lastActivityAt, forKey: .lastActivityAt)
         try container.encodeIfPresent(self.userToken, forKey: .userToken)
         try container.encodeIfPresent(self.isFromDashboard, forKey: .isFromDashboard)
+        try container.encodeIfPresent(self.isEphemeral, forKey: .isEphemeral)
         try container.encodeIfPresent(self.messageCount, forKey: .messageCount)
         try container.encodeIfPresent(self.totalInputTokens, forKey: .totalInputTokens)
         try container.encodeIfPresent(self.totalOutputTokens, forKey: .totalOutputTokens)
@@ -109,7 +110,6 @@ public struct ConversationFullResponse: Codable, JSONEncodable {
         try container.encodeIfPresent(self.impactAnalytics, forKey: .impactAnalytics)
         try container.encode(self.messages, forKey: .messages)
         try container.encodeIfPresent(self.analyticsDegraded, forKey: .analyticsDegraded)
-        try container.encodeIfPresent(self.isEphemeral, forKey: .isEphemeral)
     }
 }
 
@@ -125,6 +125,7 @@ extension ConversationFullResponse: Hashable {
         hasher.combine(self.lastActivityAt?.hashValue)
         hasher.combine(self.userToken?.hashValue)
         hasher.combine(self.isFromDashboard?.hashValue)
+        hasher.combine(self.isEphemeral?.hashValue)
         hasher.combine(self.messageCount?.hashValue)
         hasher.combine(self.totalInputTokens?.hashValue)
         hasher.combine(self.totalOutputTokens?.hashValue)
@@ -134,6 +135,5 @@ extension ConversationFullResponse: Hashable {
         hasher.combine(self.impactAnalytics?.hashValue)
         hasher.combine(self.messages.hashValue)
         hasher.combine(self.analyticsDegraded?.hashValue)
-        hasher.combine(self.isEphemeral?.hashValue)
     }
 }

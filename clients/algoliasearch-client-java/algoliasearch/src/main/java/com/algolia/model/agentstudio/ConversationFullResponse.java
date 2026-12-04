@@ -36,6 +36,9 @@ public class ConversationFullResponse {
   @JsonProperty("isFromDashboard")
   private Boolean isFromDashboard;
 
+  @JsonProperty("isEphemeral")
+  private Boolean isEphemeral;
+
   @JsonProperty("messageCount")
   private Integer messageCount;
 
@@ -62,9 +65,6 @@ public class ConversationFullResponse {
 
   @JsonProperty("analyticsDegraded")
   private Boolean analyticsDegraded;
-
-  @JsonProperty("isEphemeral")
-  private Boolean isEphemeral;
 
   public ConversationFullResponse setId(String id) {
     this.id = id;
@@ -152,6 +152,17 @@ public class ConversationFullResponse {
   @javax.annotation.Nullable
   public Boolean getIsFromDashboard() {
     return isFromDashboard;
+  }
+
+  public ConversationFullResponse setIsEphemeral(Boolean isEphemeral) {
+    this.isEphemeral = isEphemeral;
+    return this;
+  }
+
+  /** Get isEphemeral */
+  @javax.annotation.Nullable
+  public Boolean getIsEphemeral() {
+    return isEphemeral;
   }
 
   public ConversationFullResponse setMessageCount(Integer messageCount) {
@@ -266,17 +277,6 @@ public class ConversationFullResponse {
     return analyticsDegraded;
   }
 
-  public ConversationFullResponse setIsEphemeral(Boolean isEphemeral) {
-    this.isEphemeral = isEphemeral;
-    return this;
-  }
-
-  /** Get isEphemeral */
-  @javax.annotation.Nullable
-  public Boolean getIsEphemeral() {
-    return isEphemeral;
-  }
-
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -295,6 +295,7 @@ public class ConversationFullResponse {
       Objects.equals(this.lastActivityAt, conversationFullResponse.lastActivityAt) &&
       Objects.equals(this.userToken, conversationFullResponse.userToken) &&
       Objects.equals(this.isFromDashboard, conversationFullResponse.isFromDashboard) &&
+      Objects.equals(this.isEphemeral, conversationFullResponse.isEphemeral) &&
       Objects.equals(this.messageCount, conversationFullResponse.messageCount) &&
       Objects.equals(this.totalInputTokens, conversationFullResponse.totalInputTokens) &&
       Objects.equals(this.totalOutputTokens, conversationFullResponse.totalOutputTokens) &&
@@ -303,8 +304,7 @@ public class ConversationFullResponse {
       Objects.equals(this.feedback, conversationFullResponse.feedback) &&
       Objects.equals(this.impactAnalytics, conversationFullResponse.impactAnalytics) &&
       Objects.equals(this.messages, conversationFullResponse.messages) &&
-      Objects.equals(this.analyticsDegraded, conversationFullResponse.analyticsDegraded) &&
-      Objects.equals(this.isEphemeral, conversationFullResponse.isEphemeral)
+      Objects.equals(this.analyticsDegraded, conversationFullResponse.analyticsDegraded)
     );
   }
 
@@ -319,6 +319,7 @@ public class ConversationFullResponse {
       lastActivityAt,
       userToken,
       isFromDashboard,
+      isEphemeral,
       messageCount,
       totalInputTokens,
       totalOutputTokens,
@@ -327,8 +328,7 @@ public class ConversationFullResponse {
       feedback,
       impactAnalytics,
       messages,
-      analyticsDegraded,
-      isEphemeral
+      analyticsDegraded
     );
   }
 
@@ -344,6 +344,7 @@ public class ConversationFullResponse {
     sb.append("    lastActivityAt: ").append(toIndentedString(lastActivityAt)).append("\n");
     sb.append("    userToken: ").append(toIndentedString(userToken)).append("\n");
     sb.append("    isFromDashboard: ").append(toIndentedString(isFromDashboard)).append("\n");
+    sb.append("    isEphemeral: ").append(toIndentedString(isEphemeral)).append("\n");
     sb.append("    messageCount: ").append(toIndentedString(messageCount)).append("\n");
     sb.append("    totalInputTokens: ").append(toIndentedString(totalInputTokens)).append("\n");
     sb.append("    totalOutputTokens: ").append(toIndentedString(totalOutputTokens)).append("\n");
@@ -353,7 +354,6 @@ public class ConversationFullResponse {
     sb.append("    impactAnalytics: ").append(toIndentedString(impactAnalytics)).append("\n");
     sb.append("    messages: ").append(toIndentedString(messages)).append("\n");
     sb.append("    analyticsDegraded: ").append(toIndentedString(analyticsDegraded)).append("\n");
-    sb.append("    isEphemeral: ").append(toIndentedString(isEphemeral)).append("\n");
     sb.append("}");
     return sb.toString();
   }

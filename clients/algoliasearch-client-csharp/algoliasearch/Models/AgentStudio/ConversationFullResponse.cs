@@ -94,6 +94,12 @@ public partial class ConversationFullResponse
   public bool? IsFromDashboard { get; set; }
 
   /// <summary>
+  /// Gets or Sets IsEphemeral
+  /// </summary>
+  [JsonPropertyName("isEphemeral")]
+  public bool? IsEphemeral { get; set; }
+
+  /// <summary>
   /// Gets or Sets MessageCount
   /// </summary>
   [JsonPropertyName("messageCount")]
@@ -148,12 +154,6 @@ public partial class ConversationFullResponse
   public bool? AnalyticsDegraded { get; set; }
 
   /// <summary>
-  /// Gets or Sets IsEphemeral
-  /// </summary>
-  [JsonPropertyName("isEphemeral")]
-  public bool? IsEphemeral { get; set; }
-
-  /// <summary>
   /// Returns the string presentation of the object
   /// </summary>
   /// <returns>String presentation of the object</returns>
@@ -169,6 +169,7 @@ public partial class ConversationFullResponse
     sb.Append("  LastActivityAt: ").Append(LastActivityAt).Append("\n");
     sb.Append("  UserToken: ").Append(UserToken).Append("\n");
     sb.Append("  IsFromDashboard: ").Append(IsFromDashboard).Append("\n");
+    sb.Append("  IsEphemeral: ").Append(IsEphemeral).Append("\n");
     sb.Append("  MessageCount: ").Append(MessageCount).Append("\n");
     sb.Append("  TotalInputTokens: ").Append(TotalInputTokens).Append("\n");
     sb.Append("  TotalOutputTokens: ").Append(TotalOutputTokens).Append("\n");
@@ -178,7 +179,6 @@ public partial class ConversationFullResponse
     sb.Append("  ImpactAnalytics: ").Append(ImpactAnalytics).Append("\n");
     sb.Append("  Messages: ").Append(Messages).Append("\n");
     sb.Append("  AnalyticsDegraded: ").Append(AnalyticsDegraded).Append("\n");
-    sb.Append("  IsEphemeral: ").Append(IsEphemeral).Append("\n");
     sb.Append("}\n");
     return sb.ToString();
   }
@@ -215,6 +215,7 @@ public partial class ConversationFullResponse
       )
       && (UserToken == input.UserToken || (UserToken != null && UserToken.Equals(input.UserToken)))
       && (IsFromDashboard == input.IsFromDashboard || IsFromDashboard.Equals(input.IsFromDashboard))
+      && (IsEphemeral == input.IsEphemeral || IsEphemeral.Equals(input.IsEphemeral))
       && (MessageCount == input.MessageCount || MessageCount.Equals(input.MessageCount))
       && (
         TotalInputTokens == input.TotalInputTokens
@@ -244,8 +245,7 @@ public partial class ConversationFullResponse
       && (
         AnalyticsDegraded == input.AnalyticsDegraded
         || AnalyticsDegraded.Equals(input.AnalyticsDegraded)
-      )
-      && (IsEphemeral == input.IsEphemeral || IsEphemeral.Equals(input.IsEphemeral));
+      );
   }
 
   /// <summary>
@@ -286,6 +286,7 @@ public partial class ConversationFullResponse
         hashCode = (hashCode * 59) + UserToken.GetHashCode();
       }
       hashCode = (hashCode * 59) + IsFromDashboard.GetHashCode();
+      hashCode = (hashCode * 59) + IsEphemeral.GetHashCode();
       hashCode = (hashCode * 59) + MessageCount.GetHashCode();
       hashCode = (hashCode * 59) + TotalInputTokens.GetHashCode();
       hashCode = (hashCode * 59) + TotalOutputTokens.GetHashCode();
@@ -307,7 +308,6 @@ public partial class ConversationFullResponse
         hashCode = (hashCode * 59) + Messages.GetHashCode();
       }
       hashCode = (hashCode * 59) + AnalyticsDegraded.GetHashCode();
-      hashCode = (hashCode * 59) + IsEphemeral.GetHashCode();
       return hashCode;
     }
   }

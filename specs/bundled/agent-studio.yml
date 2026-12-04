@@ -2948,6 +2948,14 @@ components:
           title: default
       title: facetsParam
       type: object
+    FiltersParam:
+      properties:
+        merge:
+          default: false
+          title: merge
+          type: boolean
+      title: filtersParam
+      type: object
     IndexSearchParameters:
       description: >-
         Structured search parameters configuration for an Algolia index.
@@ -2977,6 +2985,10 @@ components:
         facets:
           oneOf:
             - $ref: '#/components/schemas/FacetsParam'
+            - type: 'null'
+        filters:
+          oneOf:
+            - $ref: '#/components/schemas/FiltersParam'
             - type: 'null'
         custom:
           oneOf:
@@ -4933,6 +4945,10 @@ components:
           type: boolean
           title: isfromdashboard
           default: false
+        isEphemeral:
+          type: boolean
+          title: isephemeral
+          default: false
         messageCount:
           type: integer
           title: messagecount
@@ -4959,10 +4975,6 @@ components:
           oneOf:
             - $ref: '#/components/schemas/ImpactAnalytics'
             - type: 'null'
-        isEphemeral:
-          type: boolean
-          title: isephemeral
-          default: false
       type: object
       required:
         - id
@@ -5402,6 +5414,10 @@ components:
           type: boolean
           title: isfromdashboard
           default: false
+        isEphemeral:
+          type: boolean
+          title: isephemeral
+          default: false
         messageCount:
           type: integer
           title: messagecount
@@ -5436,10 +5452,6 @@ components:
         analyticsDegraded:
           type: boolean
           title: analyticsdegraded
-          default: false
-        isEphemeral:
-          type: boolean
-          title: isephemeral
           default: false
       type: object
       required:
@@ -5968,7 +5980,7 @@ components:
         - providerName
         - input
       title: providerAuthenticationCreate
-    ProviderInputNullable:
+    ProviderInput:
       oneOf:
         - $ref: '#/components/schemas/OpenAIProviderInput'
         - $ref: '#/components/schemas/AzureOpenAIProviderInput'
@@ -5978,18 +5990,15 @@ components:
         - $ref: '#/components/schemas/XAIProviderInput'
         - $ref: '#/components/schemas/MistralProviderInput'
         - $ref: '#/components/schemas/VertexAIProviderInput'
-        - type: 'null'
     ProviderAuthenticationPatch:
       properties:
         name:
-          oneOf:
-            - type: string
-              maxLength: 128
-              minLength: 1
-            - type: 'null'
+          type: string
+          maxLength: 128
+          minLength: 1
           title: name
         input:
-          $ref: '#/components/schemas/ProviderInputNullable'
+          $ref: '#/components/schemas/ProviderInput'
       additionalProperties: false
       type: object
       title: providerPatch

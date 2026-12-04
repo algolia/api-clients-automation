@@ -18,6 +18,7 @@ import kotlinx.serialization.json.*
  * @param lastActivityAt
  * @param userToken
  * @param isFromDashboard
+ * @param isEphemeral
  * @param messageCount
  * @param totalInputTokens
  * @param totalOutputTokens
@@ -25,7 +26,6 @@ import kotlinx.serialization.json.*
  * @param conversationMetadata
  * @param feedback
  * @param impactAnalytics
- * @param isEphemeral
  */
 @Serializable
 public data class ConversationBaseResponse(
@@ -37,6 +37,7 @@ public data class ConversationBaseResponse(
   @SerialName(value = "lastActivityAt") val lastActivityAt: String? = null,
   @SerialName(value = "userToken") val userToken: String? = null,
   @SerialName(value = "isFromDashboard") val isFromDashboard: Boolean? = null,
+  @SerialName(value = "isEphemeral") val isEphemeral: Boolean? = null,
   @SerialName(value = "messageCount") val messageCount: Int? = null,
   @SerialName(value = "totalInputTokens") val totalInputTokens: Int? = null,
   @SerialName(value = "totalOutputTokens") val totalOutputTokens: Int? = null,
@@ -45,5 +46,4 @@ public data class ConversationBaseResponse(
   val conversationMetadata: ConversationMetadata? = null,
   @SerialName(value = "feedback") val feedback: List<FeedbackResponse>? = null,
   @SerialName(value = "impactAnalytics") val impactAnalytics: ImpactAnalytics? = null,
-  @SerialName(value = "isEphemeral") val isEphemeral: Boolean? = null,
 ) {}

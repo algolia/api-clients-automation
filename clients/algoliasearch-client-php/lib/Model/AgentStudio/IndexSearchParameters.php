@@ -29,6 +29,7 @@ class IndexSearchParameters extends AbstractModel implements ModelInterface, \Ar
         'responseFields' => '\Algolia\AlgoliaSearch\Model\AgentStudio\StringArrayParam',
         'distinct' => '\Algolia\AlgoliaSearch\Model\AgentStudio\BooleanParam',
         'facets' => '\Algolia\AlgoliaSearch\Model\AgentStudio\FacetsParam',
+        'filters' => '\Algolia\AlgoliaSearch\Model\AgentStudio\FiltersParam',
         'custom' => 'array<string,mixed>',
     ];
 
@@ -45,6 +46,7 @@ class IndexSearchParameters extends AbstractModel implements ModelInterface, \Ar
         'responseFields' => null,
         'distinct' => null,
         'facets' => null,
+        'filters' => null,
         'custom' => null,
     ];
 
@@ -62,6 +64,7 @@ class IndexSearchParameters extends AbstractModel implements ModelInterface, \Ar
         'responseFields' => 'responseFields',
         'distinct' => 'distinct',
         'facets' => 'facets',
+        'filters' => 'filters',
         'custom' => 'custom',
     ];
 
@@ -78,6 +81,7 @@ class IndexSearchParameters extends AbstractModel implements ModelInterface, \Ar
         'responseFields' => 'setResponseFields',
         'distinct' => 'setDistinct',
         'facets' => 'setFacets',
+        'filters' => 'setFilters',
         'custom' => 'setCustom',
     ];
 
@@ -94,6 +98,7 @@ class IndexSearchParameters extends AbstractModel implements ModelInterface, \Ar
         'responseFields' => 'getResponseFields',
         'distinct' => 'getDistinct',
         'facets' => 'getFacets',
+        'filters' => 'getFilters',
         'custom' => 'getCustom',
     ];
 
@@ -131,6 +136,9 @@ class IndexSearchParameters extends AbstractModel implements ModelInterface, \Ar
         }
         if (isset($data['facets'])) {
             $this->container['facets'] = $data['facets'];
+        }
+        if (isset($data['filters'])) {
+            $this->container['filters'] = $data['filters'];
         }
         if (isset($data['custom'])) {
             $this->container['custom'] = $data['custom'];
@@ -373,6 +381,30 @@ class IndexSearchParameters extends AbstractModel implements ModelInterface, \Ar
     public function setFacets($facets)
     {
         $this->container['facets'] = $facets;
+
+        return $this;
+    }
+
+    /**
+     * Gets filters.
+     *
+     * @return null|FiltersParam
+     */
+    public function getFilters()
+    {
+        return $this->container['filters'] ?? null;
+    }
+
+    /**
+     * Sets filters.
+     *
+     * @param null|FiltersParam $filters filters
+     *
+     * @return self
+     */
+    public function setFilters($filters)
+    {
+        $this->container['filters'] = $filters;
 
         return $this;
     }

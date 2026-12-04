@@ -36,6 +36,9 @@ public class ConversationBaseResponse {
   @JsonProperty("isFromDashboard")
   private Boolean isFromDashboard;
 
+  @JsonProperty("isEphemeral")
+  private Boolean isEphemeral;
+
   @JsonProperty("messageCount")
   private Integer messageCount;
 
@@ -56,9 +59,6 @@ public class ConversationBaseResponse {
 
   @JsonProperty("impactAnalytics")
   private ImpactAnalytics impactAnalytics;
-
-  @JsonProperty("isEphemeral")
-  private Boolean isEphemeral;
 
   public ConversationBaseResponse setId(String id) {
     this.id = id;
@@ -148,6 +148,17 @@ public class ConversationBaseResponse {
     return isFromDashboard;
   }
 
+  public ConversationBaseResponse setIsEphemeral(Boolean isEphemeral) {
+    this.isEphemeral = isEphemeral;
+    return this;
+  }
+
+  /** Get isEphemeral */
+  @javax.annotation.Nullable
+  public Boolean getIsEphemeral() {
+    return isEphemeral;
+  }
+
   public ConversationBaseResponse setMessageCount(Integer messageCount) {
     this.messageCount = messageCount;
     return this;
@@ -233,17 +244,6 @@ public class ConversationBaseResponse {
     return impactAnalytics;
   }
 
-  public ConversationBaseResponse setIsEphemeral(Boolean isEphemeral) {
-    this.isEphemeral = isEphemeral;
-    return this;
-  }
-
-  /** Get isEphemeral */
-  @javax.annotation.Nullable
-  public Boolean getIsEphemeral() {
-    return isEphemeral;
-  }
-
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -262,14 +262,14 @@ public class ConversationBaseResponse {
       Objects.equals(this.lastActivityAt, conversationBaseResponse.lastActivityAt) &&
       Objects.equals(this.userToken, conversationBaseResponse.userToken) &&
       Objects.equals(this.isFromDashboard, conversationBaseResponse.isFromDashboard) &&
+      Objects.equals(this.isEphemeral, conversationBaseResponse.isEphemeral) &&
       Objects.equals(this.messageCount, conversationBaseResponse.messageCount) &&
       Objects.equals(this.totalInputTokens, conversationBaseResponse.totalInputTokens) &&
       Objects.equals(this.totalOutputTokens, conversationBaseResponse.totalOutputTokens) &&
       Objects.equals(this.totalTokens, conversationBaseResponse.totalTokens) &&
       Objects.equals(this.conversationMetadata, conversationBaseResponse.conversationMetadata) &&
       Objects.equals(this.feedback, conversationBaseResponse.feedback) &&
-      Objects.equals(this.impactAnalytics, conversationBaseResponse.impactAnalytics) &&
-      Objects.equals(this.isEphemeral, conversationBaseResponse.isEphemeral)
+      Objects.equals(this.impactAnalytics, conversationBaseResponse.impactAnalytics)
     );
   }
 
@@ -284,14 +284,14 @@ public class ConversationBaseResponse {
       lastActivityAt,
       userToken,
       isFromDashboard,
+      isEphemeral,
       messageCount,
       totalInputTokens,
       totalOutputTokens,
       totalTokens,
       conversationMetadata,
       feedback,
-      impactAnalytics,
-      isEphemeral
+      impactAnalytics
     );
   }
 
@@ -307,6 +307,7 @@ public class ConversationBaseResponse {
     sb.append("    lastActivityAt: ").append(toIndentedString(lastActivityAt)).append("\n");
     sb.append("    userToken: ").append(toIndentedString(userToken)).append("\n");
     sb.append("    isFromDashboard: ").append(toIndentedString(isFromDashboard)).append("\n");
+    sb.append("    isEphemeral: ").append(toIndentedString(isEphemeral)).append("\n");
     sb.append("    messageCount: ").append(toIndentedString(messageCount)).append("\n");
     sb.append("    totalInputTokens: ").append(toIndentedString(totalInputTokens)).append("\n");
     sb.append("    totalOutputTokens: ").append(toIndentedString(totalOutputTokens)).append("\n");
@@ -314,7 +315,6 @@ public class ConversationBaseResponse {
     sb.append("    conversationMetadata: ").append(toIndentedString(conversationMetadata)).append("\n");
     sb.append("    feedback: ").append(toIndentedString(feedback)).append("\n");
     sb.append("    impactAnalytics: ").append(toIndentedString(impactAnalytics)).append("\n");
-    sb.append("    isEphemeral: ").append(toIndentedString(isEphemeral)).append("\n");
     sb.append("}");
     return sb.toString();
   }

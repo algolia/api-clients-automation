@@ -17,6 +17,7 @@ type IndexSearchParameters struct {
 	ResponseFields       *StringArrayParam            `json:"responseFields,omitempty"`
 	Distinct             utils.Nullable[BooleanParam] `json:"distinct,omitempty"`
 	Facets               utils.Nullable[FacetsParam]  `json:"facets,omitempty"`
+	Filters              utils.Nullable[FiltersParam] `json:"filters,omitempty"`
 	Custom               map[string]any               `json:"custom,omitempty"`
 }
 
@@ -61,6 +62,12 @@ func WithIndexSearchParametersDistinct(val utils.Nullable[BooleanParam]) IndexSe
 func WithIndexSearchParametersFacets(val utils.Nullable[FacetsParam]) IndexSearchParametersOption {
 	return func(f *IndexSearchParameters) {
 		f.Facets = val
+	}
+}
+
+func WithIndexSearchParametersFilters(val utils.Nullable[FiltersParam]) IndexSearchParametersOption {
+	return func(f *IndexSearchParameters) {
+		f.Filters = val
 	}
 }
 
@@ -380,6 +387,54 @@ func (o *IndexSearchParameters) UnsetFacets() {
 	o.Facets.Unset()
 }
 
+// GetFilters returns the Filters field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IndexSearchParameters) GetFilters() FiltersParam {
+	if o == nil || o.Filters.Get() == nil {
+		var ret FiltersParam
+
+		return ret
+	}
+
+	return *o.Filters.Get()
+}
+
+// GetFiltersOk returns a tuple with the Filters field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
+func (o *IndexSearchParameters) GetFiltersOk() (*FiltersParam, bool) {
+	if o == nil {
+		return nil, false
+	}
+
+	return o.Filters.Get(), o.Filters.IsSet()
+}
+
+// HasFilters returns a boolean if a field has been set.
+func (o *IndexSearchParameters) HasFilters() bool {
+	if o != nil && o.Filters.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFilters gets a reference to the given utils.Nullable[FiltersParam] and assigns it to the Filters field.
+func (o *IndexSearchParameters) SetFilters(v *FiltersParam) *IndexSearchParameters {
+	o.Filters.Set(v)
+
+	return o
+}
+
+// SetFiltersNil sets the value for Filters to be an explicit nil.
+func (o *IndexSearchParameters) SetFiltersNil() {
+	o.Filters.Set(nil)
+}
+
+// UnsetFilters ensures that no value is present for Filters, not even an explicit nil.
+func (o *IndexSearchParameters) UnsetFilters() {
+	o.Filters.Unset()
+}
+
 // GetCustom returns the Custom field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *IndexSearchParameters) GetCustom() map[string]any {
 	if o == nil {
@@ -448,6 +503,10 @@ func (o IndexSearchParameters) MarshalJSON() ([]byte, error) {
 		toSerialize["facets"] = o.Facets.Get()
 	}
 
+	if o.Filters.IsSet() {
+		toSerialize["filters"] = o.Filters.Get()
+	}
+
 	if o.Custom != nil {
 		toSerialize["custom"] = o.Custom
 	}
@@ -469,6 +528,7 @@ func (o IndexSearchParameters) String() string {
 	out += fmt.Sprintf("  responseFields=%v\n", o.ResponseFields)
 	out += fmt.Sprintf("  distinct=%v\n", o.Distinct)
 	out += fmt.Sprintf("  facets=%v\n", o.Facets)
+	out += fmt.Sprintf("  filters=%v\n", o.Filters)
 	out += fmt.Sprintf("  custom=%v\n", o.Custom)
 
 	return fmt.Sprintf("IndexSearchParameters {\n%s}", out)

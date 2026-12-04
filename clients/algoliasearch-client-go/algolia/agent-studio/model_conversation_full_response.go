@@ -18,6 +18,7 @@ type ConversationFullResponse struct {
 	LastActivityAt       utils.Nullable[string]               `json:"lastActivityAt,omitempty"`
 	UserToken            utils.Nullable[string]               `json:"userToken,omitempty"`
 	IsFromDashboard      *bool                                `json:"isFromDashboard,omitempty"`
+	IsEphemeral          *bool                                `json:"isEphemeral,omitempty"`
 	MessageCount         *int32                               `json:"messageCount,omitempty"`
 	TotalInputTokens     *int32                               `json:"totalInputTokens,omitempty"`
 	TotalOutputTokens    *int32                               `json:"totalOutputTokens,omitempty"`
@@ -27,7 +28,6 @@ type ConversationFullResponse struct {
 	ImpactAnalytics      utils.Nullable[ImpactAnalytics]      `json:"impactAnalytics,omitempty"`
 	Messages             []MessageResponse                    `json:"messages"`
 	AnalyticsDegraded    *bool                                `json:"analyticsDegraded,omitempty"`
-	IsEphemeral          *bool                                `json:"isEphemeral,omitempty"`
 }
 
 type ConversationFullResponseOption func(f *ConversationFullResponse)
@@ -53,6 +53,12 @@ func WithConversationFullResponseUserToken(val utils.Nullable[string]) Conversat
 func WithConversationFullResponseIsFromDashboard(val bool) ConversationFullResponseOption {
 	return func(f *ConversationFullResponse) {
 		f.IsFromDashboard = &val
+	}
+}
+
+func WithConversationFullResponseIsEphemeral(val bool) ConversationFullResponseOption {
+	return func(f *ConversationFullResponse) {
+		f.IsEphemeral = &val
 	}
 }
 
@@ -101,12 +107,6 @@ func WithConversationFullResponseImpactAnalytics(val utils.Nullable[ImpactAnalyt
 func WithConversationFullResponseAnalyticsDegraded(val bool) ConversationFullResponseOption {
 	return func(f *ConversationFullResponse) {
 		f.AnalyticsDegraded = &val
-	}
-}
-
-func WithConversationFullResponseIsEphemeral(val bool) ConversationFullResponseOption {
-	return func(f *ConversationFullResponse) {
-		f.IsEphemeral = &val
 	}
 }
 
@@ -430,6 +430,43 @@ func (o *ConversationFullResponse) HasIsFromDashboard() bool {
 // SetIsFromDashboard gets a reference to the given bool and assigns it to the IsFromDashboard field.
 func (o *ConversationFullResponse) SetIsFromDashboard(v bool) *ConversationFullResponse {
 	o.IsFromDashboard = &v
+
+	return o
+}
+
+// GetIsEphemeral returns the IsEphemeral field value if set, zero value otherwise.
+func (o *ConversationFullResponse) GetIsEphemeral() bool {
+	if o == nil || o.IsEphemeral == nil {
+		var ret bool
+
+		return ret
+	}
+
+	return *o.IsEphemeral
+}
+
+// GetIsEphemeralOk returns a tuple with the IsEphemeral field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ConversationFullResponse) GetIsEphemeralOk() (*bool, bool) {
+	if o == nil || o.IsEphemeral == nil {
+		return nil, false
+	}
+
+	return o.IsEphemeral, true
+}
+
+// HasIsEphemeral returns a boolean if a field has been set.
+func (o *ConversationFullResponse) HasIsEphemeral() bool {
+	if o != nil && o.IsEphemeral != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetIsEphemeral gets a reference to the given bool and assigns it to the IsEphemeral field.
+func (o *ConversationFullResponse) SetIsEphemeral(v bool) *ConversationFullResponse {
+	o.IsEphemeral = &v
 
 	return o
 }
@@ -781,43 +818,6 @@ func (o *ConversationFullResponse) SetAnalyticsDegraded(v bool) *ConversationFul
 	return o
 }
 
-// GetIsEphemeral returns the IsEphemeral field value if set, zero value otherwise.
-func (o *ConversationFullResponse) GetIsEphemeral() bool {
-	if o == nil || o.IsEphemeral == nil {
-		var ret bool
-
-		return ret
-	}
-
-	return *o.IsEphemeral
-}
-
-// GetIsEphemeralOk returns a tuple with the IsEphemeral field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ConversationFullResponse) GetIsEphemeralOk() (*bool, bool) {
-	if o == nil || o.IsEphemeral == nil {
-		return nil, false
-	}
-
-	return o.IsEphemeral, true
-}
-
-// HasIsEphemeral returns a boolean if a field has been set.
-func (o *ConversationFullResponse) HasIsEphemeral() bool {
-	if o != nil && o.IsEphemeral != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetIsEphemeral gets a reference to the given bool and assigns it to the IsEphemeral field.
-func (o *ConversationFullResponse) SetIsEphemeral(v bool) *ConversationFullResponse {
-	o.IsEphemeral = &v
-
-	return o
-}
-
 func (o ConversationFullResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]any{}
 	toSerialize["id"] = o.Id
@@ -840,6 +840,10 @@ func (o ConversationFullResponse) MarshalJSON() ([]byte, error) {
 
 	if o.IsFromDashboard != nil {
 		toSerialize["isFromDashboard"] = o.IsFromDashboard
+	}
+
+	if o.IsEphemeral != nil {
+		toSerialize["isEphemeral"] = o.IsEphemeral
 	}
 
 	if o.MessageCount != nil {
@@ -875,10 +879,6 @@ func (o ConversationFullResponse) MarshalJSON() ([]byte, error) {
 		toSerialize["analyticsDegraded"] = o.AnalyticsDegraded
 	}
 
-	if o.IsEphemeral != nil {
-		toSerialize["isEphemeral"] = o.IsEphemeral
-	}
-
 	serialized, err := json.Marshal(toSerialize)
 	if err != nil {
 		return nil, fmt.Errorf("failed to marshal ConversationFullResponse: %w", err)
@@ -897,6 +897,7 @@ func (o ConversationFullResponse) String() string {
 	out += fmt.Sprintf("  lastActivityAt=%v\n", o.LastActivityAt)
 	out += fmt.Sprintf("  userToken=%v\n", o.UserToken)
 	out += fmt.Sprintf("  isFromDashboard=%v\n", o.IsFromDashboard)
+	out += fmt.Sprintf("  isEphemeral=%v\n", o.IsEphemeral)
 	out += fmt.Sprintf("  messageCount=%v\n", o.MessageCount)
 	out += fmt.Sprintf("  totalInputTokens=%v\n", o.TotalInputTokens)
 	out += fmt.Sprintf("  totalOutputTokens=%v\n", o.TotalOutputTokens)
@@ -906,7 +907,6 @@ func (o ConversationFullResponse) String() string {
 	out += fmt.Sprintf("  impactAnalytics=%v\n", o.ImpactAnalytics)
 	out += fmt.Sprintf("  messages=%v\n", o.Messages)
 	out += fmt.Sprintf("  analyticsDegraded=%v\n", o.AnalyticsDegraded)
-	out += fmt.Sprintf("  isEphemeral=%v\n", o.IsEphemeral)
 
 	return fmt.Sprintf("ConversationFullResponse {\n%s}", out)
 }

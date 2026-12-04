@@ -25,6 +25,8 @@ module Algolia
 
       attr_accessor :is_from_dashboard
 
+      attr_accessor :is_ephemeral
+
       attr_accessor :message_count
 
       attr_accessor :total_input_tokens
@@ -43,8 +45,6 @@ module Algolia
 
       attr_accessor :analytics_degraded
 
-      attr_accessor :is_ephemeral
-
       # Attribute mapping from ruby-style variable name to JSON key.
       def self.attribute_map
         {
@@ -56,6 +56,7 @@ module Algolia
           :last_activity_at => :lastActivityAt,
           :user_token => :userToken,
           :is_from_dashboard => :isFromDashboard,
+          :is_ephemeral => :isEphemeral,
           :message_count => :messageCount,
           :total_input_tokens => :totalInputTokens,
           :total_output_tokens => :totalOutputTokens,
@@ -64,8 +65,7 @@ module Algolia
           :feedback => :feedback,
           :impact_analytics => :impactAnalytics,
           :messages => :messages,
-          :analytics_degraded => :analyticsDegraded,
-          :is_ephemeral => :isEphemeral
+          :analytics_degraded => :analyticsDegraded
         }
       end
 
@@ -80,6 +80,7 @@ module Algolia
           :last_activity_at => :"String",
           :user_token => :"String",
           :is_from_dashboard => :"Boolean",
+          :is_ephemeral => :"Boolean",
           :message_count => :"Integer",
           :total_input_tokens => :"Integer",
           :total_output_tokens => :"Integer",
@@ -88,8 +89,7 @@ module Algolia
           :feedback => :"Array<FeedbackResponse>",
           :impact_analytics => :"ImpactAnalytics",
           :messages => :"Array<MessageResponse>",
-          :analytics_degraded => :"Boolean",
-          :is_ephemeral => :"Boolean"
+          :analytics_degraded => :"Boolean"
         }
       end
 
@@ -170,6 +170,10 @@ module Algolia
           self.is_from_dashboard = attributes[:is_from_dashboard]
         end
 
+        if attributes.key?(:is_ephemeral)
+          self.is_ephemeral = attributes[:is_ephemeral]
+        end
+
         if attributes.key?(:message_count)
           self.message_count = attributes[:message_count]
         end
@@ -211,10 +215,6 @@ module Algolia
         if attributes.key?(:analytics_degraded)
           self.analytics_degraded = attributes[:analytics_degraded]
         end
-
-        if attributes.key?(:is_ephemeral)
-          self.is_ephemeral = attributes[:is_ephemeral]
-        end
       end
 
       # Checks equality by comparing each attribute.
@@ -230,6 +230,7 @@ module Algolia
           last_activity_at == other.last_activity_at &&
           user_token == other.user_token &&
           is_from_dashboard == other.is_from_dashboard &&
+          is_ephemeral == other.is_ephemeral &&
           message_count == other.message_count &&
           total_input_tokens == other.total_input_tokens &&
           total_output_tokens == other.total_output_tokens &&
@@ -238,8 +239,7 @@ module Algolia
           feedback == other.feedback &&
           impact_analytics == other.impact_analytics &&
           messages == other.messages &&
-          analytics_degraded == other.analytics_degraded &&
-          is_ephemeral == other.is_ephemeral
+          analytics_degraded == other.analytics_degraded
       end
 
       # @see the `==` method
@@ -260,6 +260,7 @@ module Algolia
           last_activity_at,
           user_token,
           is_from_dashboard,
+          is_ephemeral,
           message_count,
           total_input_tokens,
           total_output_tokens,
@@ -268,8 +269,7 @@ module Algolia
           feedback,
           impact_analytics,
           messages,
-          analytics_degraded,
-          is_ephemeral
+          analytics_degraded
         ].hash
       end
 

@@ -64,6 +64,12 @@ public partial class IndexSearchParameters
   public FacetsParam Facets { get; set; }
 
   /// <summary>
+  /// Gets or Sets Filters
+  /// </summary>
+  [JsonPropertyName("filters")]
+  public FiltersParam Filters { get; set; }
+
+  /// <summary>
   /// Gets or Sets Custom
   /// </summary>
   [JsonPropertyName("custom")]
@@ -84,6 +90,7 @@ public partial class IndexSearchParameters
     sb.Append("  ResponseFields: ").Append(ResponseFields).Append("\n");
     sb.Append("  Distinct: ").Append(Distinct).Append("\n");
     sb.Append("  Facets: ").Append(Facets).Append("\n");
+    sb.Append("  Filters: ").Append(Filters).Append("\n");
     sb.Append("  Custom: ").Append(Custom).Append("\n");
     sb.Append("}\n");
     return sb.ToString();
@@ -126,6 +133,7 @@ public partial class IndexSearchParameters
       )
       && (Distinct == input.Distinct || (Distinct != null && Distinct.Equals(input.Distinct)))
       && (Facets == input.Facets || (Facets != null && Facets.Equals(input.Facets)))
+      && (Filters == input.Filters || (Filters != null && Filters.Equals(input.Filters)))
       && (
         Custom == input.Custom
         || Custom != null && input.Custom != null && Custom.SequenceEqual(input.Custom)
@@ -168,6 +176,10 @@ public partial class IndexSearchParameters
       if (Facets != null)
       {
         hashCode = (hashCode * 59) + Facets.GetHashCode();
+      }
+      if (Filters != null)
+      {
+        hashCode = (hashCode * 59) + Filters.GetHashCode();
       }
       if (Custom != null)
       {

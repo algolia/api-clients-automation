@@ -9,7 +9,7 @@ import java.util.Objects;
 
 /** Vertex AI provider input: an API key (Express Mode) or GCP service-account credentials. */
 @JsonDeserialize(as = VertexAIProviderInput.class)
-public class VertexAIProviderInput implements InputUnion, InputUnionProviderAuthenticationResponse, ProviderInputNullable {
+public class VertexAIProviderInput implements InputUnion, InputUnionProviderAuthenticationResponse, ProviderInput {
 
   @JsonProperty("apiKey")
   private String apiKey;

@@ -36,6 +36,9 @@ public class IndexSearchParameters {
   @JsonProperty("facets")
   private FacetsParam facets;
 
+  @JsonProperty("filters")
+  private FiltersParam filters;
+
   @JsonProperty("custom")
   private Map<String, Object> custom;
 
@@ -116,6 +119,17 @@ public class IndexSearchParameters {
     return facets;
   }
 
+  public IndexSearchParameters setFilters(FiltersParam filters) {
+    this.filters = filters;
+    return this;
+  }
+
+  /** Get filters */
+  @javax.annotation.Nullable
+  public FiltersParam getFilters() {
+    return filters;
+  }
+
   public IndexSearchParameters setCustom(Map<String, Object> custom) {
     this.custom = custom;
     return this;
@@ -152,13 +166,14 @@ public class IndexSearchParameters {
       Objects.equals(this.responseFields, indexSearchParameters.responseFields) &&
       Objects.equals(this.distinct, indexSearchParameters.distinct) &&
       Objects.equals(this.facets, indexSearchParameters.facets) &&
+      Objects.equals(this.filters, indexSearchParameters.filters) &&
       Objects.equals(this.custom, indexSearchParameters.custom)
     );
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(query, hitsPerPage, page, attributesToRetrieve, responseFields, distinct, facets, custom);
+    return Objects.hash(query, hitsPerPage, page, attributesToRetrieve, responseFields, distinct, facets, filters, custom);
   }
 
   @Override
@@ -172,6 +187,7 @@ public class IndexSearchParameters {
     sb.append("    responseFields: ").append(toIndentedString(responseFields)).append("\n");
     sb.append("    distinct: ").append(toIndentedString(distinct)).append("\n");
     sb.append("    facets: ").append(toIndentedString(facets)).append("\n");
+    sb.append("    filters: ").append(toIndentedString(filters)).append("\n");
     sb.append("    custom: ").append(toIndentedString(custom)).append("\n");
     sb.append("}");
     return sb.toString();

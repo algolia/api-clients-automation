@@ -13628,6 +13628,14 @@ components:
           type: boolean
       title: facetsParam
       type: object
+    FiltersParam:
+      properties:
+        merge:
+          default: false
+          title: merge
+          type: boolean
+      title: filtersParam
+      type: object
     IndexSearchParameters:
       description: >-
         Structured search parameters configuration for an Algolia index.
@@ -13654,6 +13662,10 @@ components:
         facets:
           oneOf:
             - $ref: '#/components/schemas/FacetsParam'
+            - type: 'null'
+        filters:
+          oneOf:
+            - $ref: '#/components/schemas/FiltersParam'
             - type: 'null'
         hitsPerPage:
           $ref: '#/components/schemas/NumberParam'
@@ -16648,7 +16660,7 @@ components:
         - providerName
         - input
       title: providerAuthenticationCreate
-    ProviderInputNullable:
+    ProviderInput:
       oneOf:
         - $ref: '#/components/schemas/OpenAIProviderInput'
         - $ref: '#/components/schemas/AzureOpenAIProviderInput'
@@ -16658,17 +16670,14 @@ components:
         - $ref: '#/components/schemas/XAIProviderInput'
         - $ref: '#/components/schemas/MistralProviderInput'
         - $ref: '#/components/schemas/VertexAIProviderInput'
-        - type: 'null'
     ProviderAuthenticationPatch:
       properties:
         input:
-          $ref: '#/components/schemas/ProviderInputNullable'
+          $ref: '#/components/schemas/ProviderInput'
         name:
-          oneOf:
-            - type: string
-              maxLength: 128
-              minLength: 1
-            - type: 'null'
+          type: string
+          maxLength: 128
+          minLength: 1
           title: name
       additionalProperties: false
       type: object

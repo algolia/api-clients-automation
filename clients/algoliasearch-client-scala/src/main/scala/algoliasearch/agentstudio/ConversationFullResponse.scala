@@ -46,6 +46,7 @@ case class ConversationFullResponse(
     lastActivityAt: Option[String] = scala.None,
     userToken: Option[String] = scala.None,
     isFromDashboard: Option[Boolean] = scala.None,
+    isEphemeral: Option[Boolean] = scala.None,
     messageCount: Option[Int] = scala.None,
     totalInputTokens: Option[Int] = scala.None,
     totalOutputTokens: Option[Int] = scala.None,
@@ -54,6 +55,5 @@ case class ConversationFullResponse(
     feedback: Option[Seq[FeedbackResponse]] = scala.None,
     impactAnalytics: Option[ImpactAnalytics] = scala.None,
     messages: Seq[MessageResponse],
-    analyticsDegraded: Option[Boolean] = scala.None,
-    isEphemeral: Option[Boolean] = scala.None
+    analyticsDegraded: Option[Boolean] = scala.None
 )

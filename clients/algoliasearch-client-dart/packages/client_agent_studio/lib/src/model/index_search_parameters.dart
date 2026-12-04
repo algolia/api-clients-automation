@@ -4,6 +4,7 @@ import 'package:algolia_client_agent_studio/src/model/text_param.dart';
 import 'package:algolia_client_agent_studio/src/model/facets_param.dart';
 import 'package:algolia_client_agent_studio/src/model/boolean_param.dart';
 import 'package:algolia_client_agent_studio/src/model/string_array_param.dart';
+import 'package:algolia_client_agent_studio/src/model/filters_param.dart';
 import 'package:algolia_client_agent_studio/src/model/number_param.dart';
 
 import 'package:json_annotation/json_annotation.dart';
@@ -21,6 +22,7 @@ final class IndexSearchParameters {
     this.responseFields,
     this.distinct,
     this.facets,
+    this.filters,
     this.custom,
   });
 
@@ -45,6 +47,9 @@ final class IndexSearchParameters {
   @JsonKey(name: r'facets')
   final FacetsParam? facets;
 
+  @JsonKey(name: r'filters')
+  final FiltersParam? filters;
+
   @JsonKey(name: r'custom')
   final Map<String, Object>? custom;
 
@@ -59,6 +64,7 @@ final class IndexSearchParameters {
           other.responseFields == responseFields &&
           other.distinct == distinct &&
           other.facets == facets &&
+          other.filters == filters &&
           other.custom == custom;
 
   @override
@@ -71,6 +77,7 @@ final class IndexSearchParameters {
       responseFields.hashCode +
       (distinct == null ? 0 : distinct.hashCode) +
       (facets == null ? 0 : facets.hashCode) +
+      (filters == null ? 0 : filters.hashCode) +
       (custom == null ? 0 : custom.hashCode);
 
   factory IndexSearchParameters.fromJson(Map<String, dynamic> json) =>

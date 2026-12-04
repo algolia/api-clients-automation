@@ -23,6 +23,8 @@ module Algolia
 
       attr_accessor :facets
 
+      attr_accessor :filters
+
       attr_accessor :custom
 
       # Attribute mapping from ruby-style variable name to JSON key.
@@ -35,6 +37,7 @@ module Algolia
           :response_fields => :responseFields,
           :distinct => :distinct,
           :facets => :facets,
+          :filters => :filters,
           :custom => :custom
         }
       end
@@ -49,6 +52,7 @@ module Algolia
           :response_fields => :"StringArrayParam",
           :distinct => :"BooleanParam",
           :facets => :"FacetsParam",
+          :filters => :"FiltersParam",
           :custom => :"Hash<String, Object>"
         }
       end
@@ -60,6 +64,7 @@ module Algolia
             :query,
             :distinct,
             :facets,
+            :filters,
             :custom
           ]
         )
@@ -116,6 +121,10 @@ module Algolia
           self.facets = attributes[:facets]
         end
 
+        if attributes.key?(:filters)
+          self.filters = attributes[:filters]
+        end
+
         if attributes.key?(:custom)
           if (value = attributes[:custom]).is_a?(Hash)
             self.custom = value
@@ -135,6 +144,7 @@ module Algolia
           response_fields == other.response_fields &&
           distinct == other.distinct &&
           facets == other.facets &&
+          filters == other.filters &&
           custom == other.custom
       end
 
@@ -147,7 +157,7 @@ module Algolia
       # Calculates hash code according to all attributes.
       # @return [Integer] Hash code
       def hash
-        [query, hits_per_page, page, attributes_to_retrieve, response_fields, distinct, facets, custom].hash
+        [query, hits_per_page, page, attributes_to_retrieve, response_fields, distinct, facets, filters, custom].hash
       end
 
       # Builds the object from hash

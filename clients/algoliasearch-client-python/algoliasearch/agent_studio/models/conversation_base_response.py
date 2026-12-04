@@ -31,6 +31,7 @@ _ALIASES = {
     "last_activity_at": "lastActivityAt",
     "user_token": "userToken",
     "is_from_dashboard": "isFromDashboard",
+    "is_ephemeral": "isEphemeral",
     "message_count": "messageCount",
     "total_input_tokens": "totalInputTokens",
     "total_output_tokens": "totalOutputTokens",
@@ -38,7 +39,6 @@ _ALIASES = {
     "conversation_metadata": "conversationMetadata",
     "feedback": "feedback",
     "impact_analytics": "impactAnalytics",
-    "is_ephemeral": "isEphemeral",
 }
 
 
@@ -59,6 +59,7 @@ class ConversationBaseResponse(BaseModel):
     last_activity_at: Optional[str] = None
     user_token: Optional[str] = None
     is_from_dashboard: Optional[bool] = None
+    is_ephemeral: Optional[bool] = None
     message_count: Optional[int] = None
     total_input_tokens: Optional[int] = None
     total_output_tokens: Optional[int] = None
@@ -66,7 +67,6 @@ class ConversationBaseResponse(BaseModel):
     conversation_metadata: Optional[ConversationMetadata] = None
     feedback: Optional[List[FeedbackResponse]] = None
     impact_analytics: Optional[ImpactAnalytics] = None
-    is_ephemeral: Optional[bool] = None
 
     model_config = ConfigDict(
         strict=False,

@@ -46,12 +46,12 @@ case class ConversationBaseResponse(
     lastActivityAt: Option[String] = scala.None,
     userToken: Option[String] = scala.None,
     isFromDashboard: Option[Boolean] = scala.None,
+    isEphemeral: Option[Boolean] = scala.None,
     messageCount: Option[Int] = scala.None,
     totalInputTokens: Option[Int] = scala.None,
     totalOutputTokens: Option[Int] = scala.None,
     totalTokens: Option[Int] = scala.None,
     conversationMetadata: Option[ConversationMetadata] = scala.None,
     feedback: Option[Seq[FeedbackResponse]] = scala.None,
-    impactAnalytics: Option[ImpactAnalytics] = scala.None,
-    isEphemeral: Option[Boolean] = scala.None
+    impactAnalytics: Option[ImpactAnalytics] = scala.None
 )

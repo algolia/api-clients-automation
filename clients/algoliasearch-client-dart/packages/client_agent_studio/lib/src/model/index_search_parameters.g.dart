@@ -48,6 +48,11 @@ IndexSearchParameters _$IndexSearchParametersFromJson(
               (v) => v == null
                   ? null
                   : FacetsParam.fromJson(v as Map<String, dynamic>)),
+          filters: $checkedConvert(
+              'filters',
+              (v) => v == null
+                  ? null
+                  : FiltersParam.fromJson(v as Map<String, dynamic>)),
           custom: $checkedConvert(
               'custom',
               (v) => (v as Map<String, dynamic>?)?.map(
@@ -75,6 +80,7 @@ Map<String, dynamic> _$IndexSearchParametersToJson(
   writeNotNull('responseFields', instance.responseFields?.toJson());
   writeNotNull('distinct', instance.distinct?.toJson());
   writeNotNull('facets', instance.facets?.toJson());
+  writeNotNull('filters', instance.filters?.toJson());
   writeNotNull('custom', instance.custom);
   return val;
 }

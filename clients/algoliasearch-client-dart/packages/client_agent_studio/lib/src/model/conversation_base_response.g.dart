@@ -23,6 +23,7 @@ ConversationBaseResponse _$ConversationBaseResponseFromJson(
           userToken: $checkedConvert('userToken', (v) => v as String?),
           isFromDashboard:
               $checkedConvert('isFromDashboard', (v) => v as bool?),
+          isEphemeral: $checkedConvert('isEphemeral', (v) => v as bool?),
           messageCount:
               $checkedConvert('messageCount', (v) => (v as num?)?.toInt()),
           totalInputTokens:
@@ -47,7 +48,6 @@ ConversationBaseResponse _$ConversationBaseResponseFromJson(
               (v) => v == null
                   ? null
                   : ImpactAnalytics.fromJson(v as Map<String, dynamic>)),
-          isEphemeral: $checkedConvert('isEphemeral', (v) => v as bool?),
         );
         return val;
       },
@@ -72,6 +72,7 @@ Map<String, dynamic> _$ConversationBaseResponseToJson(
   writeNotNull('lastActivityAt', instance.lastActivityAt);
   writeNotNull('userToken', instance.userToken);
   writeNotNull('isFromDashboard', instance.isFromDashboard);
+  writeNotNull('isEphemeral', instance.isEphemeral);
   writeNotNull('messageCount', instance.messageCount);
   writeNotNull('totalInputTokens', instance.totalInputTokens);
   writeNotNull('totalOutputTokens', instance.totalOutputTokens);
@@ -79,6 +80,5 @@ Map<String, dynamic> _$ConversationBaseResponseToJson(
   writeNotNull('conversationMetadata', instance.conversationMetadata?.toJson());
   writeNotNull('feedback', instance.feedback?.map((e) => e.toJson()).toList());
   writeNotNull('impactAnalytics', instance.impactAnalytics?.toJson());
-  writeNotNull('isEphemeral', instance.isEphemeral);
   return val;
 }

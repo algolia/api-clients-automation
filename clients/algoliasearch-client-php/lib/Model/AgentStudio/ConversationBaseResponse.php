@@ -30,6 +30,7 @@ class ConversationBaseResponse extends AbstractModel implements ModelInterface, 
         'lastActivityAt' => 'string',
         'userToken' => 'string',
         'isFromDashboard' => 'bool',
+        'isEphemeral' => 'bool',
         'messageCount' => 'int',
         'totalInputTokens' => 'int',
         'totalOutputTokens' => 'int',
@@ -37,7 +38,6 @@ class ConversationBaseResponse extends AbstractModel implements ModelInterface, 
         'conversationMetadata' => '\Algolia\AlgoliaSearch\Model\AgentStudio\ConversationMetadata',
         'feedback' => '\Algolia\AlgoliaSearch\Model\AgentStudio\FeedbackResponse[]',
         'impactAnalytics' => '\Algolia\AlgoliaSearch\Model\AgentStudio\ImpactAnalytics',
-        'isEphemeral' => 'bool',
     ];
 
     /**
@@ -54,6 +54,7 @@ class ConversationBaseResponse extends AbstractModel implements ModelInterface, 
         'lastActivityAt' => null,
         'userToken' => null,
         'isFromDashboard' => null,
+        'isEphemeral' => null,
         'messageCount' => null,
         'totalInputTokens' => null,
         'totalOutputTokens' => null,
@@ -61,7 +62,6 @@ class ConversationBaseResponse extends AbstractModel implements ModelInterface, 
         'conversationMetadata' => null,
         'feedback' => null,
         'impactAnalytics' => null,
-        'isEphemeral' => null,
     ];
 
     /**
@@ -79,6 +79,7 @@ class ConversationBaseResponse extends AbstractModel implements ModelInterface, 
         'lastActivityAt' => 'lastActivityAt',
         'userToken' => 'userToken',
         'isFromDashboard' => 'isFromDashboard',
+        'isEphemeral' => 'isEphemeral',
         'messageCount' => 'messageCount',
         'totalInputTokens' => 'totalInputTokens',
         'totalOutputTokens' => 'totalOutputTokens',
@@ -86,7 +87,6 @@ class ConversationBaseResponse extends AbstractModel implements ModelInterface, 
         'conversationMetadata' => 'conversationMetadata',
         'feedback' => 'feedback',
         'impactAnalytics' => 'impactAnalytics',
-        'isEphemeral' => 'isEphemeral',
     ];
 
     /**
@@ -103,6 +103,7 @@ class ConversationBaseResponse extends AbstractModel implements ModelInterface, 
         'lastActivityAt' => 'setLastActivityAt',
         'userToken' => 'setUserToken',
         'isFromDashboard' => 'setIsFromDashboard',
+        'isEphemeral' => 'setIsEphemeral',
         'messageCount' => 'setMessageCount',
         'totalInputTokens' => 'setTotalInputTokens',
         'totalOutputTokens' => 'setTotalOutputTokens',
@@ -110,7 +111,6 @@ class ConversationBaseResponse extends AbstractModel implements ModelInterface, 
         'conversationMetadata' => 'setConversationMetadata',
         'feedback' => 'setFeedback',
         'impactAnalytics' => 'setImpactAnalytics',
-        'isEphemeral' => 'setIsEphemeral',
     ];
 
     /**
@@ -127,6 +127,7 @@ class ConversationBaseResponse extends AbstractModel implements ModelInterface, 
         'lastActivityAt' => 'getLastActivityAt',
         'userToken' => 'getUserToken',
         'isFromDashboard' => 'getIsFromDashboard',
+        'isEphemeral' => 'getIsEphemeral',
         'messageCount' => 'getMessageCount',
         'totalInputTokens' => 'getTotalInputTokens',
         'totalOutputTokens' => 'getTotalOutputTokens',
@@ -134,7 +135,6 @@ class ConversationBaseResponse extends AbstractModel implements ModelInterface, 
         'conversationMetadata' => 'getConversationMetadata',
         'feedback' => 'getFeedback',
         'impactAnalytics' => 'getImpactAnalytics',
-        'isEphemeral' => 'getIsEphemeral',
     ];
 
     /**
@@ -175,6 +175,9 @@ class ConversationBaseResponse extends AbstractModel implements ModelInterface, 
         if (isset($data['isFromDashboard'])) {
             $this->container['isFromDashboard'] = $data['isFromDashboard'];
         }
+        if (isset($data['isEphemeral'])) {
+            $this->container['isEphemeral'] = $data['isEphemeral'];
+        }
         if (isset($data['messageCount'])) {
             $this->container['messageCount'] = $data['messageCount'];
         }
@@ -195,9 +198,6 @@ class ConversationBaseResponse extends AbstractModel implements ModelInterface, 
         }
         if (isset($data['impactAnalytics'])) {
             $this->container['impactAnalytics'] = $data['impactAnalytics'];
-        }
-        if (isset($data['isEphemeral'])) {
-            $this->container['isEphemeral'] = $data['isEphemeral'];
         }
     }
 
@@ -481,6 +481,30 @@ class ConversationBaseResponse extends AbstractModel implements ModelInterface, 
     }
 
     /**
+     * Gets isEphemeral.
+     *
+     * @return null|bool
+     */
+    public function getIsEphemeral()
+    {
+        return $this->container['isEphemeral'] ?? null;
+    }
+
+    /**
+     * Sets isEphemeral.
+     *
+     * @param null|bool $isEphemeral isEphemeral
+     *
+     * @return self
+     */
+    public function setIsEphemeral($isEphemeral)
+    {
+        $this->container['isEphemeral'] = $isEphemeral;
+
+        return $this;
+    }
+
+    /**
      * Gets messageCount.
      *
      * @return null|int
@@ -644,30 +668,6 @@ class ConversationBaseResponse extends AbstractModel implements ModelInterface, 
     public function setImpactAnalytics($impactAnalytics)
     {
         $this->container['impactAnalytics'] = $impactAnalytics;
-
-        return $this;
-    }
-
-    /**
-     * Gets isEphemeral.
-     *
-     * @return null|bool
-     */
-    public function getIsEphemeral()
-    {
-        return $this->container['isEphemeral'] ?? null;
-    }
-
-    /**
-     * Sets isEphemeral.
-     *
-     * @param null|bool $isEphemeral isEphemeral
-     *
-     * @return self
-     */
-    public function setIsEphemeral($isEphemeral)
-    {
-        $this->container['isEphemeral'] = $isEphemeral;
 
         return $this;
     }

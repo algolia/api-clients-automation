@@ -24,6 +24,8 @@ export type ConversationBaseResponse = {
 
   isFromDashboard?: boolean | undefined;
 
+  isEphemeral?: boolean | undefined;
+
   messageCount?: number | undefined;
 
   totalInputTokens?: number | undefined;
@@ -37,6 +39,4 @@ export type ConversationBaseResponse = {
   feedback?: Array<FeedbackResponse> | null | undefined;
 
   impactAnalytics?: ImpactAnalytics | null | undefined;
-
-  isEphemeral?: boolean | undefined;
 };
