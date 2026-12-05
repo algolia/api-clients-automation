@@ -82,9 +82,6 @@ fetchedIndex:
     - entries
     - dataSize
     - fileSize
-    - lastBuildTimeS
-    - pendingTask
-    - numberOfPendingTasks
 
 fetchedIndexAbTest:
   title: abTest
