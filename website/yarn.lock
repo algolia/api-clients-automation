@@ -15820,15 +15820,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"remark-smartypants@npm:3.0.3":
-  version: 3.0.3
-  resolution: "remark-smartypants@npm:3.0.3"
+"remark-smartypants@npm:3.1.0":
+  version: 3.1.0
+  resolution: "remark-smartypants@npm:3.1.0"
   dependencies:
     retext: "npm:^9.0.0"
     retext-smartypants: "npm:^6.0.0"
     unified: "npm:^11.0.4"
     unist-util-visit: "npm:^5.0.0"
-  checksum: 10/c3e6f88e87976644103b965ea2853dfb33da7bd0eeb3b67c76d7d5e63b0c1a1253297933e7887937067add76248e90dbd9943f989fc0f7d3c815dfdb0656a966
+  checksum: 10/6bb251efa15bc9a780f804d8b5c24876a6ec451595c1abcd8b37e49988638a4eac2c43ac2552ddb4d4ee15923e8e38c3637d59a1b2f8edc285bbf23deb011a7e
   languageName: node
   linkType: hard
 
@@ -18613,7 +18613,7 @@ __metadata:
     clsx: "npm:2.1.1"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    remark-smartypants: "npm:3.0.3"
+    remark-smartypants: "npm:3.1.0"
   languageName: unknown
   linkType: soft
 
