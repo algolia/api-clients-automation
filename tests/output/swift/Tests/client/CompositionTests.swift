@@ -41,9 +41,10 @@ final class CompositionClientClientTests: XCTestCase {
         let configuration = try CompositionClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6678")))],
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6678"
+            )))],
             compression: .gzip
         )
         let transporter = Transporter(configuration: configuration)
@@ -68,9 +69,10 @@ final class CompositionClientClientTests: XCTestCase {
         let configuration = try CompositionClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6691")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6691"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = CompositionClient(configuration: configuration, transporter: transporter)
@@ -122,9 +124,10 @@ final class CompositionClientClientTests: XCTestCase {
         let configuration = try CompositionClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6692")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6692"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = CompositionClient(configuration: configuration, transporter: transporter)
@@ -139,9 +142,10 @@ final class CompositionClientClientTests: XCTestCase {
         let configuration = try CompositionClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6694")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6694"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = CompositionClient(configuration: configuration, transporter: transporter)
@@ -156,9 +160,10 @@ final class CompositionClientClientTests: XCTestCase {
         let configuration = try CompositionClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6683")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6683"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = CompositionClient(configuration: configuration, transporter: transporter)

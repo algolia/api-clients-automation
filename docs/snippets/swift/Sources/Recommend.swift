@@ -41,8 +41,10 @@ final class RecommendClientSnippet {
             recommendRule: [
                 RecommendRule(
                     objectID: "global-rule",
-                    condition: RecommendCondition(requestScope: RequestScope
-                        .globalRequestScope(GlobalRequestScope(global: true))),
+                    condition: RecommendCondition(
+                        requestScope: RequestScope
+                            .globalRequestScope(GlobalRequestScope(global: true))
+                    ),
                     consequence: RecommendConsequence(promote: [PromoteConsequenceObject(
                         objectID: "item-1",
                         position: 0
@@ -577,13 +579,15 @@ final class RecommendClientSnippet {
 
         // Call the API
         let response = try await client
-            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [RecommendationsRequest
+            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                RecommendationsRequest
                     .relatedQuery(RelatedQuery(
                         indexName: "<YOUR_INDEX_NAME>",
                         threshold: 42.1,
                         model: RelatedModel.relatedProducts,
                         objectID: "objectID"
-                    ))]))
+                    )),
+            ]))
         // >LOG
         // print the response
         print(response)
@@ -600,14 +604,16 @@ final class RecommendClientSnippet {
 
         // Call the API
         let response = try await client
-            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [RecommendationsRequest
+            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                RecommendationsRequest
                     .relatedQuery(RelatedQuery(
                         indexName: "<YOUR_INDEX_NAME>",
                         threshold: 20.0,
                         maxRecommendations: 2,
                         model: RelatedModel.relatedProducts,
                         objectID: "Æon Flux"
-                    ))]))
+                    )),
+            ]))
         // >LOG
         // print the response
         print(response)
@@ -624,7 +630,8 @@ final class RecommendClientSnippet {
 
         // Call the API
         let response = try await client
-            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [RecommendationsRequest
+            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                RecommendationsRequest
                     .relatedQuery(RelatedQuery(
                         indexName: "<YOUR_INDEX_NAME>",
                         threshold: 42.1,
@@ -643,7 +650,8 @@ final class RecommendClientSnippet {
                             facetFilters: RecommendFacetFilters
                                 .arrayOfRecommendFacetFilters([RecommendFacetFilters.string("brand:apple")])
                         )
-                    ))]))
+                    )),
+            ]))
         // >LOG
         // print the response
         print(response)
@@ -660,14 +668,16 @@ final class RecommendClientSnippet {
 
         // Call the API
         let response = try await client
-            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [RecommendationsRequest
+            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                RecommendationsRequest
                     .trendingItemsQuery(TrendingItemsQuery(
                         indexName: "<YOUR_INDEX_NAME>",
                         threshold: 42.1,
                         facetName: "facet",
                         facetValue: "value",
                         model: TrendingItemsModel.trendingItems
-                    ))]))
+                    )),
+            ]))
         // >LOG
         // print the response
         print(response)
@@ -684,7 +694,8 @@ final class RecommendClientSnippet {
 
         // Call the API
         let response = try await client
-            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [RecommendationsRequest
+            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                RecommendationsRequest
                     .trendingItemsQuery(TrendingItemsQuery(
                         indexName: "<YOUR_INDEX_NAME>",
                         threshold: 42.1,
@@ -702,7 +713,8 @@ final class RecommendClientSnippet {
                                 .arrayOfRecommendOptionalFilters([RecommendOptionalFilters.string("brand:samsung")]),
                             query: "myQuery"
                         )
-                    ))]))
+                    )),
+            ]))
         // >LOG
         // print the response
         print(response)
@@ -801,13 +813,15 @@ final class RecommendClientSnippet {
 
         // Call the API
         let response = try await client
-            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [RecommendationsRequest
+            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                RecommendationsRequest
                     .boughtTogetherQuery(BoughtTogetherQuery(
                         indexName: "<YOUR_INDEX_NAME>",
                         threshold: 42.7,
                         model: FbtModel.boughtTogether,
                         objectID: "objectID1"
-                    ))]))
+                    )),
+            ]))
         // >LOG
         // print the response
         print(response)

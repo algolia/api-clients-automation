@@ -1911,7 +1911,8 @@ paths:
             // Call the API
 
             let response = try await client
-                .pushEvents(insightsEvents: InsightsEvents(events: [EventsItems
+                .pushEvents(insightsEvents: InsightsEvents(events: [
+                    EventsItems
                         .clickedObjectIDsAfterSearch(ClickedObjectIDsAfterSearch(
                             eventName: "Product Clicked",
                             eventType: ClickEvent.click,
@@ -1922,7 +1923,8 @@ paths:
                             userToken: "user-123456",
                             authenticatedUserToken: "user-123456",
                             timestamp: Int64(1_641_290_601_962)
-                        ))]))
+                        )),
+                ]))
 
             // print the response
 

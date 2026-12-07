@@ -78,9 +78,10 @@ final class AgentStudioClientClientTests: XCTestCase {
         let configuration = try AgentStudioClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6692")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6692"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = AgentStudioClient(configuration: configuration, transporter: transporter)
@@ -108,9 +109,10 @@ final class AgentStudioClientClientTests: XCTestCase {
         let configuration = try AgentStudioClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6683")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6683"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = AgentStudioClient(configuration: configuration, transporter: transporter)

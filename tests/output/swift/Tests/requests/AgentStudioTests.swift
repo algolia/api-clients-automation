@@ -268,11 +268,13 @@ final class AgentStudioClientRequestsTests: XCTestCase {
             agentId: "76710f1b-8231-42e5-b0d1-f43aac618e15",
             compatibilityMode: CompatibilityMode.aiSdk4,
             agentCompletionRequest: AgentCompletionRequestUnion
-                .agentCompletionRequest(AgentCompletionRequest(messages: MessagesUnion
+                .agentCompletionRequest(AgentCompletionRequest(
+                    messages: MessagesUnion
                         .arrayOfMessageV4([MessageV4.userMessageV4(UserMessageV4(
                             role: "user",
                             content: "Hello, how are you?"
-                        ))])))
+                        ))])
+                ))
         )
         let responseBodyData = try XCTUnwrap(response.bodyData)
         let echoResponse = try CodableHelper.jsonDecoder.decode(EchoResponse.self, from: responseBodyData)
@@ -311,11 +313,13 @@ final class AgentStudioClientRequestsTests: XCTestCase {
             agentId: "76710f1b-8231-42e5-b0d1-f43aac618e15",
             compatibilityMode: CompatibilityMode.aiSdk4,
             agentCompletionRequest: AgentCompletionRequestUnion
-                .agentCompletionRequest(AgentCompletionRequest(messages: MessagesUnion
+                .agentCompletionRequest(AgentCompletionRequest(
+                    messages: MessagesUnion
                         .arrayOfMessageV4([MessageV4.userMessageV4(UserMessageV4(
                             role: "user",
                             content: "Hello, how are you?"
-                        ))]))),
+                        ))])
+                )),
             stream: false,
             cache: false,
             memory: false,
@@ -349,8 +353,10 @@ final class AgentStudioClientRequestsTests: XCTestCase {
 
         XCTAssertEqual(echoResponse.queryParameters, expectedQueryParametersMap)
 
-        let expectedHeaders = try XCTUnwrap("{\"x-algolia-secure-user-token\":\"secure-user-token\"}"
-            .data(using: .utf8))
+        let expectedHeaders = try XCTUnwrap(
+            "{\"x-algolia-secure-user-token\":\"secure-user-token\"}"
+                .data(using: .utf8)
+        )
         let expectedHeadersMap = try CodableHelper.jsonDecoder.decode([String: String?].self, from: expectedHeaders)
 
         let echoResponseHeaders = try XCTUnwrap(echoResponse.headers)
@@ -424,8 +430,10 @@ final class AgentStudioClientRequestsTests: XCTestCase {
         XCTAssertEqual(echoResponse.path, "/agent-studio/1/agents/76710f1b-8231-42e5-b0d1-f43aac618e15/tasks")
         XCTAssertEqual(echoResponse.method, HTTPMethod.post)
 
-        let expectedQueryParameters = try XCTUnwrap("{\"stream\":\"false\",\"cache\":\"false\",\"analytics\":\"false\"}"
-            .data(using: .utf8))
+        let expectedQueryParameters = try XCTUnwrap(
+            "{\"stream\":\"false\",\"cache\":\"false\",\"analytics\":\"false\"}"
+                .data(using: .utf8)
+        )
         let expectedQueryParametersMap = try CodableHelper.jsonDecoder.decode(
             [String: String?].self,
             from: expectedQueryParameters
@@ -911,8 +919,10 @@ final class AgentStudioClientRequestsTests: XCTestCase {
         XCTAssertEqual(echoResponse.path, "/agent-studio/test/requestOptions")
         XCTAssertEqual(echoResponse.method, HTTPMethod.post)
 
-        let expectedQueryParameters = try XCTUnwrap("{\"query\":\"parameters\",\"query2\":\"myQueryParameter\"}"
-            .data(using: .utf8))
+        let expectedQueryParameters = try XCTUnwrap(
+            "{\"query\":\"parameters\",\"query2\":\"myQueryParameter\"}"
+                .data(using: .utf8)
+        )
         let expectedQueryParametersMap = try CodableHelper.jsonDecoder.decode(
             [String: String?].self,
             from: expectedQueryParameters
@@ -1048,8 +1058,10 @@ final class AgentStudioClientRequestsTests: XCTestCase {
         XCTAssertEqual(echoResponse.path, "/agent-studio/test/requestOptions")
         XCTAssertEqual(echoResponse.method, HTTPMethod.post)
 
-        let expectedQueryParameters = try XCTUnwrap("{\"query\":\"parameters\",\"isItWorking\":\"true\"}"
-            .data(using: .utf8))
+        let expectedQueryParameters = try XCTUnwrap(
+            "{\"query\":\"parameters\",\"isItWorking\":\"true\"}"
+                .data(using: .utf8)
+        )
         let expectedQueryParametersMap = try CodableHelper.jsonDecoder.decode(
             [String: String?].self,
             from: expectedQueryParameters
@@ -1129,8 +1141,10 @@ final class AgentStudioClientRequestsTests: XCTestCase {
         XCTAssertEqual(echoResponse.path, "/agent-studio/test/requestOptions")
         XCTAssertEqual(echoResponse.method, HTTPMethod.post)
 
-        let expectedQueryParameters = try XCTUnwrap("{\"query\":\"parameters\",\"myParam\":\"b%20and%20c%2Cd\"}"
-            .data(using: .utf8))
+        let expectedQueryParameters = try XCTUnwrap(
+            "{\"query\":\"parameters\",\"myParam\":\"b%20and%20c%2Cd\"}"
+                .data(using: .utf8)
+        )
         let expectedQueryParametersMap = try CodableHelper.jsonDecoder.decode(
             [String: String?].self,
             from: expectedQueryParameters
@@ -1170,8 +1184,10 @@ final class AgentStudioClientRequestsTests: XCTestCase {
         XCTAssertEqual(echoResponse.path, "/agent-studio/test/requestOptions")
         XCTAssertEqual(echoResponse.method, HTTPMethod.post)
 
-        let expectedQueryParameters = try XCTUnwrap("{\"query\":\"parameters\",\"myParam\":\"true%2Ctrue%2Cfalse\"}"
-            .data(using: .utf8))
+        let expectedQueryParameters = try XCTUnwrap(
+            "{\"query\":\"parameters\",\"myParam\":\"true%2Ctrue%2Cfalse\"}"
+                .data(using: .utf8)
+        )
         let expectedQueryParametersMap = try CodableHelper.jsonDecoder.decode(
             [String: String?].self,
             from: expectedQueryParameters
@@ -1211,8 +1227,10 @@ final class AgentStudioClientRequestsTests: XCTestCase {
         XCTAssertEqual(echoResponse.path, "/agent-studio/test/requestOptions")
         XCTAssertEqual(echoResponse.method, HTTPMethod.post)
 
-        let expectedQueryParameters = try XCTUnwrap("{\"query\":\"parameters\",\"myParam\":\"1%2C2\"}"
-            .data(using: .utf8))
+        let expectedQueryParameters = try XCTUnwrap(
+            "{\"query\":\"parameters\",\"myParam\":\"1%2C2\"}"
+                .data(using: .utf8)
+        )
         let expectedQueryParametersMap = try CodableHelper.jsonDecoder.decode(
             [String: String?].self,
             from: expectedQueryParameters
@@ -1997,8 +2015,10 @@ final class AgentStudioClientRequestsTests: XCTestCase {
 
         XCTAssertEqual(echoResponse.queryParameters, expectedQueryParametersMap)
 
-        let expectedHeaders = try XCTUnwrap("{\"x-algolia-secure-user-token\":\"secure-user-token\"}"
-            .data(using: .utf8))
+        let expectedHeaders = try XCTUnwrap(
+            "{\"x-algolia-secure-user-token\":\"secure-user-token\"}"
+                .data(using: .utf8)
+        )
         let expectedHeadersMap = try CodableHelper.jsonDecoder.decode([String: String?].self, from: expectedHeaders)
 
         let echoResponseHeaders = try XCTUnwrap(echoResponse.headers)
@@ -2399,11 +2419,13 @@ final class AgentStudioClientRequestsTests: XCTestCase {
         let client = AgentStudioClient(configuration: configuration, transporter: transporter)
 
         let response = try await client
-            .trimContextWithHTTPInfo(contextTrimRequest: ContextTrimRequest(messages: MessagesUnion
+            .trimContextWithHTTPInfo(contextTrimRequest: ContextTrimRequest(
+                messages: MessagesUnion
                     .arrayOfMessageV4([MessageV4.userMessageV4(UserMessageV4(
                         role: "user",
                         content: "Hello, how are you?"
-                    ))])))
+                    ))])
+            ))
         let responseBodyData = try XCTUnwrap(response.bodyData)
         let echoResponse = try CodableHelper.jsonDecoder.decode(EchoResponse.self, from: responseBodyData)
 

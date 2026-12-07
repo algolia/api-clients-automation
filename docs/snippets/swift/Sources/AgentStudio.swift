@@ -175,11 +175,13 @@ final class AgentStudioClientSnippet {
             agentId: "76710f1b-8231-42e5-b0d1-f43aac618e15",
             compatibilityMode: CompatibilityMode.aiSdk4,
             agentCompletionRequest: AgentCompletionRequestUnion
-                .agentCompletionRequest(AgentCompletionRequest(messages: MessagesUnion
+                .agentCompletionRequest(AgentCompletionRequest(
+                    messages: MessagesUnion
                         .arrayOfMessageV4([MessageV4.userMessageV4(UserMessageV4(
                             role: "user",
                             content: "Hello, how are you?"
-                        ))])))
+                        ))])
+                ))
         )
         // >LOG
         // print the response
@@ -200,11 +202,13 @@ final class AgentStudioClientSnippet {
             agentId: "76710f1b-8231-42e5-b0d1-f43aac618e15",
             compatibilityMode: CompatibilityMode.aiSdk4,
             agentCompletionRequest: AgentCompletionRequestUnion
-                .agentCompletionRequest(AgentCompletionRequest(messages: MessagesUnion
+                .agentCompletionRequest(AgentCompletionRequest(
+                    messages: MessagesUnion
                         .arrayOfMessageV4([MessageV4.userMessageV4(UserMessageV4(
                             role: "user",
                             content: "Hello, how are you?"
-                        ))]))),
+                        ))])
+                )),
             stream: false,
             cache: false,
             memory: false,
@@ -1521,11 +1525,13 @@ final class AgentStudioClientSnippet {
 
         // Call the API
         let response = try await client
-            .trimContext(contextTrimRequest: ContextTrimRequest(messages: MessagesUnion
+            .trimContext(contextTrimRequest: ContextTrimRequest(
+                messages: MessagesUnion
                     .arrayOfMessageV4([MessageV4.userMessageV4(UserMessageV4(
                         role: "user",
                         content: "Hello, how are you?"
-                    ))])))
+                    ))])
+            ))
         // >LOG
         // print the response
         print(response)

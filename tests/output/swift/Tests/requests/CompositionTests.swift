@@ -292,8 +292,10 @@ final class CompositionClientRequestsTests: XCTestCase {
         XCTAssertEqual(echoResponse.path, "/test/requestOptions")
         XCTAssertEqual(echoResponse.method, HTTPMethod.post)
 
-        let expectedQueryParameters = try XCTUnwrap("{\"query\":\"parameters\",\"query2\":\"myQueryParameter\"}"
-            .data(using: .utf8))
+        let expectedQueryParameters = try XCTUnwrap(
+            "{\"query\":\"parameters\",\"query2\":\"myQueryParameter\"}"
+                .data(using: .utf8)
+        )
         let expectedQueryParametersMap = try CodableHelper.jsonDecoder.decode(
             [String: String?].self,
             from: expectedQueryParameters
@@ -429,8 +431,10 @@ final class CompositionClientRequestsTests: XCTestCase {
         XCTAssertEqual(echoResponse.path, "/test/requestOptions")
         XCTAssertEqual(echoResponse.method, HTTPMethod.post)
 
-        let expectedQueryParameters = try XCTUnwrap("{\"query\":\"parameters\",\"isItWorking\":\"true\"}"
-            .data(using: .utf8))
+        let expectedQueryParameters = try XCTUnwrap(
+            "{\"query\":\"parameters\",\"isItWorking\":\"true\"}"
+                .data(using: .utf8)
+        )
         let expectedQueryParametersMap = try CodableHelper.jsonDecoder.decode(
             [String: String?].self,
             from: expectedQueryParameters
@@ -510,8 +514,10 @@ final class CompositionClientRequestsTests: XCTestCase {
         XCTAssertEqual(echoResponse.path, "/test/requestOptions")
         XCTAssertEqual(echoResponse.method, HTTPMethod.post)
 
-        let expectedQueryParameters = try XCTUnwrap("{\"query\":\"parameters\",\"myParam\":\"b%20and%20c%2Cd\"}"
-            .data(using: .utf8))
+        let expectedQueryParameters = try XCTUnwrap(
+            "{\"query\":\"parameters\",\"myParam\":\"b%20and%20c%2Cd\"}"
+                .data(using: .utf8)
+        )
         let expectedQueryParametersMap = try CodableHelper.jsonDecoder.decode(
             [String: String?].self,
             from: expectedQueryParameters
@@ -551,8 +557,10 @@ final class CompositionClientRequestsTests: XCTestCase {
         XCTAssertEqual(echoResponse.path, "/test/requestOptions")
         XCTAssertEqual(echoResponse.method, HTTPMethod.post)
 
-        let expectedQueryParameters = try XCTUnwrap("{\"query\":\"parameters\",\"myParam\":\"true%2Ctrue%2Cfalse\"}"
-            .data(using: .utf8))
+        let expectedQueryParameters = try XCTUnwrap(
+            "{\"query\":\"parameters\",\"myParam\":\"true%2Ctrue%2Cfalse\"}"
+                .data(using: .utf8)
+        )
         let expectedQueryParametersMap = try CodableHelper.jsonDecoder.decode(
             [String: String?].self,
             from: expectedQueryParameters
@@ -592,8 +600,10 @@ final class CompositionClientRequestsTests: XCTestCase {
         XCTAssertEqual(echoResponse.path, "/test/requestOptions")
         XCTAssertEqual(echoResponse.method, HTTPMethod.post)
 
-        let expectedQueryParameters = try XCTUnwrap("{\"query\":\"parameters\",\"myParam\":\"1%2C2\"}"
-            .data(using: .utf8))
+        let expectedQueryParameters = try XCTUnwrap(
+            "{\"query\":\"parameters\",\"myParam\":\"1%2C2\"}"
+                .data(using: .utf8)
+        )
         let expectedQueryParametersMap = try CodableHelper.jsonDecoder.decode(
             [String: String?].self,
             from: expectedQueryParameters
@@ -890,12 +900,12 @@ final class CompositionClientRequestsTests: XCTestCase {
                     name: "my first composition",
                     behavior: CompositionBehavior
                         .compositionInjectionBehavior(
-                            CompositionInjectionBehavior(
-                                injection: Injection(main: InjectionMain(source: InjectionMainSource
-                                        .injectionMainSearchSource(
-                                            InjectionMainSearchSource(search: InjectionMainSearch(index: "bar"))
-                                        )))
-                            )
+                            CompositionInjectionBehavior(injection: Injection(main: InjectionMain(
+                                source: InjectionMainSource
+                                    .injectionMainSearchSource(
+                                        InjectionMainSearchSource(search: InjectionMainSearch(index: "bar"))
+                                    )
+                            )))
                         )
                 ))
             ),
@@ -939,10 +949,12 @@ final class CompositionClientRequestsTests: XCTestCase {
                     name: "my first composition",
                     behavior: CompositionBehavior
                         .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                            main: InjectionMain(source: InjectionMainSource
-                                .injectionMainSearchSource(
-                                    InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
-                                )),
+                            main: InjectionMain(
+                                source: InjectionMainSource
+                                    .injectionMainSearchSource(
+                                        InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
+                                    )
+                            ),
                             injectedItems: [InjectionInjectedItem(
                                 key: "my-unique-external-group-key",
                                 source: InjectedItemSource
@@ -994,11 +1006,13 @@ final class CompositionClientRequestsTests: XCTestCase {
                     name: "my composition",
                     behavior: CompositionBehavior
                         .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                            main: InjectionMain(source: InjectionMainSource
-                                .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
-                                    index: "foo",
-                                    params: MainInjectionQueryParameters(filters: "brand:adidas")
-                                )))),
+                            main: InjectionMain(
+                                source: InjectionMainSource
+                                    .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
+                                        index: "foo",
+                                        params: MainInjectionQueryParameters(filters: "brand:adidas")
+                                    )))
+                            ),
                             injectedItems: [
                                 InjectionInjectedItem(
                                     key: "my-unique-group-key",
@@ -1077,10 +1091,12 @@ final class CompositionClientRequestsTests: XCTestCase {
                     name: "my composition",
                     behavior: CompositionBehavior
                         .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                            main: InjectionMain(source: InjectionMainSource
-                                .injectionMainSearchSource(
-                                    InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
-                                )),
+                            main: InjectionMain(
+                                source: InjectionMainSource
+                                    .injectionMainSearchSource(
+                                        InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
+                                    )
+                            ),
                             injectedItems: [InjectionInjectedItem(
                                 key: "my-unique-injected-item-key",
                                 source: InjectedItemSource
@@ -1128,10 +1144,12 @@ final class CompositionClientRequestsTests: XCTestCase {
                 name: "my first composition",
                 behavior: CompositionBehavior
                     .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                        main: InjectionMain(source: InjectionMainSource
-                            .injectionMainSearchSource(
-                                InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
-                            )),
+                        main: InjectionMain(
+                            source: InjectionMainSource
+                                .injectionMainSearchSource(
+                                    InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
+                                )
+                        ),
                         injectedItems: [InjectionInjectedItem(
                             key: "my-unique-group-key",
                             source: InjectedItemSource
@@ -1178,10 +1196,12 @@ final class CompositionClientRequestsTests: XCTestCase {
                 name: "my first composition",
                 behavior: CompositionBehavior
                     .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                        main: InjectionMain(source: InjectionMainSource
-                            .injectionMainSearchSource(
-                                InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
-                            )),
+                        main: InjectionMain(
+                            source: InjectionMainSource
+                                .injectionMainSearchSource(
+                                    InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
+                                )
+                        ),
                         injectedItems: [InjectionInjectedItem(
                             key: "my-unique-external-group-key",
                             source: InjectedItemSource
@@ -1230,11 +1250,13 @@ final class CompositionClientRequestsTests: XCTestCase {
                 name: "my composition",
                 behavior: CompositionBehavior
                     .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                        main: InjectionMain(source: InjectionMainSource
-                            .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
-                                index: "foo",
-                                params: MainInjectionQueryParameters(filters: "brand:adidas")
-                            )))),
+                        main: InjectionMain(
+                            source: InjectionMainSource
+                                .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
+                                    index: "foo",
+                                    params: MainInjectionQueryParameters(filters: "brand:adidas")
+                                )))
+                        ),
                         injectedItems: [
                             InjectionInjectedItem(
                                 key: "my-unique-group-key",
@@ -1312,11 +1334,13 @@ final class CompositionClientRequestsTests: XCTestCase {
                 name: "my composition",
                 behavior: CompositionBehavior
                     .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                        main: InjectionMain(source: InjectionMainSource
-                            .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
-                                index: "foo",
-                                params: MainInjectionQueryParameters(filters: "brand:adidas")
-                            )))),
+                        main: InjectionMain(
+                            source: InjectionMainSource
+                                .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
+                                    index: "foo",
+                                    params: MainInjectionQueryParameters(filters: "brand:adidas")
+                                )))
+                        ),
                         injectedItems: [InjectionInjectedItem(
                             key: "my-unique-injected-item-key",
                             source: InjectedItemSource
@@ -1364,12 +1388,12 @@ final class CompositionClientRequestsTests: XCTestCase {
                 name: "my composition",
                 behavior: CompositionBehavior
                     .compositionInjectionBehavior(
-                        CompositionInjectionBehavior(
-                            injection: Injection(main: InjectionMain(source: InjectionMainSource
-                                    .injectionMainSearchSource(
-                                        InjectionMainSearchSource(search: InjectionMainSearch(index: "products"))
-                                    )))
-                        )
+                        CompositionInjectionBehavior(injection: Injection(main: InjectionMain(
+                            source: InjectionMainSource
+                                .injectionMainSearchSource(
+                                    InjectionMainSearchSource(search: InjectionMainSearch(index: "products"))
+                                )
+                        )))
                     ),
                 sortingStrategy: ["Price-asc": "products-low-to-high", "Price-desc": "products-high-to-low"]
             )
@@ -1408,14 +1432,16 @@ final class CompositionClientRequestsTests: XCTestCase {
                 name: "my recommend composition",
                 behavior: CompositionBehavior
                     .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                        main: InjectionMain(source: InjectionMainSource
-                            .injectionMainRecommendSource(
-                                InjectionMainRecommendSource(recommend: InjectionMainRecommend(
-                                    indexName: "products",
-                                    model: Model.trendingItems,
-                                    threshold: 50
-                                ))
-                            )),
+                        main: InjectionMain(
+                            source: InjectionMainSource
+                                .injectionMainRecommendSource(
+                                    InjectionMainRecommendSource(recommend: InjectionMainRecommend(
+                                        indexName: "products",
+                                        model: Model.trendingItems,
+                                        threshold: 50
+                                    ))
+                                )
+                        ),
                         injectedItems: [InjectionInjectedItem(
                             key: "injected-recommend-key",
                             source: InjectedItemSource
@@ -1469,11 +1495,13 @@ final class CompositionClientRequestsTests: XCTestCase {
                 name: "my search main with recommend injection",
                 behavior: CompositionBehavior
                     .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                        main: InjectionMain(source: InjectionMainSource
-                            .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
-                                index: "products",
-                                params: MainInjectionQueryParameters(filters: "brand:nike")
-                            )))),
+                        main: InjectionMain(
+                            source: InjectionMainSource
+                                .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
+                                    index: "products",
+                                    params: MainInjectionQueryParameters(filters: "brand:nike")
+                                )))
+                        ),
                         injectedItems: [InjectionInjectedItem(
                             key: "injected-recommend-key",
                             source: InjectedItemSource
@@ -1525,16 +1553,16 @@ final class CompositionClientRequestsTests: XCTestCase {
                 behavior: CompositionBehavior
                     .compositionMultifeedBehavior(CompositionMultifeedBehavior(multifeed: Multifeed(
                         feeds: [
-                            "trending": FeedInjection(
-                                injection: Injection(main: InjectionMain(source: InjectionMainSource
-                                        .injectionMainRecommendSource(
-                                            InjectionMainRecommendSource(recommend: InjectionMainRecommend(
-                                                indexName: "products",
-                                                model: Model.trendingItems,
-                                                threshold: 50
-                                            ))
-                                        )))
-                            ),
+                            "trending": FeedInjection(injection: Injection(main: InjectionMain(
+                                source: InjectionMainSource
+                                    .injectionMainRecommendSource(
+                                        InjectionMainRecommendSource(recommend: InjectionMainRecommend(
+                                            indexName: "products",
+                                            model: Model.trendingItems,
+                                            threshold: 50
+                                        ))
+                                    )
+                            ))),
                         ],
                         feedsOrder: ["trending"]
                     )))
@@ -1576,11 +1604,15 @@ final class CompositionClientRequestsTests: XCTestCase {
                     .compositionMultifeedBehavior(CompositionMultifeedBehavior(multifeed: Multifeed(
                         feeds: [
                             "products": FeedInjection(injection: Injection(
-                                main: InjectionMain(source: InjectionMainSource
-                                    .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
-                                        index: "products",
-                                        params: MainInjectionQueryParameters(hitsPerPage: 12)
-                                    )))),
+                                main: InjectionMain(
+                                    source: InjectionMainSource
+                                        .injectionMainSearchSource(
+                                            InjectionMainSearchSource(search: InjectionMainSearch(
+                                                index: "products",
+                                                params: MainInjectionQueryParameters(hitsPerPage: 12)
+                                            ))
+                                        )
+                                ),
                                 injectedItems: [InjectionInjectedItem(
                                     key: "featured-products",
                                     source: InjectedItemSource
@@ -1593,14 +1625,18 @@ final class CompositionClientRequestsTests: XCTestCase {
                                 )]
                             )),
                             "articles": FeedInjection(injection: Injection(
-                                main: InjectionMain(source: InjectionMainSource
-                                    .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
-                                        index: "articles",
-                                        params: MainInjectionQueryParameters(
-                                            attributesToRetrieve: ["title", "excerpt", "publishedAt"],
-                                            hitsPerPage: 5
+                                main: InjectionMain(
+                                    source: InjectionMainSource
+                                        .injectionMainSearchSource(
+                                            InjectionMainSearchSource(search: InjectionMainSearch(
+                                                index: "articles",
+                                                params: MainInjectionQueryParameters(
+                                                    attributesToRetrieve: ["title", "excerpt", "publishedAt"],
+                                                    hitsPerPage: 5
+                                                )
+                                            ))
                                         )
-                                    )))),
+                                ),
                                 injectedItems: [InjectionInjectedItem(
                                     key: "editorial-picks",
                                     source: InjectedItemSource
@@ -1612,14 +1648,16 @@ final class CompositionClientRequestsTests: XCTestCase {
                                     length: 1
                                 )]
                             )),
-                            "videos": FeedInjection(injection: Injection(main: InjectionMain(source: InjectionMainSource
+                            "videos": FeedInjection(injection: Injection(main: InjectionMain(
+                                source: InjectionMainSource
                                     .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
                                         index: "videos",
                                         params: MainInjectionQueryParameters(
                                             attributesToRetrieve: ["title", "thumbnail", "duration"],
                                             hitsPerPage: 3
                                         )
-                                    )))))),
+                                    )))
+                            ))),
                         ],
                         feedsOrder: ["products", "articles", "videos"]
                     )))
@@ -1659,19 +1697,21 @@ final class CompositionClientRequestsTests: XCTestCase {
                 name: "my external provider composition",
                 behavior: CompositionBehavior
                     .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                        main: InjectionMain(source: InjectionMainSource
-                            .injectionMainExternalProviderSource(
-                                InjectionMainExternalProviderSource(externalProvider: InjectionMainExternalProvider(
-                                    index: "products",
-                                    configurationID: "my-rmn-connection",
-                                    configurationParams: [
-                                        "campaign_id": AnyCodable("summer-sale"),
-                                        "customer_id": AnyCodable("customer-default"),
-                                    ],
-                                    ordering: ExternalProviderOrdering.providerDefined,
-                                    params: MainInjectionQueryParameters(filters: "instock:true")
-                                ))
-                            )),
+                        main: InjectionMain(
+                            source: InjectionMainSource
+                                .injectionMainExternalProviderSource(
+                                    InjectionMainExternalProviderSource(externalProvider: InjectionMainExternalProvider(
+                                        index: "products",
+                                        configurationID: "my-rmn-connection",
+                                        configurationParams: [
+                                            "campaign_id": AnyCodable("summer-sale"),
+                                            "customer_id": AnyCodable("customer-default"),
+                                        ],
+                                        ordering: ExternalProviderOrdering.providerDefined,
+                                        params: MainInjectionQueryParameters(filters: "instock:true")
+                                    ))
+                                )
+                        ),
                         injectedItems: [InjectionInjectedItem(
                             key: "sponsored",
                             source: InjectedItemSource
@@ -1721,22 +1761,26 @@ final class CompositionClientRequestsTests: XCTestCase {
             compositionRule: CompositionRule(
                 objectID: "ruleID",
                 conditions: [CompositionCondition(pattern: "test", anchoring: CompositionAnchoring.`is`)],
-                consequence: CompositionRuleConsequence(behavior: CompositionBehavior
-                    .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                        main: InjectionMain(source: InjectionMainSource
-                            .injectionMainSearchSource(
-                                InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
-                            )),
-                        injectedItems: [InjectionInjectedItem(
-                            key: "my-unique-group-from-rule-key",
-                            source: InjectedItemSource
-                                .injectedItemSearchSource(
-                                    InjectedItemSearchSource(search: InjectedItemSearch(index: "foo"))
-                                ),
-                            position: 2,
-                            length: 1
-                        )]
-                    ))))
+                consequence: CompositionRuleConsequence(
+                    behavior: CompositionBehavior
+                        .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
+                            main: InjectionMain(
+                                source: InjectionMainSource
+                                    .injectionMainSearchSource(
+                                        InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
+                                    )
+                            ),
+                            injectedItems: [InjectionInjectedItem(
+                                key: "my-unique-group-from-rule-key",
+                                source: InjectedItemSource
+                                    .injectedItemSearchSource(
+                                        InjectedItemSearchSource(search: InjectedItemSearch(index: "foo"))
+                                    ),
+                                position: 2,
+                                length: 1
+                            )]
+                        )))
+                )
             )
         )
         let responseBodyData = try XCTUnwrap(response.bodyData)
@@ -1772,32 +1816,36 @@ final class CompositionClientRequestsTests: XCTestCase {
             compositionRule: CompositionRule(
                 objectID: "rule-with-metadata",
                 conditions: [CompositionCondition(pattern: "test", anchoring: CompositionAnchoring.`is`)],
-                consequence: CompositionRuleConsequence(behavior: CompositionBehavior
-                    .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                        main: InjectionMain(source: InjectionMainSource
-                            .injectionMainSearchSource(
-                                InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
-                            )),
-                        injectedItems: [InjectionInjectedItem(
-                            key: "my-unique-group-from-rule-key",
-                            source: InjectedItemSource
-                                .injectedItemSearchSource(InjectedItemSearchSource(search: InjectedItemSearch(
-                                    index: "foo",
-                                    params: BaseInjectionQueryParameters(filters: "brand:adidas")
-                                ))),
-                            position: 2,
-                            length: 1,
-                            metadata: InjectedItemMetadata(hits: InjectedItemHitsMetadata(
-                                addItemKey: true,
-                                extra: [
-                                    "my-string": AnyCodable("string"),
-                                    "my-bool": true,
-                                    "my-number": 42,
-                                    "my-object": ["sub-key": "sub-value"],
-                                ]
-                            ))
-                        )]
-                    ))))
+                consequence: CompositionRuleConsequence(
+                    behavior: CompositionBehavior
+                        .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
+                            main: InjectionMain(
+                                source: InjectionMainSource
+                                    .injectionMainSearchSource(
+                                        InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
+                                    )
+                            ),
+                            injectedItems: [InjectionInjectedItem(
+                                key: "my-unique-group-from-rule-key",
+                                source: InjectedItemSource
+                                    .injectedItemSearchSource(InjectedItemSearchSource(search: InjectedItemSearch(
+                                        index: "foo",
+                                        params: BaseInjectionQueryParameters(filters: "brand:adidas")
+                                    ))),
+                                position: 2,
+                                length: 1,
+                                metadata: InjectedItemMetadata(hits: InjectedItemHitsMetadata(
+                                    addItemKey: true,
+                                    extra: [
+                                        "my-string": AnyCodable("string"),
+                                        "my-bool": true,
+                                        "my-number": 42,
+                                        "my-object": ["sub-key": "sub-value"],
+                                    ]
+                                ))
+                            )]
+                        )))
+                )
             )
         )
         let responseBodyData = try XCTUnwrap(response.bodyData)
@@ -1836,25 +1884,31 @@ final class CompositionClientRequestsTests: XCTestCase {
                     CompositionCondition(pattern: "harry", anchoring: CompositionAnchoring.contains),
                     CompositionCondition(pattern: "potter", anchoring: CompositionAnchoring.contains),
                 ],
-                consequence: CompositionRuleConsequence(behavior: CompositionBehavior
-                    .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                        main: InjectionMain(source: InjectionMainSource
-                            .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
-                                index: "my-index",
-                                params: MainInjectionQueryParameters(filters: "brand:adidas")
-                            )))),
-                        injectedItems: [InjectionInjectedItem(
-                            key: "my-unique-external-group-from-rule-key",
-                            source: InjectedItemSource
-                                .injectedItemExternalSource(InjectedItemExternalSource(external: InjectedItemExternal(
-                                    index: "my-index",
-                                    ordering: ExternalOrdering.userDefined,
-                                    params: BaseInjectionQueryParameters(filters: "brand:adidas")
-                                ))),
-                            position: 0,
-                            length: 3
-                        )]
-                    )))),
+                consequence: CompositionRuleConsequence(
+                    behavior: CompositionBehavior
+                        .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
+                            main: InjectionMain(
+                                source: InjectionMainSource
+                                    .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
+                                        index: "my-index",
+                                        params: MainInjectionQueryParameters(filters: "brand:adidas")
+                                    )))
+                            ),
+                            injectedItems: [InjectionInjectedItem(
+                                key: "my-unique-external-group-from-rule-key",
+                                source: InjectedItemSource
+                                    .injectedItemExternalSource(
+                                        InjectedItemExternalSource(external: InjectedItemExternal(
+                                            index: "my-index",
+                                            ordering: ExternalOrdering.userDefined,
+                                            params: BaseInjectionQueryParameters(filters: "brand:adidas")
+                                        ))
+                                    ),
+                                position: 0,
+                                length: 3
+                            )]
+                        )))
+                ),
                 description: "my description",
                 enabled: true,
                 validity: [CompositionTimeRange(from: Int64(1_704_063_600), until: Int64(1_704_083_600))],
@@ -1894,23 +1948,27 @@ final class CompositionClientRequestsTests: XCTestCase {
             compositionRule: CompositionRule(
                 objectID: "rule-with-deduplication",
                 conditions: [CompositionCondition(pattern: "harry", anchoring: CompositionAnchoring.contains)],
-                consequence: CompositionRuleConsequence(behavior: CompositionBehavior
-                    .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                        main: InjectionMain(source: InjectionMainSource
-                            .injectionMainSearchSource(
-                                InjectionMainSearchSource(search: InjectionMainSearch(index: "my-index"))
-                            )),
-                        injectedItems: [InjectionInjectedItem(
-                            key: "my-unique-injected-item-key",
-                            source: InjectedItemSource
-                                .injectedItemSearchSource(
-                                    InjectedItemSearchSource(search: InjectedItemSearch(index: "my-index"))
-                                ),
-                            position: 0,
-                            length: 3
-                        )],
-                        deduplication: Deduplication(positioning: DedupPositioning.highestInjected)
-                    )))),
+                consequence: CompositionRuleConsequence(
+                    behavior: CompositionBehavior
+                        .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
+                            main: InjectionMain(
+                                source: InjectionMainSource
+                                    .injectionMainSearchSource(
+                                        InjectionMainSearchSource(search: InjectionMainSearch(index: "my-index"))
+                                    )
+                            ),
+                            injectedItems: [InjectionInjectedItem(
+                                key: "my-unique-injected-item-key",
+                                source: InjectedItemSource
+                                    .injectedItemSearchSource(
+                                        InjectedItemSearchSource(search: InjectedItemSearch(index: "my-index"))
+                                    ),
+                                position: 0,
+                                length: 3
+                            )],
+                            deduplication: Deduplication(positioning: DedupPositioning.highestInjected)
+                        )))
+                ),
                 description: "my description",
                 enabled: true
             )
@@ -1948,27 +2006,33 @@ final class CompositionClientRequestsTests: XCTestCase {
             compositionRule: CompositionRule(
                 objectID: "rule-with-external-provider-source",
                 conditions: [CompositionCondition(pattern: "harry", anchoring: CompositionAnchoring.contains)],
-                consequence: CompositionRuleConsequence(behavior: CompositionBehavior
-                    .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                        main: InjectionMain(source: InjectionMainSource
-                            .injectionMainSearchSource(
-                                InjectionMainSearchSource(search: InjectionMainSearch(index: "my-index"))
-                            )),
-                        injectedItems: [InjectionInjectedItem(
-                            key: "my-unique-external-provider-group-from-rule-key",
-                            source: InjectedItemSource
-                                .injectedItemExternalProviderSource(
-                                    InjectedItemExternalProviderSource(externalProvider: InjectedItemExternalProvider(
-                                        index: "my-index",
-                                        configurationID: "my-rmn-connection",
-                                        configurationParams: ["campaign_id": AnyCodable("summer-sale")],
-                                        ordering: ExternalProviderOrdering.providerDefined
-                                    ))
-                                ),
-                            position: 0,
-                            length: 3
-                        )]
-                    ))))
+                consequence: CompositionRuleConsequence(
+                    behavior: CompositionBehavior
+                        .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
+                            main: InjectionMain(
+                                source: InjectionMainSource
+                                    .injectionMainSearchSource(
+                                        InjectionMainSearchSource(search: InjectionMainSearch(index: "my-index"))
+                                    )
+                            ),
+                            injectedItems: [InjectionInjectedItem(
+                                key: "my-unique-external-provider-group-from-rule-key",
+                                source: InjectedItemSource
+                                    .injectedItemExternalProviderSource(
+                                        InjectedItemExternalProviderSource(
+                                            externalProvider: InjectedItemExternalProvider(
+                                                index: "my-index",
+                                                configurationID: "my-rmn-connection",
+                                                configurationParams: ["campaign_id": AnyCodable("summer-sale")],
+                                                ordering: ExternalProviderOrdering.providerDefined
+                                            )
+                                        )
+                                    ),
+                                position: 0,
+                                length: 3
+                            )]
+                        )))
+                )
             )
         )
         let responseBodyData = try XCTUnwrap(response.bodyData)
@@ -2005,17 +2069,21 @@ final class CompositionClientRequestsTests: XCTestCase {
                 body: RulesBatchCompositionAction.compositionRule(CompositionRule(
                     objectID: "123",
                     conditions: [CompositionCondition(pattern: "a")],
-                    consequence: CompositionRuleConsequence(behavior: CompositionBehavior
-                        .compositionInjectionBehavior(
-                            CompositionInjectionBehavior(
-                                injection: Injection(main: InjectionMain(source: InjectionMainSource
-                                        .injectionMainSearchSource(
-                                            InjectionMainSearchSource(
-                                                search: InjectionMainSearch(index: "<YOUR_INDEX_NAME>")
+                    consequence: CompositionRuleConsequence(
+                        behavior: CompositionBehavior
+                            .compositionInjectionBehavior(
+                                CompositionInjectionBehavior(
+                                    injection: Injection(main: InjectionMain(
+                                        source: InjectionMainSource
+                                            .injectionMainSearchSource(
+                                                InjectionMainSearchSource(
+                                                    search: InjectionMainSearch(index: "<YOUR_INDEX_NAME>")
+                                                )
                                             )
-                                        )))
+                                    ))
+                                )
                             )
-                        ))
+                    )
                 ))
             )])
         )
@@ -2053,32 +2121,36 @@ final class CompositionClientRequestsTests: XCTestCase {
                 body: RulesBatchCompositionAction.compositionRule(CompositionRule(
                     objectID: "rule-with-metadata",
                     conditions: [CompositionCondition(pattern: "test", anchoring: CompositionAnchoring.`is`)],
-                    consequence: CompositionRuleConsequence(behavior: CompositionBehavior
-                        .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                            main: InjectionMain(source: InjectionMainSource
-                                .injectionMainSearchSource(
-                                    InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
-                                )),
-                            injectedItems: [InjectionInjectedItem(
-                                key: "my-unique-group-from-rule-key",
-                                source: InjectedItemSource
-                                    .injectedItemSearchSource(InjectedItemSearchSource(search: InjectedItemSearch(
-                                        index: "foo",
-                                        params: BaseInjectionQueryParameters(filters: "brand:adidas")
-                                    ))),
-                                position: 2,
-                                length: 1,
-                                metadata: InjectedItemMetadata(hits: InjectedItemHitsMetadata(
-                                    addItemKey: true,
-                                    extra: [
-                                        "my-string": AnyCodable("string"),
-                                        "my-bool": true,
-                                        "my-number": 42,
-                                        "my-object": ["sub-key": "sub-value"],
-                                    ]
-                                ))
-                            )]
-                        ))))
+                    consequence: CompositionRuleConsequence(
+                        behavior: CompositionBehavior
+                            .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
+                                main: InjectionMain(
+                                    source: InjectionMainSource
+                                        .injectionMainSearchSource(
+                                            InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
+                                        )
+                                ),
+                                injectedItems: [InjectionInjectedItem(
+                                    key: "my-unique-group-from-rule-key",
+                                    source: InjectedItemSource
+                                        .injectedItemSearchSource(InjectedItemSearchSource(search: InjectedItemSearch(
+                                            index: "foo",
+                                            params: BaseInjectionQueryParameters(filters: "brand:adidas")
+                                        ))),
+                                    position: 2,
+                                    length: 1,
+                                    metadata: InjectedItemMetadata(hits: InjectedItemHitsMetadata(
+                                        addItemKey: true,
+                                        extra: [
+                                            "my-string": AnyCodable("string"),
+                                            "my-bool": true,
+                                            "my-number": 42,
+                                            "my-object": ["sub-key": "sub-value"],
+                                        ]
+                                    ))
+                                )]
+                            )))
+                    )
                 ))
             )])
         )
@@ -2119,27 +2191,33 @@ final class CompositionClientRequestsTests: XCTestCase {
                         CompositionCondition(pattern: "harry", anchoring: CompositionAnchoring.contains),
                         CompositionCondition(pattern: "potter", anchoring: CompositionAnchoring.contains),
                     ],
-                    consequence: CompositionRuleConsequence(behavior: CompositionBehavior
-                        .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                            main: InjectionMain(source: InjectionMainSource
-                                .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
-                                    index: "my-index",
-                                    params: MainInjectionQueryParameters(filters: "brand:adidas")
-                                )))),
-                            injectedItems: [InjectionInjectedItem(
-                                key: "my-unique-external-group-from-rule-key",
-                                source: InjectedItemSource
-                                    .injectedItemExternalSource(
-                                        InjectedItemExternalSource(external: InjectedItemExternal(
-                                            index: "my-index",
-                                            ordering: ExternalOrdering.userDefined,
-                                            params: BaseInjectionQueryParameters(filters: "brand:adidas")
-                                        ))
-                                    ),
-                                position: 0,
-                                length: 3
-                            )]
-                        )))),
+                    consequence: CompositionRuleConsequence(
+                        behavior: CompositionBehavior
+                            .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
+                                main: InjectionMain(
+                                    source: InjectionMainSource
+                                        .injectionMainSearchSource(
+                                            InjectionMainSearchSource(search: InjectionMainSearch(
+                                                index: "my-index",
+                                                params: MainInjectionQueryParameters(filters: "brand:adidas")
+                                            ))
+                                        )
+                                ),
+                                injectedItems: [InjectionInjectedItem(
+                                    key: "my-unique-external-group-from-rule-key",
+                                    source: InjectedItemSource
+                                        .injectedItemExternalSource(
+                                            InjectedItemExternalSource(external: InjectedItemExternal(
+                                                index: "my-index",
+                                                ordering: ExternalOrdering.userDefined,
+                                                params: BaseInjectionQueryParameters(filters: "brand:adidas")
+                                            ))
+                                        ),
+                                    position: 0,
+                                    length: 3
+                                )]
+                            )))
+                    ),
                     description: "my description",
                     enabled: true,
                     validity: [CompositionTimeRange(from: Int64(1_704_063_600), until: Int64(1_704_083_600))],
@@ -2181,33 +2259,37 @@ final class CompositionClientRequestsTests: XCTestCase {
                 body: RulesBatchCompositionAction.compositionRule(CompositionRule(
                     objectID: "rule-with-recommend",
                     conditions: [CompositionCondition(pattern: "trending", anchoring: CompositionAnchoring.`is`)],
-                    consequence: CompositionRuleConsequence(behavior: CompositionBehavior
-                        .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                            main: InjectionMain(source: InjectionMainSource
-                                .injectionMainRecommendSource(
-                                    InjectionMainRecommendSource(recommend: InjectionMainRecommend(
-                                        indexName: "products",
-                                        model: Model.trendingItems,
-                                        threshold: 50
-                                    ))
-                                )),
-                            injectedItems: [InjectionInjectedItem(
-                                key: "injected-recommend-from-rule-key",
-                                source: InjectedItemSource
-                                    .injectedItemRecommendSource(
-                                        InjectedItemRecommendSource(recommend: InjectedItemRecommend(
-                                            indexName: "products",
-                                            model: Model.trendingItems,
-                                            threshold: 30,
-                                            fallbackParameters: BaseInjectionQueryParameters(
-                                                filters: "category:electronics"
-                                            )
-                                        ))
-                                    ),
-                                position: 2,
-                                length: 3
-                            )]
-                        ))))
+                    consequence: CompositionRuleConsequence(
+                        behavior: CompositionBehavior
+                            .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
+                                main: InjectionMain(
+                                    source: InjectionMainSource
+                                        .injectionMainRecommendSource(
+                                            InjectionMainRecommendSource(recommend: InjectionMainRecommend(
+                                                indexName: "products",
+                                                model: Model.trendingItems,
+                                                threshold: 50
+                                            ))
+                                        )
+                                ),
+                                injectedItems: [InjectionInjectedItem(
+                                    key: "injected-recommend-from-rule-key",
+                                    source: InjectedItemSource
+                                        .injectedItemRecommendSource(
+                                            InjectedItemRecommendSource(recommend: InjectedItemRecommend(
+                                                indexName: "products",
+                                                model: Model.trendingItems,
+                                                threshold: 30,
+                                                fallbackParameters: BaseInjectionQueryParameters(
+                                                    filters: "category:electronics"
+                                                )
+                                            ))
+                                        ),
+                                    position: 2,
+                                    length: 3
+                                )]
+                            )))
+                    )
                 ))
             )])
         )
@@ -2245,27 +2327,33 @@ final class CompositionClientRequestsTests: XCTestCase {
                 body: RulesBatchCompositionAction.compositionRule(CompositionRule(
                     objectID: "rule-with-search-and-recommend",
                     conditions: [CompositionCondition(pattern: "shoes", anchoring: CompositionAnchoring.contains)],
-                    consequence: CompositionRuleConsequence(behavior: CompositionBehavior
-                        .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                            main: InjectionMain(source: InjectionMainSource
-                                .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
-                                    index: "products",
-                                    params: MainInjectionQueryParameters(filters: "category:shoes")
-                                )))),
-                            injectedItems: [InjectionInjectedItem(
-                                key: "injected-recommend-from-rule-key",
-                                source: InjectedItemSource
-                                    .injectedItemRecommendSource(
-                                        InjectedItemRecommendSource(recommend: InjectedItemRecommend(
-                                            indexName: "products",
-                                            model: Model.trendingItems,
-                                            threshold: 40
-                                        ))
-                                    ),
-                                position: 1,
-                                length: 2
-                            )]
-                        ))))
+                    consequence: CompositionRuleConsequence(
+                        behavior: CompositionBehavior
+                            .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
+                                main: InjectionMain(
+                                    source: InjectionMainSource
+                                        .injectionMainSearchSource(
+                                            InjectionMainSearchSource(search: InjectionMainSearch(
+                                                index: "products",
+                                                params: MainInjectionQueryParameters(filters: "category:shoes")
+                                            ))
+                                        )
+                                ),
+                                injectedItems: [InjectionInjectedItem(
+                                    key: "injected-recommend-from-rule-key",
+                                    source: InjectedItemSource
+                                        .injectedItemRecommendSource(
+                                            InjectedItemRecommendSource(recommend: InjectedItemRecommend(
+                                                indexName: "products",
+                                                model: Model.trendingItems,
+                                                threshold: 40
+                                            ))
+                                        ),
+                                    position: 1,
+                                    length: 2
+                                )]
+                            )))
+                    )
                 ))
             )])
         )
@@ -2303,22 +2391,26 @@ final class CompositionClientRequestsTests: XCTestCase {
                 body: RulesBatchCompositionAction.compositionRule(CompositionRule(
                     objectID: "rule-with-multifeed-recommend",
                     conditions: [CompositionCondition(pattern: "trending", anchoring: CompositionAnchoring.`is`)],
-                    consequence: CompositionRuleConsequence(behavior: CompositionBehavior
-                        .compositionMultifeedBehavior(CompositionMultifeedBehavior(multifeed: Multifeed(
-                            feeds: [
-                                "trending": FeedInjection(
-                                    injection: Injection(main: InjectionMain(source: InjectionMainSource
-                                            .injectionMainRecommendSource(
-                                                InjectionMainRecommendSource(recommend: InjectionMainRecommend(
-                                                    indexName: "products",
-                                                    model: Model.trendingItems,
-                                                    threshold: 50
-                                                ))
-                                            )))
-                                ),
-                            ],
-                            feedsOrder: ["trending"]
-                        ))))
+                    consequence: CompositionRuleConsequence(
+                        behavior: CompositionBehavior
+                            .compositionMultifeedBehavior(CompositionMultifeedBehavior(multifeed: Multifeed(
+                                feeds: [
+                                    "trending": FeedInjection(
+                                        injection: Injection(main: InjectionMain(
+                                            source: InjectionMainSource
+                                                .injectionMainRecommendSource(
+                                                    InjectionMainRecommendSource(recommend: InjectionMainRecommend(
+                                                        indexName: "products",
+                                                        model: Model.trendingItems,
+                                                        threshold: 50
+                                                    ))
+                                                )
+                                        ))
+                                    ),
+                                ],
+                                feedsOrder: ["trending"]
+                            )))
+                    )
                 ))
             )])
         )
@@ -2359,23 +2451,27 @@ final class CompositionClientRequestsTests: XCTestCase {
                         CompositionCondition(pattern: "harry", anchoring: CompositionAnchoring.contains),
                         CompositionCondition(sortBy: "price-low-to-high"),
                     ],
-                    consequence: CompositionRuleConsequence(behavior: CompositionBehavior
-                        .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                            main: InjectionMain(source: InjectionMainSource
-                                .injectionMainSearchSource(
-                                    InjectionMainSearchSource(search: InjectionMainSearch(index: "my-index"))
-                                )),
-                            injectedItems: [InjectionInjectedItem(
-                                key: "my-unique-injected-item-key",
-                                source: InjectedItemSource
-                                    .injectedItemSearchSource(
-                                        InjectedItemSearchSource(search: InjectedItemSearch(index: "my-index"))
-                                    ),
-                                position: 0,
-                                length: 3
-                            )],
-                            deduplication: Deduplication(positioning: DedupPositioning.highestInjected)
-                        )))),
+                    consequence: CompositionRuleConsequence(
+                        behavior: CompositionBehavior
+                            .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
+                                main: InjectionMain(
+                                    source: InjectionMainSource
+                                        .injectionMainSearchSource(
+                                            InjectionMainSearchSource(search: InjectionMainSearch(index: "my-index"))
+                                        )
+                                ),
+                                injectedItems: [InjectionInjectedItem(
+                                    key: "my-unique-injected-item-key",
+                                    source: InjectedItemSource
+                                        .injectedItemSearchSource(
+                                            InjectedItemSearchSource(search: InjectedItemSearch(index: "my-index"))
+                                        ),
+                                    position: 0,
+                                    length: 3
+                                )],
+                                deduplication: Deduplication(positioning: DedupPositioning.highestInjected)
+                            )))
+                    ),
                     description: "my description",
                     enabled: true
                 ))
