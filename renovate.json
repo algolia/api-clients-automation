@@ -232,7 +232,7 @@
       "enabled": false
     },
     {
-      "description": "Both halves of a language pair or of swiftformat always land in the same branch: no half is dropped while the other waits for its age gate (the gate stays as a pending status that blocks automerge where a release timestamp exists), and an open branch keeps converging outside the schedule window",
+      "description": "Both halves of a language pair or of swiftformat always land in the same branch: no half is dropped while the other waits for its age gate, and an open branch keeps converging outside the schedule window. The 3 day gate is only a pending status where the registry provides a release timestamp (some Docker Hub tags). It does NOT apply to dotnet (mcr tags have no timestamp, so the lookup that used to hold it 3 days is gone) nor to the image half of swiftformat (ghcr, no timestamp): those updates are ungated, so they are never automerged and the merge-time check of the renovate skill (step 4.2) is the only age gate",
       "matchDepNames": [
         "dart",
         "golang",
@@ -245,7 +245,8 @@
       ],
       "internalChecksFilter": "none",
       "minimumReleaseAgeBehaviour": "timestamp-optional",
-      "updateNotScheduled": true
+      "updateNotScheduled": true,
+      "automerge": false
     }
   ],
   "customManagers": [
