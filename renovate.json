@@ -74,24 +74,21 @@
       "description": "Move the php docker tag and its config/.*-version file in one PR so scripts/docker/check-version-drift.sh stays green",
       "groupName": "php language version",
       "matchDepNames": [
-        "php",
-        "php/php-src"
+        "php"
       ]
     },
     {
       "description": "Move the dotnet docker tag and its config/.*-version file in one PR so scripts/docker/check-version-drift.sh stays green",
       "groupName": "dotnet language version",
       "matchDepNames": [
-        "mcr.microsoft.com/dotnet/sdk",
-        "dotnet-sdk"
+        "mcr.microsoft.com/dotnet/sdk"
       ]
     },
     {
       "description": "Move the swift docker tag and config/.swift-ci-version in one PR so scripts/docker/check-version-drift.sh stays green",
       "groupName": "swift language version",
       "matchDepNames": [
-        "swift",
-        "swiftlang/swift"
+        "swift"
       ]
     },
     {
@@ -117,7 +114,7 @@
       ]
     },
     {
-      "description": "Renovate drops pending updates from a group, so an image held by its own age gate leaves the PR with only the version half and check-version-drift.sh fails. The version half keeps the age gate; the image half must not add its own, because ghcr tags carry no release timestamp (pending forever) and Docker Hub tags reset their age on every rebuild",
+      "description": "The image half of a language pair has no age gate of its own: ghcr and mcr tags carry no release timestamp (pending forever) and Docker Hub tags reset their age on every rebuild. The config/.*-version half resolves from the same docker tags and keeps the 3 day gate only where Docker Hub provides a timestamp, as a pending status (see the internalChecksFilter rule at the end of packageRules)",
       "matchDatasources": [
         "docker"
       ],
@@ -176,12 +173,6 @@
       ]
     },
     {
-      "matchDatasources": [
-        "dart-version"
-      ],
-      "allowedVersions": "/^[0-9]+\\.[0-9]+\\.[0-9]+$/"
-    },
-    {
       "description": "The PyPI release toolchain (poetry/twine) is not compatible with Python 3.14+, which breaks publishing. Keep the Python release workflow on the 3.13.x line.",
       "matchManagers": [
         "github-actions"
@@ -228,6 +219,33 @@
       "registryUrls": [
         "https://maven-central.storage-download.googleapis.com/maven2/"
       ]
+    },
+    {
+      "description": "github-actions would also bump the ruby and dotnet versions of the release workflows from their upstream datasources, they are owned by the regex managers above",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepNames": [
+        "ruby",
+        "dotnet-sdk"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Both halves of a language pair or of swiftformat always land in the same branch: no half is dropped while the other waits for its age gate (the gate stays as a pending status that blocks automerge where a release timestamp exists), and an open branch keeps converging outside the schedule window",
+      "matchDepNames": [
+        "dart",
+        "golang",
+        "php",
+        "ruby",
+        "swift",
+        "mcr.microsoft.com/dotnet/sdk",
+        "nicklockwood/SwiftFormat",
+        "ghcr.io/nicklockwood/swiftformat"
+      ],
+      "internalChecksFilter": "none",
+      "minimumReleaseAgeBehaviour": "timestamp-optional",
+      "updateNotScheduled": true
     }
   ],
   "customManagers": [
@@ -329,15 +347,16 @@
     },
     {
       "customType": "regex",
-      "description": "Update .csharp-version",
+      "description": "config/.csharp-version follows the docker tags of the matching FROM line in scripts/docker (same datasource, same candidate versions, same branch), see the language version groups",
       "managerFilePatterns": [
-        "/.csharp-version/"
+        "/(^|/)config/\\.csharp-version$/"
       ],
       "matchStrings": [
-        "(?<currentValue>.*)"
+        "^(?<currentValue>\\d+\\.\\d+\\.\\d+)\\s*$"
       ],
-      "datasourceTemplate": "dotnet-version",
-      "depNameTemplate": "dotnet-sdk"
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "mcr.microsoft.com/dotnet/sdk",
+      "versioningTemplate": "docker"
     },
     {
       "customType": "regex",
@@ -353,77 +372,94 @@
     },
     {
       "customType": "regex",
-      "description": "Update .dart-version",
+      "description": "config/.dart-version follows the docker tags of the matching FROM line in scripts/docker (same datasource, same candidate versions, same branch), see the language version groups",
       "managerFilePatterns": [
-        "/.dart-version/"
+        "/(^|/)config/\\.dart-version$/"
       ],
       "matchStrings": [
-        "(?<currentValue>.*)"
+        "^(?<currentValue>\\d+\\.\\d+\\.\\d+)\\s*$"
       ],
-      "datasourceTemplate": "dart-version",
-      "depNameTemplate": "dart"
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "dart",
+      "versioningTemplate": "docker"
     },
     {
       "customType": "regex",
-      "description": "Update .go-version",
+      "description": "config/.go-version follows the docker tags of the matching FROM line in scripts/docker (same datasource, same candidate versions, same branch), see the language version groups",
       "managerFilePatterns": [
-        "/.go-version/"
+        "/(^|/)config/\\.go-version$/"
       ],
       "matchStrings": [
-        "(?<currentValue>.*)"
+        "^(?<currentValue>\\d+\\.\\d+\\.\\d+)\\s*$"
       ],
-      "datasourceTemplate": "golang-version",
-      "depNameTemplate": "golang"
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "golang",
+      "versioningTemplate": "docker"
     },
     {
       "customType": "regex",
-      "description": "Update .php-version",
+      "description": "config/.php-version follows the docker tags of the matching FROM line in scripts/docker (same datasource, same candidate versions, same branch), see the language version groups",
       "managerFilePatterns": [
-        "/.php-version/"
+        "/(^|/)config/\\.php-version$/"
       ],
       "matchStrings": [
-        "(?<currentValue>.*)"
+        "^(?<currentValue>\\d+\\.\\d+\\.\\d+)\\s*$"
       ],
-      "datasourceTemplate": "github-tags",
-      "depNameTemplate": "php/php-src",
-      "extractVersionTemplate": "^php-(?<version>.*)$"
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "php",
+      "versioningTemplate": "docker"
     },
     {
       "customType": "regex",
-      "description": "Update .ruby-version",
+      "description": "config/.ruby-version follows the docker tags of the matching FROM line in scripts/docker (same datasource, same candidate versions, same branch), see the language version groups",
       "managerFilePatterns": [
-        "/.ruby-version/"
+        "/(^|/)config/\\.ruby-version$/"
       ],
       "matchStrings": [
-        "(?<currentValue>.*)"
+        "^(?<currentValue>\\d+\\.\\d+\\.\\d+)\\s*$"
       ],
-      "datasourceTemplate": "ruby-version",
-      "depNameTemplate": "ruby"
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ruby",
+      "versioningTemplate": "docker"
     },
     {
       "customType": "regex",
-      "description": "Update ruby version on CI",
+      "description": "ruby version in the ruby and swift client release workflows, same docker lookup as config/.ruby-version",
       "managerFilePatterns": [
-        "/clients/algoliasearch-client-ruby/.github/workflows/release.yml/"
+        "/clients/algoliasearch-client-(ruby|swift)/\\.github/workflows/release\\.yml$/"
       ],
       "matchStrings": [
-        "ruby-version: (?<currentValue>.*)"
+        "ruby-version: (?<currentValue>\\d+\\.\\d+\\.\\d+)"
       ],
-      "datasourceTemplate": "ruby-version",
-      "depNameTemplate": "ruby"
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ruby",
+      "versioningTemplate": "docker"
     },
     {
       "customType": "regex",
-      "description": "Update the swift CI toolchain version, config/.swift-version is the published minimum and is bumped by hand",
+      "description": "dotnet version in the csharp client release workflow, same docker lookup as config/.csharp-version",
       "managerFilePatterns": [
-        "/(^|/)\\.swift-ci-version$/"
+        "/clients/algoliasearch-client-csharp/\\.github/workflows/release\\.yml$/"
       ],
       "matchStrings": [
-        "(?<currentValue>.*)"
+        "dotnet-version: (?<currentValue>\\d+\\.\\d+\\.\\d+)"
       ],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "swiftlang/swift",
-      "extractVersionTemplate": "^swift-(?<version>.*)-RELEASE$"
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "mcr.microsoft.com/dotnet/sdk",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "config/.swift-ci-version follows the docker tags of the matching FROM line in scripts/docker (same datasource, same candidate versions, same branch), see the language version groups. config/.swift-version is the published minimum and is bumped by hand",
+      "managerFilePatterns": [
+        "/(^|/)config/\\.swift-ci-version$/"
+      ],
+      "matchStrings": [
+        "^(?<currentValue>\\d+\\.\\d+\\.\\d+)\\s*$"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "swift",
+      "versioningTemplate": "docker"
     },
     {
       "customType": "regex",

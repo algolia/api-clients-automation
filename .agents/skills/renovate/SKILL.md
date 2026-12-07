@@ -74,7 +74,7 @@ Parse the package name and new version from the PR title or body table, then que
 | GitHub releases/tags | `gh api repos/<owner>/<repo>/releases/tags/<tag> --jq '.published_at'` |
 | Docker images | Use `gh api` or `curl` against the container registry; varies by registry |
 
-For language runtime version updates (dart, golang, ruby, python, php, swift) managed via `custom.regex` with `github-tags` or `*-version` datasources, use the GitHub releases API with the repository from `renovate.json` (e.g., `php/php-src`, `swiftlang/swift`).
+For language runtime version updates (dart, golang, ruby, php, swift, dotnet), the `config/.*-version` files, the `scripts/docker` image tags and the ruby/dotnet versions of the client release workflows are looked up from the same Docker tags and move in one `<language> language version` PR. Renovate's own 3 day gate is best effort there (Docker Hub timestamps are missing for several tags and always for mcr/ghcr), so this step is the real gate: check the upstream release date (e.g. the GitHub releases API for `php/php-src`, `swiftlang/swift`, `golang/go`, `dart-lang/sdk`). python and `config/.swift-version` are still bumped by hand.
 
 If the version was published less than 3 days ago → **TOO RECENT**. Do not merge. Skip all remaining checks for this PR and add it to the "🕐 Too recent (awaiting 3-day minimum age)" report list with the actual publish date and eligible date.
 
