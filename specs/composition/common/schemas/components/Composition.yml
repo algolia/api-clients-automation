@@ -16,6 +16,8 @@ composition:
       $ref: './CompositionBehavior.yml#/compositionBehavior'
     sortingStrategy:
       $ref: '#/sortingStrategy'
+    _metadata:
+      $ref: '#/compositionMetadata'
 
   required:
     - objectID
@@ -37,3 +39,18 @@ sortingStrategy:
   example:
     'Price (asc)': 'products-low-to-high'
     'Price (desc)': 'products-high-to-low'
+
+compositionMetadata:
+  type: object
+  readOnly: true
+  description: Read-only information computed from the composition definition. Returned when retrieving or listing compositions, and ignored in write requests.
+  additionalProperties: false
+  properties:
+    nbInnerQueries:
+      $ref: '#/nbInnerQueries'
+
+nbInnerQueries:
+  type: integer
+  description: |
+    Number of inner queries of the composition: one per main query, and one per injected group of each feed listed in `feedsOrder`.
+  example: 2
