@@ -52,5 +52,6 @@ compositionMetadata:
 nbInnerQueries:
   type: integer
   description: |
-    Number of inner queries of the composition: one per main query, and one per injected group of each feed listed in `feedsOrder`.
+    Number of inner queries required to build the final result for the composition. The actual value at run time may differ 
+    after rules are applied and other parameters are taken into account.
   example: 2
