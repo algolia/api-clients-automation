@@ -50,9 +50,10 @@ final class AnalyticsClientClientTests: XCTestCase {
             appID: "test-app-id",
             apiKey: "test-api-key",
             region: Region(rawValue: "us"),
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6692")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6692"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = AnalyticsClient(configuration: configuration, transporter: transporter)
@@ -122,9 +123,10 @@ final class AnalyticsClientClientTests: XCTestCase {
             appID: "test-app-id",
             apiKey: "test-api-key",
             region: Region(rawValue: "us"),
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6683")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6683"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = AnalyticsClient(configuration: configuration, transporter: transporter)

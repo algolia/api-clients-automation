@@ -56,15 +56,21 @@ final class SearchClientClientTests: XCTestCase {
             appID: "test-app-id",
             apiKey: "test-api-key",
             hosts: [
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6676"))),
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                        ":6676"
+                ))),
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6677"))),
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                        ":6677"
+                ))),
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6678"))),
+                        ":6678"
+                ))),
             ]
         )
         let transporter = Transporter(configuration: configuration)
@@ -80,9 +86,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6676")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6676"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -105,15 +112,21 @@ final class SearchClientClientTests: XCTestCase {
             appID: "test-app-id",
             apiKey: "test-api-key",
             hosts: [
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6671"))),
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                        ":6671"
+                ))),
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6672"))),
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                        ":6672"
+                ))),
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6673"))),
+                        ":6673"
+                ))),
             ]
         )
         let transporter = Transporter(configuration: configuration)
@@ -129,9 +142,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6678")))],
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6678"
+            )))],
             compression: .gzip
         )
         let transporter = Transporter(configuration: configuration)
@@ -156,9 +170,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6691")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6691"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -202,9 +217,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6686")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6686"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -222,9 +238,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6686")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6686"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -243,12 +260,16 @@ final class SearchClientClientTests: XCTestCase {
             appID: "test-app-id",
             apiKey: "test-api-key",
             hosts: [
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6675"))),
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                        ":6675"
+                ))),
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6674"))),
+                        ":6674"
+                ))),
             ]
         )
         let transporter = Transporter(configuration: configuration)
@@ -272,12 +293,16 @@ final class SearchClientClientTests: XCTestCase {
             appID: "test-app-id",
             apiKey: "test-api-key",
             hosts: [
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6697"))),
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                        ":6697"
+                ))),
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6698"))),
+                        ":6698"
+                ))),
             ]
         )
         let transporter = Transporter(configuration: configuration)
@@ -293,9 +318,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6697")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6697"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -310,9 +336,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6697")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6697"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -327,9 +354,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6697")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6697"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -348,9 +376,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6697")))],
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6697"
+            )))],
             maxRateLimitRetries: 0
         )
         let transporter = Transporter(configuration: configuration)
@@ -404,9 +433,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6680")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6680"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -553,9 +583,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6686")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6686"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -574,9 +605,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6681")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6681"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -593,9 +625,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6681")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6681"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -612,9 +645,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6681")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6681"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -633,9 +667,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6692")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6692"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -695,9 +730,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6680")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6680"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -718,9 +754,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6680")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6680"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -741,24 +778,32 @@ final class SearchClientClientTests: XCTestCase {
         let transformationOptions = try TransformationOptions(
             region: Region(rawValue: "us"),
             hosts: [
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6688"))),
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                        ":6688"
+                ))),
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6689"))),
+                        ":6689"
+                ))),
             ]
         )
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
             hosts: [
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6688"))),
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                        ":6688"
+                ))),
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6689"))),
+                        ":6689"
+                ))),
             ],
             transformationOptions: transformationOptions
         )
@@ -785,9 +830,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6679")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6679"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -822,9 +868,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6685")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6685"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -849,9 +896,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6684")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6684"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -875,16 +923,18 @@ final class SearchClientClientTests: XCTestCase {
     func testReplaceAllObjectsWithTransformationTest0() async throws {
         let transformationOptions = try TransformationOptions(
             region: Region(rawValue: "us"),
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6690")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6690"
+            )))]
         )
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6690")))],
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6690"
+            )))],
             transformationOptions: transformationOptions
         )
         let transporter = Transporter(configuration: configuration)
@@ -919,16 +969,18 @@ final class SearchClientClientTests: XCTestCase {
     func testReplaceAllObjectsWithTransformationTest1() async throws {
         let transformationOptions = try TransformationOptions(
             region: Region(rawValue: "us"),
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6699")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6699"
+            )))]
         )
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6699")))],
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6699"
+            )))],
             transformationOptions: transformationOptions
         )
         let transporter = Transporter(configuration: configuration)
@@ -959,15 +1011,21 @@ final class SearchClientClientTests: XCTestCase {
             appID: "test-app-id",
             apiKey: "test-api-key",
             hosts: [
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6694"))),
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                        ":6694"
+                ))),
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6695"))),
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                        ":6695"
+                ))),
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6696"))),
+                        ":6696"
+                ))),
             ]
         )
         let transporter = Transporter(configuration: configuration)
@@ -983,9 +1041,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6694")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6694"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -1007,9 +1066,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6694")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6694"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -1030,9 +1090,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6694")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6694"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -1080,9 +1141,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6694")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6694"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -1104,9 +1166,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6680")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6680"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -1126,9 +1189,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "wrong-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6680")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6680"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -1153,9 +1217,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6686")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6686"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -1179,9 +1244,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6686")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6686"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -1210,24 +1276,32 @@ final class SearchClientClientTests: XCTestCase {
         let transformationOptions = try TransformationOptions(
             region: Region(rawValue: "us"),
             hosts: [
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6688"))),
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                        ":6688"
+                ))),
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6689"))),
+                        ":6689"
+                ))),
             ]
         )
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
             hosts: [
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6688"))),
-                RetryableHost(url: XCTUnwrap(URL(string: "http://" +
+                        ":6688"
+                ))),
+                RetryableHost(url: XCTUnwrap(URL(
+                    string: "http://" +
                         (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                        ":6689"))),
+                        ":6689"
+                ))),
             ],
             transformationOptions: transformationOptions
         )
@@ -1252,16 +1326,18 @@ final class SearchClientClientTests: XCTestCase {
     func testSaveObjectsWithTransformationTest1() async throws {
         let transformationOptions = try TransformationOptions(
             region: Region(rawValue: "us"),
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6693")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6693"
+            )))]
         )
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6693")))],
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6693"
+            )))],
             transformationOptions: transformationOptions
         )
         let transporter = Transporter(configuration: configuration)
@@ -1311,9 +1387,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6686")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6686"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -1332,9 +1409,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6683")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6683"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -1359,9 +1437,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6681")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6681"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -1384,9 +1463,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6681")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6681"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -1418,9 +1498,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6681")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6681"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -1440,9 +1521,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6681")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6681"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)
@@ -1459,9 +1541,10 @@ final class SearchClientClientTests: XCTestCase {
         let configuration = try SearchClientConfiguration(
             appID: "test-app-id",
             apiKey: "test-api-key",
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6681")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6681"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = SearchClient(configuration: configuration, transporter: transporter)

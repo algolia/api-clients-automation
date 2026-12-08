@@ -72,9 +72,11 @@ Parse the package name and new version from the PR title or body table, then que
 | pub.dev (Dart) | `curl -s https://pub.dev/api/packages/<package> \| jq '.versions[] \| select(.version=="<ver>") \| .published'` |
 | Go proxy | `curl -s https://proxy.golang.org/<module>/@v/<version>.info \| jq '.Time'` |
 | GitHub releases/tags | `gh api repos/<owner>/<repo>/releases/tags/<tag> --jq '.published_at'` |
+| dotnet SDK (language version PRs) | `gh api repos/dotnet/sdk/releases/tags/v<version> --jq '.published_at'` (mcr tags carry no timestamp, Renovate does not gate this update) |
+| ruby (language version PRs) | `ruby/ruby` has no GitHub releases: read the release date of the version on https://www.ruby-lang.org/en/downloads/releases/ |
 | Docker images | Use `gh api` or `curl` against the container registry; varies by registry |
 
-For language runtime version updates (dart, golang, ruby, python, php, swift) managed via `custom.regex` with `github-tags` or `*-version` datasources, use the GitHub releases API with the repository from `renovate.json` (e.g., `php/php-src`, `swiftlang/swift`).
+For language runtime version updates (dart, golang, ruby, php, swift, dotnet), the `config/.*-version` files, the `scripts/docker` image tags and the ruby/dotnet versions of the client release workflows are looked up from the same Docker tags and move in one `<language> language version` PR. Renovate's own 3 day gate is best effort there (Docker Hub timestamps are missing for several tags and always for mcr/ghcr), so this step is the real gate: check the upstream release date (e.g. the GitHub releases API for `php/php-src`, `swiftlang/swift`, `golang/go`, `dart-lang/sdk`, `dotnet/sdk`, and the ruby-lang.org releases page for ruby; dotnet and the swiftformat image half have no Renovate gate at all, and these PRs are not automerged). python and `config/.swift-version` are still bumped by hand.
 
 If the version was published less than 3 days ago → **TOO RECENT**. Do not merge. Skip all remaining checks for this PR and add it to the "🕐 Too recent (awaiting 3-day minimum age)" report list with the actual publish date and eligible date.
 

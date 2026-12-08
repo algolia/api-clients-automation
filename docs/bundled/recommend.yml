@@ -1435,13 +1435,15 @@ paths:
             // Call the API
 
             let response = try await client
-                .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [RecommendationsRequest
+                .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                    RecommendationsRequest
                         .relatedQuery(RelatedQuery(
                             indexName: "<YOUR_INDEX_NAME>",
                             threshold: 42.1,
                             model: RelatedModel.relatedProducts,
                             objectID: "objectID"
-                        ))]))
+                        )),
+                ]))
 
             // print the response
 

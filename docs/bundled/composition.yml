@@ -3285,19 +3285,21 @@ paths:
                     name: "my external provider composition",
                     behavior: CompositionBehavior
                         .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                            main: InjectionMain(source: InjectionMainSource
-                                .injectionMainExternalProviderSource(
-                                    InjectionMainExternalProviderSource(externalProvider: InjectionMainExternalProvider(
-                                        index: "products",
-                                        configurationID: "my-rmn-connection",
-                                        configurationParams: [
-                                            "campaign_id": AnyCodable("summer-sale"),
-                                            "customer_id": AnyCodable("customer-default"),
-                                        ],
-                                        ordering: ExternalProviderOrdering.providerDefined,
-                                        params: MainInjectionQueryParameters(filters: "instock:true")
-                                    ))
-                                )),
+                            main: InjectionMain(
+                                source: InjectionMainSource
+                                    .injectionMainExternalProviderSource(
+                                        InjectionMainExternalProviderSource(externalProvider: InjectionMainExternalProvider(
+                                            index: "products",
+                                            configurationID: "my-rmn-connection",
+                                            configurationParams: [
+                                                "campaign_id": AnyCodable("summer-sale"),
+                                                "customer_id": AnyCodable("customer-default"),
+                                            ],
+                                            ordering: ExternalProviderOrdering.providerDefined,
+                                            params: MainInjectionQueryParameters(filters: "instock:true")
+                                        ))
+                                    )
+                            ),
                             injectedItems: [InjectionInjectedItem(
                                 key: "sponsored",
                                 source: InjectedItemSource
@@ -4478,10 +4480,12 @@ paths:
                         name: "my composition",
                         behavior: CompositionBehavior
                             .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                                main: InjectionMain(source: InjectionMainSource
-                                    .injectionMainSearchSource(
-                                        InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
-                                    )),
+                                main: InjectionMain(
+                                    source: InjectionMainSource
+                                        .injectionMainSearchSource(
+                                            InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
+                                        )
+                                ),
                                 injectedItems: [InjectionInjectedItem(
                                     key: "my-unique-injected-item-key",
                                     source: InjectedItemSource
@@ -6037,27 +6041,33 @@ paths:
                 compositionRule: CompositionRule(
                     objectID: "rule-with-external-provider-source",
                     conditions: [CompositionCondition(pattern: "harry", anchoring: CompositionAnchoring.contains)],
-                    consequence: CompositionRuleConsequence(behavior: CompositionBehavior
-                        .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                            main: InjectionMain(source: InjectionMainSource
-                                .injectionMainSearchSource(
-                                    InjectionMainSearchSource(search: InjectionMainSearch(index: "my-index"))
-                                )),
-                            injectedItems: [InjectionInjectedItem(
-                                key: "my-unique-external-provider-group-from-rule-key",
-                                source: InjectedItemSource
-                                    .injectedItemExternalProviderSource(
-                                        InjectedItemExternalProviderSource(externalProvider: InjectedItemExternalProvider(
-                                            index: "my-index",
-                                            configurationID: "my-rmn-connection",
-                                            configurationParams: ["campaign_id": AnyCodable("summer-sale")],
-                                            ordering: ExternalProviderOrdering.providerDefined
-                                        ))
-                                    ),
-                                position: 0,
-                                length: 3
-                            )]
-                        ))))
+                    consequence: CompositionRuleConsequence(
+                        behavior: CompositionBehavior
+                            .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
+                                main: InjectionMain(
+                                    source: InjectionMainSource
+                                        .injectionMainSearchSource(
+                                            InjectionMainSearchSource(search: InjectionMainSearch(index: "my-index"))
+                                        )
+                                ),
+                                injectedItems: [InjectionInjectedItem(
+                                    key: "my-unique-external-provider-group-from-rule-key",
+                                    source: InjectedItemSource
+                                        .injectedItemExternalProviderSource(
+                                            InjectedItemExternalProviderSource(
+                                                externalProvider: InjectedItemExternalProvider(
+                                                    index: "my-index",
+                                                    configurationID: "my-rmn-connection",
+                                                    configurationParams: ["campaign_id": AnyCodable("summer-sale")],
+                                                    ordering: ExternalProviderOrdering.providerDefined
+                                                )
+                                            )
+                                        ),
+                                    position: 0,
+                                    length: 3
+                                )]
+                            )))
+                    )
                 )
             )
 
@@ -7384,23 +7394,27 @@ paths:
                             CompositionCondition(pattern: "harry", anchoring: CompositionAnchoring.contains),
                             CompositionCondition(sortBy: "price-low-to-high"),
                         ],
-                        consequence: CompositionRuleConsequence(behavior: CompositionBehavior
-                            .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                                main: InjectionMain(source: InjectionMainSource
-                                    .injectionMainSearchSource(
-                                        InjectionMainSearchSource(search: InjectionMainSearch(index: "my-index"))
-                                    )),
-                                injectedItems: [InjectionInjectedItem(
-                                    key: "my-unique-injected-item-key",
-                                    source: InjectedItemSource
-                                        .injectedItemSearchSource(
-                                            InjectedItemSearchSource(search: InjectedItemSearch(index: "my-index"))
-                                        ),
-                                    position: 0,
-                                    length: 3
-                                )],
-                                deduplication: Deduplication(positioning: DedupPositioning.highestInjected)
-                            )))),
+                        consequence: CompositionRuleConsequence(
+                            behavior: CompositionBehavior
+                                .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
+                                    main: InjectionMain(
+                                        source: InjectionMainSource
+                                            .injectionMainSearchSource(
+                                                InjectionMainSearchSource(search: InjectionMainSearch(index: "my-index"))
+                                            )
+                                    ),
+                                    injectedItems: [InjectionInjectedItem(
+                                        key: "my-unique-injected-item-key",
+                                        source: InjectedItemSource
+                                            .injectedItemSearchSource(
+                                                InjectedItemSearchSource(search: InjectedItemSearch(index: "my-index"))
+                                            ),
+                                        position: 0,
+                                        length: 3
+                                    )],
+                                    deduplication: Deduplication(positioning: DedupPositioning.highestInjected)
+                                )))
+                        ),
                         description: "my description",
                         enabled: true
                     ))

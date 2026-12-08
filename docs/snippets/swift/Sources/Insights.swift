@@ -401,7 +401,8 @@ final class InsightsClientSnippet {
 
         // Call the API
         let response = try await client
-            .pushEvents(insightsEvents: InsightsEvents(events: [EventsItems
+            .pushEvents(insightsEvents: InsightsEvents(events: [
+                EventsItems
                     .clickedObjectIDsAfterSearch(ClickedObjectIDsAfterSearch(
                         eventName: "Product Clicked",
                         eventType: ClickEvent.click,
@@ -412,7 +413,8 @@ final class InsightsClientSnippet {
                         userToken: "user-123456",
                         authenticatedUserToken: "user-123456",
                         timestamp: Int64(1_641_290_601_962)
-                    ))]))
+                    )),
+            ]))
         // >LOG
         // print the response
         print(response)
@@ -437,7 +439,7 @@ final class InsightsClientSnippet {
                 queryID: "43b15df305339e827f0ac0bdc5ebcaa7",
                 userToken: "user-123456",
                 authenticatedUserToken: "user-123456",
-                timestamp: Int64(1_796_256_000_000)
+                timestamp: Int64(1_796_515_200_000)
             )),
             EventsItems.viewedObjectIDs(ViewedObjectIDs(
                 eventName: "Product Detail Page Viewed",
@@ -446,7 +448,7 @@ final class InsightsClientSnippet {
                 objectIDs: ["9780545139700", "9780439784542"],
                 userToken: "user-123456",
                 authenticatedUserToken: "user-123456",
-                timestamp: Int64(1_796_256_000_000)
+                timestamp: Int64(1_796_515_200_000)
             )),
         ]))
         // >LOG
@@ -465,7 +467,8 @@ final class InsightsClientSnippet {
 
         // Call the API
         let response = try await client
-            .pushEvents(insightsEvents: InsightsEvents(events: [EventsItems
+            .pushEvents(insightsEvents: InsightsEvents(events: [
+                EventsItems
                     .convertedObjectIDsAfterSearch(ConvertedObjectIDsAfterSearch(
                         eventName: "Product Purchased",
                         eventType: ConversionEvent.conversion,
@@ -475,7 +478,8 @@ final class InsightsClientSnippet {
                         userToken: "user-123456",
                         authenticatedUserToken: "user-123456",
                         timestamp: Int64(1_641_290_601_962)
-                    ))]))
+                    )),
+            ]))
         // >LOG
         // print the response
         print(response)
@@ -517,7 +521,8 @@ final class InsightsClientSnippet {
 
         // Call the API
         let response = try await client
-            .pushEvents(insightsEvents: InsightsEvents(events: [EventsItems
+            .pushEvents(insightsEvents: InsightsEvents(events: [
+                EventsItems
                     .addedToCartObjectIDsAfterSearch(AddedToCartObjectIDsAfterSearch(
                         eventName: "Product Added To Cart",
                         eventType: ConversionEvent.conversion,
@@ -541,7 +546,8 @@ final class InsightsClientSnippet {
                             ),
                         ],
                         timestamp: Int64(1_641_290_601_962)
-                    ))]))
+                    )),
+            ]))
         // >LOG
         // print the response
         print(response)

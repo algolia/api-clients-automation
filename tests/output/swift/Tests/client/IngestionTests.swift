@@ -16,9 +16,10 @@ final class IngestionClientClientTests: XCTestCase {
             appID: "test-app-id",
             apiKey: "test-api-key",
             region: Region(rawValue: "us"),
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6676")))],
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6676"
+            )))],
             maxRateLimitRetries: 0
         )
         let transporter = Transporter(configuration: configuration)
@@ -65,9 +66,10 @@ final class IngestionClientClientTests: XCTestCase {
             appID: "test-app-id",
             apiKey: "test-api-key",
             region: Region(rawValue: "us"),
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6676")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6676"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = IngestionClient(configuration: configuration, transporter: transporter)
@@ -152,9 +154,10 @@ final class IngestionClientClientTests: XCTestCase {
             appID: "test-app-id",
             apiKey: "test-api-key",
             region: Region(rawValue: "us"),
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6692")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6692"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = IngestionClient(configuration: configuration, transporter: transporter)
@@ -204,9 +207,10 @@ final class IngestionClientClientTests: XCTestCase {
             appID: "test-app-id",
             apiKey: "test-api-key",
             region: Region(rawValue: "us"),
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6694")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6694"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = IngestionClient(configuration: configuration, transporter: transporter)
@@ -222,9 +226,10 @@ final class IngestionClientClientTests: XCTestCase {
             appID: "test-app-id",
             apiKey: "test-api-key",
             region: Region(rawValue: "us"),
-            hosts: [RetryableHost(url: XCTUnwrap(URL(string: "http://" +
-                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") +
-                    ":6683")))]
+            hosts: [RetryableHost(url: XCTUnwrap(URL(
+                string: "http://" +
+                    (ProcessInfo.processInfo.environment["CI"] == "true" ? "localhost" : "host.docker.internal") + ":6683"
+            )))]
         )
         let transporter = Transporter(configuration: configuration)
         let client = IngestionClient(configuration: configuration, transporter: transporter)
