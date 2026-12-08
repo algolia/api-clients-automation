@@ -1,3 +1,9 @@
+## [3.56.0](https://github.com/algolia/algoliasearch-client-kotlin/compare/3.55.1...3.56.0)
+
+- [32be00287c](https://github.com/algolia/api-clients-automation/commit/32be00287c) feat(specs): expose disableNeuralSearch search parameter ([#7469](https://github.com/algolia/api-clients-automation/pull/7469)) by [@philbooth](https://github.com/philbooth/)
+- [e797814d2f](https://github.com/algolia/api-clients-automation/commit/e797814d2f) feat(specs): add goals operations to the suggested-actions API ([#7473](https://github.com/algolia/api-clients-automation/pull/7473)) by [@kennyh-alg](https://github.com/kennyh-alg/)
+- [24c4755109](https://github.com/algolia/api-clients-automation/commit/24c4755109) chore(deps): dependencies 2026-12-07 ([#7474](https://github.com/algolia/api-clients-automation/pull/7474)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+
 ## [3.55.1](https://github.com/algolia/algoliasearch-client-kotlin/compare/3.55.0...3.55.1)
 
 - [9b61f611bc](https://github.com/algolia/api-clients-automation/commit/9b61f611bc) fix(specs): sync agent-studio OpenAPI from conversational-ai ([#7132](https://github.com/algolia/api-clients-automation/pull/7132)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)

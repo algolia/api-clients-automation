@@ -1,3 +1,7 @@
+## [4.56.0](https://github.com/algolia/algoliasearch-client-php/compare/4.55.1...4.56.0)
+
+- [e797814d2f](https://github.com/algolia/api-clients-automation/commit/e797814d2f) feat(specs): add goals operations to the suggested-actions API ([#7473](https://github.com/algolia/api-clients-automation/pull/7473)) by [@kennyh-alg](https://github.com/kennyh-alg/)
+
 ## [4.55.1](https://github.com/algolia/algoliasearch-client-php/compare/4.55.0...4.55.1)
 
 - [9b61f611bc](https://github.com/algolia/api-clients-automation/commit/9b61f611bc) fix(specs): sync agent-studio OpenAPI from conversational-ai ([#7132](https://github.com/algolia/api-clients-automation/pull/7132)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
