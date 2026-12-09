@@ -1,0 +1,56 @@
+recommendedForYouQuery:
+  title: Recommended for you
+  type: object
+  additionalProperties: false
+  properties:
+    indexName:
+      $ref: './RecommendationsRequest.yml#/baseRecommendRequest/properties/indexName'
+    threshold:
+      $ref: './RecommendationsRequest.yml#/baseRecommendRequest/properties/threshold'
+    maxRecommendations:
+      $ref: './RecommendationsRequest.yml#/baseRecommendRequest/properties/maxRecommendations'
+    model:
+      $ref: '#/recommendedForYouModel'
+    queryParameters:
+      $ref: '#/recommendedForYouQueryParameters'
+  required:
+    - indexName
+    - threshold
+    - model
+    - queryParameters
+
+recommendedForYouModel:
+  type: string
+  description: |
+    Recommended for you model.
+
+    This model recommends items based on the personalization profile of the user with the ID `userToken`.
+    Users without a profile get no recommendations.
+  enum: [recommended-for-you]
+
+recommendedForYouQueryParameters:
+  title: Recommended for you query parameters
+  description: Parameters for filtering the recommendations.
+  type: object
+  additionalProperties: false
+  properties:
+    userToken:
+      $ref: '../../../common/schemas/SearchParams.yml#/baseSearchParamsWithoutQuery/properties/userToken'
+    filters:
+      $ref: '../../../common/schemas/SearchParams.yml#/baseSearchParamsWithoutQuery/properties/filters'
+    facetFilters:
+      $ref: '../../../common/schemas/SearchParams.yml#/baseSearchParamsWithoutQuery/properties/facetFilters'
+    numericFilters:
+      $ref: '../../../common/schemas/SearchParams.yml#/baseSearchParamsWithoutQuery/properties/numericFilters'
+    tagFilters:
+      $ref: '../../../common/schemas/SearchParams.yml#/baseSearchParamsWithoutQuery/properties/tagFilters'
+    attributesToRetrieve:
+      $ref: '../../../common/schemas/IndexSettings.yml#/indexSettingsAsSearchParams/properties/attributesToRetrieve'
+    analytics:
+      $ref: '../../../common/schemas/SearchParams.yml#/baseSearchParamsWithoutQuery/properties/analytics'
+    clickAnalytics:
+      $ref: '../../../common/schemas/SearchParams.yml#/baseSearchParamsWithoutQuery/properties/clickAnalytics'
+    analyticsTags:
+      $ref: '../../../common/schemas/SearchParams.yml#/baseSearchParamsWithoutQuery/properties/analyticsTags'
+  required:
+    - userToken
