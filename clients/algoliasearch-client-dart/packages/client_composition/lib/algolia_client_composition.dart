@@ -26,6 +26,7 @@ export 'src/model/composition.dart';
 export 'src/model/composition_base_search_response.dart';
 export 'src/model/composition_id_ranking_info.dart';
 export 'src/model/composition_injection_behavior.dart';
+export 'src/model/composition_metadata.dart';
 export 'src/model/composition_multifeed_behavior.dart';
 export 'src/model/composition_ranking_info.dart';
 export 'src/model/composition_rule.dart';

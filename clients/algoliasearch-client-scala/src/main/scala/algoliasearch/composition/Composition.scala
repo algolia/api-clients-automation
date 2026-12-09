@@ -27,6 +27,8 @@
   */
 package algoliasearch.composition
 
+import org.json4s._
+
 /** Composition
   *
   * @param objectID
@@ -49,5 +51,43 @@ case class Composition(
     name: String,
     description: Option[String] = scala.None,
     behavior: CompositionBehavior,
-    sortingStrategy: Option[Map[String, String]] = scala.None
+    sortingStrategy: Option[Map[String, String]] = scala.None,
+    metadata /* _metadata */: Option[CompositionMetadata] = scala.None
 ) extends BatchCompositionActionTrait
+
+class CompositionSerializer extends Serializer[Composition] {
+
+  private val renamedFields = Map[String, String](
+    "_metadata" -> "metadata"
+  )
+  override def deserialize(implicit format: Formats): PartialFunction[(TypeInfo, JValue), Composition] = {
+    case (TypeInfo(clazz, _), json) if clazz == classOf[Composition] =>
+      json match {
+        case jobject: JObject =>
+          // Rename fields from JSON to Scala
+          val renamedObject = JObject(
+            jobject.obj.map { field =>
+              renamedFields.get(field._1).map(JField(_, field._2)).getOrElse(field)
+            }
+          )
+          val formats = format - this
+          val mf = manifest[Composition]
+          Extraction.extract[Composition](renamedObject)(formats, mf)
+
+        case _ => throw new IllegalArgumentException(s"Can't deserialize $json as Composition")
+      }
+  }
+
+  override def serialize(implicit format: Formats): PartialFunction[Any, JValue] = { case value: Composition =>
+    val formats = format - this // remove current serializer from formats to avoid stackoverflow
+    val baseObj = Extraction.decompose(value)(formats)
+    baseObj match {
+      // Only the top-level fields belong to this class: nested objects have their own serializers.
+      case JObject(fields) =>
+        JObject(fields.map { case JField(name, value) =>
+          JField(renamedFields.collectFirst { case (jsonName, `name`) => jsonName }.getOrElse(name), value)
+        })
+      case other => other
+    }
+  }
+}
