@@ -277,7 +277,7 @@
         {
           "indexName": "indexName",
           "model": "recommended-for-you",
-          "threshold": 0,
+          "threshold": 0.0,
           "queryParameters": {
             "userToken": "user-1"
           }
@@ -292,7 +292,7 @@
           {
             "indexName": "indexName",
             "model": "recommended-for-you",
-            "threshold": 0,
+            "threshold": 0.0,
             "queryParameters": {
               "userToken": "user-1"
             }
