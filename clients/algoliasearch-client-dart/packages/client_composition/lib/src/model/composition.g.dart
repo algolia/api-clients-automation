@@ -20,9 +20,15 @@ Composition _$CompositionFromJson(Map<String, dynamic> json) => $checkedCreate(
               (v) => (v as Map<String, dynamic>?)?.map(
                     (k, e) => MapEntry(k, e as String),
                   )),
+          metadata: $checkedConvert(
+              '_metadata',
+              (v) => v == null
+                  ? null
+                  : CompositionMetadata.fromJson(v as Map<String, dynamic>)),
         );
         return val;
       },
+      fieldKeyMap: const {'metadata': '_metadata'},
     );
 
 Map<String, dynamic> _$CompositionToJson(Composition instance) {
@@ -40,5 +46,6 @@ Map<String, dynamic> _$CompositionToJson(Composition instance) {
   writeNotNull('description', instance.description);
   writeNotNull('behavior', instance.behavior);
   writeNotNull('sortingStrategy', instance.sortingStrategy);
+  writeNotNull('_metadata', instance.metadata?.toJson());
   return val;
 }

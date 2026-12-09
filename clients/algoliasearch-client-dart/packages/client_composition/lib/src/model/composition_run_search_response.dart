@@ -14,6 +14,7 @@ final class CompositionRunSearchResponse
   const CompositionRunSearchResponse({
     required this.objectID,
     this.appliedRules,
+    this.nbInnerQueries,
     Map<String, dynamic> additionalProperties = const {},
   }) : super(additionalProperties);
 
@@ -24,18 +25,24 @@ final class CompositionRunSearchResponse
   @JsonKey(name: r'appliedRules')
   final List<CompositionRunAppliedRules>? appliedRules;
 
+  /// Number of inner queries from the composition run that contributed to billing. It is not the direct amount of search requests billed but is used to calculate that value.
+  @JsonKey(name: r'nbInnerQueries')
+  final int? nbInnerQueries;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is CompositionRunSearchResponse &&
           other.objectID == objectID &&
           other.appliedRules == appliedRules &&
+          other.nbInnerQueries == nbInnerQueries &&
           const MapEquality<String, dynamic>().equals(this, this);
 
   @override
   int get hashCode =>
       objectID.hashCode +
       appliedRules.hashCode +
+      nbInnerQueries.hashCode +
       const MapEquality<String, dynamic>().hash(this);
 
   factory CompositionRunSearchResponse.fromJson(Map<String, dynamic> json) {
@@ -46,6 +53,7 @@ final class CompositionRunSearchResponse
     return CompositionRunSearchResponse(
       objectID: instance.objectID,
       appliedRules: instance.appliedRules,
+      nbInnerQueries: instance.nbInnerQueries,
       additionalProperties: additionalProperties,
     );
   }
