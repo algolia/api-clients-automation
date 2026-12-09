@@ -914,9 +914,90 @@ class SnippetRecommendClient
     /**
      * Snippet for the GetRecommendations method.
      *
-     * get multiple recommendations with minimal parameters
+     * get recommendations for recommended-for-you model with minimal parameters
      */
     public function snippetForGetRecommendations5(): void
+    {
+        // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with minimal parameters
+        // Initialize the client
+        $client = RecommendClient::create('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+        // Call the API
+        $response = $client->getRecommendations(
+            ['requests' => [
+                ['indexName' => '<YOUR_INDEX_NAME>',
+                    'model' => 'recommended-for-you',
+                    'threshold' => 0.0,
+                    'queryParameters' => ['userToken' => 'user-1',
+                    ],
+                ],
+            ],
+            ],
+        );
+
+        // >LOG
+        // print the response
+        var_dump($response);
+        // SEPARATOR<
+    }
+
+    /**
+     * Snippet for the GetRecommendations method.
+     *
+     * get recommendations for recommended-for-you model with all parameters
+     */
+    public function snippetForGetRecommendations6(): void
+    {
+        // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with all parameters
+        // Initialize the client
+        $client = RecommendClient::create('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+        // Call the API
+        $response = $client->getRecommendations(
+            ['requests' => [
+                ['indexName' => '<YOUR_INDEX_NAME>',
+                    'model' => 'recommended-for-you',
+                    'threshold' => 42.1,
+                    'maxRecommendations' => 10,
+                    'queryParameters' => ['userToken' => 'user-1',
+                        'filters' => 'category:shoes',
+                        'facetFilters' => [
+                            'brand:apple',
+                        ],
+                        'numericFilters' => [
+                            'price<100',
+                        ],
+                        'tagFilters' => [
+                            'new',
+                        ],
+                        'attributesToRetrieve' => [
+                            'name',
+
+                            'price',
+                        ],
+                        'analytics' => true,
+                        'clickAnalytics' => true,
+                        'analyticsTags' => [
+                            'home-page',
+                        ],
+                    ],
+                ],
+            ],
+            ],
+        );
+
+        // >LOG
+        // print the response
+        var_dump($response);
+        // SEPARATOR<
+    }
+
+    /**
+     * Snippet for the GetRecommendations method.
+     *
+     * get multiple recommendations with minimal parameters
+     */
+    public function snippetForGetRecommendations7(): void
     {
         // >SEPARATOR getRecommendations get multiple recommendations with minimal parameters
         // Initialize the client
@@ -951,7 +1032,7 @@ class SnippetRecommendClient
      *
      * get multiple recommendations with all parameters
      */
-    public function snippetForGetRecommendations6(): void
+    public function snippetForGetRecommendations8(): void
     {
         // >SEPARATOR getRecommendations get multiple recommendations with all parameters
         // Initialize the client
@@ -1008,7 +1089,7 @@ class SnippetRecommendClient
      *
      * get frequently bought together recommendations
      */
-    public function snippetForGetRecommendations7(): void
+    public function snippetForGetRecommendations9(): void
     {
         // >SEPARATOR getRecommendations get frequently bought together recommendations
         // Initialize the client

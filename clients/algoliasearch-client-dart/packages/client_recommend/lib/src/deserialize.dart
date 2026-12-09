@@ -51,6 +51,9 @@ import 'package:algolia_client_recommend/src/model/recommend_search_params.dart'
 import 'package:algolia_client_recommend/src/model/recommend_updated_at_response.dart';
 import 'package:algolia_client_recommend/src/model/recommendations_hits.dart';
 import 'package:algolia_client_recommend/src/model/recommendations_results.dart';
+import 'package:algolia_client_recommend/src/model/recommended_for_you_model.dart';
+import 'package:algolia_client_recommend/src/model/recommended_for_you_query.dart';
+import 'package:algolia_client_recommend/src/model/recommended_for_you_query_parameters.dart';
 import 'package:algolia_client_recommend/src/model/redirect.dart';
 import 'package:algolia_client_recommend/src/model/redirect_rule_index_data.dart';
 import 'package:algolia_client_recommend/src/model/redirect_rule_index_metadata.dart';
@@ -239,6 +242,14 @@ ReturnType deserialize<ReturnType, BaseType>(dynamic value, String targetType,
     case 'RecommendationsResults':
       return RecommendationsResults.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'RecommendedForYouModel':
+      return RecommendedForYouModel.fromJson(value) as ReturnType;
+    case 'RecommendedForYouQuery':
+      return RecommendedForYouQuery.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'RecommendedForYouQueryParameters':
+      return RecommendedForYouQueryParameters.fromJson(
+          value as Map<String, dynamic>) as ReturnType;
     case 'Redirect':
       return Redirect.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'RedirectRuleIndexData':

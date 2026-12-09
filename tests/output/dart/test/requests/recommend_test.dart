@@ -951,6 +951,90 @@ void main() {
 
   // getRecommendations
   test(
+    'get recommendations for recommended-for-you model with minimal parameters',
+    () => runTest(
+      builder: (requester) => RecommendClient(
+        appId: 'appId',
+        apiKey: 'apiKey',
+        options: ClientOptions(requester: requester),
+      ),
+      call: (client) => client.getRecommendations(
+        getRecommendationsParams: GetRecommendationsParams(
+          requests: [
+            RecommendedForYouQuery(
+              indexName: "indexName",
+              model: RecommendedForYouModel.fromJson("recommended-for-you"),
+              threshold: 0.0,
+              queryParameters: RecommendedForYouQueryParameters(
+                userToken: "user-1",
+              ),
+            ),
+          ],
+        ),
+      ),
+      intercept: (request) {
+        expectPath(request.path, '/1/indexes/*/recommendations');
+        expect(request.method, 'post');
+        expectBody(request.body,
+            """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":0.0,"queryParameters":{"userToken":"user-1"}}]}""");
+      },
+    ),
+  );
+
+  // getRecommendations
+  test(
+    'get recommendations for recommended-for-you model with all parameters',
+    () => runTest(
+      builder: (requester) => RecommendClient(
+        appId: 'appId',
+        apiKey: 'apiKey',
+        options: ClientOptions(requester: requester),
+      ),
+      call: (client) => client.getRecommendations(
+        getRecommendationsParams: GetRecommendationsParams(
+          requests: [
+            RecommendedForYouQuery(
+              indexName: "indexName",
+              model: RecommendedForYouModel.fromJson("recommended-for-you"),
+              threshold: 42.1,
+              maxRecommendations: 10,
+              queryParameters: RecommendedForYouQueryParameters(
+                userToken: "user-1",
+                filters: "category:shoes",
+                facetFilters: [
+                  "brand:apple",
+                ],
+                numericFilters: [
+                  "price<100",
+                ],
+                tagFilters: [
+                  "new",
+                ],
+                attributesToRetrieve: [
+                  "name",
+                  "price",
+                ],
+                analytics: true,
+                clickAnalytics: true,
+                analyticsTags: [
+                  "home-page",
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+      intercept: (request) {
+        expectPath(request.path, '/1/indexes/*/recommendations');
+        expect(request.method, 'post');
+        expectBody(request.body,
+            """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"]}}]}""");
+      },
+    ),
+  );
+
+  // getRecommendations
+  test(
     'get multiple recommendations with minimal parameters',
     () => runTest(
       builder: (requester) => RecommendClient(

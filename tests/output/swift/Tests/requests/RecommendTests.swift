@@ -1156,8 +1156,100 @@ final class RecommendClientRequestsTests: XCTestCase {
         XCTAssertNil(echoResponse.queryParameters)
     }
 
-    /// get multiple recommendations with minimal parameters
+    /// get recommendations for recommended-for-you model with minimal parameters
     func testGetRecommendationsTest5() async throws {
+        let configuration = try RecommendClientConfiguration(
+            appID: RecommendClientRequestsTests.APPLICATION_ID,
+            apiKey: RecommendClientRequestsTests.API_KEY
+        )
+        let transporter = Transporter(configuration: configuration, requestBuilder: EchoRequestBuilder())
+        let client = RecommendClient(configuration: configuration, transporter: transporter)
+
+        let response = try await client
+            .getRecommendationsWithHTTPInfo(
+                getRecommendationsParams: GetRecommendationsParams(requests: [
+                    RecommendationsRequest
+                        .recommendedForYouQuery(RecommendedForYouQuery(
+                            indexName: "indexName",
+                            threshold: 0.0,
+                            model: RecommendedForYouModel.recommendedForYou,
+                            queryParameters: RecommendedForYouQueryParameters(userToken: "user-1")
+                        )),
+                ])
+            )
+        let responseBodyData = try XCTUnwrap(response.bodyData)
+        let echoResponse = try CodableHelper.jsonDecoder.decode(EchoResponse.self, from: responseBodyData)
+
+        let echoResponseBodyData = try XCTUnwrap(echoResponse.originalBodyData)
+        let echoResponseBodyJSON = try XCTUnwrap(echoResponseBodyData.jsonString)
+
+        let expectedBodyData = "{\"requests\":[{\"indexName\":\"indexName\",\"model\":\"recommended-for-you\",\"threshold\":0.0,\"queryParameters\":{\"userToken\":\"user-1\"}}]}"
+            .data(using: .utf8)
+        let expectedBodyJSON = try XCTUnwrap(expectedBodyData?.jsonString)
+
+        XCTAssertEqual(echoResponseBodyJSON, expectedBodyJSON)
+
+        XCTAssertEqual(echoResponse.path, "/1/indexes/*/recommendations")
+        XCTAssertEqual(echoResponse.method, HTTPMethod.post)
+
+        XCTAssertNil(echoResponse.queryParameters)
+    }
+
+    /// get recommendations for recommended-for-you model with all parameters
+    func testGetRecommendationsTest6() async throws {
+        let configuration = try RecommendClientConfiguration(
+            appID: RecommendClientRequestsTests.APPLICATION_ID,
+            apiKey: RecommendClientRequestsTests.API_KEY
+        )
+        let transporter = Transporter(configuration: configuration, requestBuilder: EchoRequestBuilder())
+        let client = RecommendClient(configuration: configuration, transporter: transporter)
+
+        let response = try await client
+            .getRecommendationsWithHTTPInfo(
+                getRecommendationsParams: GetRecommendationsParams(requests: [
+                    RecommendationsRequest
+                        .recommendedForYouQuery(RecommendedForYouQuery(
+                            indexName: "indexName",
+                            threshold: 42.1,
+                            maxRecommendations: 10,
+                            model: RecommendedForYouModel.recommendedForYou,
+                            queryParameters: RecommendedForYouQueryParameters(
+                                userToken: "user-1",
+                                filters: "category:shoes",
+                                facetFilters: RecommendFacetFilters
+                                    .arrayOfRecommendFacetFilters([RecommendFacetFilters.string("brand:apple")]),
+                                numericFilters: RecommendNumericFilters
+                                    .arrayOfRecommendNumericFilters([RecommendNumericFilters.string("price<100")]),
+                                tagFilters: RecommendTagFilters
+                                    .arrayOfRecommendTagFilters([RecommendTagFilters.string("new")]),
+                                attributesToRetrieve: ["name", "price"],
+                                analytics: true,
+                                clickAnalytics: true,
+                                analyticsTags: ["home-page"]
+                            )
+                        )),
+                ])
+            )
+        let responseBodyData = try XCTUnwrap(response.bodyData)
+        let echoResponse = try CodableHelper.jsonDecoder.decode(EchoResponse.self, from: responseBodyData)
+
+        let echoResponseBodyData = try XCTUnwrap(echoResponse.originalBodyData)
+        let echoResponseBodyJSON = try XCTUnwrap(echoResponseBodyData.jsonString)
+
+        let expectedBodyData = "{\"requests\":[{\"indexName\":\"indexName\",\"model\":\"recommended-for-you\",\"threshold\":42.1,\"maxRecommendations\":10,\"queryParameters\":{\"userToken\":\"user-1\",\"filters\":\"category:shoes\",\"facetFilters\":[\"brand:apple\"],\"numericFilters\":[\"price<100\"],\"tagFilters\":[\"new\"],\"attributesToRetrieve\":[\"name\",\"price\"],\"analytics\":true,\"clickAnalytics\":true,\"analyticsTags\":[\"home-page\"]}}]}"
+            .data(using: .utf8)
+        let expectedBodyJSON = try XCTUnwrap(expectedBodyData?.jsonString)
+
+        XCTAssertEqual(echoResponseBodyJSON, expectedBodyJSON)
+
+        XCTAssertEqual(echoResponse.path, "/1/indexes/*/recommendations")
+        XCTAssertEqual(echoResponse.method, HTTPMethod.post)
+
+        XCTAssertNil(echoResponse.queryParameters)
+    }
+
+    /// get multiple recommendations with minimal parameters
+    func testGetRecommendationsTest7() async throws {
         let configuration = try RecommendClientConfiguration(
             appID: RecommendClientRequestsTests.APPLICATION_ID,
             apiKey: RecommendClientRequestsTests.API_KEY
@@ -1199,7 +1291,7 @@ final class RecommendClientRequestsTests: XCTestCase {
     }
 
     /// get multiple recommendations with all parameters
-    func testGetRecommendationsTest6() async throws {
+    func testGetRecommendationsTest8() async throws {
         let configuration = try RecommendClientConfiguration(
             appID: RecommendClientRequestsTests.APPLICATION_ID,
             apiKey: RecommendClientRequestsTests.API_KEY
@@ -1263,7 +1355,7 @@ final class RecommendClientRequestsTests: XCTestCase {
     }
 
     /// get frequently bought together recommendations
-    func testGetRecommendationsTest7() async throws {
+    func testGetRecommendationsTest9() async throws {
         let configuration = try RecommendClientConfiguration(
             appID: RecommendClientRequestsTests.APPLICATION_ID,
             apiKey: RecommendClientRequestsTests.API_KEY

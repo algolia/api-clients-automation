@@ -770,6 +770,82 @@ class SnippetRecommendClient {
   }
 
   suspend fun snippetForGetRecommendations5() {
+    // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with minimal
+    // parameters
+    // Initialize the client
+    val client = RecommendClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
+
+    // Call the API
+    var response =
+      client.getRecommendations(
+        getRecommendationsParams =
+          GetRecommendationsParams(
+            requests =
+              listOf(
+                RecommendedForYouQuery(
+                  indexName = "<YOUR_INDEX_NAME>",
+                  model =
+                    RecommendedForYouModel.entries.first { it.value == "recommended-for-you" },
+                  threshold = 0.0,
+                  queryParameters = RecommendedForYouQueryParameters(userToken = "user-1"),
+                )
+              )
+          )
+      )
+
+    // >LOG
+    // print the response
+    println(response)
+    // SEPARATOR<
+
+    exitProcess(0)
+  }
+
+  suspend fun snippetForGetRecommendations6() {
+    // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with all
+    // parameters
+    // Initialize the client
+    val client = RecommendClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
+
+    // Call the API
+    var response =
+      client.getRecommendations(
+        getRecommendationsParams =
+          GetRecommendationsParams(
+            requests =
+              listOf(
+                RecommendedForYouQuery(
+                  indexName = "<YOUR_INDEX_NAME>",
+                  model =
+                    RecommendedForYouModel.entries.first { it.value == "recommended-for-you" },
+                  threshold = 42.1,
+                  maxRecommendations = 10,
+                  queryParameters =
+                    RecommendedForYouQueryParameters(
+                      userToken = "user-1",
+                      filters = "category:shoes",
+                      facetFilters = FacetFilters.of(listOf(FacetFilters.of("brand:apple"))),
+                      numericFilters = NumericFilters.of(listOf(NumericFilters.of("price<100"))),
+                      tagFilters = TagFilters.of(listOf(TagFilters.of("new"))),
+                      attributesToRetrieve = listOf("name", "price"),
+                      analytics = true,
+                      clickAnalytics = true,
+                      analyticsTags = listOf("home-page"),
+                    ),
+                )
+              )
+          )
+      )
+
+    // >LOG
+    // print the response
+    println(response)
+    // SEPARATOR<
+
+    exitProcess(0)
+  }
+
+  suspend fun snippetForGetRecommendations7() {
     // >SEPARATOR getRecommendations get multiple recommendations with minimal parameters
     // Initialize the client
     val client = RecommendClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -805,7 +881,7 @@ class SnippetRecommendClient {
     exitProcess(0)
   }
 
-  suspend fun snippetForGetRecommendations6() {
+  suspend fun snippetForGetRecommendations8() {
     // >SEPARATOR getRecommendations get multiple recommendations with all parameters
     // Initialize the client
     val client = RecommendClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -867,7 +943,7 @@ class SnippetRecommendClient {
     exitProcess(0)
   }
 
-  suspend fun snippetForGetRecommendations7() {
+  suspend fun snippetForGetRecommendations9() {
     // >SEPARATOR getRecommendations get frequently bought together recommendations
     // Initialize the client
     val client = RecommendClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")

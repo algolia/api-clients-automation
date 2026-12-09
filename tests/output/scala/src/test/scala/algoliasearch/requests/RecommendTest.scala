@@ -903,7 +903,74 @@ class RecommendTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
-  test("get multiple recommendations with minimal parameters5") {
+  test("get recommendations for recommended-for-you model with minimal parameters5") {
+    val (client, echo) = testClient()
+    val future = client.getRecommendations(
+      getRecommendationsParams = GetRecommendationsParams(
+        requests = Seq(
+          RecommendedForYouQuery(
+            indexName = "indexName",
+            model = RecommendedForYouModel.withName("recommended-for-you"),
+            threshold = 0.0,
+            queryParameters = RecommendedForYouQueryParameters(
+              userToken = "user-1"
+            )
+          )
+        )
+      )
+    )
+
+    Await.ready(future, Duration.Inf)
+    val res = echo.lastResponse.get
+
+    assert(res.path == "/1/indexes/*/recommendations")
+    assert(res.method == "POST")
+    val expectedBody = parse(
+      """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":0.0,"queryParameters":{"userToken":"user-1"}}]}"""
+    )
+    val actualBody = parse(res.body.get)
+    assert(actualBody == expectedBody)
+  }
+
+  test("get recommendations for recommended-for-you model with all parameters6") {
+    val (client, echo) = testClient()
+    val future = client.getRecommendations(
+      getRecommendationsParams = GetRecommendationsParams(
+        requests = Seq(
+          RecommendedForYouQuery(
+            indexName = "indexName",
+            model = RecommendedForYouModel.withName("recommended-for-you"),
+            threshold = 42.1,
+            maxRecommendations = Some(10),
+            queryParameters = RecommendedForYouQueryParameters(
+              userToken = "user-1",
+              filters = Some("category:shoes"),
+              facetFilters = Some(FacetFilters(Seq(FacetFilters("brand:apple")))),
+              numericFilters = Some(NumericFilters(Seq(NumericFilters("price<100")))),
+              tagFilters = Some(TagFilters(Seq(TagFilters("new")))),
+              attributesToRetrieve = Some(Seq("name", "price")),
+              analytics = Some(true),
+              clickAnalytics = Some(true),
+              analyticsTags = Some(Seq("home-page"))
+            )
+          )
+        )
+      )
+    )
+
+    Await.ready(future, Duration.Inf)
+    val res = echo.lastResponse.get
+
+    assert(res.path == "/1/indexes/*/recommendations")
+    assert(res.method == "POST")
+    val expectedBody = parse(
+      """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"]}}]}"""
+    )
+    val actualBody = parse(res.body.get)
+    assert(actualBody == expectedBody)
+  }
+
+  test("get multiple recommendations with minimal parameters7") {
     val (client, echo) = testClient()
     val future = client.getRecommendations(
       getRecommendationsParams = GetRecommendationsParams(
@@ -936,7 +1003,7 @@ class RecommendTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
-  test("get multiple recommendations with all parameters6") {
+  test("get multiple recommendations with all parameters8") {
     val (client, echo) = testClient()
     val future = client.getRecommendations(
       getRecommendationsParams = GetRecommendationsParams(
@@ -995,7 +1062,7 @@ class RecommendTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
-  test("get frequently bought together recommendations7") {
+  test("get frequently bought together recommendations9") {
     val (client, echo) = testClient()
     val future = client.getRecommendations(
       getRecommendationsParams = GetRecommendationsParams(

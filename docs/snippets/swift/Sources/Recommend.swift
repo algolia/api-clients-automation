@@ -723,8 +723,72 @@ final class RecommendClientSnippet {
 
     /// Snippet for the getRecommendations method.
     ///
-    /// get multiple recommendations with minimal parameters
+    /// get recommendations for recommended-for-you model with minimal parameters
     func snippetForGetRecommendations5() async throws {
+        // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with minimal parameters
+        // Initialize the client
+        let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client
+            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                RecommendationsRequest
+                    .recommendedForYouQuery(RecommendedForYouQuery(
+                        indexName: "<YOUR_INDEX_NAME>",
+                        threshold: 0.0,
+                        model: RecommendedForYouModel.recommendedForYou,
+                        queryParameters: RecommendedForYouQueryParameters(userToken: "user-1")
+                    )),
+            ]))
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the getRecommendations method.
+    ///
+    /// get recommendations for recommended-for-you model with all parameters
+    func snippetForGetRecommendations6() async throws {
+        // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with all parameters
+        // Initialize the client
+        let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client
+            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                RecommendationsRequest
+                    .recommendedForYouQuery(RecommendedForYouQuery(
+                        indexName: "<YOUR_INDEX_NAME>",
+                        threshold: 42.1,
+                        maxRecommendations: 10,
+                        model: RecommendedForYouModel.recommendedForYou,
+                        queryParameters: RecommendedForYouQueryParameters(
+                            userToken: "user-1",
+                            filters: "category:shoes",
+                            facetFilters: RecommendFacetFilters
+                                .arrayOfRecommendFacetFilters([RecommendFacetFilters.string("brand:apple")]),
+                            numericFilters: RecommendNumericFilters
+                                .arrayOfRecommendNumericFilters([RecommendNumericFilters.string("price<100")]),
+                            tagFilters: RecommendTagFilters
+                                .arrayOfRecommendTagFilters([RecommendTagFilters.string("new")]),
+                            attributesToRetrieve: ["name", "price"],
+                            analytics: true,
+                            clickAnalytics: true,
+                            analyticsTags: ["home-page"]
+                        )
+                    )),
+            ]))
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the getRecommendations method.
+    ///
+    /// get multiple recommendations with minimal parameters
+    func snippetForGetRecommendations7() async throws {
         // >SEPARATOR getRecommendations get multiple recommendations with minimal parameters
         // Initialize the client
         let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -754,7 +818,7 @@ final class RecommendClientSnippet {
     /// Snippet for the getRecommendations method.
     ///
     /// get multiple recommendations with all parameters
-    func snippetForGetRecommendations6() async throws {
+    func snippetForGetRecommendations8() async throws {
         // >SEPARATOR getRecommendations get multiple recommendations with all parameters
         // Initialize the client
         let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -806,7 +870,7 @@ final class RecommendClientSnippet {
     /// Snippet for the getRecommendations method.
     ///
     /// get frequently bought together recommendations
-    func snippetForGetRecommendations7() async throws {
+    func snippetForGetRecommendations9() async throws {
         // >SEPARATOR getRecommendations get frequently bought together recommendations
         // Initialize the client
         let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
