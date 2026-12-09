@@ -1382,14 +1382,22 @@ components:
             Attribute names are case-sensitive.
 
 
+            Without a modifier, an attribute works for both filtering and
+            faceting.
+
+
             **Modifiers**
 
 
             - `filterOnly("ATTRIBUTE")`.
-              Allows the attribute to be used as a filter but doesn't evaluate the facet values.
+              Allows filtering only: facet values and counts aren't returned.
+              Use it for attributes you don't display, such as a user ID.
+              It also reduces the index size.
+              Can't be combined with `searchable`.
 
             - `searchable("ATTRIBUTE")`.
               Allows searching for facet values.
+              Can't be combined with `filterOnly`.
 
             - `afterDistinct("ATTRIBUTE")`.
               Evaluates the facet count _after_ deduplication with `distinct`.

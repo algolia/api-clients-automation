@@ -20,6 +20,9 @@ public class CompositionRunSearchResponse {
   @JsonProperty("appliedRules")
   private List<CompositionRunAppliedRules> appliedRules;
 
+  @JsonProperty("nbInnerQueries")
+  private Integer nbInnerQueries;
+
   private Map<String, Object> additionalProperties = new HashMap<>();
 
   @JsonAnyGetter
@@ -63,6 +66,20 @@ public class CompositionRunSearchResponse {
     return appliedRules;
   }
 
+  public CompositionRunSearchResponse setNbInnerQueries(Integer nbInnerQueries) {
+    this.nbInnerQueries = nbInnerQueries;
+    return this;
+  }
+
+  /**
+   * Number of inner queries from the composition run that contributed to billing. It is not the
+   * direct amount of search requests billed but is used to calculate that value.
+   */
+  @javax.annotation.Nullable
+  public Integer getNbInnerQueries() {
+    return nbInnerQueries;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -75,13 +92,14 @@ public class CompositionRunSearchResponse {
     return (
       Objects.equals(this.objectID, compositionRunSearchResponse.objectID) &&
       Objects.equals(this.appliedRules, compositionRunSearchResponse.appliedRules) &&
+      Objects.equals(this.nbInnerQueries, compositionRunSearchResponse.nbInnerQueries) &&
       super.equals(o)
     );
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(objectID, appliedRules, super.hashCode());
+    return Objects.hash(objectID, appliedRules, nbInnerQueries, super.hashCode());
   }
 
   @Override
@@ -91,6 +109,7 @@ public class CompositionRunSearchResponse {
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     sb.append("    objectID: ").append(toIndentedString(objectID)).append("\n");
     sb.append("    appliedRules: ").append(toIndentedString(appliedRules)).append("\n");
+    sb.append("    nbInnerQueries: ").append(toIndentedString(nbInnerQueries)).append("\n");
     sb.append("}");
     return sb.toString();
   }

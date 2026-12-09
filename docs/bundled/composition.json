@@ -2264,6 +2264,10 @@
             "items": {
               "$ref": "#/components/schemas/compositionRunAppliedRules"
             }
+          },
+          "nbInnerQueries": {
+            "type": "integer",
+            "description": "Number of inner queries from the composition run that contributed to billing.\nIt is not the direct amount of search requests billed but is used to calculate that value.\n"
           }
         },
         "example": {
@@ -2272,7 +2276,8 @@
             {
               "objectID": "cr-1765458959657"
             }
-          ]
+          ],
+          "nbInnerQueries": 2
         },
         "required": [
           "objectID"
@@ -4673,6 +4678,22 @@
           "Price (desc)": "products-high-to-low"
         }
       },
+      "nbInnerQueries": {
+        "type": "integer",
+        "description": "Number of inner queries required to build the final result for the composition. The actual value at run time may differ \nafter rules are applied and other parameters are taken into account.\n",
+        "example": 2
+      },
+      "compositionMetadata": {
+        "type": "object",
+        "readOnly": true,
+        "description": "Read-only information computed from the composition definition. Returned when retrieving or listing compositions, and ignored in write requests.",
+        "additionalProperties": false,
+        "properties": {
+          "nbInnerQueries": {
+            "$ref": "#/components/schemas/nbInnerQueries"
+          }
+        }
+      },
       "composition": {
         "type": "object",
         "additionalProperties": false,
@@ -4695,6 +4716,9 @@
           },
           "sortingStrategy": {
             "$ref": "#/components/schemas/sortingStrategy"
+          },
+          "_metadata": {
+            "$ref": "#/components/schemas/compositionMetadata"
           }
         },
         "required": [

@@ -19,6 +19,7 @@ import 'package:algolia_client_composition/src/model/composition.dart';
 import 'package:algolia_client_composition/src/model/composition_base_search_response.dart';
 import 'package:algolia_client_composition/src/model/composition_id_ranking_info.dart';
 import 'package:algolia_client_composition/src/model/composition_injection_behavior.dart';
+import 'package:algolia_client_composition/src/model/composition_metadata.dart';
 import 'package:algolia_client_composition/src/model/composition_multifeed_behavior.dart';
 import 'package:algolia_client_composition/src/model/composition_ranking_info.dart';
 import 'package:algolia_client_composition/src/model/composition_rule.dart';
@@ -190,6 +191,9 @@ ReturnType deserialize<ReturnType, BaseType>(dynamic value, String targetType,
     case 'CompositionInjectionBehavior':
       return CompositionInjectionBehavior.fromJson(
           value as Map<String, dynamic>) as ReturnType;
+    case 'CompositionMetadata':
+      return CompositionMetadata.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'CompositionMultifeedBehavior':
       return CompositionMultifeedBehavior.fromJson(
           value as Map<String, dynamic>) as ReturnType;

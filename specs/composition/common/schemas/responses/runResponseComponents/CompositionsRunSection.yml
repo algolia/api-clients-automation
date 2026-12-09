@@ -9,7 +9,8 @@
 #           {
 #             "objectID": "cr-1765458959657"
 #           }
-#         ]
+#         ],
+#         "nbInnerQueries": 2
 #       }
 #     ]
 #   }
@@ -44,7 +45,12 @@ compositionRunSearchResponse:
       type: array
       items:
         $ref: '#/compositionRunAppliedRules'
-  example: {objectID: 'comp1765458818347', appliedRules: [{objectID: 'cr-1765458959657'}]}
+    nbInnerQueries:
+      type: integer
+      description: |
+        Number of inner queries from the composition run that contributed to billing.
+        It is not the direct amount of search requests billed but is used to calculate that value.
+  example: {objectID: 'comp1765458818347', appliedRules: [{objectID: 'cr-1765458959657'}], nbInnerQueries: 2}
   required:
     - objectID
 

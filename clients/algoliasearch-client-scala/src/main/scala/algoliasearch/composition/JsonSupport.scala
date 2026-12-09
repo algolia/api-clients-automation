@@ -72,6 +72,7 @@ object JsonSupport {
 
   private def classMapSerializers: Seq[Serializer[?]] = Seq[Serializer[?]]() :+
     new BaseSearchResponseSerializer() :+
+    new CompositionSerializer() :+
     new CompositionRunSearchResponseSerializer() :+
     new CompositionsSearchResponseSerializer() :+
     new ErrorBaseSerializer() :+
