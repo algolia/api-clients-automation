@@ -40,5 +40,7 @@ package algoliasearch.agentstudio
 case class ValidationError(
     loc: Seq[LocationItemUnion],
     msg: String,
-    `type`: String
+    `type`: String,
+    input: Option[Any] = scala.None,
+    ctx: Option[Any] = scala.None
 )

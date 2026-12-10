@@ -4265,6 +4265,17 @@
         "title": "facetsParam",
         "type": "object"
       },
+      "FiltersParam": {
+        "properties": {
+          "merge": {
+            "default": false,
+            "title": "merge",
+            "type": "boolean"
+          }
+        },
+        "title": "filtersParam",
+        "type": "object"
+      },
       "IndexSearchParameters": {
         "description": "Structured search parameters configuration for an Algolia index.\n\nEach parameter controls whether it is exposed to the LLM, its default value,\noptional constraints, and merge behavior.",
         "properties": {
@@ -4322,6 +4333,16 @@
             ],
             "default": null,
             "title": "custom"
+          },
+          "filters": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FiltersParam"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "title": "indexSearchParameters",
@@ -4853,6 +4874,13 @@
           "type": {
             "type": "string",
             "title": "errorType"
+          },
+          "input": {
+            "title": "input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "context"
           }
         },
         "type": "object",
@@ -7966,6 +7994,19 @@
             "additionalProperties": true,
             "type": "object",
             "title": "output"
+          },
+          "probabilities": {
+            "oneOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "probabilities",
+            "description": "Only for a decision task: the probability behind each output field. A number for a boolean field, and one number per option for a choice field."
           }
         },
         "type": "object",
@@ -8664,7 +8705,7 @@
         ],
         "title": "providerAuthenticationCreate"
       },
-      "ProviderInputNullable": {
+      "ProviderInput": {
         "oneOf": [
           {
             "$ref": "#/components/schemas/OpenAIProviderInput"
@@ -8689,29 +8730,19 @@
           },
           {
             "$ref": "#/components/schemas/VertexAIProviderInput"
-          },
-          {
-            "type": "null"
           }
         ]
       },
       "ProviderAuthenticationPatch": {
         "properties": {
           "name": {
-            "oneOf": [
-              {
-                "type": "string",
-                "maxLength": 128,
-                "minLength": 1
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
             "title": "name"
           },
           "input": {
-            "$ref": "#/components/schemas/ProviderInputNullable"
+            "$ref": "#/components/schemas/ProviderInput"
           }
         },
         "additionalProperties": false,

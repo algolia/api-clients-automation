@@ -53,6 +53,11 @@ IndexSearchParameters _$IndexSearchParametersFromJson(
               (v) => (v as Map<String, dynamic>?)?.map(
                     (k, e) => MapEntry(k, e as Object),
                   )),
+          filters: $checkedConvert(
+              'filters',
+              (v) => v == null
+                  ? null
+                  : FiltersParam.fromJson(v as Map<String, dynamic>)),
         );
         return val;
       },
@@ -76,5 +81,6 @@ Map<String, dynamic> _$IndexSearchParametersToJson(
   writeNotNull('distinct', instance.distinct?.toJson());
   writeNotNull('facets', instance.facets?.toJson());
   writeNotNull('custom', instance.custom);
+  writeNotNull('filters', instance.filters?.toJson());
   return val;
 }

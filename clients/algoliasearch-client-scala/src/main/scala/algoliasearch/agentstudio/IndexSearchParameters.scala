@@ -46,5 +46,6 @@ case class IndexSearchParameters(
     responseFields: Option[StringArrayParam] = scala.None,
     distinct: Option[BooleanParam] = scala.None,
     facets: Option[FacetsParam] = scala.None,
-    custom: Option[Map[String, Any]] = scala.None
+    custom: Option[Map[String, Any]] = scala.None,
+    filters: Option[FiltersParam] = scala.None
 )
