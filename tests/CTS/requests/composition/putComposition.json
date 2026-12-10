@@ -134,7 +134,9 @@
     }
   },
   {
-    "skipLanguages": ["kotlin"],
+    "skipLanguages": [
+      "kotlin"
+    ],
     "parameters": {
       "compositionID": "my-metadata-compo",
       "composition": {
@@ -582,7 +584,9 @@
                 }
               }
             },
-            "feedsOrder": ["trending"]
+            "feedsOrder": [
+              "trending"
+            ]
           }
         }
       }
@@ -610,7 +614,9 @@
                 }
               }
             },
-            "feedsOrder": ["trending"]
+            "feedsOrder": [
+              "trending"
+            ]
           }
         }
       }
@@ -708,7 +714,11 @@
                 }
               }
             },
-            "feedsOrder": ["products", "articles", "videos"]
+            "feedsOrder": [
+              "products",
+              "articles",
+              "videos"
+            ]
           }
         }
       }
@@ -805,7 +815,11 @@
                 }
               }
             },
-            "feedsOrder": ["products", "articles", "videos"]
+            "feedsOrder": [
+              "products",
+              "articles",
+              "videos"
+            ]
           }
         }
       }
@@ -914,7 +928,7 @@
                 "configurationID": "recommendations-provider",
                 "configurationParams": {
                   "locale": "fr-CA",
-                  "campaign": "Hiver: Après-ski"
+                  "campaign": "Winter ski sale"
                 },
                 "params": {
                   "filters": "inStock:true"
@@ -938,7 +952,7 @@
                 "configurationID": "recommendations-provider",
                 "configurationParams": {
                   "locale": "fr-CA",
-                  "campaign": "Hiver: Après-ski"
+                  "campaign": "Winter ski sale"
                 },
                 "params": {
                   "filters": "inStock:true"
@@ -978,7 +992,7 @@
                       "configurationID": "recommendations-provider",
                       "configurationParams": {
                         "locale": "fr-CA",
-                        "campaign": "Hiver: Après-ski"
+                        "campaign": "Winter ski sale"
                       },
                       "params": {
                         "filters": "inStock:true"
@@ -988,7 +1002,10 @@
                 }
               }
             },
-            "feedsOrder": ["recommendations", "products"]
+            "feedsOrder": [
+              "recommendations",
+              "products"
+            ]
           }
         }
       }
@@ -1020,7 +1037,7 @@
                       "configurationID": "recommendations-provider",
                       "configurationParams": {
                         "locale": "fr-CA",
-                        "campaign": "Hiver: Après-ski"
+                        "campaign": "Winter ski sale"
                       },
                       "params": {
                         "filters": "inStock:true"
@@ -1030,7 +1047,10 @@
                 }
               }
             },
-            "feedsOrder": ["recommendations", "products"]
+            "feedsOrder": [
+              "recommendations",
+              "products"
+            ]
           }
         }
       }

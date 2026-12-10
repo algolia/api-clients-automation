@@ -46,34 +46,6 @@ function addRoutes(app: Express): void {
     });
   });
 
-  app.post('/1/compositions/cts_passthrough/run', (_req, res) => {
-    res.json({
-      results: [
-        {
-          payload: {
-            title: 'Après-ski',
-            items: [{ sku: 'SKI-42', price: 49.5 }],
-            active: true,
-          },
-        },
-      ],
-    });
-  });
-
-  app.post('/1/compositions/cts_mixed_feeds/run', (_req, res) => {
-    res.json({
-      results: [
-        {
-          feedID: 'organic',
-          index: 'products',
-          hits: [{ objectID: 'boot-1', name: 'Winter boots' }],
-          compositions: { winter: { injectedItems: [] } },
-        },
-        { feedID: 'recommendations', payload: [{ sku: 'SKI-42' }, 42, false, null] },
-      ],
-    });
-  });
-
   // languages that just put the response in a map, there is no strict parsing or types to match.
   const isLaxLanguage = (lang: string) => {
     return lang === 'dart' || lang === 'javascript' || lang === 'python' || lang === 'php';

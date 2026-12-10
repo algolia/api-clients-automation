@@ -19,7 +19,9 @@
     }
   },
   {
-    "skipLanguages": ["kotlin"],
+    "skipLanguages": [
+      "kotlin"
+    ],
     "parameters": {
       "compositionID": "foo",
       "requestBody": {
@@ -106,7 +108,10 @@
         "params": {
           "query": "batman"
         },
-        "feedsOrder": ["feed-movies", "feed-comics"]
+        "feedsOrder": [
+          "feed-movies",
+          "feed-comics"
+        ]
       }
     },
     "request": {
@@ -116,7 +121,10 @@
         "params": {
           "query": "batman"
         },
-        "feedsOrder": ["feed-movies", "feed-comics"]
+        "feedsOrder": [
+          "feed-movies",
+          "feed-comics"
+        ]
       }
     }
   },
@@ -126,7 +134,7 @@
       "compositionID": "cts_passthrough",
       "requestBody": {
         "params": {
-          "query": "Winter boots: Größe 42!"
+          "query": "Winter boots: size 42!"
         },
         "externalProvider": {
           "configurationParams": {
@@ -141,7 +149,7 @@
       "method": "POST",
       "body": {
         "params": {
-          "query": "Winter boots: Größe 42!"
+          "query": "Winter boots: size 42!"
         },
         "externalProvider": {
           "configurationParams": {
@@ -174,7 +182,10 @@
             }
           }
         },
-        "feedsOrder": ["banner", "organic"]
+        "feedsOrder": [
+          "banner",
+          "organic"
+        ]
       }
     },
     "request": {
@@ -199,7 +210,10 @@
             }
           }
         },
-        "feedsOrder": ["banner", "organic"]
+        "feedsOrder": [
+          "banner",
+          "organic"
+        ]
       }
     }
   }

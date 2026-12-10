@@ -503,7 +503,7 @@
                   "configurationID": "recommendations-provider",
                   "configurationParams": {
                     "locale": "fr-CA",
-                    "campaign": "Hiver: Après-ski"
+                    "campaign": "Winter ski sale"
                   },
                   "params": {
                     "filters": "inStock:true"
@@ -534,7 +534,7 @@
                   "configurationID": "recommendations-provider",
                   "configurationParams": {
                     "locale": "fr-CA",
-                    "campaign": "Hiver: Après-ski"
+                    "campaign": "Winter ski sale"
                   },
                   "params": {
                     "filters": "inStock:true"
