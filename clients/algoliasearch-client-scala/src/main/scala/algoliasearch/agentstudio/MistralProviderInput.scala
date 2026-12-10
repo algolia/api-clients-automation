@@ -44,4 +44,4 @@ case class MistralProviderInput(
     baseUrl: Option[String] = scala.None
 ) extends InputUnionTrait
     with InputUnionProviderAuthenticationResponseTrait
-    with ProviderInputNullableTrait
+    with ProviderInputTrait

@@ -13,7 +13,7 @@ import java.util.Objects;
  * not at completion.
  */
 @JsonDeserialize(as = XAIProviderInput.class)
-public class XAIProviderInput implements InputUnion, InputUnionProviderAuthenticationResponse, ProviderInputNullable {
+public class XAIProviderInput implements InputUnion, InputUnionProviderAuthenticationResponse, ProviderInput {
 
   @JsonProperty("apiKey")
   private String apiKey;

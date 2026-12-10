@@ -39,5 +39,5 @@ package algoliasearch.agentstudio
   */
 case class ProviderAuthenticationPatch(
     name: Option[String] = scala.None,
-    input: Option[ProviderInputNullable] = scala.None
+    input: Option[ProviderInput] = scala.None
 )

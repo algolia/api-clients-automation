@@ -36,7 +36,12 @@
 package algoliasearch.agentstudio
 
 /** Response body for a completed task run.
+  *
+  * @param probabilities
+  *   Only for a decision task: the probability behind each output field. A number for a boolean field, and one number
+  *   per option for a choice field.
   */
 case class TaskResponse(
-    output: Map[String, Any]
+    output: Map[String, Any],
+    probabilities: Option[Map[String, Any]] = scala.None
 )

@@ -46,4 +46,4 @@ case class OpenAICompatibleProviderInput(
     defaultModel: String
 ) extends InputUnionTrait
     with InputUnionProviderAuthenticationResponseTrait
-    with ProviderInputNullableTrait
+    with ProviderInputTrait
