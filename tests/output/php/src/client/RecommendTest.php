@@ -98,7 +98,7 @@ class RecommendTest extends TestCase implements HttpClientInterface
         );
         $this->assertTrue(
             (bool) preg_match(
-                '/^Algolia for PHP \(4.55.1\).*/',
+                '/^Algolia for PHP \(4.56.0\).*/',
                 $this->recordedRequest['request']->getHeader('User-Agent')[0]
             )
         );
