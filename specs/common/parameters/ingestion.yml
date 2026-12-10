@@ -19,6 +19,15 @@ PublishedAt:
   description: Date and time when the resource was published, in RFC 3339 format.
 
 EventStatus:
+  description: |
+    Outcome of the event.
+
+    - `created`, `started`: the operation began and is still in progress.
+    - `retried`: the operation failed but will be retried.
+    - `succeeded`: the operation completed successfully.
+    - `failed`: the operation didn't succeed, but the run continues. Check `data` for details.
+    - `critical`: the operation didn't succeed and the run stopped. Check `data` for details.
+    - `null`: the event has no outcome of its own, such as the end-of-push event returned by the `push` operation.
   oneOf:
     - type: string
       enum: [created, started, retried, failed, succeeded, critical]
@@ -26,4 +35,11 @@ EventStatus:
 
 EventType:
   type: string
+  description: |
+    Type of the event.
+
+    - `fetch`: records were fetched from the source.
+    - `transform`: a transformation ran.
+    - `record`: an operation ran on the Algolia index, such as indexing a batch of records.
+    - `log`: an informational message that doesn't affect the run outcome. The message is in `data.message`.
   enum: [fetch, record, log, transform]
