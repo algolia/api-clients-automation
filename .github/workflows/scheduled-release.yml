@@ -25,13 +25,21 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+      id-token: write
     steps:
-      - name: Generate GitHub App Token
-        id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - name: Generate GitHub App token from Vault
+        id: vault
+        uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
         with:
-          client-id: ${{ vars.ALGOLIA_BOT_CLIENT_ID }}
-          private-key: ${{ secrets.ALGOLIA_BOT_PRIVATE_KEY }}
+          url: https://vault.algolia.net
+          method: jwt
+          path: github-oidc
+          role: api-clients-automation-scheduled-release
+          jwtGithubAudience: https://github.com/algolia
+          outputToken: true
+          exportEnv: false
+          secrets: |
+            github/algolia-bot/token/api_clients_automation_release_pr token | APP_TOKEN ;
 
       # the app token must be the persisted credential: `yarn cli release` pushes the
       # prepare-release branch with plain `git push`, which GITHUB_TOKEN can no longer do
@@ -39,7 +47,7 @@ jobs:
         with:
           fetch-depth: 0
           ref: main
-          token: ${{ steps.app-token.outputs.token }}
+          token: ${{ steps.vault.outputs.APP_TOKEN }}
 
       - name: Setup
         id: setup
@@ -51,4 +59,12 @@ jobs:
       - run: yarn cli release ${RELEASE_TYPE:+--release-type "$RELEASE_TYPE"}
         env:
           RELEASE_TYPE: ${{ inputs.release-type != 'auto' && inputs.release-type || '' }}
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.vault.outputs.APP_TOKEN }}
+
+      # revoking the Vault token also revokes the GitHub token minted under it, so this stays the last step
+      - name: Revoke Vault token
+        if: ${{ always() && steps.vault.outputs.vault_token != '' }}
+        env:
+          VAULT_TOKEN: ${{ steps.vault.outputs.vault_token }}
+        run: |
+          curl -fsS -X POST -H "X-Vault-Token: $VAULT_TOKEN" https://vault.algolia.net/v1/auth/token/revoke-self || echo "::warning::could not revoke the Vault token"
