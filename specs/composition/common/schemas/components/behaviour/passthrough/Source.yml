@@ -1,0 +1,28 @@
+passthroughExternalProviderSource:
+  description: The payload will originate from a request to an external provider configuration, returned unprocessed and unchanged.
+  x-discriminator-fields:
+    - externalProvider
+  type: object
+  additionalProperties: false
+  properties:
+    externalProvider:
+      $ref: '#/passthroughExternalProvider'
+  required:
+    - externalProvider
+  example:
+    externalProvider:
+      configurationID: banner-provider-id
+
+# Split out from passthroughExternalProviderSource because the custom
+# automation-custom/out-of-line-all-of lint rule requires allOf to be a
+# top-level schema, not nested inside `properties`.
+passthroughExternalProvider:
+  type: object
+  additionalProperties: false
+  allOf:
+    - $ref: '../../source/ExternalProvider.yml#/baseExternalProviderConfiguration'
+    - type: object
+      additionalProperties: false
+      properties:
+        params:
+          $ref: '../injection/SearchQueryParams.yml#/mainInjectionQueryParameters'
