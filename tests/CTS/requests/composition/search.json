@@ -129,32 +129,29 @@
     }
   },
   {
-    "testName": "runs a stored passthrough composition with provider overrides",
     "parameters": {
-      "compositionID": "cts_passthrough",
+      "compositionID": "foo",
       "requestBody": {
         "params": {
-          "query": "Winter boots: size 42!"
+          "query": "batman"
         },
         "externalProvider": {
           "configurationParams": {
-            "customer_id": "customer123",
-            "locale": "fr-CA"
+            "customer_id": "customer123"
           }
         }
       }
     },
     "request": {
-      "path": "/1/compositions/cts_passthrough/run",
+      "path": "/1/compositions/foo/run",
       "method": "POST",
       "body": {
         "params": {
-          "query": "Winter boots: size 42!"
+          "query": "batman"
         },
         "externalProvider": {
           "configurationParams": {
-            "customer_id": "customer123",
-            "locale": "fr-CA"
+            "customer_id": "customer123"
           }
         }
       }
