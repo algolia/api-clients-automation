@@ -21,8 +21,64 @@ jobs:
       - name: Check versions
         run: melos test
 
-  publish_core:
+  # Decide what is left to publish so that re-pushing the tag after a partial
+  # failure only publishes the missing packages (pub.dev rejects a version that
+  # already exists, which would otherwise fail the run before reaching them).
+  plan:
     needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      core: ${{ steps.plan.outputs.core }}
+      clients: ${{ steps.plan.outputs.clients }}
+      search: ${{ steps.plan.outputs.search }}
+      algoliasearch: ${{ steps.plan.outputs.algoliasearch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Find the packages not yet published
+        id: plan
+        shell: bash
+        run: |
+          pending() {
+            local name version status
+            name=$(sed -n 's/^name: *//p' "$1/pubspec.yaml")
+            version=$(sed -n 's/^version: *//p' "$1/pubspec.yaml")
+            status=$(curl -s -o /dev/null -w '%{http_code}' "https://pub.dev/api/packages/${name}/versions/${version}")
+            case "$status" in
+              200) echo "${name} ${version} is already published" >&2; echo false ;;
+              404) echo true ;;
+              *) echo "::error::Unexpected HTTP ${status} while looking up ${name} ${version}" >&2; exit 1 ;;
+            esac
+          }
+
+          core=$(pending packages/client_core)
+          search=$(pending packages/client_search)
+          algoliasearch=$(pending packages/algoliasearch)
+
+          clients=()
+          for dir in packages/client_ingestion packages/client_insights packages/client_recommend packages/client_composition packages/client_agent_studio; do
+            is_pending=$(pending "$dir")
+            if [ "$is_pending" = true ]; then
+              clients+=("$dir")
+            fi
+          done
+          clients_json=$(printf '%s\n' "${clients[@]}" | jq -R . | jq -sc 'map(select(length > 0))')
+
+          {
+            echo "core=${core}"
+            echo "clients=${clients_json}"
+            echo "search=${search}"
+            echo "algoliasearch=${algoliasearch}"
+          } >> "$GITHUB_OUTPUT"
+
+  publish_core:
+    needs:
+      - check
+      - plan
+    if: ${{ needs.plan.outputs.core == 'true' }}
     permissions:
       id-token: write
     uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
@@ -43,18 +99,19 @@ jobs:
   publish_clients:
     needs:
       - check
+      - plan
+      - publish_core
       - wait_for_core
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && needs.plan.outputs.clients != '[]' }}
     strategy:
-      # Don't let one failing package cancel the others (notably
-      # client_ingestion, which client_search depends on).
+      # Don't let one failing package cancel the others.
       fail-fast: false
+      # The reusable publish workflow uploads and downloads an artifact with a
+      # fixed name ("package-archive"), so parallel legs overwrite each other's
+      # archive and publish the wrong package. Run the legs one at a time.
+      max-parallel: 1
       matrix:
-        package:
-          - packages/client_insights
-          - packages/client_recommend
-          - packages/client_ingestion
-          - packages/client_composition
-          - packages/client_agent_studio
+        package: ${{ fromJSON(needs.plan.outputs.clients) }}
     permissions:
       id-token: write
     uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
@@ -62,10 +119,8 @@ jobs:
       working-directory: ${{ matrix.package }}
 
   wait_for_dependencies:
-    needs:
-      - check
-      - publish_core
-      - publish_clients
+    needs: publish_clients
+    if: ${{ !cancelled() && needs.publish_clients.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Wait for dependency package to be published
@@ -77,8 +132,11 @@ jobs:
   publish_search:
     needs:
       - check
+      - plan
+      - publish_core
       - publish_clients
       - wait_for_dependencies
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && needs.plan.outputs.search == 'true' }}
     permissions:
       id-token: write
     uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
@@ -97,8 +155,12 @@ jobs:
   publish_algoliasearch:
     needs:
       - check
+      - plan
+      - publish_core
+      - publish_clients
       - publish_search
       - wait_for_search
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && needs.plan.outputs.algoliasearch == 'true' }}
     permissions:
       id-token: write
     uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
