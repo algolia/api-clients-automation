@@ -39,7 +39,7 @@ jobs:
           outputToken: true
           exportEnv: false
           secrets: |
-            github/algolia-bot/token/api_clients_automation_release_pr token | APP_TOKEN ;
+            github/algolia-api-clients-ci-bot/token/api_clients_automation_release_pr token | APP_TOKEN ;
 
       # the app token must be the persisted credential: `yarn cli release` pushes the
       # prepare-release branch with plain `git push`, which GITHUB_TOKEN can no longer do

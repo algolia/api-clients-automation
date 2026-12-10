@@ -26,7 +26,7 @@ jobs:
           outputToken: true
           exportEnv: false
           secrets: |
-            github/algolia-bot/token/api_clients_automation_renovate token | APP_TOKEN ;
+            github/algolia-api-clients-ci-bot/token/api_clients_automation_renovate token | APP_TOKEN ;
 
       - name: Renovate Automatic Branch
         uses: bodinsamuel/renovate-automatic-branch@8a2f5201c591e669091cea33195ad108dbcf34a1 # v1.0.13

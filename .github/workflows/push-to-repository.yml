@@ -48,7 +48,7 @@ jobs:
           outputToken: true
           exportEnv: false
           secrets: |
-            github/algolia-bot/token/api_clients_automation_push_to_repository token | APP_TOKEN ;
+            github/algolia-api-clients-ci-bot/token/api_clients_automation_push_to_repository token | APP_TOKEN ;
 
       - run: yarn workspace scripts pushToRepository ${{ inputs.name }}
         env:
