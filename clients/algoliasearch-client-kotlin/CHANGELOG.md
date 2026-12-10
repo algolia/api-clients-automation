@@ -1,5 +1,7 @@
 ## [3.56.0](https://github.com/algolia/algoliasearch-client-kotlin/compare/3.55.1...3.56.0)
 
+BREAKING CHANGES: this minor version includes breaking changes (Kotlin Multiplatform targets). Following the Kotlin compiler bump from 2.4.21 to 2.5.0, the client no longer supports the `macosX64()` multiplatform target (Intel macOS), and the `macosx64` artifact is not published anymore. This could break builds that declare a `macosX64()` target and depend on this client. If you need Intel macOS, stay on the previous version (3.55.1); otherwise, use `macosArm64()`. The remaining Apple targets are `iosX64()`, `iosArm64()`, `iosSimulatorArm64()` and `macosArm64()`, plus `jvm`.
+
 - [32be00287c](https://github.com/algolia/api-clients-automation/commit/32be00287c) feat(specs): expose disableNeuralSearch search parameter ([#7469](https://github.com/algolia/api-clients-automation/pull/7469)) by [@philbooth](https://github.com/philbooth/)
 - [e797814d2f](https://github.com/algolia/api-clients-automation/commit/e797814d2f) feat(specs): add goals operations to the suggested-actions API ([#7473](https://github.com/algolia/api-clients-automation/pull/7473)) by [@kennyh-alg](https://github.com/kennyh-alg/)
 - [24c4755109](https://github.com/algolia/api-clients-automation/commit/24c4755109) chore(deps): dependencies 2026-12-07 ([#7474](https://github.com/algolia/api-clients-automation/pull/7474)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
