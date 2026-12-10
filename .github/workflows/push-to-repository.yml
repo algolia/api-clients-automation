@@ -16,6 +16,11 @@ on:
 
 permissions: {}
 
+env:
+  VAULT_ADDR: https://vault.algolia.net
+  # GitHub App slug, also the Vault mount: tokens are read from github/<VAULT_GITHUB_APP>/token/<permissionset>
+  VAULT_GITHUB_APP: algolia-api-clients-ci-bot
+
 jobs:
   push:
     name: Push generated files to the given repository
@@ -40,7 +45,7 @@ jobs:
         id: vault
         uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
         with:
-          url: https://vault.algolia.net
+          url: ${{ env.VAULT_ADDR }}
           method: jwt
           path: github-oidc
           role: api-clients-automation-push-to-repository
@@ -48,7 +53,7 @@ jobs:
           outputToken: true
           exportEnv: false
           secrets: |
-            github/algolia-api-clients-ci-bot/token/api_clients_automation_push_to_repository token | APP_TOKEN ;
+            github/${{ env.VAULT_GITHUB_APP }}/token/api_clients_automation_push_to_repository token | APP_TOKEN ;
 
       - run: yarn workspace scripts pushToRepository ${{ inputs.name }}
         env:
@@ -62,4 +67,4 @@ jobs:
         env:
           VAULT_TOKEN: ${{ steps.vault.outputs.vault_token }}
         run: |
-          curl -fsS -X POST -H "X-Vault-Token: $VAULT_TOKEN" https://vault.algolia.net/v1/auth/token/revoke-self || echo "::warning::could not revoke the Vault token"
+          curl -fsS -X POST -H "X-Vault-Token: $VAULT_TOKEN" "$VAULT_ADDR/v1/auth/token/revoke-self" || echo "::warning::could not revoke the Vault token"
