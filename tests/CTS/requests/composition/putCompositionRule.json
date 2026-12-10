@@ -481,5 +481,70 @@
         }
       }
     }
+  },
+  {
+    "testName": "puts a passthrough rule consequence",
+    "parameters": {
+      "compositionID": "winter-storefront",
+      "objectID": "recommend-winter-boots",
+      "compositionRule": {
+        "objectID": "recommend-winter-boots",
+        "conditions": [
+          {
+            "anchoring": "is",
+            "pattern": "Winter boots"
+          }
+        ],
+        "consequence": {
+          "behavior": {
+            "passthrough": {
+              "source": {
+                "externalProvider": {
+                  "configurationID": "recommendations-provider",
+                  "configurationParams": {
+                    "locale": "fr-CA",
+                    "campaign": "Hiver: Après-ski"
+                  },
+                  "params": {
+                    "filters": "inStock:true"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "request": {
+      "path": "/1/compositions/winter-storefront/rules/recommend-winter-boots",
+      "method": "PUT",
+      "body": {
+        "objectID": "recommend-winter-boots",
+        "conditions": [
+          {
+            "anchoring": "is",
+            "pattern": "Winter boots"
+          }
+        ],
+        "consequence": {
+          "behavior": {
+            "passthrough": {
+              "source": {
+                "externalProvider": {
+                  "configurationID": "recommendations-provider",
+                  "configurationParams": {
+                    "locale": "fr-CA",
+                    "campaign": "Hiver: Après-ski"
+                  },
+                  "params": {
+                    "filters": "inStock:true"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   }
 ]

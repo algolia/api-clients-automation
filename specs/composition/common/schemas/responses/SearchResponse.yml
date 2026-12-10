@@ -10,9 +10,9 @@ searchResults:
   properties:
     results:
       type: array
-      description: Search results.
+      description: Search result sets or provider payloads, in feed order.
       items:
-        $ref: './runResponseComponents/SingleResultSet.yml#/searchResultsItem'
+        $ref: '#/compositionResult'
     errors:
       type: array
       description: Non-critical errors encountered while processing the request that may have affected the returned results (for example, an external provider failure that fell back to another result set).
@@ -20,6 +20,26 @@ searchResults:
         $ref: '#/processingError'
   required:
     - results
+
+compositionResult:
+  type: object
+  description: Search result set from an injection feed or unmodified JSON payload from a passthrough feed.
+  oneOf:
+    - $ref: './runResponseComponents/SingleResultSet.yml#/searchResultsItem'
+    - $ref: '#/passthroughResult'
+
+passthroughResult:
+  type: object
+  additionalProperties: false
+  x-discriminator-fields:
+    - payload
+  properties:
+    feedID:
+      $ref: './runResponseComponents/SingleResultSet.yml#/feedID'
+    payload:
+      description: Unmodified JSON payload returned by the external provider.
+  required:
+    - payload
 
 processingError:
   type: object

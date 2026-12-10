@@ -1,10 +1,10 @@
 compositionBehavior:
   type: object
-  additionalProperties: false
-  description: An object containing either an `injection` or `multifeed` behavior schema, but not both.
+  description: An object containing exactly one `injection`, `multifeed`, or `passthrough` behavior schema.
   oneOf:
     - $ref: '#/compositionInjectionBehavior'
     - $ref: '#/compositionMultifeedBehavior'
+    - $ref: '#/compositionPassthroughBehavior'
 
 compositionInjectionBehavior:
   type: object
@@ -25,3 +25,15 @@ compositionMultifeedBehavior:
       $ref: './behaviour/multifeed/Behaviour.yml#/multifeed'
   required:
     - multifeed
+
+compositionPassthroughBehavior:
+  type: object
+  additionalProperties: false
+  description: An object containing a `passthrough` behavior.
+  x-discriminator-fields:
+    - passthrough
+  properties:
+    passthrough:
+      $ref: './behaviour/passthrough/Behaviour.yml#/passthrough'
+  required:
+    - passthrough

@@ -19,9 +19,7 @@
     }
   },
   {
-    "skipLanguages": [
-      "kotlin"
-    ],
+    "skipLanguages": ["kotlin"],
     "parameters": {
       "compositionID": "foo",
       "requestBody": {
@@ -108,10 +106,7 @@
         "params": {
           "query": "batman"
         },
-        "feedsOrder": [
-          "feed-movies",
-          "feed-comics"
-        ]
+        "feedsOrder": ["feed-movies", "feed-comics"]
       }
     },
     "request": {
@@ -121,37 +116,37 @@
         "params": {
           "query": "batman"
         },
-        "feedsOrder": [
-          "feed-movies",
-          "feed-comics"
-        ]
+        "feedsOrder": ["feed-movies", "feed-comics"]
       }
     }
   },
   {
+    "testName": "runs a stored passthrough composition with provider overrides",
     "parameters": {
-      "compositionID": "foo",
+      "compositionID": "cts_passthrough",
       "requestBody": {
         "params": {
-          "query": "batman"
+          "query": "Winter boots: Größe 42!"
         },
         "externalProvider": {
           "configurationParams": {
-            "customer_id": "customer123"
+            "customer_id": "customer123",
+            "locale": "fr-CA"
           }
         }
       }
     },
     "request": {
-      "path": "/1/compositions/foo/run",
+      "path": "/1/compositions/cts_passthrough/run",
       "method": "POST",
       "body": {
         "params": {
-          "query": "batman"
+          "query": "Winter boots: Größe 42!"
         },
         "externalProvider": {
           "configurationParams": {
-            "customer_id": "customer123"
+            "customer_id": "customer123",
+            "locale": "fr-CA"
           }
         }
       }
@@ -179,10 +174,7 @@
             }
           }
         },
-        "feedsOrder": [
-          "banner",
-          "organic"
-        ]
+        "feedsOrder": ["banner", "organic"]
       }
     },
     "request": {
@@ -207,10 +199,7 @@
             }
           }
         },
-        "feedsOrder": [
-          "banner",
-          "organic"
-        ]
+        "feedsOrder": ["banner", "organic"]
       }
     }
   }
