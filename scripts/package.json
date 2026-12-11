@@ -26,7 +26,7 @@
     "@algolia/client-insights": "5.65.1",
     "@har-sdk/oas": "2.12.2",
     "@octokit/rest": "22.0.1",
-    "@readme/httpsnippet": "11.4.1",
+    "@readme/httpsnippet": "11.6.0",
     "@types/express": "5.0.6",
     "@types/folder-hash": "4.0.5",
     "@types/fs-extra": "11.0.4",
