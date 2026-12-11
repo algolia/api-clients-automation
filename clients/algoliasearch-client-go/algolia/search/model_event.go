@@ -20,8 +20,9 @@ type Event struct {
 	Type   EventType                   `json:"type"`
 	// The extracted record batch size.
 	// Example: 10
-	BatchSize int32          `json:"batchSize"`
-	Data      map[string]any `json:"data,omitempty"`
+	BatchSize int32 `json:"batchSize"`
+	// Additional details about the event, or `null`.  When present, `message` describes the event, for example `{\"message\": \"push request completed\"}`. For `failed` and `critical` events, `message` contains the error.
+	Data map[string]any `json:"data,omitempty"`
 	// Date and time when the resource was published, in RFC 3339 format.
 	PublishedAt string `json:"publishedAt"`
 }
@@ -326,7 +327,10 @@ func (o Event) FieldExample(field string) string {
 var EventFieldDescriptions = map[string]string{
 	"eventID":     "Universally unique identifier (UUID) of an event.",
 	"runID":       "Universally unique identifier (UUID) of a task run.",
+	"status":      "Outcome of the event.\n\n- `created`, `started`: the operation began and is still in progress.\n- `retried`: the operation failed and will be retried. The run continues.\n- `succeeded`: the operation completed successfully.\n- `failed`: the operation didn't succeed, but the run continues.\n  Failed events count toward the task's `failureThreshold`.\n  For example, Algolia rejects a batch of records or a transformation fails.\n  Check `data` for details.\n- `critical`: the operation didn't succeed and the run stopped.\n  For example, the source credentials are invalid, a resource doesn't exist, or retries are exhausted.\n  Check `data` for details.\n- `null`: the event has no outcome of its own, such as the end-of-push event returned by the `push` operation.\n",
+	"type":        "Type of the event.\n\n- `fetch`: records were fetched from the source.\n- `transform`: a transformation ran.\n- `record`: an operation ran on the Algolia index, such as indexing a batch of records.\n- `log`: an informational message that doesn't affect the run outcome. The message is in `data.message`.\n",
 	"batchSize":   "The extracted record batch size.",
+	"data":        "Additional details about the event, or `null`.\n\nWhen present, `message` describes the event, for example `{\"message\": \"push request completed\"}`.\nFor `failed` and `critical` events, `message` contains the error.\n",
 	"publishedAt": "Date and time when the resource was published, in RFC 3339 format.",
 }
 

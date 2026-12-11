@@ -49,6 +49,9 @@ import algoliasearch.search.EventType._
   *   Universally unique identifier (UUID) of a task run.
   * @param batchSize
   *   The extracted record batch size.
+  * @param data
+  *   Additional details about the event, or `null`. When present, `message` describes the event, for example
+  *   `{\"message\": \"push request completed\"}`. For `failed` and `critical` events, `message` contains the error.
   * @param publishedAt
   *   Date and time when the resource was published, in RFC 3339 format.
   */

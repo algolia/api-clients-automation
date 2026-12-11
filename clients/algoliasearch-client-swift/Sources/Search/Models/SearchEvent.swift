@@ -16,6 +16,8 @@ public struct SearchEvent: Codable, JSONEncodable {
     public var type: SearchEventType
     /// The extracted record batch size.
     public var batchSize: Int
+    /// Additional details about the event, or `null`.  When present, `message` describes the event, for example
+    /// `{\"message\": \"push request completed\"}`. For `failed` and `critical` events, `message` contains the error.
     public var data: [String: AnyCodable]?
     /// Date and time when the resource was published, in RFC 3339 format.
     public var publishedAt: String

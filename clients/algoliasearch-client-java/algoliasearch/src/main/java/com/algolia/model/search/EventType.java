@@ -6,7 +6,12 @@ package com.algolia.model.search;
 import com.fasterxml.jackson.annotation.*;
 import com.fasterxml.jackson.databind.annotation.*;
 
-/** Gets or Sets EventType */
+/**
+ * Type of the event. - `fetch`: records were fetched from the source. - `transform`: a
+ * transformation ran. - `record`: an operation ran on the Algolia index, such as indexing a batch
+ * of records. - `log`: an informational message that doesn't affect the run outcome. The message is
+ * in `data.message`.
+ */
 public enum EventType {
   FETCH("fetch"),
 

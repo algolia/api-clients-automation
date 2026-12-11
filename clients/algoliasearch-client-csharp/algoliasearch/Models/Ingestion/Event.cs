@@ -82,8 +82,9 @@ public partial class Event
   public int BatchSize { get; set; }
 
   /// <summary>
-  /// Gets or Sets Data
+  /// Additional details about the event, or `null`.  When present, `message` describes the event, for example `{\"message\": \"push request completed\"}`. For `failed` and `critical` events, `message` contains the error.
   /// </summary>
+  /// <value>Additional details about the event, or `null`.  When present, `message` describes the event, for example `{\"message\": \"push request completed\"}`. For `failed` and `critical` events, `message` contains the error. </value>
   [JsonPropertyName("data")]
   public Dictionary<string, object> Data { get; set; }
 

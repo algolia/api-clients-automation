@@ -2416,6 +2416,26 @@ components:
       description: Universally unique identifier (UUID) of an event.
       example: 6c02aeb1-775e-418e-870b-1faccd4b2c0f
     EventStatus:
+      description: >
+        Outcome of the event.
+
+
+        - `created`, `started`: the operation began and is still in progress.
+
+        - `retried`: the operation failed and will be retried. The run
+        continues.
+
+        - `succeeded`: the operation completed successfully.
+
+        - `failed`: the operation didn't succeed, but the run continues.
+          Failed events count toward the task's `failureThreshold`.
+          For example, Algolia rejects a batch of records or a transformation fails.
+          Check `data` for details.
+        - `critical`: the operation didn't succeed and the run stopped.
+          For example, the source credentials are invalid, a resource doesn't exist, or retries are exhausted.
+          Check `data` for details.
+        - `null`: the event has no outcome of its own, such as the end-of-push
+        event returned by the `push` operation.
       oneOf:
         - type: string
           enum:
@@ -2428,6 +2448,19 @@ components:
         - type: 'null'
     EventType:
       type: string
+      description: >
+        Type of the event.
+
+
+        - `fetch`: records were fetched from the source.
+
+        - `transform`: a transformation ran.
+
+        - `record`: an operation ran on the Algolia index, such as indexing a
+        batch of records.
+
+        - `log`: an informational message that doesn't affect the run outcome.
+        The message is in `data.message`.
       enum:
         - fetch
         - record
@@ -2456,6 +2489,14 @@ components:
           minimum: 0
           multipleOf: 1
         data:
+          description: >
+            Additional details about the event, or `null`.
+
+
+            When present, `message` describes the event, for example
+            `{"message": "push request completed"}`.
+
+            For `failed` and `critical` events, `message` contains the error.
           oneOf:
             - type: object
               additionalProperties: true

@@ -2,6 +2,7 @@
 // ignore_for_file: unused_element
 import 'package:json_annotation/json_annotation.dart';
 
+/// Outcome of the event.  - `created`, `started`: the operation began and is still in progress. - `retried`: the operation failed and will be retried. The run continues. - `succeeded`: the operation completed successfully. - `failed`: the operation didn't succeed, but the run continues.   Failed events count toward the task's `failureThreshold`.   For example, Algolia rejects a batch of records or a transformation fails.   Check `data` for details. - `critical`: the operation didn't succeed and the run stopped.   For example, the source credentials are invalid, a resource doesn't exist, or retries are exhausted.   Check `data` for details. - `null`: the event has no outcome of its own, such as the end-of-push event returned by the `push` operation.
 @JsonEnum(valueField: 'raw')
 enum EventStatus {
   created(r'created'),

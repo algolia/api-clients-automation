@@ -26,6 +26,9 @@ export type Event = {
    */
   batchSize: number;
 
+  /**
+   * Additional details about the event, or `null`.  When present, `message` describes the event, for example `{\"message\": \"push request completed\"}`. For `failed` and `critical` events, `message` contains the error.
+   */
   data?: { [key: string]: any } | null | undefined;
 
   /**

@@ -101,7 +101,11 @@ public class Event {
     return this;
   }
 
-  /** Get data */
+  /**
+   * Additional details about the event, or `null`. When present, `message` describes the event, for
+   * example `{\"message\": \"push request completed\"}`. For `failed` and `critical` events,
+   * `message` contains the error.
+   */
   @javax.annotation.Nullable
   public Map<String, Object> getData() {
     return data;

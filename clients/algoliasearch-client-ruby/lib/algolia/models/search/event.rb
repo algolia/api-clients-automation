@@ -22,6 +22,7 @@ module Algolia
       # The extracted record batch size.
       attr_accessor :batch_size
 
+      # Additional details about the event, or `null`.  When present, `message` describes the event, for example `{\"message\": \"push request completed\"}`. For `failed` and `critical` events, `message` contains the error.
       attr_accessor :data
 
       # Date and time when the resource was published, in RFC 3339 format.

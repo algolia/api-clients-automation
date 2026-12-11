@@ -12,8 +12,9 @@ using Algolia.Search.Serializer;
 namespace Algolia.Search.Models.Ingestion;
 
 /// <summary>
-/// Defines EventType
+/// Type of the event.  - `fetch`: records were fetched from the source. - `transform`: a transformation ran. - `record`: an operation ran on the Algolia index, such as indexing a batch of records. - `log`: an informational message that doesn't affect the run outcome. The message is in `data.message`.
 /// </summary>
+/// <value>Type of the event.  - `fetch`: records were fetched from the source. - `transform`: a transformation ran. - `record`: an operation ran on the Algolia index, such as indexing a batch of records. - `log`: an informational message that doesn't affect the run outcome. The message is in `data.message`. </value>
 [JsonConverter(typeof(Serializer.JsonStringEnumConverter<EventType>))]
 public enum EventType
 {

@@ -42,7 +42,9 @@ import org.json4s._
 
 sealed trait EventType
 
-/** EventType enumeration
+/** Type of the event. - `fetch`: records were fetched from the source. - `transform`: a transformation ran. - `record`:
+  * an operation ran on the Algolia index, such as indexing a batch of records. - `log`: an informational message that
+  * doesn't affect the run outcome. The message is in `data.message`.
   */
 object EventType {
   case object Fetch extends EventType {

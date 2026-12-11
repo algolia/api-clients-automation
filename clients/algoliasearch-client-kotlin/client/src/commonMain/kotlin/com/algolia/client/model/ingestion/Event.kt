@@ -16,7 +16,9 @@ import kotlinx.serialization.json.*
  * @param type
  * @param batchSize The extracted record batch size.
  * @param publishedAt Date and time when the resource was published, in RFC 3339 format.
- * @param `data`
+ * @param `data` Additional details about the event, or `null`. When present, `message` describes
+ *   the event, for example `{\"message\": \"push request completed\"}`. For `failed` and `critical`
+ *   events, `message` contains the error.
  */
 @Serializable
 public data class Event(
@@ -34,5 +36,11 @@ public data class Event(
 
   /** Date and time when the resource was published, in RFC 3339 format. */
   @SerialName(value = "publishedAt") val publishedAt: String,
+
+  /**
+   * Additional details about the event, or `null`. When present, `message` describes the event, for
+   * example `{\"message\": \"push request completed\"}`. For `failed` and `critical` events,
+   * `message` contains the error.
+   */
   @SerialName(value = "data") val `data`: JsonObject? = null,
 ) {}

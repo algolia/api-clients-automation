@@ -355,7 +355,7 @@ class Event extends AbstractModel implements ModelInterface, \ArrayAccess, \Json
     /**
      * Sets data.
      *
-     * @param null|array<string,mixed> $data data
+     * @param null|array<string,mixed> $data Additional details about the event, or `null`.  When present, `message` describes the event, for example `{\"message\": \"push request completed\"}`. For `failed` and `critical` events, `message` contains the error.
      *
      * @return self
      */

@@ -39,6 +39,7 @@ final class Event {
   @JsonKey(name: r'batchSize')
   final int batchSize;
 
+  /// Additional details about the event, or `null`.  When present, `message` describes the event, for example `{\"message\": \"push request completed\"}`. For `failed` and `critical` events, `message` contains the error.
   @JsonKey(name: r'data')
   final Map<String, Object>? data;
 
