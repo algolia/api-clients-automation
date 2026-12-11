@@ -31,15 +31,32 @@ compositionResult:
 passthroughResult:
   type: object
   additionalProperties: false
+  description: |
+    Result from a passthrough behavior, returned exactly under the `payload` field.
+
+    In a multifeed response, `feedID` identifies the entry in `feeds` that produced this result.
   x-discriminator-fields:
     - payload
   properties:
     feedID:
       $ref: './runResponseComponents/SingleResultSet.yml#/responseFeedID'
     payload:
-      description: Unmodified JSON payload returned by the external provider.
+      description: |
+        Unmodified JSON response body returned by the external provider.
+
+        The value can be any valid JSON, including an object, an array, a scalar, or `null`.
+      example:
+        banners:
+          - banner-id: boots-123
+            name: Waterproof winter boots
   required:
     - payload
+  example:
+    feedID: recommendations-feed
+    payload:
+      banners:
+        - banner-id: boots-123
+          name: Waterproof winter boots
 
 processingError:
   type: object

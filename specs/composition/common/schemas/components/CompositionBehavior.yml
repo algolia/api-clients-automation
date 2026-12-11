@@ -29,7 +29,10 @@ compositionMultifeedBehavior:
 compositionPassthroughBehavior:
   type: object
   additionalProperties: false
-  description: An object containing a `passthrough` behavior.
+  description: |
+    Standalone Composition behavior that returns an external provider's JSON response.
+
+    Use this behavior when the Composition only needs to return provider content. To combine provider content with other feeds, configure a passthrough feed in a multifeed behavior instead.
   x-discriminator-fields:
     - passthrough
   properties:
@@ -37,3 +40,8 @@ compositionPassthroughBehavior:
       $ref: './behaviour/passthrough/Behaviour.yml#/passthrough'
   required:
     - passthrough
+  example:
+    passthrough:
+      source:
+        externalProvider:
+          configurationID: banner-provider

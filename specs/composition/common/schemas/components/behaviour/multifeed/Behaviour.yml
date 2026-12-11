@@ -38,9 +38,15 @@ multifeed:
             source:
               search:
                 index: articles
+      banner-feed:
+        passthrough:
+          source:
+            externalProvider:
+              configurationID: external-provider
     feedsOrder:
       - products-feed
       - articles-feed
+      - banner-feed
 
 feedID:
   type: object
@@ -60,10 +66,18 @@ feedInjection:
 
 feedPassthrough:
   type: object
-  description: 'Feed formatted as a passthrough.'
+  description: |
+    Passthrough feed in a multifeed Composition.
+
+    Configure this feed under a key such as `banner-feed` in the multifeed `feeds` object. The result includes this key as `feedID` alongside the provider's `payload`.
   additionalProperties: false
   properties:
     passthrough:
       $ref: '../passthrough/Behaviour.yml#/passthrough'
   required:
     - passthrough
+  example:
+    passthrough:
+      source:
+        externalProvider:
+          configurationID: recommendations-provider
