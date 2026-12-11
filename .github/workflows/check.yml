@@ -15,34 +15,54 @@ concurrency:
 
 permissions: {}
 
-# Uncomment the line below to enable artifacts debugging
-# env:
-#   ACTIONS_RUNNER_DEBUG: true
+env:
+  VAULT_ADDR: https://vault.algolia.net
+  # GitHub App slug, also the Vault mount: tokens are read from github/<VAULT_GITHUB_APP>/token/<permissionset>
+  VAULT_GITHUB_APP: algolia-api-clients-ci-bot
+  # Uncomment the line below to enable artifacts debugging
+  # ACTIONS_RUNNER_DEBUG: true
 
 jobs:
   notification:
     runs-on: ubuntu-26.04
     timeout-minutes: 1
     if: ${{ !github.event.pull_request.head.repo.fork && github.event.number }}
-    # no GITHUB_TOKEN permissions: the sticky comment is posted with the app token
+    # no GITHUB_TOKEN permissions: the sticky comment is posted with the app token, id-token is only for the Vault login
+    permissions:
+      id-token: write
     steps:
       # no checkout: no step in this job reads the workspace
-      - name: Generate GitHub App Token
-        id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - name: Generate GitHub App token from Vault
+        id: vault
+        uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
         with:
-          client-id: ${{ vars.ALGOLIA_BOT_CLIENT_ID }}
-          private-key: ${{ secrets.ALGOLIA_BOT_PRIVATE_KEY }}
+          url: ${{ env.VAULT_ADDR }}
+          method: jwt
+          path: github-oidc
+          role: api-clients-automation-pr
+          jwtGithubAudience: https://github.com/algolia
+          outputToken: true
+          exportEnv: false
+          secrets: |
+            github/${{ env.VAULT_GITHUB_APP }}/token/api_clients_automation_pr_comment token | APP_TOKEN ;
 
       - uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
         with:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.vault.outputs.APP_TOKEN }}
           message: |
             ### 🪓 The generated code will be pushed at the end of the CI.
 
             Action triggered by commit [`${{ github.sha }}`](${{ github.event.pull_request.base.repo.html_url }}/commit/${{ github.sha }}).
 
             _Please do not push any generated code to this pull request._
+
+      # revoking the Vault token also revokes the GitHub token minted under it, so this stays the last step
+      - name: Revoke Vault token
+        if: ${{ always() && steps.vault.outputs.vault_token != '' }}
+        env:
+          VAULT_TOKEN: ${{ steps.vault.outputs.vault_token }}
+        run: |
+          curl -fsS -X POST -H "X-Vault-Token: $VAULT_TOKEN" "$VAULT_ADDR/v1/auth/token/revoke-self" || echo "::warning::could not revoke the Vault token"
 
   setup:
     runs-on: ubuntu-26.04
@@ -606,26 +626,33 @@ jobs:
       !contains(needs.*.result, 'cancelled') &&
       !contains(needs.*.result, 'failure')
     permissions:
+      id-token: write
       pull-requests: write
-    env:
-      ALGOLIA_BOT_CLIENT_ID: ${{ vars.ALGOLIA_BOT_CLIENT_ID }}
     outputs:
       success: ${{ steps.setoutput.outputs.success }}
       generatedCommit: ${{ steps.pushGeneratedCode.outputs.GENERATED_COMMIT || github.event.pull_request.head.ref }}
     steps:
-      - name: Generate GitHub App Token
-        id: app-token
-        if: ${{ env.ALGOLIA_BOT_CLIENT_ID != '' }}
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      # fork pull requests get neither an OIDC token nor secrets, they fall back to GITHUB_TOKEN
+      - name: Generate GitHub App token from Vault
+        id: vault
+        if: ${{ !github.event.pull_request.head.repo.fork }}
+        uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
         with:
-          client-id: ${{ vars.ALGOLIA_BOT_CLIENT_ID }}
-          private-key: ${{ secrets.ALGOLIA_BOT_PRIVATE_KEY }}
+          url: ${{ env.VAULT_ADDR }}
+          method: jwt
+          path: github-oidc
+          role: api-clients-automation-pr
+          jwtGithubAudience: https://github.com/algolia
+          outputToken: true
+          exportEnv: false
+          secrets: |
+            github/${{ env.VAULT_GITHUB_APP }}/token/api_clients_automation_codegen token | APP_TOKEN ;
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.ref }}
-          token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          token: ${{ steps.vault.outputs.APP_TOKEN || secrets.GITHUB_TOKEN }}
           repository: ${{ github.event.pull_request.head.repo.full_name }}
 
       - name: Download all artifacts
@@ -685,7 +712,7 @@ jobs:
         id: pushGeneratedCode
         run: yarn workspace scripts pushGeneratedCode
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.vault.outputs.APP_TOKEN || secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.number }}
 
       - name: Check for breaking changes
@@ -704,7 +731,7 @@ jobs:
         uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
         if: ${{ steps.pushGeneratedCode.outputs.GENERATED_COMMIT == '' }}
         with:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.vault.outputs.APP_TOKEN || secrets.GITHUB_TOKEN }}
           message: |
             ${{ steps.breakingChanges.outputs.BREAKING_CHANGES_SECTION }}
             ### No code generated
@@ -717,7 +744,7 @@ jobs:
         uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
         if: ${{ steps.pushGeneratedCode.outputs.GENERATED_COMMIT != '' }}
         with:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.vault.outputs.APP_TOKEN || secrets.GITHUB_TOKEN }}
           message: |
             ${{ steps.breakingChanges.outputs.BREAKING_CHANGES_SECTION }}
             ### ✔️ Code generated!
@@ -755,6 +782,14 @@ jobs:
       - name: Set output
         id: setoutput
         run: echo "success=true" >> "$GITHUB_OUTPUT"
+
+      # revoking the Vault token also revokes the GitHub token minted under it, so this stays the last step
+      - name: Revoke Vault token
+        if: ${{ always() && steps.vault.outputs.vault_token != '' }}
+        env:
+          VAULT_TOKEN: ${{ steps.vault.outputs.vault_token }}
+        run: |
+          curl -fsS -X POST -H "X-Vault-Token: $VAULT_TOKEN" "$VAULT_ADDR/v1/auth/token/revoke-self" || echo "::warning::could not revoke the Vault token"
 
   action_pins:
     runs-on: ubuntu-26.04
@@ -799,11 +834,11 @@ jobs:
 
       - name: Check that no retired bot secret is referenced
         run: |
-          banned='ALGOLIA_BOT_TOKEN|ALGOLIA_BOT_APP_ID|GH_PERSONAL_ACCESS_TOKEN'
+          banned='ALGOLIA_BOT_TOKEN|ALGOLIA_BOT_APP_ID|ALGOLIA_BOT_PRIVATE_KEY|GH_PERSONAL_ACCESS_TOKEN'
           status=0
           grep -rnE "secrets\.($banned)" .github clients/*/.github templates > pat-refs.txt || status=$?
           if [[ -s pat-refs.txt ]]; then
-            echo "The following retired secrets are referenced, use the GitHub App token instead:"
+            echo "The following retired secrets are referenced, use the GitHub App token minted by Vault instead:"
             cat pat-refs.txt
             exit 1
           fi
@@ -883,22 +918,30 @@ jobs:
       !contains(needs.*.result, 'cancelled') &&
       !contains(needs.*.result, 'failure') &&
       github.ref == 'refs/heads/main'
-    # no GITHUB_TOKEN permissions: every step in this job uses the app token
+    # no GITHUB_TOKEN permissions: every step in this job uses the app token, id-token is only for the Vault login
+    permissions:
+      id-token: write
     steps:
-      - name: Generate GitHub App Token
-        id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      # the token is scoped by the Vault permissionset to every repository this job pushes to
+      - name: Generate GitHub App token from Vault
+        id: vault
+        uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
         with:
-          client-id: ${{ vars.ALGOLIA_BOT_CLIENT_ID }}
-          private-key: ${{ secrets.ALGOLIA_BOT_PRIVATE_KEY }}
-          # Here, we push to most of the allowed repo, so no need to scope
-          owner: algolia
+          url: ${{ env.VAULT_ADDR }}
+          method: jwt
+          path: github-oidc
+          role: api-clients-automation-release
+          jwtGithubAudience: https://github.com/algolia
+          outputToken: true
+          exportEnv: false
+          secrets: |
+            github/${{ env.VAULT_GITHUB_APP }}/token/api_clients_automation_release token | APP_TOKEN ;
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           ref: ${{ needs.codegen.outputs.generatedCommit }}
-          token: ${{ steps.app-token.outputs.token }}
+          token: ${{ steps.vault.outputs.APP_TOKEN }}
           repository: ${{ github.event.pull_request.head.repo.full_name }}
 
       - name: Setup
@@ -910,25 +953,25 @@ jobs:
         id: spreadGeneration
         run: yarn workspace scripts spreadGeneration
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.vault.outputs.APP_TOKEN }}
 
       - name: Wait for all release CI
         id: waitForAllReleases
         run: yarn workspace scripts waitForAllReleases ${{ steps.spreadGeneration.outputs.PUSHED_LANGUAGES }}
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.vault.outputs.APP_TOKEN }}
 
       - name: Create GitHub release
         run: yarn workspace scripts createGitHubReleases ${{ steps.waitForAllReleases.outputs.RELEASED_LANGUAGES }}
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.vault.outputs.APP_TOKEN }}
 
       - name: Push generated files to doc/dashboard repositories
         run: yarn workspace scripts pushToRepository
         if: ${{ steps.waitForAllReleases.outputs.CAN_PUSH_TO_REPO == 'true' }}
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.vault.outputs.APP_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.vault.outputs.APP_TOKEN }}
 
       - name: Index snippets to Algolia
         id: indexSnippets
@@ -948,3 +991,11 @@ jobs:
           payload: |
             channel: ${{ secrets.SLACK_CHANNEL_ID }}
             text: ":alert: Some clients failed during release :alert: \nSpread generation failures: **${{ steps.spreadGeneration.outputs.FAILED_LANGUAGES || 'none' }}**\nRelease CI failures: **${{ steps.waitForAllReleases.outputs.FAILED_RELEASES || 'none' }}**\nRelease CI warnings (non-blocking): **${{ steps.waitForAllReleases.outputs.WARNING_RELEASES || 'none' }}**\nSnippets indexing: **${{ steps.indexSnippets.outcome }}**\n\nYou can retry the CI jobs to release them again, it will not affect already released clients."
+
+      # revoking the Vault token also revokes the GitHub token minted under it, so this stays the last step
+      - name: Revoke Vault token
+        if: ${{ always() && steps.vault.outputs.vault_token != '' }}
+        env:
+          VAULT_TOKEN: ${{ steps.vault.outputs.vault_token }}
+        run: |
+          curl -fsS -X POST -H "X-Vault-Token: $VAULT_TOKEN" "$VAULT_ADDR/v1/auth/token/revoke-self" || echo "::warning::could not revoke the Vault token"
