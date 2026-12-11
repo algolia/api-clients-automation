@@ -1,0 +1,62 @@
+passthrough:
+  type: object
+  additionalProperties: false
+  description: |
+    Behavior that returns an external provider's JSON response without querying an Algolia index.
+
+    Use this behavior to include external content, such as product banners, in a Composition response. The provider's JSON response body is returned unchanged in `payload`, rather than converted to Algolia hits.
+  properties:
+    source:
+      $ref: '#/passthroughSource'
+  required:
+    - source
+  example:
+    source:
+      externalProvider:
+        configurationID: banner-provider
+        configurationParams:
+          campaign_id: winter-sale
+        params:
+          query: winter boots
+          hitsPerPage: 5
+
+passthroughSource:
+  type: object
+  additionalProperties: false
+  description: The source used to retrieve the passthrough payload, unprocessed and unchanged.
+  properties:
+    externalProvider:
+      $ref: '#/passthroughExternalProvider'
+  required:
+    - externalProvider
+  example:
+    externalProvider:
+      configurationID: banner-provider
+
+passthroughExternalProvider:
+  type: object
+  additionalProperties: false
+  description: |
+    Configuration of the external provider used by this behavior.
+
+    Set `configurationID` to the ID of an existing external provider configuration, which defines how to send the request to the provider.
+
+    Use `configurationParams` to supply values for the provider configuration's default placeholders.
+  properties:
+    configurationID:
+      $ref: '../../source/ExternalProvider.yml#/baseExternalProviderSource/properties/configurationID'
+    configurationParams:
+      $ref: '../../source/ExternalProvider.yml#/baseExternalProviderSource/properties/configurationParams'
+    params:
+      type: object
+      additionalProperties: true
+      description: |
+        Default Composition search parameters used to resolve placeholders in the provider request.
+
+        For example, `query` supplies the default search text. These parameters do not trigger an Algolia index search.
+      example:
+        query: winter boots
+  required:
+    - configurationID
+  example:
+    configurationID: banner-provider

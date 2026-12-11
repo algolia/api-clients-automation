@@ -5,7 +5,7 @@ multifeed:
   properties:
     feeds:
       type: object
-      description: A key-value store of Feed ID to Feed. Currently, the only supported Feed type is an Injection.
+      description: A mapping of feed IDs to injection or passthrough feeds.
       additionalProperties:
         $ref: '#/feedID'
     feedsOrder:
@@ -38,14 +38,21 @@ multifeed:
             source:
               search:
                 index: articles
+      banner-feed:
+        passthrough:
+          source:
+            externalProvider:
+              configurationID: external-provider
     feedsOrder:
       - products-feed
       - articles-feed
+      - banner-feed
 
 feedID:
   type: object
   oneOf:
     - $ref: '#/feedInjection' # New behaviour should also be updated here
+    - $ref: '#/feedPassthrough'
 
 feedInjection:
   type: object
@@ -56,3 +63,21 @@ feedInjection:
       $ref: '../injection/Behaviour.yml#/injection'
   required:
     - injection
+
+feedPassthrough:
+  type: object
+  description: |
+    Passthrough feed in a multifeed Composition.
+
+    Configure this feed under a key such as `banner-feed` in the multifeed `feeds` object. The result includes this key as `feedID` alongside the provider's `payload`.
+  additionalProperties: false
+  properties:
+    passthrough:
+      $ref: '../passthrough/Behaviour.yml#/passthrough'
+  required:
+    - passthrough
+  example:
+    passthrough:
+      source:
+        externalProvider:
+          configurationID: recommendations-provider
