@@ -48,6 +48,7 @@ jobs:
       # Don't let one failing package cancel the others (notably
       # client_ingestion, which client_search depends on).
       fail-fast: false
+      max-parallel: 1
       matrix:
         package:
           - packages/client_insights
