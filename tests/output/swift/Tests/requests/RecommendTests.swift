@@ -1225,7 +1225,10 @@ final class RecommendClientRequestsTests: XCTestCase {
                                 attributesToRetrieve: ["name", "price"],
                                 analytics: true,
                                 clickAnalytics: true,
-                                analyticsTags: ["home-page"]
+                                analyticsTags: ["home-page"],
+                                enableRules: true,
+                                ruleContexts: ["home-page"],
+                                getRankingInfo: true
                             )
                         )),
                 ])
@@ -1236,7 +1239,7 @@ final class RecommendClientRequestsTests: XCTestCase {
         let echoResponseBodyData = try XCTUnwrap(echoResponse.originalBodyData)
         let echoResponseBodyJSON = try XCTUnwrap(echoResponseBodyData.jsonString)
 
-        let expectedBodyData = "{\"requests\":[{\"indexName\":\"indexName\",\"model\":\"recommended-for-you\",\"threshold\":42.1,\"maxRecommendations\":10,\"queryParameters\":{\"userToken\":\"user-1\",\"filters\":\"category:shoes\",\"facetFilters\":[\"brand:apple\"],\"numericFilters\":[\"price<100\"],\"tagFilters\":[\"new\"],\"attributesToRetrieve\":[\"name\",\"price\"],\"analytics\":true,\"clickAnalytics\":true,\"analyticsTags\":[\"home-page\"]}}]}"
+        let expectedBodyData = "{\"requests\":[{\"indexName\":\"indexName\",\"model\":\"recommended-for-you\",\"threshold\":42.1,\"maxRecommendations\":10,\"queryParameters\":{\"userToken\":\"user-1\",\"filters\":\"category:shoes\",\"facetFilters\":[\"brand:apple\"],\"numericFilters\":[\"price<100\"],\"tagFilters\":[\"new\"],\"attributesToRetrieve\":[\"name\",\"price\"],\"analytics\":true,\"clickAnalytics\":true,\"analyticsTags\":[\"home-page\"],\"enableRules\":true,\"ruleContexts\":[\"home-page\"],\"getRankingInfo\":true}}]}"
             .data(using: .utf8)
         let expectedBodyJSON = try XCTUnwrap(expectedBodyData?.jsonString)
 

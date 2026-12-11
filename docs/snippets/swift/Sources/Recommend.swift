@@ -775,7 +775,10 @@ final class RecommendClientSnippet {
                             attributesToRetrieve: ["name", "price"],
                             analytics: true,
                             clickAnalytics: true,
-                            analyticsTags: ["home-page"]
+                            analyticsTags: ["home-page"],
+                            enableRules: true,
+                            ruleContexts: ["home-page"],
+                            getRankingInfo: true
                         )
                     )),
             ]))

@@ -814,6 +814,11 @@ class TestRecommendClient:
                             "analyticsTags": [
                                 "home-page",
                             ],
+                            "enableRules": True,
+                            "ruleContexts": [
+                                "home-page",
+                            ],
+                            "getRankingInfo": True,
                         },
                     },
                 ],
@@ -825,7 +830,7 @@ class TestRecommendClient:
         assert _req.query_parameters.items() == {}.items()
         assert _req.headers.items() >= {}.items()
         assert loads(_req.data) == loads(
-            """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"]}}]}"""
+            """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"],"enableRules":true,"ruleContexts":["home-page"],"getRankingInfo":true}}]}"""
         )
 
     async def test_get_recommendations_7(self):
@@ -1798,6 +1803,11 @@ class TestRecommendClientSync:
                             "analyticsTags": [
                                 "home-page",
                             ],
+                            "enableRules": True,
+                            "ruleContexts": [
+                                "home-page",
+                            ],
+                            "getRankingInfo": True,
                         },
                     },
                 ],
@@ -1809,7 +1819,7 @@ class TestRecommendClientSync:
         assert _req.query_parameters.items() == {}.items()
         assert _req.headers.items() >= {}.items()
         assert loads(_req.data) == loads(
-            """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"]}}]}"""
+            """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"],"enableRules":true,"ruleContexts":["home-page"],"getRankingInfo":true}}]}"""
         )
 
     def test_get_recommendations_7(self):

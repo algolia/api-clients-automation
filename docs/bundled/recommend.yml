@@ -6806,12 +6806,18 @@ components:
           $ref: '#/components/schemas/attributesToRetrieve'
         clickAnalytics:
           $ref: '#/components/schemas/clickAnalytics'
+        enableRules:
+          $ref: '#/components/schemas/enableRules'
         facetFilters:
           $ref: '#/components/schemas/facetFilters'
         filters:
           $ref: '#/components/schemas/filters'
+        getRankingInfo:
+          $ref: '#/components/schemas/getRankingInfo'
         numericFilters:
           $ref: '#/components/schemas/numericFilters'
+        ruleContexts:
+          $ref: '#/components/schemas/ruleContexts'
         tagFilters:
           $ref: '#/components/schemas/tagFilters'
       required:

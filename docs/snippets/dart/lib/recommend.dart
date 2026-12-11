@@ -950,6 +950,11 @@ void snippetForgetRecommendations6() async {
             analyticsTags: [
               "home-page",
             ],
+            enableRules: true,
+            ruleContexts: [
+              "home-page",
+            ],
+            getRankingInfo: true,
           ),
         ),
       ],

@@ -24,6 +24,10 @@ RecommendedForYouQueryParameters _$RecommendedForYouQueryParametersFromJson(
           clickAnalytics: $checkedConvert('clickAnalytics', (v) => v as bool?),
           analyticsTags: $checkedConvert('analyticsTags',
               (v) => (v as List<dynamic>?)?.map((e) => e as String).toList()),
+          enableRules: $checkedConvert('enableRules', (v) => v as bool?),
+          ruleContexts: $checkedConvert('ruleContexts',
+              (v) => (v as List<dynamic>?)?.map((e) => e as String).toList()),
+          getRankingInfo: $checkedConvert('getRankingInfo', (v) => v as bool?),
         );
         return val;
       },
@@ -49,5 +53,8 @@ Map<String, dynamic> _$RecommendedForYouQueryParametersToJson(
   writeNotNull('analytics', instance.analytics);
   writeNotNull('clickAnalytics', instance.clickAnalytics);
   writeNotNull('analyticsTags', instance.analyticsTags);
+  writeNotNull('enableRules', instance.enableRules);
+  writeNotNull('ruleContexts', instance.ruleContexts);
+  writeNotNull('getRankingInfo', instance.getRankingInfo);
   return val;
 }

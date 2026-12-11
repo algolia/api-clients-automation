@@ -1018,6 +1018,9 @@ public class SnippetRecommendClient
                 Analytics = true,
                 ClickAnalytics = true,
                 AnalyticsTags = new List<string> { "home-page" },
+                EnableRules = true,
+                RuleContexts = new List<string> { "home-page" },
+                GetRankingInfo = true,
               },
             }
           ),

@@ -980,6 +980,11 @@ class SnippetRecommendClient
                         'analyticsTags' => [
                             'home-page',
                         ],
+                        'enableRules' => true,
+                        'ruleContexts' => [
+                            'home-page',
+                        ],
+                        'getRankingInfo' => true,
                     ],
                 ],
             ],

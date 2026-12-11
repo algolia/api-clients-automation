@@ -1015,6 +1015,11 @@ def snippet_for_get_recommendations6():
                         "analyticsTags": [
                             "home-page",
                         ],
+                        "enableRules": True,
+                        "ruleContexts": [
+                            "home-page",
+                        ],
+                        "getRankingInfo": True,
                     },
                 },
             ],

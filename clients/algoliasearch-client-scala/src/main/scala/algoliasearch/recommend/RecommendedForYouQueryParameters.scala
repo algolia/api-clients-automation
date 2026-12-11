@@ -61,6 +61,14 @@ package algoliasearch.recommend
   * @param analyticsTags
   *   Tags to apply to the query for [segmenting analytics
   *   data](https://www.algolia.com/doc/guides/search-analytics/guides/segments).
+  * @param enableRules
+  *   Whether to enable rules.
+  * @param ruleContexts
+  *   Assigns a rule context to the search query. [Rule
+  *   contexts](https://www.algolia.com/doc/guides/managing-results/rules/rules-overview/how-to/customize-search-results-by-platform/#assign-context)
+  *   are strings that you can use to trigger matching rules.
+  * @param getRankingInfo
+  *   Whether the search response should include detailed ranking information.
   */
 case class RecommendedForYouQueryParameters(
     userToken: String,
@@ -71,5 +79,8 @@ case class RecommendedForYouQueryParameters(
     attributesToRetrieve: Option[Seq[String]] = scala.None,
     analytics: Option[Boolean] = scala.None,
     clickAnalytics: Option[Boolean] = scala.None,
-    analyticsTags: Option[Seq[String]] = scala.None
+    analyticsTags: Option[Seq[String]] = scala.None,
+    enableRules: Option[Boolean] = scala.None,
+    ruleContexts: Option[Seq[String]] = scala.None,
+    getRankingInfo: Option[Boolean] = scala.None
 )

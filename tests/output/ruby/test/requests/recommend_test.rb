@@ -627,7 +627,10 @@ class TestRecommendClient < Test::Unit::TestCase
               attributes_to_retrieve: ["name", "price"],
               analytics: true,
               click_analytics: true,
-              analytics_tags: ["home-page"]
+              analytics_tags: ["home-page"],
+              enable_rules: true,
+              rule_contexts: ["home-page"],
+              get_ranking_info: true
             )
           )
         ]
@@ -640,7 +643,7 @@ class TestRecommendClient < Test::Unit::TestCase
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(
       JSON.parse(
-        "{\"requests\":[{\"indexName\":\"indexName\",\"model\":\"recommended-for-you\",\"threshold\":42.1,\"maxRecommendations\":10,\"queryParameters\":{\"userToken\":\"user-1\",\"filters\":\"category:shoes\",\"facetFilters\":[\"brand:apple\"],\"numericFilters\":[\"price<100\"],\"tagFilters\":[\"new\"],\"attributesToRetrieve\":[\"name\",\"price\"],\"analytics\":true,\"clickAnalytics\":true,\"analyticsTags\":[\"home-page\"]}}]}"
+        "{\"requests\":[{\"indexName\":\"indexName\",\"model\":\"recommended-for-you\",\"threshold\":42.1,\"maxRecommendations\":10,\"queryParameters\":{\"userToken\":\"user-1\",\"filters\":\"category:shoes\",\"facetFilters\":[\"brand:apple\"],\"numericFilters\":[\"price<100\"],\"tagFilters\":[\"new\"],\"attributesToRetrieve\":[\"name\",\"price\"],\"analytics\":true,\"clickAnalytics\":true,\"analyticsTags\":[\"home-page\"],\"enableRules\":true,\"ruleContexts\":[\"home-page\"],\"getRankingInfo\":true}}]}"
       ),
       JSON.parse(req.body)
     )

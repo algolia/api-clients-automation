@@ -3159,6 +3159,12 @@ components:
           $ref: '#/components/schemas/clickAnalytics'
         analyticsTags:
           $ref: '#/components/schemas/analyticsTags'
+        enableRules:
+          $ref: '#/components/schemas/enableRules'
+        ruleContexts:
+          $ref: '#/components/schemas/ruleContexts'
+        getRankingInfo:
+          $ref: '#/components/schemas/getRankingInfo'
       required:
         - userToken
     recommendedForYouQuery:

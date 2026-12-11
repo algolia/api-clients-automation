@@ -18,6 +18,9 @@ final class RecommendedForYouQueryParameters {
     this.analytics,
     this.clickAnalytics,
     this.analyticsTags,
+    this.enableRules,
+    this.ruleContexts,
+    this.getRankingInfo,
   });
 
   /// Unique pseudonymous or anonymous user identifier.  This helps with analytics and click and conversion events. For more information, see [user token](https://www.algolia.com/doc/guides/sending-events/concepts/usertoken).
@@ -65,6 +68,18 @@ final class RecommendedForYouQueryParameters {
   @JsonKey(name: r'analyticsTags')
   final List<String>? analyticsTags;
 
+  /// Whether to enable rules.
+  @JsonKey(name: r'enableRules')
+  final bool? enableRules;
+
+  /// Assigns a rule context to the search query. [Rule contexts](https://www.algolia.com/doc/guides/managing-results/rules/rules-overview/how-to/customize-search-results-by-platform/#assign-context) are strings that you can use to trigger matching rules.
+  @JsonKey(name: r'ruleContexts')
+  final List<String>? ruleContexts;
+
+  /// Whether the search response should include detailed ranking information.
+  @JsonKey(name: r'getRankingInfo')
+  final bool? getRankingInfo;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -77,7 +92,10 @@ final class RecommendedForYouQueryParameters {
           other.attributesToRetrieve == attributesToRetrieve &&
           other.analytics == analytics &&
           other.clickAnalytics == clickAnalytics &&
-          other.analyticsTags == analyticsTags;
+          other.analyticsTags == analyticsTags &&
+          other.enableRules == enableRules &&
+          other.ruleContexts == ruleContexts &&
+          other.getRankingInfo == getRankingInfo;
 
   @override
   int get hashCode =>
@@ -90,7 +108,10 @@ final class RecommendedForYouQueryParameters {
       attributesToRetrieve.hashCode +
       analytics.hashCode +
       clickAnalytics.hashCode +
-      analyticsTags.hashCode;
+      analyticsTags.hashCode +
+      enableRules.hashCode +
+      ruleContexts.hashCode +
+      getRankingInfo.hashCode;
 
   factory RecommendedForYouQueryParameters.fromJson(
           Map<String, dynamic> json) =>

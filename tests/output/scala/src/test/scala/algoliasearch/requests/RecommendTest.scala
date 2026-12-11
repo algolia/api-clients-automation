@@ -951,7 +951,10 @@ class RecommendTest extends AnyFunSuite {
               attributesToRetrieve = Some(Seq("name", "price")),
               analytics = Some(true),
               clickAnalytics = Some(true),
-              analyticsTags = Some(Seq("home-page"))
+              analyticsTags = Some(Seq("home-page")),
+              enableRules = Some(true),
+              ruleContexts = Some(Seq("home-page")),
+              getRankingInfo = Some(true)
             )
           )
         )
@@ -964,7 +967,7 @@ class RecommendTest extends AnyFunSuite {
     assert(res.path == "/1/indexes/*/recommendations")
     assert(res.method == "POST")
     val expectedBody = parse(
-      """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"]}}]}"""
+      """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"],"enableRules":true,"ruleContexts":["home-page"],"getRankingInfo":true}}]}"""
     )
     val actualBody = parse(res.body.get)
     assert(actualBody == expectedBody)

@@ -39,6 +39,15 @@ public class RecommendedForYouQueryParameters {
   @JsonProperty("analyticsTags")
   private List<String> analyticsTags;
 
+  @JsonProperty("enableRules")
+  private Boolean enableRules;
+
+  @JsonProperty("ruleContexts")
+  private List<String> ruleContexts;
+
+  @JsonProperty("getRankingInfo")
+  private Boolean getRankingInfo;
+
   public RecommendedForYouQueryParameters setUserToken(String userToken) {
     this.userToken = userToken;
     return this;
@@ -188,6 +197,51 @@ public class RecommendedForYouQueryParameters {
     return analyticsTags;
   }
 
+  public RecommendedForYouQueryParameters setEnableRules(Boolean enableRules) {
+    this.enableRules = enableRules;
+    return this;
+  }
+
+  /** Whether to enable rules. */
+  @javax.annotation.Nullable
+  public Boolean getEnableRules() {
+    return enableRules;
+  }
+
+  public RecommendedForYouQueryParameters setRuleContexts(List<String> ruleContexts) {
+    this.ruleContexts = ruleContexts;
+    return this;
+  }
+
+  public RecommendedForYouQueryParameters addRuleContexts(String ruleContextsItem) {
+    if (this.ruleContexts == null) {
+      this.ruleContexts = new ArrayList<>();
+    }
+    this.ruleContexts.add(ruleContextsItem);
+    return this;
+  }
+
+  /**
+   * Assigns a rule context to the search query. [Rule
+   * contexts](https://www.algolia.com/doc/guides/managing-results/rules/rules-overview/how-to/customize-search-results-by-platform/#assign-context)
+   * are strings that you can use to trigger matching rules.
+   */
+  @javax.annotation.Nullable
+  public List<String> getRuleContexts() {
+    return ruleContexts;
+  }
+
+  public RecommendedForYouQueryParameters setGetRankingInfo(Boolean getRankingInfo) {
+    this.getRankingInfo = getRankingInfo;
+    return this;
+  }
+
+  /** Whether the search response should include detailed ranking information. */
+  @javax.annotation.Nullable
+  public Boolean getGetRankingInfo() {
+    return getRankingInfo;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -206,7 +260,10 @@ public class RecommendedForYouQueryParameters {
       Objects.equals(this.attributesToRetrieve, recommendedForYouQueryParameters.attributesToRetrieve) &&
       Objects.equals(this.analytics, recommendedForYouQueryParameters.analytics) &&
       Objects.equals(this.clickAnalytics, recommendedForYouQueryParameters.clickAnalytics) &&
-      Objects.equals(this.analyticsTags, recommendedForYouQueryParameters.analyticsTags)
+      Objects.equals(this.analyticsTags, recommendedForYouQueryParameters.analyticsTags) &&
+      Objects.equals(this.enableRules, recommendedForYouQueryParameters.enableRules) &&
+      Objects.equals(this.ruleContexts, recommendedForYouQueryParameters.ruleContexts) &&
+      Objects.equals(this.getRankingInfo, recommendedForYouQueryParameters.getRankingInfo)
     );
   }
 
@@ -221,7 +278,10 @@ public class RecommendedForYouQueryParameters {
       attributesToRetrieve,
       analytics,
       clickAnalytics,
-      analyticsTags
+      analyticsTags,
+      enableRules,
+      ruleContexts,
+      getRankingInfo
     );
   }
 
@@ -238,6 +298,9 @@ public class RecommendedForYouQueryParameters {
     sb.append("    analytics: ").append(toIndentedString(analytics)).append("\n");
     sb.append("    clickAnalytics: ").append(toIndentedString(clickAnalytics)).append("\n");
     sb.append("    analyticsTags: ").append(toIndentedString(analyticsTags)).append("\n");
+    sb.append("    enableRules: ").append(toIndentedString(enableRules)).append("\n");
+    sb.append("    ruleContexts: ").append(toIndentedString(ruleContexts)).append("\n");
+    sb.append("    getRankingInfo: ").append(toIndentedString(getRankingInfo)).append("\n");
     sb.append("}");
     return sb.toString();
   }

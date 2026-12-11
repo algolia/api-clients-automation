@@ -849,6 +849,11 @@ class RecommendTest extends TestCase implements HttpClientInterface
                         'analyticsTags' => [
                             'home-page',
                         ],
+                        'enableRules' => true,
+                        'ruleContexts' => [
+                            'home-page',
+                        ],
+                        'getRankingInfo' => true,
                     ],
                 ],
             ],
@@ -859,7 +864,7 @@ class RecommendTest extends TestCase implements HttpClientInterface
             [
                 'path' => '/1/indexes/*/recommendations',
                 'method' => 'POST',
-                'body' => json_decode('{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"]}}]}'),
+                'body' => json_decode('{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"],"enableRules":true,"ruleContexts":["home-page"],"getRankingInfo":true}}]}'),
             ],
         ]);
     }

@@ -831,6 +831,9 @@ class SnippetRecommendClient {
                       analytics = true,
                       clickAnalytics = true,
                       analyticsTags = listOf("home-page"),
+                      enableRules = true,
+                      ruleContexts = listOf("home-page"),
+                      getRankingInfo = true,
                     ),
                 )
               )

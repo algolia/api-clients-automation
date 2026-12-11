@@ -1017,7 +1017,8 @@ func SnippetForGetRecommendationsOfRecommend6() {
 						[]recommend.NumericFilters{*recommend.StringAsNumericFilters("price<100")})).SetTagFilters(recommend.ArrayOfTagFiltersAsTagFilters(
 						[]recommend.TagFilters{*recommend.StringAsTagFilters("new")})).SetAttributesToRetrieve(
 						[]string{"name", "price"}).SetAnalytics(true).SetClickAnalytics(true).SetAnalyticsTags(
-						[]string{"home-page"})))})))
+						[]string{"home-page"}).SetEnableRules(true).SetRuleContexts(
+						[]string{"home-page"}).SetGetRankingInfo(true)))})))
 	if err != nil {
 		// handle the eventual error
 		panic(err)

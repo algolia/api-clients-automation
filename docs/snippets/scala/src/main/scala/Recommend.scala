@@ -1021,7 +1021,10 @@ class SnippetRecommendClient {
                 attributesToRetrieve = Some(Seq("name", "price")),
                 analytics = Some(true),
                 clickAnalytics = Some(true),
-                analyticsTags = Some(Seq("home-page"))
+                analyticsTags = Some(Seq("home-page")),
+                enableRules = Some(true),
+                ruleContexts = Some(Seq("home-page")),
+                getRankingInfo = Some(true)
               )
             )
           )

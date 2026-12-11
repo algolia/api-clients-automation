@@ -756,7 +756,10 @@ def snippet_for_get_recommendations6
             attributes_to_retrieve: ["name", "price"],
             analytics: true,
             click_analytics: true,
-            analytics_tags: ["home-page"]
+            analytics_tags: ["home-page"],
+            enable_rules: true,
+            rule_contexts: ["home-page"],
+            get_ranking_info: true
           )
         )
       ]
