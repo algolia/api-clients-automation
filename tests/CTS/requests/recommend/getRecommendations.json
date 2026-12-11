@@ -330,7 +330,12 @@
             "clickAnalytics": true,
             "analyticsTags": [
               "home-page"
-            ]
+            ],
+            "enableRules": true,
+            "ruleContexts": [
+              "home-page"
+            ],
+            "getRankingInfo": true
           }
         }
       ]
@@ -365,7 +370,12 @@
               "clickAnalytics": true,
               "analyticsTags": [
                 "home-page"
-              ]
+              ],
+              "enableRules": true,
+              "ruleContexts": [
+                "home-page"
+              ],
+              "getRankingInfo": true
             }
           }
         ]
