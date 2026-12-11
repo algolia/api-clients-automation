@@ -132,7 +132,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@algolia/api-client-automation@workspace:."
   dependencies:
-    "@eslint/json": "npm:2.1.1"
+    "@eslint/json": "npm:2.1.2"
     "@openapitools/openapi-generator-cli": "npm:2.44.0"
     "@redocly/cli": "npm:2.27.0"
     eslint: "npm:10.16.0"
@@ -1159,15 +1159,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eslint/json@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@eslint/json@npm:2.1.1"
+"@eslint/json@npm:2.1.2":
+  version: 2.1.2
+  resolution: "@eslint/json@npm:2.1.2"
   dependencies:
     "@eslint/core": "npm:^1.2.1"
     "@eslint/plugin-kit": "npm:^0.7.3"
     "@humanwhocodes/momoa": "npm:^3.3.13"
     natural-compare: "npm:^1.4.0"
-  checksum: 10/9a888f87cdfc62b75758ce7921ad62a8e793f3774808caf3f09d293a3c84f26dc55ca8fb12c88989da30157093b51d14d1d70e47dc50a14f98330fa070592d22
+  checksum: 10/35d89757cfc9b175bdb048ee89880d93c8aad4584d162c5fbdb40730b948e50e43f19b7855cbe154deefb893d126dd4d8e339f1813be7789b7f54486f5dfbe98
   languageName: node
   linkType: hard
 
