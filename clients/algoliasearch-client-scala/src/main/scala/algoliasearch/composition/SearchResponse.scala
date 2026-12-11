@@ -30,13 +30,13 @@ package algoliasearch.composition
 /** SearchResponse
   *
   * @param results
-  *   Search results.
+  *   Search result sets or provider payloads, in feed order.
   * @param errors
   *   Non-critical errors encountered while processing the request that may have affected the returned results (for
   *   example, an external provider failure that fell back to another result set).
   */
 case class SearchResponse(
     compositions: Option[CompositionsSearchResponse] = scala.None,
-    results: Seq[SearchResultsItem],
+    results: Seq[CompositionResult],
     errors: Option[Seq[ProcessingError]] = scala.None
 )

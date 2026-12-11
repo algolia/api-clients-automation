@@ -15,26 +15,24 @@ import java.util.Objects;
 public class Multifeed {
 
   @JsonProperty("feeds")
-  private Map<String, FeedInjection> feeds = new HashMap<>();
+  private Map<String, FeedID> feeds = new HashMap<>();
 
   @JsonProperty("feedsOrder")
   private List<String> feedsOrder;
 
-  public Multifeed setFeeds(Map<String, FeedInjection> feeds) {
+  public Multifeed setFeeds(Map<String, FeedID> feeds) {
     this.feeds = feeds;
     return this;
   }
 
-  public Multifeed putFeeds(String key, FeedInjection feedsItem) {
+  public Multifeed putFeeds(String key, FeedID feedsItem) {
     this.feeds.put(key, feedsItem);
     return this;
   }
 
-  /**
-   * A key-value store of Feed ID to Feed. Currently, the only supported Feed type is an Injection.
-   */
+  /** A mapping of feed IDs to injection or passthrough feeds. */
   @javax.annotation.Nonnull
-  public Map<String, FeedInjection> getFeeds() {
+  public Map<String, FeedID> getFeeds() {
     return feeds;
   }
 

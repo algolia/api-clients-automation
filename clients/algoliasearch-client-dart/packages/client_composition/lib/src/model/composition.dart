@@ -32,6 +32,7 @@ final class Composition {
 
   /// One of types:
   /// - [CompositionInjectionBehavior]
+  /// - [CompositionPassthroughBehavior]
   /// - [CompositionMultifeedBehavior]
   @JsonKey(name: r'behavior')
   final dynamic behavior;

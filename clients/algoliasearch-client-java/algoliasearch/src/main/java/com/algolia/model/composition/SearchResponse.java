@@ -18,7 +18,7 @@ public class SearchResponse<T> {
   private CompositionsSearchResponse compositions;
 
   @JsonProperty("results")
-  private List<SearchResultsItem<T>> results = new ArrayList<>();
+  private List<CompositionResult<T>> results = new ArrayList<>();
 
   @JsonProperty("errors")
   private List<ProcessingError> errors;
@@ -47,19 +47,19 @@ public class SearchResponse<T> {
     return compositions;
   }
 
-  public SearchResponse<T> setResults(List<SearchResultsItem<T>> results) {
+  public SearchResponse<T> setResults(List<CompositionResult<T>> results) {
     this.results = results;
     return this;
   }
 
-  public SearchResponse<T> addResults(SearchResultsItem<T> resultsItem) {
+  public SearchResponse<T> addResults(CompositionResult<T> resultsItem) {
     this.results.add(resultsItem);
     return this;
   }
 
-  /** Search results. */
+  /** Search result sets or provider payloads, in feed order. */
   @javax.annotation.Nonnull
-  public List<SearchResultsItem<T>> getResults() {
+  public List<CompositionResult<T>> getResults() {
     return results;
   }
 

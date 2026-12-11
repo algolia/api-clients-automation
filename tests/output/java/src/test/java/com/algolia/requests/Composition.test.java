@@ -1662,6 +1662,162 @@ class CompositionClientRequestsTests {
   }
 
   @Test
+  @DisplayName("puts a passthrough composition")
+  void putCompositionTest10() {
+    assertDoesNotThrow(() -> {
+      client.putComposition(
+        "winter-recommendations",
+        new Composition()
+          .setObjectID("winter-recommendations")
+          .setName("Winter recommendations")
+          .setBehavior(
+            new CompositionPassthroughBehavior().setPassthrough(
+              new Passthrough().setSource(
+                new PassthroughSource().setExternalProvider(
+                  new PassthroughExternalProvider()
+                    .setConfigurationID("recommendations-provider")
+                    .setConfigurationParams(
+                      new HashMap() {
+                        {
+                          put("locale", "fr-CA");
+                          put("campaign", "Winter ski sale");
+                        }
+                      }
+                    )
+                    .setParams(
+                      new HashMap() {
+                        {
+                          put("filters", "inStock:true");
+                        }
+                      }
+                    )
+                )
+              )
+            )
+          )
+      );
+    });
+    EchoResponse req = echo.getLastResponse();
+    assertEquals("/1/compositions/winter-recommendations", req.path);
+    assertEquals("PUT", req.method);
+    assertDoesNotThrow(() ->
+      JSONAssert.assertEquals(
+        "{\"objectID\":\"winter-recommendations\",\"name\":\"Winter" +
+          " recommendations\",\"behavior\":{\"passthrough\":{\"source\":{\"externalProvider\":{\"configurationID\":\"recommendations-provider\",\"configurationParams\":{\"locale\":\"fr-CA\",\"campaign\":\"Winter" +
+          " ski sale\"},\"params\":{\"filters\":\"inStock:true\"}}}}}}",
+        req.body,
+        JSONCompareMode.STRICT
+      )
+    );
+  }
+
+  @Test
+  @DisplayName("puts passthrough with only the required provider configuration")
+  void putCompositionTest11() {
+    assertDoesNotThrow(() -> {
+      client.putComposition(
+        "provider-only-passthrough",
+        new Composition()
+          .setObjectID("provider-only-passthrough")
+          .setName("Provider-only passthrough")
+          .setBehavior(
+            new CompositionPassthroughBehavior().setPassthrough(
+              new Passthrough().setSource(
+                new PassthroughSource().setExternalProvider(
+                  new PassthroughExternalProvider().setConfigurationID("recommendations-provider")
+                )
+              )
+            )
+          )
+      );
+    });
+    EchoResponse req = echo.getLastResponse();
+    assertEquals("/1/compositions/provider-only-passthrough", req.path);
+    assertEquals("PUT", req.method);
+    assertDoesNotThrow(() ->
+      JSONAssert.assertEquals(
+        "{\"objectID\":\"provider-only-passthrough\",\"name\":\"Provider-only" +
+          " passthrough\",\"behavior\":{\"passthrough\":{\"source\":{\"externalProvider\":{\"configurationID\":\"recommendations-provider\"}}}}}",
+        req.body,
+        JSONCompareMode.STRICT
+      )
+    );
+  }
+
+  @Test
+  @DisplayName("puts mixed injection and passthrough feeds")
+  void putCompositionTest12() {
+    assertDoesNotThrow(() -> {
+      client.putComposition(
+        "winter-storefront",
+        new Composition()
+          .setObjectID("winter-storefront")
+          .setName("Winter storefront")
+          .setBehavior(
+            new CompositionMultifeedBehavior().setMultifeed(
+              new Multifeed()
+                .setFeeds(
+                  new HashMap() {
+                    {
+                      put(
+                        "products",
+                        new FeedInjection().setInjection(
+                          new Injection().setMain(
+                            new InjectionMain().setSource(
+                              new InjectionMainSearchSource().setSearch(new InjectionMainSearch().setIndex("products"))
+                            )
+                          )
+                        )
+                      );
+                      put(
+                        "recommendations",
+                        new FeedPassthrough().setPassthrough(
+                          new Passthrough().setSource(
+                            new PassthroughSource().setExternalProvider(
+                              new PassthroughExternalProvider()
+                                .setConfigurationID("recommendations-provider")
+                                .setConfigurationParams(
+                                  new HashMap() {
+                                    {
+                                      put("locale", "fr-CA");
+                                      put("campaign", "Winter ski" + " sale");
+                                    }
+                                  }
+                                )
+                                .setParams(
+                                  new HashMap() {
+                                    {
+                                      put("filters", "inStock:true");
+                                    }
+                                  }
+                                )
+                            )
+                          )
+                        )
+                      );
+                    }
+                  }
+                )
+                .setFeedsOrder(Arrays.asList("recommendations", "products"))
+            )
+          )
+      );
+    });
+    EchoResponse req = echo.getLastResponse();
+    assertEquals("/1/compositions/winter-storefront", req.path);
+    assertEquals("PUT", req.method);
+    assertDoesNotThrow(() ->
+      JSONAssert.assertEquals(
+        "{\"objectID\":\"winter-storefront\",\"name\":\"Winter" +
+          " storefront\",\"behavior\":{\"multifeed\":{\"feeds\":{\"products\":{\"injection\":{\"main\":{\"source\":{\"search\":{\"index\":\"products\"}}}}},\"recommendations\":{\"passthrough\":{\"source\":{\"externalProvider\":{\"configurationID\":\"recommendations-provider\",\"configurationParams\":{\"locale\":\"fr-CA\",\"campaign\":\"Winter" +
+          " ski sale\"},\"params\":{\"filters\":\"inStock:true\"}}}}}},\"feedsOrder\":[\"recommendations\",\"products\"]}}}",
+        req.body,
+        JSONCompareMode.STRICT
+      )
+    );
+  }
+
+  @Test
   @DisplayName("putCompositionRule")
   void putCompositionRuleTest() {
     assertDoesNotThrow(() -> {
@@ -1938,6 +2094,59 @@ class CompositionClientRequestsTests {
     assertDoesNotThrow(() ->
       JSONAssert.assertEquals(
         "{\"objectID\":\"rule-with-external-provider-source\",\"conditions\":[{\"anchoring\":\"contains\",\"pattern\":\"harry\"}],\"consequence\":{\"behavior\":{\"injection\":{\"main\":{\"source\":{\"search\":{\"index\":\"my-index\"}}},\"injectedItems\":[{\"key\":\"my-unique-external-provider-group-from-rule-key\",\"source\":{\"externalProvider\":{\"index\":\"my-index\",\"configurationID\":\"my-rmn-connection\",\"configurationParams\":{\"campaign_id\":\"summer-sale\"},\"ordering\":\"providerDefined\"}},\"position\":0,\"length\":3}]}}}}",
+        req.body,
+        JSONCompareMode.STRICT
+      )
+    );
+  }
+
+  @Test
+  @DisplayName("puts a passthrough rule consequence")
+  void putCompositionRuleTest5() {
+    assertDoesNotThrow(() -> {
+      client.putCompositionRule(
+        "winter-storefront",
+        "recommend-winter-boots",
+        new CompositionRule()
+          .setObjectID("recommend-winter-boots")
+          .setConditions(Arrays.asList(new Condition().setAnchoring(Anchoring.IS).setPattern("Winter boots")))
+          .setConsequence(
+            new CompositionRuleConsequence().setBehavior(
+              new CompositionPassthroughBehavior().setPassthrough(
+                new Passthrough().setSource(
+                  new PassthroughSource().setExternalProvider(
+                    new PassthroughExternalProvider()
+                      .setConfigurationID("recommendations-provider")
+                      .setConfigurationParams(
+                        new HashMap() {
+                          {
+                            put("locale", "fr-CA");
+                            put("campaign", "Winter ski sale");
+                          }
+                        }
+                      )
+                      .setParams(
+                        new HashMap() {
+                          {
+                            put("filters", "inStock:true");
+                          }
+                        }
+                      )
+                  )
+                )
+              )
+            )
+          )
+      );
+    });
+    EchoResponse req = echo.getLastResponse();
+    assertEquals("/1/compositions/winter-storefront/rules/recommend-winter-boots", req.path);
+    assertEquals("PUT", req.method);
+    assertDoesNotThrow(() ->
+      JSONAssert.assertEquals(
+        "{\"objectID\":\"recommend-winter-boots\",\"conditions\":[{\"anchoring\":\"is\",\"pattern\":\"Winter" +
+          " boots\"}],\"consequence\":{\"behavior\":{\"passthrough\":{\"source\":{\"externalProvider\":{\"configurationID\":\"recommendations-provider\",\"configurationParams\":{\"locale\":\"fr-CA\",\"campaign\":\"Winter" +
+          " ski sale\"},\"params\":{\"filters\":\"inStock:true\"}}}}}}}",
         req.body,
         JSONCompareMode.STRICT
       )
@@ -2531,6 +2740,36 @@ class CompositionClientRequestsTests {
           " AND inStock:true\",\"sortBy\":\"Price" +
           " (asc)\"}},\"banner\":{\"params\":{\"query\":\"shoes" +
           " sale\",\"filters\":\"\"}}},\"feedsOrder\":[\"banner\",\"organic\"]}",
+        req.body,
+        JSONCompareMode.STRICT
+      )
+    );
+  }
+
+  @Test
+  @DisplayName("runs with provider overrides and no search parameters")
+  void searchTest6() {
+    assertDoesNotThrow(() -> {
+      client.search(
+        "provider-only-run",
+        new RequestBody().setExternalProvider(
+          new ExternalProvider().setConfigurationParams(
+            new HashMap() {
+              {
+                put("customer_id", "customer123");
+              }
+            }
+          )
+        ),
+        Hit.class
+      );
+    });
+    EchoResponse req = echo.getLastResponse();
+    assertEquals("/1/compositions/provider-only-run/run", req.path);
+    assertEquals("POST", req.method);
+    assertDoesNotThrow(() ->
+      JSONAssert.assertEquals(
+        "{\"externalProvider\":{\"configurationParams\":{\"customer_id\":\"customer123\"}}}",
         req.body,
         JSONCompareMode.STRICT
       )

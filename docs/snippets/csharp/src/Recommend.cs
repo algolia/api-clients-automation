@@ -943,9 +943,99 @@ public class SnippetRecommendClient
   /// <summary>
   /// Snippet for the GetRecommendations method.
   ///
-  /// get multiple recommendations with minimal parameters
+  /// get recommendations for recommended-for-you model with minimal parameters
   /// </summary>
   public async Task SnippetForRecommendClientGetRecommendations5()
+  {
+    // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with minimal parameters
+    // Initialize the client
+    var client = new RecommendClient(
+      new RecommendConfig("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+    );
+
+    // Call the API
+    var response = await client.GetRecommendationsAsync(
+      new GetRecommendationsParams
+      {
+        Requests = new List<RecommendationsRequest>
+        {
+          new RecommendationsRequest(
+            new RecommendedForYouQuery
+            {
+              IndexName = "<YOUR_INDEX_NAME>",
+              Model = Enum.Parse<RecommendedForYouModel>("RecommendedForYou"),
+              Threshold = 0.0,
+              QueryParameters = new RecommendedForYouQueryParameters { UserToken = "user-1" },
+            }
+          ),
+        },
+      }
+    );
+    // >LOG
+    // print the response
+    Console.WriteLine(response);
+    // SEPARATOR<
+  }
+
+  /// <summary>
+  /// Snippet for the GetRecommendations method.
+  ///
+  /// get recommendations for recommended-for-you model with all parameters
+  /// </summary>
+  public async Task SnippetForRecommendClientGetRecommendations6()
+  {
+    // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with all parameters
+    // Initialize the client
+    var client = new RecommendClient(
+      new RecommendConfig("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+    );
+
+    // Call the API
+    var response = await client.GetRecommendationsAsync(
+      new GetRecommendationsParams
+      {
+        Requests = new List<RecommendationsRequest>
+        {
+          new RecommendationsRequest(
+            new RecommendedForYouQuery
+            {
+              IndexName = "<YOUR_INDEX_NAME>",
+              Model = Enum.Parse<RecommendedForYouModel>("RecommendedForYou"),
+              Threshold = 42.1,
+              MaxRecommendations = 10,
+              QueryParameters = new RecommendedForYouQueryParameters
+              {
+                UserToken = "user-1",
+                Filters = "category:shoes",
+                FacetFilters = new FacetFilters(
+                  new List<FacetFilters> { new FacetFilters("brand:apple") }
+                ),
+                NumericFilters = new NumericFilters(
+                  new List<NumericFilters> { new NumericFilters("price<100") }
+                ),
+                TagFilters = new TagFilters(new List<TagFilters> { new TagFilters("new") }),
+                AttributesToRetrieve = new List<string> { "name", "price" },
+                Analytics = true,
+                ClickAnalytics = true,
+                AnalyticsTags = new List<string> { "home-page" },
+              },
+            }
+          ),
+        },
+      }
+    );
+    // >LOG
+    // print the response
+    Console.WriteLine(response);
+    // SEPARATOR<
+  }
+
+  /// <summary>
+  /// Snippet for the GetRecommendations method.
+  ///
+  /// get multiple recommendations with minimal parameters
+  /// </summary>
+  public async Task SnippetForRecommendClientGetRecommendations7()
   {
     // >SEPARATOR getRecommendations get multiple recommendations with minimal parameters
     // Initialize the client
@@ -991,7 +1081,7 @@ public class SnippetRecommendClient
   ///
   /// get multiple recommendations with all parameters
   /// </summary>
-  public async Task SnippetForRecommendClientGetRecommendations6()
+  public async Task SnippetForRecommendClientGetRecommendations8()
   {
     // >SEPARATOR getRecommendations get multiple recommendations with all parameters
     // Initialize the client
@@ -1067,7 +1157,7 @@ public class SnippetRecommendClient
   ///
   /// get frequently bought together recommendations
   /// </summary>
-  public async Task SnippetForRecommendClientGetRecommendations7()
+  public async Task SnippetForRecommendClientGetRecommendations9()
   {
     // >SEPARATOR getRecommendations get frequently bought together recommendations
     // Initialize the client

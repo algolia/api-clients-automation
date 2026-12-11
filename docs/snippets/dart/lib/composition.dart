@@ -1523,6 +1523,137 @@ void snippetForputComposition9() async {
   // SEPARATOR<
 }
 
+// Snippet for the putComposition method.
+//
+// puts a passthrough composition
+void snippetForputComposition10() async {
+  // >SEPARATOR putComposition puts a passthrough composition
+  // Initialize the client
+  final client = CompositionClient(
+      appId: 'ALGOLIA_APPLICATION_ID', apiKey: 'ALGOLIA_API_KEY');
+
+  // Call the API
+  final response = await client.putComposition(
+    compositionID: "winter-recommendations",
+    composition: Composition(
+      objectID: "winter-recommendations",
+      name: "Winter recommendations",
+      behavior: CompositionPassthroughBehavior(
+        passthrough: Passthrough(
+          source: PassthroughSource(
+            externalProvider: PassthroughExternalProvider(
+              configurationID: "recommendations-provider",
+              configurationParams: {
+                'locale': "fr-CA",
+                'campaign': "Winter ski sale",
+              },
+              params: {
+                'filters': "inStock:true",
+              },
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  // >LOG
+  // print the response
+  print(response);
+  // SEPARATOR<
+}
+
+// Snippet for the putComposition method.
+//
+// puts passthrough with only the required provider configuration
+void snippetForputComposition11() async {
+  // >SEPARATOR putComposition puts passthrough with only the required provider configuration
+  // Initialize the client
+  final client = CompositionClient(
+      appId: 'ALGOLIA_APPLICATION_ID', apiKey: 'ALGOLIA_API_KEY');
+
+  // Call the API
+  final response = await client.putComposition(
+    compositionID: "provider-only-passthrough",
+    composition: Composition(
+      objectID: "provider-only-passthrough",
+      name: "Provider-only passthrough",
+      behavior: CompositionPassthroughBehavior(
+        passthrough: Passthrough(
+          source: PassthroughSource(
+            externalProvider: PassthroughExternalProvider(
+              configurationID: "recommendations-provider",
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  // >LOG
+  // print the response
+  print(response);
+  // SEPARATOR<
+}
+
+// Snippet for the putComposition method.
+//
+// puts mixed injection and passthrough feeds
+void snippetForputComposition12() async {
+  // >SEPARATOR putComposition puts mixed injection and passthrough feeds
+  // Initialize the client
+  final client = CompositionClient(
+      appId: 'ALGOLIA_APPLICATION_ID', apiKey: 'ALGOLIA_API_KEY');
+
+  // Call the API
+  final response = await client.putComposition(
+    compositionID: "winter-storefront",
+    composition: Composition(
+      objectID: "winter-storefront",
+      name: "Winter storefront",
+      behavior: CompositionMultifeedBehavior(
+        multifeed: Multifeed(
+          feeds: {
+            'products': FeedInjection(
+              injection: Injection(
+                main: InjectionMain(
+                  source: InjectionMainSearchSource(
+                    search: InjectionMainSearch(
+                      index: "products",
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            'recommendations': FeedPassthrough(
+              passthrough: Passthrough(
+                source: PassthroughSource(
+                  externalProvider: PassthroughExternalProvider(
+                    configurationID: "recommendations-provider",
+                    configurationParams: {
+                      'locale': "fr-CA",
+                      'campaign': "Winter ski sale",
+                    },
+                    params: {
+                      'filters': "inStock:true",
+                    },
+                  ),
+                ),
+              ),
+            ),
+          },
+          feedsOrder: [
+            "recommendations",
+            "products",
+          ],
+        ),
+      ),
+    ),
+  );
+  // >LOG
+  // print the response
+  print(response);
+  // SEPARATOR<
+}
+
 // Snippet for the putCompositionRule method.
 //
 // putCompositionRule
@@ -1832,6 +1963,53 @@ void snippetForputCompositionRule4() async {
                 length: 3,
               ),
             ],
+          ),
+        ),
+      ),
+    ),
+  );
+  // >LOG
+  // print the response
+  print(response);
+  // SEPARATOR<
+}
+
+// Snippet for the putCompositionRule method.
+//
+// puts a passthrough rule consequence
+void snippetForputCompositionRule5() async {
+  // >SEPARATOR putCompositionRule puts a passthrough rule consequence
+  // Initialize the client
+  final client = CompositionClient(
+      appId: 'ALGOLIA_APPLICATION_ID', apiKey: 'ALGOLIA_API_KEY');
+
+  // Call the API
+  final response = await client.putCompositionRule(
+    compositionID: "winter-storefront",
+    objectID: "recommend-winter-boots",
+    compositionRule: CompositionRule(
+      objectID: "recommend-winter-boots",
+      conditions: [
+        Condition(
+          anchoring: Anchoring.fromJson("is"),
+          pattern: "Winter boots",
+        ),
+      ],
+      consequence: CompositionRuleConsequence(
+        behavior: CompositionPassthroughBehavior(
+          passthrough: Passthrough(
+            source: PassthroughSource(
+              externalProvider: PassthroughExternalProvider(
+                configurationID: "recommendations-provider",
+                configurationParams: {
+                  'locale': "fr-CA",
+                  'campaign': "Winter ski sale",
+                },
+                params: {
+                  'filters': "inStock:true",
+                },
+              ),
+            ),
           ),
         ),
       ),
@@ -2493,6 +2671,32 @@ void snippetForsearch5() async {
         "banner",
         "organic",
       ],
+    ),
+  );
+  // >LOG
+  // print the response
+  print(response);
+  // SEPARATOR<
+}
+
+// Snippet for the search method.
+//
+// runs with provider overrides and no search parameters
+void snippetForsearch6() async {
+  // >SEPARATOR search runs with provider overrides and no search parameters
+  // Initialize the client
+  final client = CompositionClient(
+      appId: 'ALGOLIA_APPLICATION_ID', apiKey: 'ALGOLIA_API_KEY');
+
+  // Call the API
+  final response = await client.search(
+    compositionID: "provider-only-run",
+    requestBody: RequestBody(
+      externalProvider: ExternalProvider(
+        configurationParams: {
+          'customer_id': "customer123",
+        },
+      ),
     ),
   );
   // >LOG

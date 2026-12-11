@@ -1713,6 +1713,135 @@ class SnippetCompositionClient {
     // SEPARATOR<
   }
 
+  /** Snippet for the putComposition method.
+    *
+    * puts a passthrough composition
+    */
+  def snippetForCompositionClientPutComposition10(): Unit = {
+    // >SEPARATOR putComposition puts a passthrough composition
+    // Initialize the client
+    val client = CompositionClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
+
+    // Call the API
+    val response = Await.result(
+      client.putComposition(
+        compositionID = "winter-recommendations",
+        composition = Composition(
+          objectID = "winter-recommendations",
+          name = "Winter recommendations",
+          behavior = CompositionPassthroughBehavior(
+            passthrough = Passthrough(
+              source = PassthroughSource(
+                externalProvider = PassthroughExternalProvider(
+                  configurationID = "recommendations-provider",
+                  configurationParams = Some(Map("locale" -> "fr-CA", "campaign" -> "Winter ski sale")),
+                  params = Some(Map("filters" -> "inStock:true"))
+                )
+              )
+            )
+          )
+        )
+      ),
+      Duration(100, "sec")
+    )
+    // >LOG
+    // print the response
+    println(response)
+    // SEPARATOR<
+  }
+
+  /** Snippet for the putComposition method.
+    *
+    * puts passthrough with only the required provider configuration
+    */
+  def snippetForCompositionClientPutComposition11(): Unit = {
+    // >SEPARATOR putComposition puts passthrough with only the required provider configuration
+    // Initialize the client
+    val client = CompositionClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
+
+    // Call the API
+    val response = Await.result(
+      client.putComposition(
+        compositionID = "provider-only-passthrough",
+        composition = Composition(
+          objectID = "provider-only-passthrough",
+          name = "Provider-only passthrough",
+          behavior = CompositionPassthroughBehavior(
+            passthrough = Passthrough(
+              source = PassthroughSource(
+                externalProvider = PassthroughExternalProvider(
+                  configurationID = "recommendations-provider"
+                )
+              )
+            )
+          )
+        )
+      ),
+      Duration(100, "sec")
+    )
+    // >LOG
+    // print the response
+    println(response)
+    // SEPARATOR<
+  }
+
+  /** Snippet for the putComposition method.
+    *
+    * puts mixed injection and passthrough feeds
+    */
+  def snippetForCompositionClientPutComposition12(): Unit = {
+    // >SEPARATOR putComposition puts mixed injection and passthrough feeds
+    // Initialize the client
+    val client = CompositionClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
+
+    // Call the API
+    val response = Await.result(
+      client.putComposition(
+        compositionID = "winter-storefront",
+        composition = Composition(
+          objectID = "winter-storefront",
+          name = "Winter storefront",
+          behavior = CompositionMultifeedBehavior(
+            multifeed = Multifeed(
+              feeds = Map(
+                "products" -> FeedInjection(
+                  injection = Injection(
+                    main = InjectionMain(
+                      source = Some(
+                        InjectionMainSearchSource(
+                          search = InjectionMainSearch(
+                            index = "products"
+                          )
+                        )
+                      )
+                    )
+                  )
+                ),
+                "recommendations" -> FeedPassthrough(
+                  passthrough = Passthrough(
+                    source = PassthroughSource(
+                      externalProvider = PassthroughExternalProvider(
+                        configurationID = "recommendations-provider",
+                        configurationParams = Some(Map("locale" -> "fr-CA", "campaign" -> "Winter ski sale")),
+                        params = Some(Map("filters" -> "inStock:true"))
+                      )
+                    )
+                  )
+                )
+              ),
+              feedsOrder = Some(Seq("recommendations", "products"))
+            )
+          )
+        )
+      ),
+      Duration(100, "sec")
+    )
+    // >LOG
+    // print the response
+    println(response)
+    // SEPARATOR<
+  }
+
   /** Snippet for the putCompositionRule method.
     *
     * putCompositionRule
@@ -2075,6 +2204,53 @@ class SnippetCompositionClient {
                       position = 0,
                       length = 3
                     )
+                  )
+                )
+              )
+            )
+          )
+        )
+      ),
+      Duration(100, "sec")
+    )
+    // >LOG
+    // print the response
+    println(response)
+    // SEPARATOR<
+  }
+
+  /** Snippet for the putCompositionRule method.
+    *
+    * puts a passthrough rule consequence
+    */
+  def snippetForCompositionClientPutCompositionRule5(): Unit = {
+    // >SEPARATOR putCompositionRule puts a passthrough rule consequence
+    // Initialize the client
+    val client = CompositionClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
+
+    // Call the API
+    val response = Await.result(
+      client.putCompositionRule(
+        compositionID = "winter-storefront",
+        objectID = "recommend-winter-boots",
+        compositionRule = CompositionRule(
+          objectID = "recommend-winter-boots",
+          conditions = Some(
+            Seq(
+              Condition(
+                anchoring = Some(Anchoring.withName("is")),
+                pattern = Some("Winter boots")
+              )
+            )
+          ),
+          consequence = CompositionRuleConsequence(
+            behavior = CompositionPassthroughBehavior(
+              passthrough = Passthrough(
+                source = PassthroughSource(
+                  externalProvider = PassthroughExternalProvider(
+                    configurationID = "recommendations-provider",
+                    configurationParams = Some(Map("locale" -> "fr-CA", "campaign" -> "Winter ski sale")),
+                    params = Some(Map("filters" -> "inStock:true"))
                   )
                 )
               )
@@ -2864,6 +3040,35 @@ class SnippetCompositionClient {
             )
           ),
           feedsOrder = Some(Seq("banner", "organic"))
+        )
+      ),
+      Duration(100, "sec")
+    )
+    // >LOG
+    // print the response
+    println(response)
+    // SEPARATOR<
+  }
+
+  /** Snippet for the search method.
+    *
+    * runs with provider overrides and no search parameters
+    */
+  def snippetForCompositionClientSearch6(): Unit = {
+    // >SEPARATOR search runs with provider overrides and no search parameters
+    // Initialize the client
+    val client = CompositionClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
+
+    // Call the API
+    val response = Await.result(
+      client.search(
+        compositionID = "provider-only-run",
+        requestBody = RequestBody(
+          externalProvider = Some(
+            ExternalProvider(
+              configurationParams = Some(Map("customer_id" -> "customer123"))
+            )
+          )
         )
       ),
       Duration(100, "sec")

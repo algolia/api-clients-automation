@@ -781,8 +781,74 @@ class SnippetRecommendClient {
 
   // Snippet for the getRecommendations method.
   //
-  // get multiple recommendations with minimal parameters
+  // get recommendations for recommended-for-you model with minimal parameters
   void snippetForGetRecommendations5() throws Exception {
+    // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with minimal
+    // parameters
+    // Initialize the client
+    RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    GetRecommendationsResponse response = client.getRecommendations(
+      new GetRecommendationsParams().setRequests(
+        Arrays.asList(
+          new RecommendedForYouQuery()
+            .setIndexName("<YOUR_INDEX_NAME>")
+            .setModel(RecommendedForYouModel.RECOMMENDED_FOR_YOU)
+            .setThreshold(0.0)
+            .setQueryParameters(new RecommendedForYouQueryParameters().setUserToken("user-1"))
+        )
+      )
+    );
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the getRecommendations method.
+  //
+  // get recommendations for recommended-for-you model with all parameters
+  void snippetForGetRecommendations6() throws Exception {
+    // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with all
+    // parameters
+    // Initialize the client
+    RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    GetRecommendationsResponse response = client.getRecommendations(
+      new GetRecommendationsParams().setRequests(
+        Arrays.asList(
+          new RecommendedForYouQuery()
+            .setIndexName("<YOUR_INDEX_NAME>")
+            .setModel(RecommendedForYouModel.RECOMMENDED_FOR_YOU)
+            .setThreshold(42.1)
+            .setMaxRecommendations(10)
+            .setQueryParameters(
+              new RecommendedForYouQueryParameters()
+                .setUserToken("user-1")
+                .setFilters("category:shoes")
+                .setFacetFilters(FacetFilters.of(Arrays.asList(FacetFilters.of("brand:apple"))))
+                .setNumericFilters(NumericFilters.of(Arrays.asList(NumericFilters.of("price<100"))))
+                .setTagFilters(TagFilters.of(Arrays.asList(TagFilters.of("new"))))
+                .setAttributesToRetrieve(Arrays.asList("name", "price"))
+                .setAnalytics(true)
+                .setClickAnalytics(true)
+                .setAnalyticsTags(Arrays.asList("home-page"))
+            )
+        )
+      )
+    );
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the getRecommendations method.
+  //
+  // get multiple recommendations with minimal parameters
+  void snippetForGetRecommendations7() throws Exception {
     // >SEPARATOR getRecommendations get multiple recommendations with minimal parameters
     // Initialize the client
     RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -813,7 +879,7 @@ class SnippetRecommendClient {
   // Snippet for the getRecommendations method.
   //
   // get multiple recommendations with all parameters
-  void snippetForGetRecommendations6() throws Exception {
+  void snippetForGetRecommendations8() throws Exception {
     // >SEPARATOR getRecommendations get multiple recommendations with all parameters
     // Initialize the client
     RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -866,7 +932,7 @@ class SnippetRecommendClient {
   // Snippet for the getRecommendations method.
   //
   // get frequently bought together recommendations
-  void snippetForGetRecommendations7() throws Exception {
+  void snippetForGetRecommendations9() throws Exception {
     // >SEPARATOR getRecommendations get frequently bought together recommendations
     // Initialize the client
     RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");

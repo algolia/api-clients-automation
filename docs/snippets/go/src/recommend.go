@@ -962,6 +962,77 @@ func SnippetForGetRecommendationsOfRecommend5() {
 	/*
 	   Snippet for the getRecommendations method.
 
+	   get recommendations for recommended-for-you model with minimal parameters
+	*/
+
+	// >SEPARATOR getRecommendations get recommendations for recommended-for-you model with minimal parameters
+	// Initialize the client
+	client, err := recommend.NewClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+	if err != nil {
+		// The client can fail to initialize if you pass an invalid parameter.
+		panic(err)
+	}
+
+	// Call the API
+	response, err := client.GetRecommendations(client.NewApiGetRecommendationsRequest(
+
+		recommend.NewEmptyGetRecommendationsParams().SetRequests(
+			[]recommend.RecommendationsRequest{*recommend.RecommendedForYouQueryAsRecommendationsRequest(
+				recommend.NewEmptyRecommendedForYouQuery().SetIndexName("<YOUR_INDEX_NAME>").SetModel(recommend.RecommendedForYouModel("recommended-for-you")).SetThreshold(0.0).SetQueryParameters(
+					recommend.NewEmptyRecommendedForYouQueryParameters().SetUserToken("user-1")))})))
+	if err != nil {
+		// handle the eventual error
+		panic(err)
+	}
+
+	// >LOG
+	// print the response
+	print(response)
+	// SEPARATOR<
+}
+
+func SnippetForGetRecommendationsOfRecommend6() {
+	/*
+	   Snippet for the getRecommendations method.
+
+	   get recommendations for recommended-for-you model with all parameters
+	*/
+
+	// >SEPARATOR getRecommendations get recommendations for recommended-for-you model with all parameters
+	// Initialize the client
+	client, err := recommend.NewClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+	if err != nil {
+		// The client can fail to initialize if you pass an invalid parameter.
+		panic(err)
+	}
+
+	// Call the API
+	response, err := client.GetRecommendations(client.NewApiGetRecommendationsRequest(
+
+		recommend.NewEmptyGetRecommendationsParams().SetRequests(
+			[]recommend.RecommendationsRequest{*recommend.RecommendedForYouQueryAsRecommendationsRequest(
+				recommend.NewEmptyRecommendedForYouQuery().SetIndexName("<YOUR_INDEX_NAME>").SetModel(recommend.RecommendedForYouModel("recommended-for-you")).SetThreshold(42.1).SetMaxRecommendations(10).SetQueryParameters(
+					recommend.NewEmptyRecommendedForYouQueryParameters().SetUserToken("user-1").SetFilters("category:shoes").SetFacetFilters(recommend.ArrayOfFacetFiltersAsFacetFilters(
+						[]recommend.FacetFilters{*recommend.StringAsFacetFilters("brand:apple")})).SetNumericFilters(recommend.ArrayOfNumericFiltersAsNumericFilters(
+						[]recommend.NumericFilters{*recommend.StringAsNumericFilters("price<100")})).SetTagFilters(recommend.ArrayOfTagFiltersAsTagFilters(
+						[]recommend.TagFilters{*recommend.StringAsTagFilters("new")})).SetAttributesToRetrieve(
+						[]string{"name", "price"}).SetAnalytics(true).SetClickAnalytics(true).SetAnalyticsTags(
+						[]string{"home-page"})))})))
+	if err != nil {
+		// handle the eventual error
+		panic(err)
+	}
+
+	// >LOG
+	// print the response
+	print(response)
+	// SEPARATOR<
+}
+
+func SnippetForGetRecommendationsOfRecommend7() {
+	/*
+	   Snippet for the getRecommendations method.
+
 	   get multiple recommendations with minimal parameters
 	*/
 
@@ -991,7 +1062,7 @@ func SnippetForGetRecommendationsOfRecommend5() {
 	// SEPARATOR<
 }
 
-func SnippetForGetRecommendationsOfRecommend6() {
+func SnippetForGetRecommendationsOfRecommend8() {
 	/*
 	   Snippet for the getRecommendations method.
 
@@ -1032,7 +1103,7 @@ func SnippetForGetRecommendationsOfRecommend6() {
 	// SEPARATOR<
 }
 
-func SnippetForGetRecommendationsOfRecommend7() {
+func SnippetForGetRecommendationsOfRecommend9() {
 	/*
 	   Snippet for the getRecommendations method.
 

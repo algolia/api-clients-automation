@@ -30,13 +30,13 @@ package algoliasearch.composition
 /** Multifeed
   *
   * @param feeds
-  *   A key-value store of Feed ID to Feed. Currently, the only supported Feed type is an Injection.
+  *   A mapping of feed IDs to injection or passthrough feeds.
   * @param feedsOrder
   *   A list of Feed IDs that specifies the order in which to order the results in the response. The IDs should be a
   *   subset of those in the Feeds object, and only those specified will be processed. When this field is not set, all
   *   Feeds are processed and returned with a default ordering.
   */
 case class Multifeed(
-    feeds: Map[String, FeedInjection],
+    feeds: Map[String, FeedID],
     feedsOrder: Option[Seq[String]] = scala.None
 )

@@ -704,8 +704,75 @@ end
 
 # Snippet for the getRecommendations method.
 #
-# get multiple recommendations with minimal parameters
+# get recommendations for recommended-for-you model with minimal parameters
 def snippet_for_get_recommendations5
+  # >SEPARATOR getRecommendations get recommendations for recommended-for-you model with minimal parameters
+  # Initialize the client
+  client = Algolia::RecommendClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+  # Call the API
+  response = client.get_recommendations(
+    Algolia::Recommend::GetRecommendationsParams.new(
+      requests: [
+        Algolia::Recommend::RecommendedForYouQuery.new(
+          index_name: "<YOUR_INDEX_NAME>",
+          model: "recommended-for-you",
+          threshold: 0.0,
+          query_parameters: Algolia::Recommend::RecommendedForYouQueryParameters.new(user_token: "user-1")
+        )
+      ]
+    )
+  )
+
+  # >LOG
+  # print the response
+  puts(response)
+  # SEPARATOR<
+end
+
+# Snippet for the getRecommendations method.
+#
+# get recommendations for recommended-for-you model with all parameters
+def snippet_for_get_recommendations6
+  # >SEPARATOR getRecommendations get recommendations for recommended-for-you model with all parameters
+  # Initialize the client
+  client = Algolia::RecommendClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+  # Call the API
+  response = client.get_recommendations(
+    Algolia::Recommend::GetRecommendationsParams.new(
+      requests: [
+        Algolia::Recommend::RecommendedForYouQuery.new(
+          index_name: "<YOUR_INDEX_NAME>",
+          model: "recommended-for-you",
+          threshold: 42.1,
+          max_recommendations: 10,
+          query_parameters: Algolia::Recommend::RecommendedForYouQueryParameters.new(
+            user_token: "user-1",
+            filters: "category:shoes",
+            facet_filters: ["brand:apple"],
+            numeric_filters: ["price<100"],
+            tag_filters: ["new"],
+            attributes_to_retrieve: ["name", "price"],
+            analytics: true,
+            click_analytics: true,
+            analytics_tags: ["home-page"]
+          )
+        )
+      ]
+    )
+  )
+
+  # >LOG
+  # print the response
+  puts(response)
+  # SEPARATOR<
+end
+
+# Snippet for the getRecommendations method.
+#
+# get multiple recommendations with minimal parameters
+def snippet_for_get_recommendations7
   # >SEPARATOR getRecommendations get multiple recommendations with minimal parameters
   # Initialize the client
   client = Algolia::RecommendClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
@@ -739,7 +806,7 @@ end
 # Snippet for the getRecommendations method.
 #
 # get multiple recommendations with all parameters
-def snippet_for_get_recommendations6
+def snippet_for_get_recommendations8
   # >SEPARATOR getRecommendations get multiple recommendations with all parameters
   # Initialize the client
   client = Algolia::RecommendClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
@@ -791,7 +858,7 @@ end
 # Snippet for the getRecommendations method.
 #
 # get frequently bought together recommendations
-def snippet_for_get_recommendations7
+def snippet_for_get_recommendations9
   # >SEPARATOR getRecommendations get frequently bought together recommendations
   # Initialize the client
   client = Algolia::RecommendClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")

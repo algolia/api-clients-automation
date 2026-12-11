@@ -7,7 +7,7 @@ repositories {
 }
 
 dependencies {
-    testImplementation 'com.algolia:algoliasearch:4.50.1'
+    testImplementation 'com.algolia:algoliasearch:4.51.0'
 }
 
 java {

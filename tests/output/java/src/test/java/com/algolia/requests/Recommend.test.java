@@ -969,8 +969,76 @@ class RecommendClientRequestsTests {
   }
 
   @Test
-  @DisplayName("get multiple recommendations with minimal parameters")
+  @DisplayName("get recommendations for recommended-for-you model with minimal parameters")
   void getRecommendationsTest5() {
+    assertDoesNotThrow(() -> {
+      client.getRecommendations(
+        new GetRecommendationsParams().setRequests(
+          Arrays.asList(
+            new RecommendedForYouQuery()
+              .setIndexName("indexName")
+              .setModel(RecommendedForYouModel.RECOMMENDED_FOR_YOU)
+              .setThreshold(0.0)
+              .setQueryParameters(new RecommendedForYouQueryParameters().setUserToken("user-1"))
+          )
+        )
+      );
+    });
+    EchoResponse req = echo.getLastResponse();
+    assertEquals("/1/indexes/*/recommendations", req.path);
+    assertEquals("POST", req.method);
+    assertDoesNotThrow(() ->
+      JSONAssert.assertEquals(
+        "{\"requests\":[{\"indexName\":\"indexName\",\"model\":\"recommended-for-you\",\"threshold\":0.0,\"queryParameters\":{\"userToken\":\"user-1\"}}]}",
+        req.body,
+        JSONCompareMode.STRICT
+      )
+    );
+  }
+
+  @Test
+  @DisplayName("get recommendations for recommended-for-you model with all parameters")
+  void getRecommendationsTest6() {
+    assertDoesNotThrow(() -> {
+      client.getRecommendations(
+        new GetRecommendationsParams().setRequests(
+          Arrays.asList(
+            new RecommendedForYouQuery()
+              .setIndexName("indexName")
+              .setModel(RecommendedForYouModel.RECOMMENDED_FOR_YOU)
+              .setThreshold(42.1)
+              .setMaxRecommendations(10)
+              .setQueryParameters(
+                new RecommendedForYouQueryParameters()
+                  .setUserToken("user-1")
+                  .setFilters("category:shoes")
+                  .setFacetFilters(FacetFilters.of(Arrays.asList(FacetFilters.of("brand:apple"))))
+                  .setNumericFilters(NumericFilters.of(Arrays.asList(NumericFilters.of("price<100"))))
+                  .setTagFilters(TagFilters.of(Arrays.asList(TagFilters.of("new"))))
+                  .setAttributesToRetrieve(Arrays.asList("name", "price"))
+                  .setAnalytics(true)
+                  .setClickAnalytics(true)
+                  .setAnalyticsTags(Arrays.asList("home-page"))
+              )
+          )
+        )
+      );
+    });
+    EchoResponse req = echo.getLastResponse();
+    assertEquals("/1/indexes/*/recommendations", req.path);
+    assertEquals("POST", req.method);
+    assertDoesNotThrow(() ->
+      JSONAssert.assertEquals(
+        "{\"requests\":[{\"indexName\":\"indexName\",\"model\":\"recommended-for-you\",\"threshold\":42.1,\"maxRecommendations\":10,\"queryParameters\":{\"userToken\":\"user-1\",\"filters\":\"category:shoes\",\"facetFilters\":[\"brand:apple\"],\"numericFilters\":[\"price<100\"],\"tagFilters\":[\"new\"],\"attributesToRetrieve\":[\"name\",\"price\"],\"analytics\":true,\"clickAnalytics\":true,\"analyticsTags\":[\"home-page\"]}}]}",
+        req.body,
+        JSONCompareMode.STRICT
+      )
+    );
+  }
+
+  @Test
+  @DisplayName("get multiple recommendations with minimal parameters")
+  void getRecommendationsTest7() {
     assertDoesNotThrow(() -> {
       client.getRecommendations(
         new GetRecommendationsParams().setRequests(
@@ -1003,7 +1071,7 @@ class RecommendClientRequestsTests {
 
   @Test
   @DisplayName("get multiple recommendations with all parameters")
-  void getRecommendationsTest6() {
+  void getRecommendationsTest8() {
     assertDoesNotThrow(() -> {
       client.getRecommendations(
         new GetRecommendationsParams().setRequests(
@@ -1058,7 +1126,7 @@ class RecommendClientRequestsTests {
 
   @Test
   @DisplayName("get frequently bought together recommendations")
-  void getRecommendationsTest7() {
+  void getRecommendationsTest9() {
     assertDoesNotThrow(() -> {
       client.getRecommendations(
         new GetRecommendationsParams().setRequests(

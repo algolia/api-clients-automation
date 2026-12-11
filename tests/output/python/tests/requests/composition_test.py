@@ -1343,6 +1343,128 @@ class TestCompositionClient:
             """{"objectID":"my-external-provider-compo","name":"my external provider composition","behavior":{"injection":{"main":{"source":{"externalProvider":{"index":"products","configurationID":"my-rmn-connection","configurationParams":{"campaign_id":"summer-sale","customer_id":"customer-default"},"params":{"filters":"instock:true"},"ordering":"providerDefined"}}},"injectedItems":[{"key":"sponsored","source":{"externalProvider":{"index":"products","configurationID":"my-rmn-connection","configurationParams":{"campaign_id":"summer-sale"}}},"position":0,"length":2}]}}}"""
         )
 
+    async def test_put_composition_10(self):
+        """
+        puts a passthrough composition
+        """
+        _req = await self._client.put_composition_with_http_info(
+            composition_id="winter-recommendations",
+            composition={
+                "objectID": "winter-recommendations",
+                "name": "Winter recommendations",
+                "behavior": {
+                    "passthrough": {
+                        "source": {
+                            "externalProvider": {
+                                "configurationID": "recommendations-provider",
+                                "configurationParams": {
+                                    "locale": "fr-CA",
+                                    "campaign": "Winter ski sale",
+                                },
+                                "params": {
+                                    "filters": "inStock:true",
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        )
+
+        assert _req.path == "/1/compositions/winter-recommendations"
+        assert _req.verb == "PUT"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"objectID":"winter-recommendations","name":"Winter recommendations","behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}}"""
+        )
+
+    async def test_put_composition_11(self):
+        """
+        puts passthrough with only the required provider configuration
+        """
+        _req = await self._client.put_composition_with_http_info(
+            composition_id="provider-only-passthrough",
+            composition={
+                "objectID": "provider-only-passthrough",
+                "name": "Provider-only passthrough",
+                "behavior": {
+                    "passthrough": {
+                        "source": {
+                            "externalProvider": {
+                                "configurationID": "recommendations-provider",
+                            },
+                        },
+                    },
+                },
+            },
+        )
+
+        assert _req.path == "/1/compositions/provider-only-passthrough"
+        assert _req.verb == "PUT"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"objectID":"provider-only-passthrough","name":"Provider-only passthrough","behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider"}}}}}"""
+        )
+
+    async def test_put_composition_12(self):
+        """
+        puts mixed injection and passthrough feeds
+        """
+        _req = await self._client.put_composition_with_http_info(
+            composition_id="winter-storefront",
+            composition={
+                "objectID": "winter-storefront",
+                "name": "Winter storefront",
+                "behavior": {
+                    "multifeed": {
+                        "feeds": {
+                            "products": {
+                                "injection": {
+                                    "main": {
+                                        "source": {
+                                            "search": {
+                                                "index": "products",
+                                            },
+                                        },
+                                    },
+                                },
+                            },
+                            "recommendations": {
+                                "passthrough": {
+                                    "source": {
+                                        "externalProvider": {
+                                            "configurationID": "recommendations-provider",
+                                            "configurationParams": {
+                                                "locale": "fr-CA",
+                                                "campaign": "Winter ski sale",
+                                            },
+                                            "params": {
+                                                "filters": "inStock:true",
+                                            },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        "feedsOrder": [
+                            "recommendations",
+                            "products",
+                        ],
+                    },
+                },
+            },
+        )
+
+        assert _req.path == "/1/compositions/winter-storefront"
+        assert _req.verb == "PUT"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"objectID":"winter-storefront","name":"Winter storefront","behavior":{"multifeed":{"feeds":{"products":{"injection":{"main":{"source":{"search":{"index":"products"}}}}},"recommendations":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}},"feedsOrder":["recommendations","products"]}}}"""
+        )
+
     async def test_put_composition_rule_(self):
         """
         putCompositionRule
@@ -1650,6 +1772,53 @@ class TestCompositionClient:
         assert _req.headers.items() >= {}.items()
         assert loads(_req.data) == loads(
             """{"objectID":"rule-with-external-provider-source","conditions":[{"anchoring":"contains","pattern":"harry"}],"consequence":{"behavior":{"injection":{"main":{"source":{"search":{"index":"my-index"}}},"injectedItems":[{"key":"my-unique-external-provider-group-from-rule-key","source":{"externalProvider":{"index":"my-index","configurationID":"my-rmn-connection","configurationParams":{"campaign_id":"summer-sale"},"ordering":"providerDefined"}},"position":0,"length":3}]}}}}"""
+        )
+
+    async def test_put_composition_rule_5(self):
+        """
+        puts a passthrough rule consequence
+        """
+        _req = await self._client.put_composition_rule_with_http_info(
+            composition_id="winter-storefront",
+            object_id="recommend-winter-boots",
+            composition_rule={
+                "objectID": "recommend-winter-boots",
+                "conditions": [
+                    {
+                        "anchoring": "is",
+                        "pattern": "Winter boots",
+                    },
+                ],
+                "consequence": {
+                    "behavior": {
+                        "passthrough": {
+                            "source": {
+                                "externalProvider": {
+                                    "configurationID": "recommendations-provider",
+                                    "configurationParams": {
+                                        "locale": "fr-CA",
+                                        "campaign": "Winter ski sale",
+                                    },
+                                    "params": {
+                                        "filters": "inStock:true",
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        )
+
+        assert (
+            _req.path
+            == "/1/compositions/winter-storefront/rules/recommend-winter-boots"
+        )
+        assert _req.verb == "PUT"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"objectID":"recommend-winter-boots","conditions":[{"anchoring":"is","pattern":"Winter boots"}],"consequence":{"behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}}}"""
         )
 
     async def test_save_rules_(self):
@@ -2265,6 +2434,29 @@ class TestCompositionClient:
         assert _req.headers.items() >= {}.items()
         assert loads(_req.data) == loads(
             """{"params":{"query":"shoes","filters":"brand:acme"},"feeds":{"organic":{"params":{"filters":"brand:acme AND inStock:true","sortBy":"Price (asc)"}},"banner":{"params":{"query":"shoes sale","filters":""}}},"feedsOrder":["banner","organic"]}"""
+        )
+
+    async def test_search_6(self):
+        """
+        runs with provider overrides and no search parameters
+        """
+        _req = await self._client.search_with_http_info(
+            composition_id="provider-only-run",
+            request_body={
+                "externalProvider": {
+                    "configurationParams": {
+                        "customer_id": "customer123",
+                    },
+                },
+            },
+        )
+
+        assert _req.path == "/1/compositions/provider-only-run/run"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"externalProvider":{"configurationParams":{"customer_id":"customer123"}}}"""
         )
 
     async def test_search_composition_rules_(self):
@@ -3661,6 +3853,128 @@ class TestCompositionClientSync:
             """{"objectID":"my-external-provider-compo","name":"my external provider composition","behavior":{"injection":{"main":{"source":{"externalProvider":{"index":"products","configurationID":"my-rmn-connection","configurationParams":{"campaign_id":"summer-sale","customer_id":"customer-default"},"params":{"filters":"instock:true"},"ordering":"providerDefined"}}},"injectedItems":[{"key":"sponsored","source":{"externalProvider":{"index":"products","configurationID":"my-rmn-connection","configurationParams":{"campaign_id":"summer-sale"}}},"position":0,"length":2}]}}}"""
         )
 
+    def test_put_composition_10(self):
+        """
+        puts a passthrough composition
+        """
+        _req = self._client.put_composition_with_http_info(
+            composition_id="winter-recommendations",
+            composition={
+                "objectID": "winter-recommendations",
+                "name": "Winter recommendations",
+                "behavior": {
+                    "passthrough": {
+                        "source": {
+                            "externalProvider": {
+                                "configurationID": "recommendations-provider",
+                                "configurationParams": {
+                                    "locale": "fr-CA",
+                                    "campaign": "Winter ski sale",
+                                },
+                                "params": {
+                                    "filters": "inStock:true",
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        )
+
+        assert _req.path == "/1/compositions/winter-recommendations"
+        assert _req.verb == "PUT"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"objectID":"winter-recommendations","name":"Winter recommendations","behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}}"""
+        )
+
+    def test_put_composition_11(self):
+        """
+        puts passthrough with only the required provider configuration
+        """
+        _req = self._client.put_composition_with_http_info(
+            composition_id="provider-only-passthrough",
+            composition={
+                "objectID": "provider-only-passthrough",
+                "name": "Provider-only passthrough",
+                "behavior": {
+                    "passthrough": {
+                        "source": {
+                            "externalProvider": {
+                                "configurationID": "recommendations-provider",
+                            },
+                        },
+                    },
+                },
+            },
+        )
+
+        assert _req.path == "/1/compositions/provider-only-passthrough"
+        assert _req.verb == "PUT"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"objectID":"provider-only-passthrough","name":"Provider-only passthrough","behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider"}}}}}"""
+        )
+
+    def test_put_composition_12(self):
+        """
+        puts mixed injection and passthrough feeds
+        """
+        _req = self._client.put_composition_with_http_info(
+            composition_id="winter-storefront",
+            composition={
+                "objectID": "winter-storefront",
+                "name": "Winter storefront",
+                "behavior": {
+                    "multifeed": {
+                        "feeds": {
+                            "products": {
+                                "injection": {
+                                    "main": {
+                                        "source": {
+                                            "search": {
+                                                "index": "products",
+                                            },
+                                        },
+                                    },
+                                },
+                            },
+                            "recommendations": {
+                                "passthrough": {
+                                    "source": {
+                                        "externalProvider": {
+                                            "configurationID": "recommendations-provider",
+                                            "configurationParams": {
+                                                "locale": "fr-CA",
+                                                "campaign": "Winter ski sale",
+                                            },
+                                            "params": {
+                                                "filters": "inStock:true",
+                                            },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        "feedsOrder": [
+                            "recommendations",
+                            "products",
+                        ],
+                    },
+                },
+            },
+        )
+
+        assert _req.path == "/1/compositions/winter-storefront"
+        assert _req.verb == "PUT"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"objectID":"winter-storefront","name":"Winter storefront","behavior":{"multifeed":{"feeds":{"products":{"injection":{"main":{"source":{"search":{"index":"products"}}}}},"recommendations":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}},"feedsOrder":["recommendations","products"]}}}"""
+        )
+
     def test_put_composition_rule_(self):
         """
         putCompositionRule
@@ -3968,6 +4282,53 @@ class TestCompositionClientSync:
         assert _req.headers.items() >= {}.items()
         assert loads(_req.data) == loads(
             """{"objectID":"rule-with-external-provider-source","conditions":[{"anchoring":"contains","pattern":"harry"}],"consequence":{"behavior":{"injection":{"main":{"source":{"search":{"index":"my-index"}}},"injectedItems":[{"key":"my-unique-external-provider-group-from-rule-key","source":{"externalProvider":{"index":"my-index","configurationID":"my-rmn-connection","configurationParams":{"campaign_id":"summer-sale"},"ordering":"providerDefined"}},"position":0,"length":3}]}}}}"""
+        )
+
+    def test_put_composition_rule_5(self):
+        """
+        puts a passthrough rule consequence
+        """
+        _req = self._client.put_composition_rule_with_http_info(
+            composition_id="winter-storefront",
+            object_id="recommend-winter-boots",
+            composition_rule={
+                "objectID": "recommend-winter-boots",
+                "conditions": [
+                    {
+                        "anchoring": "is",
+                        "pattern": "Winter boots",
+                    },
+                ],
+                "consequence": {
+                    "behavior": {
+                        "passthrough": {
+                            "source": {
+                                "externalProvider": {
+                                    "configurationID": "recommendations-provider",
+                                    "configurationParams": {
+                                        "locale": "fr-CA",
+                                        "campaign": "Winter ski sale",
+                                    },
+                                    "params": {
+                                        "filters": "inStock:true",
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        )
+
+        assert (
+            _req.path
+            == "/1/compositions/winter-storefront/rules/recommend-winter-boots"
+        )
+        assert _req.verb == "PUT"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"objectID":"recommend-winter-boots","conditions":[{"anchoring":"is","pattern":"Winter boots"}],"consequence":{"behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}}}"""
         )
 
     def test_save_rules_(self):
@@ -4583,6 +4944,29 @@ class TestCompositionClientSync:
         assert _req.headers.items() >= {}.items()
         assert loads(_req.data) == loads(
             """{"params":{"query":"shoes","filters":"brand:acme"},"feeds":{"organic":{"params":{"filters":"brand:acme AND inStock:true","sortBy":"Price (asc)"}},"banner":{"params":{"query":"shoes sale","filters":""}}},"feedsOrder":["banner","organic"]}"""
+        )
+
+    def test_search_6(self):
+        """
+        runs with provider overrides and no search parameters
+        """
+        _req = self._client.search_with_http_info(
+            composition_id="provider-only-run",
+            request_body={
+                "externalProvider": {
+                    "configurationParams": {
+                        "customer_id": "customer123",
+                    },
+                },
+            },
+        )
+
+        assert _req.path == "/1/compositions/provider-only-run/run"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"externalProvider":{"configurationParams":{"customer_id":"customer123"}}}"""
         )
 
     def test_search_composition_rules_(self):

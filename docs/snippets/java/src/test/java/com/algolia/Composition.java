@@ -1423,6 +1423,149 @@ class SnippetCompositionClient {
     // SEPARATOR<
   }
 
+  // Snippet for the putComposition method.
+  //
+  // puts a passthrough composition
+  void snippetForPutComposition10() throws Exception {
+    // >SEPARATOR putComposition puts a passthrough composition
+    // Initialize the client
+    CompositionClient client = new CompositionClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    TaskIDResponse response = client.putComposition(
+      "winter-recommendations",
+      new Composition()
+        .setObjectID("winter-recommendations")
+        .setName("Winter recommendations")
+        .setBehavior(
+          new CompositionPassthroughBehavior().setPassthrough(
+            new Passthrough().setSource(
+              new PassthroughSource().setExternalProvider(
+                new PassthroughExternalProvider()
+                  .setConfigurationID("recommendations-provider")
+                  .setConfigurationParams(
+                    new HashMap() {
+                      {
+                        put("locale", "fr-CA");
+                        put("campaign", "Winter ski sale");
+                      }
+                    }
+                  )
+                  .setParams(
+                    new HashMap() {
+                      {
+                        put("filters", "inStock:true");
+                      }
+                    }
+                  )
+              )
+            )
+          )
+        )
+    );
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the putComposition method.
+  //
+  // puts passthrough with only the required provider configuration
+  void snippetForPutComposition11() throws Exception {
+    // >SEPARATOR putComposition puts passthrough with only the required provider configuration
+    // Initialize the client
+    CompositionClient client = new CompositionClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    TaskIDResponse response = client.putComposition(
+      "provider-only-passthrough",
+      new Composition()
+        .setObjectID("provider-only-passthrough")
+        .setName("Provider-only passthrough")
+        .setBehavior(
+          new CompositionPassthroughBehavior().setPassthrough(
+            new Passthrough().setSource(
+              new PassthroughSource().setExternalProvider(new PassthroughExternalProvider().setConfigurationID("recommendations-provider"))
+            )
+          )
+        )
+    );
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the putComposition method.
+  //
+  // puts mixed injection and passthrough feeds
+  void snippetForPutComposition12() throws Exception {
+    // >SEPARATOR putComposition puts mixed injection and passthrough feeds
+    // Initialize the client
+    CompositionClient client = new CompositionClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    TaskIDResponse response = client.putComposition(
+      "winter-storefront",
+      new Composition()
+        .setObjectID("winter-storefront")
+        .setName("Winter storefront")
+        .setBehavior(
+          new CompositionMultifeedBehavior().setMultifeed(
+            new Multifeed()
+              .setFeeds(
+                new HashMap() {
+                  {
+                    put(
+                      "products",
+                      new FeedInjection().setInjection(
+                        new Injection().setMain(
+                          new InjectionMain().setSource(
+                            new InjectionMainSearchSource().setSearch(new InjectionMainSearch().setIndex("products"))
+                          )
+                        )
+                      )
+                    );
+                    put(
+                      "recommendations",
+                      new FeedPassthrough().setPassthrough(
+                        new Passthrough().setSource(
+                          new PassthroughSource().setExternalProvider(
+                            new PassthroughExternalProvider()
+                              .setConfigurationID("recommendations-provider")
+                              .setConfigurationParams(
+                                new HashMap() {
+                                  {
+                                    put("locale", "fr-CA");
+                                    put("campaign", "Winter ski" + " sale");
+                                  }
+                                }
+                              )
+                              .setParams(
+                                new HashMap() {
+                                  {
+                                    put("filters", "inStock:true");
+                                  }
+                                }
+                              )
+                          )
+                        )
+                      )
+                    );
+                  }
+                }
+              )
+              .setFeedsOrder(Arrays.asList("recommendations", "products"))
+          )
+        )
+    );
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
   // Snippet for the putCompositionRule method.
   //
   // putCompositionRule
@@ -1682,6 +1825,55 @@ class SnippetCompositionClient {
                       .setLength(3)
                   )
                 )
+            )
+          )
+        )
+    );
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the putCompositionRule method.
+  //
+  // puts a passthrough rule consequence
+  void snippetForPutCompositionRule5() throws Exception {
+    // >SEPARATOR putCompositionRule puts a passthrough rule consequence
+    // Initialize the client
+    CompositionClient client = new CompositionClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    TaskIDResponse response = client.putCompositionRule(
+      "winter-storefront",
+      "recommend-winter-boots",
+      new CompositionRule()
+        .setObjectID("recommend-winter-boots")
+        .setConditions(Arrays.asList(new Condition().setAnchoring(Anchoring.IS).setPattern("Winter boots")))
+        .setConsequence(
+          new CompositionRuleConsequence().setBehavior(
+            new CompositionPassthroughBehavior().setPassthrough(
+              new Passthrough().setSource(
+                new PassthroughSource().setExternalProvider(
+                  new PassthroughExternalProvider()
+                    .setConfigurationID("recommendations-provider")
+                    .setConfigurationParams(
+                      new HashMap() {
+                        {
+                          put("locale", "fr-CA");
+                          put("campaign", "Winter ski sale");
+                        }
+                      }
+                    )
+                    .setParams(
+                      new HashMap() {
+                        {
+                          put("filters", "inStock:true");
+                        }
+                      }
+                    )
+                )
+              )
             )
           )
         )
@@ -2261,6 +2453,34 @@ class SnippetCompositionClient {
           }
         )
         .setFeedsOrder(Arrays.asList("banner", "organic")),
+      Hit.class
+    );
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the search method.
+  //
+  // runs with provider overrides and no search parameters
+  void snippetForSearch6() throws Exception {
+    // >SEPARATOR search runs with provider overrides and no search parameters
+    // Initialize the client
+    CompositionClient client = new CompositionClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    SearchResponse response = client.search(
+      "provider-only-run",
+      new RequestBody().setExternalProvider(
+        new ExternalProvider().setConfigurationParams(
+          new HashMap() {
+            {
+              put("customer_id", "customer123");
+            }
+          }
+        )
+      ),
       Hit.class
     );
     // >LOG

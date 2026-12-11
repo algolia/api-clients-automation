@@ -44,4 +44,4 @@ case class VertexAIProviderInput(
     serviceAccountKey: Option[GoogleServiceAccountKey] = scala.None
 ) extends InputUnionTrait
     with InputUnionProviderAuthenticationResponseTrait
-    with ProviderInputNullableTrait
+    with ProviderInputTrait

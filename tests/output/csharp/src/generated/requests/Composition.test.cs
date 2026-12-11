@@ -1463,30 +1463,32 @@ public class CompositionClientRequestTests
           {
             Multifeed = new Multifeed
             {
-              Feeds = new Dictionary<string, FeedInjection>
+              Feeds = new Dictionary<string, FeedID>
               {
                 {
                   "trending",
-                  new FeedInjection
-                  {
-                    Injection = new Injection
+                  new FeedID(
+                    new FeedInjection
                     {
-                      Main = new InjectionMain
+                      Injection = new Injection
                       {
-                        Source = new InjectionMainSource(
-                          new InjectionMainRecommendSource
-                          {
-                            Recommend = new InjectionMainRecommend
+                        Main = new InjectionMain
+                        {
+                          Source = new InjectionMainSource(
+                            new InjectionMainRecommendSource
                             {
-                              IndexName = "products",
-                              Model = Enum.Parse<Model>("TrendingItems"),
-                              Threshold = 50,
-                            },
-                          }
-                        ),
+                              Recommend = new InjectionMainRecommend
+                              {
+                                IndexName = "products",
+                                Model = Enum.Parse<Model>("TrendingItems"),
+                                Threshold = 50,
+                              },
+                            }
+                          ),
+                        },
                       },
-                    },
-                  }
+                    }
+                  )
                 },
               },
               FeedsOrder = new List<string> { "trending" },
@@ -1520,135 +1522,141 @@ public class CompositionClientRequestTests
           {
             Multifeed = new Multifeed
             {
-              Feeds = new Dictionary<string, FeedInjection>
+              Feeds = new Dictionary<string, FeedID>
               {
                 {
                   "products",
-                  new FeedInjection
-                  {
-                    Injection = new Injection
+                  new FeedID(
+                    new FeedInjection
                     {
-                      Main = new InjectionMain
+                      Injection = new Injection
                       {
-                        Source = new InjectionMainSource(
-                          new InjectionMainSearchSource
-                          {
-                            Search = new InjectionMainSearch
-                            {
-                              Index = "products",
-                              Params = new MainInjectionQueryParameters { HitsPerPage = 12 },
-                            },
-                          }
-                        ),
-                      },
-                      InjectedItems = new List<InjectionInjectedItem>
-                      {
-                        new InjectionInjectedItem
+                        Main = new InjectionMain
                         {
-                          Key = "featured-products",
-                          Source = new InjectedItemSource(
-                            new InjectedItemSearchSource
+                          Source = new InjectionMainSource(
+                            new InjectionMainSearchSource
                             {
-                              Search = new InjectedItemSearch
+                              Search = new InjectionMainSearch
                               {
                                 Index = "products",
-                                Params = new BaseInjectionQueryParameters
-                                {
-                                  Filters = "featured:true",
-                                },
+                                Params = new MainInjectionQueryParameters { HitsPerPage = 12 },
                               },
                             }
                           ),
-                          Position = 0,
-                          Length = 2,
+                        },
+                        InjectedItems = new List<InjectionInjectedItem>
+                        {
+                          new InjectionInjectedItem
+                          {
+                            Key = "featured-products",
+                            Source = new InjectedItemSource(
+                              new InjectedItemSearchSource
+                              {
+                                Search = new InjectedItemSearch
+                                {
+                                  Index = "products",
+                                  Params = new BaseInjectionQueryParameters
+                                  {
+                                    Filters = "featured:true",
+                                  },
+                                },
+                              }
+                            ),
+                            Position = 0,
+                            Length = 2,
+                          },
                         },
                       },
-                    },
-                  }
+                    }
+                  )
                 },
                 {
                   "articles",
-                  new FeedInjection
-                  {
-                    Injection = new Injection
+                  new FeedID(
+                    new FeedInjection
                     {
-                      Main = new InjectionMain
+                      Injection = new Injection
                       {
-                        Source = new InjectionMainSource(
-                          new InjectionMainSearchSource
-                          {
-                            Search = new InjectionMainSearch
-                            {
-                              Index = "articles",
-                              Params = new MainInjectionQueryParameters
-                              {
-                                HitsPerPage = 5,
-                                AttributesToRetrieve = new List<string>
-                                {
-                                  "title",
-                                  "excerpt",
-                                  "publishedAt",
-                                },
-                              },
-                            },
-                          }
-                        ),
-                      },
-                      InjectedItems = new List<InjectionInjectedItem>
-                      {
-                        new InjectionInjectedItem
+                        Main = new InjectionMain
                         {
-                          Key = "editorial-picks",
-                          Source = new InjectedItemSource(
-                            new InjectedItemSearchSource
+                          Source = new InjectionMainSource(
+                            new InjectionMainSearchSource
                             {
-                              Search = new InjectedItemSearch
+                              Search = new InjectionMainSearch
                               {
                                 Index = "articles",
-                                Params = new BaseInjectionQueryParameters
+                                Params = new MainInjectionQueryParameters
                                 {
-                                  Filters = "editorial_pick:true",
+                                  HitsPerPage = 5,
+                                  AttributesToRetrieve = new List<string>
+                                  {
+                                    "title",
+                                    "excerpt",
+                                    "publishedAt",
+                                  },
                                 },
                               },
                             }
                           ),
-                          Position = 0,
-                          Length = 1,
+                        },
+                        InjectedItems = new List<InjectionInjectedItem>
+                        {
+                          new InjectionInjectedItem
+                          {
+                            Key = "editorial-picks",
+                            Source = new InjectedItemSource(
+                              new InjectedItemSearchSource
+                              {
+                                Search = new InjectedItemSearch
+                                {
+                                  Index = "articles",
+                                  Params = new BaseInjectionQueryParameters
+                                  {
+                                    Filters = "editorial_pick:true",
+                                  },
+                                },
+                              }
+                            ),
+                            Position = 0,
+                            Length = 1,
+                          },
                         },
                       },
-                    },
-                  }
+                    }
+                  )
                 },
                 {
                   "videos",
-                  new FeedInjection
-                  {
-                    Injection = new Injection
+                  new FeedID(
+                    new FeedInjection
                     {
-                      Main = new InjectionMain
+                      Injection = new Injection
                       {
-                        Source = new InjectionMainSource(
-                          new InjectionMainSearchSource
-                          {
-                            Search = new InjectionMainSearch
+                        Main = new InjectionMain
+                        {
+                          Source = new InjectionMainSource(
+                            new InjectionMainSearchSource
                             {
-                              Index = "videos",
-                              Params = new MainInjectionQueryParameters
+                              Search = new InjectionMainSearch
                               {
-                                HitsPerPage = 3,
-                                AttributesToRetrieve = new List<string>
+                                Index = "videos",
+                                Params = new MainInjectionQueryParameters
                                 {
-                                  "title",
-                                  "thumbnail",
-                                  "duration",
+                                  HitsPerPage = 3,
+                                  AttributesToRetrieve = new List<string>
+                                  {
+                                    "title",
+                                    "thumbnail",
+                                    "duration",
+                                  },
                                 },
                               },
-                            },
-                          }
-                        ),
+                            }
+                          ),
+                        },
                       },
-                    },
-                  }
+                    }
+                  )
                 },
               },
               FeedsOrder = new List<string> { "products", "articles", "videos" },
@@ -1736,6 +1744,167 @@ public class CompositionClientRequestTests
     Assert.Equal("PUT", req.Method.ToString());
     JsonAssert.EqualOverrideDefault(
       "{\"objectID\":\"my-external-provider-compo\",\"name\":\"my external provider composition\",\"behavior\":{\"injection\":{\"main\":{\"source\":{\"externalProvider\":{\"index\":\"products\",\"configurationID\":\"my-rmn-connection\",\"configurationParams\":{\"campaign_id\":\"summer-sale\",\"customer_id\":\"customer-default\"},\"params\":{\"filters\":\"instock:true\"},\"ordering\":\"providerDefined\"}}},\"injectedItems\":[{\"key\":\"sponsored\",\"source\":{\"externalProvider\":{\"index\":\"products\",\"configurationID\":\"my-rmn-connection\",\"configurationParams\":{\"campaign_id\":\"summer-sale\"}}},\"position\":0,\"length\":2}]}}}",
+      req.Body,
+      new JsonDiffConfig(false)
+    );
+  }
+
+  [Fact(DisplayName = "puts a passthrough composition")]
+  public async Task PutCompositionTest10()
+  {
+    await client.PutCompositionAsync(
+      "winter-recommendations",
+      new Composition
+      {
+        ObjectID = "winter-recommendations",
+        Name = "Winter recommendations",
+        Behavior = new CompositionBehavior(
+          new CompositionPassthroughBehavior
+          {
+            Passthrough = new Passthrough
+            {
+              Source = new PassthroughSource
+              {
+                ExternalProvider = new PassthroughExternalProvider
+                {
+                  ConfigurationID = "recommendations-provider",
+                  ConfigurationParams = new Dictionary<string, object>
+                  {
+                    { "locale", "fr-CA" },
+                    { "campaign", "Winter ski sale" },
+                  },
+                  Params = new Dictionary<string, object> { { "filters", "inStock:true" } },
+                },
+              },
+            },
+          }
+        ),
+      }
+    );
+
+    var req = _echo.LastResponse;
+    Assert.Equal("/1/compositions/winter-recommendations", req.Path);
+    Assert.Equal("PUT", req.Method.ToString());
+    JsonAssert.EqualOverrideDefault(
+      "{\"objectID\":\"winter-recommendations\",\"name\":\"Winter recommendations\",\"behavior\":{\"passthrough\":{\"source\":{\"externalProvider\":{\"configurationID\":\"recommendations-provider\",\"configurationParams\":{\"locale\":\"fr-CA\",\"campaign\":\"Winter ski sale\"},\"params\":{\"filters\":\"inStock:true\"}}}}}}",
+      req.Body,
+      new JsonDiffConfig(false)
+    );
+  }
+
+  [Fact(DisplayName = "puts passthrough with only the required provider configuration")]
+  public async Task PutCompositionTest11()
+  {
+    await client.PutCompositionAsync(
+      "provider-only-passthrough",
+      new Composition
+      {
+        ObjectID = "provider-only-passthrough",
+        Name = "Provider-only passthrough",
+        Behavior = new CompositionBehavior(
+          new CompositionPassthroughBehavior
+          {
+            Passthrough = new Passthrough
+            {
+              Source = new PassthroughSource
+              {
+                ExternalProvider = new PassthroughExternalProvider
+                {
+                  ConfigurationID = "recommendations-provider",
+                },
+              },
+            },
+          }
+        ),
+      }
+    );
+
+    var req = _echo.LastResponse;
+    Assert.Equal("/1/compositions/provider-only-passthrough", req.Path);
+    Assert.Equal("PUT", req.Method.ToString());
+    JsonAssert.EqualOverrideDefault(
+      "{\"objectID\":\"provider-only-passthrough\",\"name\":\"Provider-only passthrough\",\"behavior\":{\"passthrough\":{\"source\":{\"externalProvider\":{\"configurationID\":\"recommendations-provider\"}}}}}",
+      req.Body,
+      new JsonDiffConfig(false)
+    );
+  }
+
+  [Fact(DisplayName = "puts mixed injection and passthrough feeds")]
+  public async Task PutCompositionTest12()
+  {
+    await client.PutCompositionAsync(
+      "winter-storefront",
+      new Composition
+      {
+        ObjectID = "winter-storefront",
+        Name = "Winter storefront",
+        Behavior = new CompositionBehavior(
+          new CompositionMultifeedBehavior
+          {
+            Multifeed = new Multifeed
+            {
+              Feeds = new Dictionary<string, FeedID>
+              {
+                {
+                  "products",
+                  new FeedID(
+                    new FeedInjection
+                    {
+                      Injection = new Injection
+                      {
+                        Main = new InjectionMain
+                        {
+                          Source = new InjectionMainSource(
+                            new InjectionMainSearchSource
+                            {
+                              Search = new InjectionMainSearch { Index = "products" },
+                            }
+                          ),
+                        },
+                      },
+                    }
+                  )
+                },
+                {
+                  "recommendations",
+                  new FeedID(
+                    new FeedPassthrough
+                    {
+                      Passthrough = new Passthrough
+                      {
+                        Source = new PassthroughSource
+                        {
+                          ExternalProvider = new PassthroughExternalProvider
+                          {
+                            ConfigurationID = "recommendations-provider",
+                            ConfigurationParams = new Dictionary<string, object>
+                            {
+                              { "locale", "fr-CA" },
+                              { "campaign", "Winter ski sale" },
+                            },
+                            Params = new Dictionary<string, object>
+                            {
+                              { "filters", "inStock:true" },
+                            },
+                          },
+                        },
+                      },
+                    }
+                  )
+                },
+              },
+              FeedsOrder = new List<string> { "recommendations", "products" },
+            },
+          }
+        ),
+      }
+    );
+
+    var req = _echo.LastResponse;
+    Assert.Equal("/1/compositions/winter-storefront", req.Path);
+    Assert.Equal("PUT", req.Method.ToString());
+    JsonAssert.EqualOverrideDefault(
+      "{\"objectID\":\"winter-storefront\",\"name\":\"Winter storefront\",\"behavior\":{\"multifeed\":{\"feeds\":{\"products\":{\"injection\":{\"main\":{\"source\":{\"search\":{\"index\":\"products\"}}}}},\"recommendations\":{\"passthrough\":{\"source\":{\"externalProvider\":{\"configurationID\":\"recommendations-provider\",\"configurationParams\":{\"locale\":\"fr-CA\",\"campaign\":\"Winter ski sale\"},\"params\":{\"filters\":\"inStock:true\"}}}}}},\"feedsOrder\":[\"recommendations\",\"products\"]}}}",
       req.Body,
       new JsonDiffConfig(false)
     );
@@ -2097,6 +2266,56 @@ public class CompositionClientRequestTests
     Assert.Equal("PUT", req.Method.ToString());
     JsonAssert.EqualOverrideDefault(
       "{\"objectID\":\"rule-with-external-provider-source\",\"conditions\":[{\"anchoring\":\"contains\",\"pattern\":\"harry\"}],\"consequence\":{\"behavior\":{\"injection\":{\"main\":{\"source\":{\"search\":{\"index\":\"my-index\"}}},\"injectedItems\":[{\"key\":\"my-unique-external-provider-group-from-rule-key\",\"source\":{\"externalProvider\":{\"index\":\"my-index\",\"configurationID\":\"my-rmn-connection\",\"configurationParams\":{\"campaign_id\":\"summer-sale\"},\"ordering\":\"providerDefined\"}},\"position\":0,\"length\":3}]}}}}",
+      req.Body,
+      new JsonDiffConfig(false)
+    );
+  }
+
+  [Fact(DisplayName = "puts a passthrough rule consequence")]
+  public async Task PutCompositionRuleTest5()
+  {
+    await client.PutCompositionRuleAsync(
+      "winter-storefront",
+      "recommend-winter-boots",
+      new CompositionRule
+      {
+        ObjectID = "recommend-winter-boots",
+        Conditions = new List<Condition>
+        {
+          new Condition { Anchoring = Enum.Parse<Anchoring>("Is"), Pattern = "Winter boots" },
+        },
+        Consequence = new CompositionRuleConsequence
+        {
+          Behavior = new CompositionBehavior(
+            new CompositionPassthroughBehavior
+            {
+              Passthrough = new Passthrough
+              {
+                Source = new PassthroughSource
+                {
+                  ExternalProvider = new PassthroughExternalProvider
+                  {
+                    ConfigurationID = "recommendations-provider",
+                    ConfigurationParams = new Dictionary<string, object>
+                    {
+                      { "locale", "fr-CA" },
+                      { "campaign", "Winter ski sale" },
+                    },
+                    Params = new Dictionary<string, object> { { "filters", "inStock:true" } },
+                  },
+                },
+              },
+            }
+          ),
+        },
+      }
+    );
+
+    var req = _echo.LastResponse;
+    Assert.Equal("/1/compositions/winter-storefront/rules/recommend-winter-boots", req.Path);
+    Assert.Equal("PUT", req.Method.ToString());
+    JsonAssert.EqualOverrideDefault(
+      "{\"objectID\":\"recommend-winter-boots\",\"conditions\":[{\"anchoring\":\"is\",\"pattern\":\"Winter boots\"}],\"consequence\":{\"behavior\":{\"passthrough\":{\"source\":{\"externalProvider\":{\"configurationID\":\"recommendations-provider\",\"configurationParams\":{\"locale\":\"fr-CA\",\"campaign\":\"Winter ski sale\"},\"params\":{\"filters\":\"inStock:true\"}}}}}}}",
       req.Body,
       new JsonDiffConfig(false)
     );
@@ -2556,30 +2775,32 @@ public class CompositionClientRequestTests
                     {
                       Multifeed = new Multifeed
                       {
-                        Feeds = new Dictionary<string, FeedInjection>
+                        Feeds = new Dictionary<string, FeedID>
                         {
                           {
                             "trending",
-                            new FeedInjection
-                            {
-                              Injection = new Injection
+                            new FeedID(
+                              new FeedInjection
                               {
-                                Main = new InjectionMain
+                                Injection = new Injection
                                 {
-                                  Source = new InjectionMainSource(
-                                    new InjectionMainRecommendSource
-                                    {
-                                      Recommend = new InjectionMainRecommend
+                                  Main = new InjectionMain
+                                  {
+                                    Source = new InjectionMainSource(
+                                      new InjectionMainRecommendSource
                                       {
-                                        IndexName = "products",
-                                        Model = Enum.Parse<Model>("TrendingItems"),
-                                        Threshold = 50,
-                                      },
-                                    }
-                                  ),
+                                        Recommend = new InjectionMainRecommend
+                                        {
+                                          IndexName = "products",
+                                          Model = Enum.Parse<Model>("TrendingItems"),
+                                          Threshold = 50,
+                                        },
+                                      }
+                                    ),
+                                  },
                                 },
-                              },
-                            }
+                              }
+                            )
                           },
                         },
                         FeedsOrder = new List<string> { "trending" },
@@ -2862,6 +3083,30 @@ public class CompositionClientRequestTests
     Assert.Equal("POST", req.Method.ToString());
     JsonAssert.EqualOverrideDefault(
       "{\"params\":{\"query\":\"shoes\",\"filters\":\"brand:acme\"},\"feeds\":{\"organic\":{\"params\":{\"filters\":\"brand:acme AND inStock:true\",\"sortBy\":\"Price (asc)\"}},\"banner\":{\"params\":{\"query\":\"shoes sale\",\"filters\":\"\"}}},\"feedsOrder\":[\"banner\",\"organic\"]}",
+      req.Body,
+      new JsonDiffConfig(false)
+    );
+  }
+
+  [Fact(DisplayName = "runs with provider overrides and no search parameters")]
+  public async Task SearchTest6()
+  {
+    await client.SearchAsync<Hit>(
+      "provider-only-run",
+      new RequestBody
+      {
+        ExternalProvider = new ExternalProvider
+        {
+          ConfigurationParams = new Dictionary<string, object> { { "customer_id", "customer123" } },
+        },
+      }
+    );
+
+    var req = _echo.LastResponse;
+    Assert.Equal("/1/compositions/provider-only-run/run", req.Path);
+    Assert.Equal("POST", req.Method.ToString());
+    JsonAssert.EqualOverrideDefault(
+      "{\"externalProvider\":{\"configurationParams\":{\"customer_id\":\"customer123\"}}}",
       req.Body,
       new JsonDiffConfig(false)
     );

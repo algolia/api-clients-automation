@@ -1380,6 +1380,182 @@ class CompositionTest {
     )
   }
 
+  @Test
+  fun `puts a passthrough composition10`() = runTest {
+    client.runTest(
+      call = {
+        putComposition(
+          compositionID = "winter-recommendations",
+          composition =
+            Composition(
+              objectID = "winter-recommendations",
+              name = "Winter recommendations",
+              behavior =
+                CompositionPassthroughBehavior(
+                  passthrough =
+                    Passthrough(
+                      source =
+                        PassthroughSource(
+                          externalProvider =
+                            PassthroughExternalProvider(
+                              configurationID = "recommendations-provider",
+                              configurationParams =
+                                buildJsonObject {
+                                  put(
+                                    "locale",
+                                    JsonPrimitive("fr-CA"),
+                                  )
+                                  put(
+                                    "campaign",
+                                    JsonPrimitive("Winter ski sale"),
+                                  )
+                                },
+                              params =
+                                buildJsonObject {
+                                  put(
+                                    "filters",
+                                    JsonPrimitive("inStock:true"),
+                                  )
+                                },
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        )
+      },
+      intercept = {
+        assertEquals("/1/compositions/winter-recommendations".toPathSegments(), it.url.pathSegments)
+        assertEquals(HttpMethod.parse("PUT"), it.method)
+        assertJsonBody(
+          """{"objectID":"winter-recommendations","name":"Winter recommendations","behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}}""",
+          it.body,
+        )
+      },
+    )
+  }
+
+  @Test
+  fun `puts passthrough with only the required provider configuration11`() = runTest {
+    client.runTest(
+      call = {
+        putComposition(
+          compositionID = "provider-only-passthrough",
+          composition =
+            Composition(
+              objectID = "provider-only-passthrough",
+              name = "Provider-only passthrough",
+              behavior =
+                CompositionPassthroughBehavior(
+                  passthrough =
+                    Passthrough(
+                      source =
+                        PassthroughSource(
+                          externalProvider =
+                            PassthroughExternalProvider(
+                              configurationID = "recommendations-provider",
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        )
+      },
+      intercept = {
+        assertEquals(
+          "/1/compositions/provider-only-passthrough".toPathSegments(),
+          it.url.pathSegments,
+        )
+        assertEquals(HttpMethod.parse("PUT"), it.method)
+        assertJsonBody(
+          """{"objectID":"provider-only-passthrough","name":"Provider-only passthrough","behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider"}}}}}""",
+          it.body,
+        )
+      },
+    )
+  }
+
+  @Test
+  fun `puts mixed injection and passthrough feeds12`() = runTest {
+    client.runTest(
+      call = {
+        putComposition(
+          compositionID = "winter-storefront",
+          composition =
+            Composition(
+              objectID = "winter-storefront",
+              name = "Winter storefront",
+              behavior =
+                CompositionMultifeedBehavior(
+                  multifeed =
+                    Multifeed(
+                      feeds =
+                        mapOf(
+                          "products" to
+                            FeedInjection(
+                              injection =
+                                Injection(
+                                  main =
+                                    InjectionMain(
+                                      source =
+                                        InjectionMainSearchSource(
+                                          search =
+                                            InjectionMainSearch(
+                                              index = "products",
+                                            ),
+                                        ),
+                                    ),
+                                ),
+                            ),
+                          "recommendations" to
+                            FeedPassthrough(
+                              passthrough =
+                                Passthrough(
+                                  source =
+                                    PassthroughSource(
+                                      externalProvider =
+                                        PassthroughExternalProvider(
+                                          configurationID = "recommendations-provider",
+                                          configurationParams =
+                                            buildJsonObject {
+                                              put(
+                                                "locale",
+                                                JsonPrimitive("fr-CA"),
+                                              )
+                                              put(
+                                                "campaign",
+                                                JsonPrimitive("Winter ski sale"),
+                                              )
+                                            },
+                                          params =
+                                            buildJsonObject {
+                                              put(
+                                                "filters",
+                                                JsonPrimitive("inStock:true"),
+                                              )
+                                            },
+                                        ),
+                                    ),
+                                ),
+                            ),
+                        ),
+                      feedsOrder = listOf("recommendations", "products"),
+                    ),
+                ),
+            ),
+        )
+      },
+      intercept = {
+        assertEquals("/1/compositions/winter-storefront".toPathSegments(), it.url.pathSegments)
+        assertEquals(HttpMethod.parse("PUT"), it.method)
+        assertJsonBody(
+          """{"objectID":"winter-storefront","name":"Winter storefront","behavior":{"multifeed":{"feeds":{"products":{"injection":{"main":{"source":{"search":{"index":"products"}}}}},"recommendations":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}},"feedsOrder":["recommendations","products"]}}}""",
+          it.body,
+        )
+      },
+    )
+  }
+
   // putCompositionRule
 
   @Test
@@ -1693,6 +1869,74 @@ class CompositionTest {
         assertEquals(HttpMethod.parse("PUT"), it.method)
         assertJsonBody(
           """{"objectID":"rule-with-external-provider-source","conditions":[{"anchoring":"contains","pattern":"harry"}],"consequence":{"behavior":{"injection":{"main":{"source":{"search":{"index":"my-index"}}},"injectedItems":[{"key":"my-unique-external-provider-group-from-rule-key","source":{"externalProvider":{"index":"my-index","configurationID":"my-rmn-connection","configurationParams":{"campaign_id":"summer-sale"},"ordering":"providerDefined"}},"position":0,"length":3}]}}}}""",
+          it.body,
+        )
+      },
+    )
+  }
+
+  @Test
+  fun `puts a passthrough rule consequence5`() = runTest {
+    client.runTest(
+      call = {
+        putCompositionRule(
+          compositionID = "winter-storefront",
+          objectID = "recommend-winter-boots",
+          compositionRule =
+            CompositionRule(
+              objectID = "recommend-winter-boots",
+              conditions =
+                listOf(
+                  Condition(
+                    anchoring = Anchoring.entries.first { it.value == "is" },
+                    pattern = "Winter boots",
+                  ),
+                ),
+              consequence =
+                CompositionRuleConsequence(
+                  behavior =
+                    CompositionPassthroughBehavior(
+                      passthrough =
+                        Passthrough(
+                          source =
+                            PassthroughSource(
+                              externalProvider =
+                                PassthroughExternalProvider(
+                                  configurationID = "recommendations-provider",
+                                  configurationParams =
+                                    buildJsonObject {
+                                      put(
+                                        "locale",
+                                        JsonPrimitive("fr-CA"),
+                                      )
+                                      put(
+                                        "campaign",
+                                        JsonPrimitive("Winter ski sale"),
+                                      )
+                                    },
+                                  params =
+                                    buildJsonObject {
+                                      put(
+                                        "filters",
+                                        JsonPrimitive("inStock:true"),
+                                      )
+                                    },
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        )
+      },
+      intercept = {
+        assertEquals(
+          "/1/compositions/winter-storefront/rules/recommend-winter-boots".toPathSegments(),
+          it.url.pathSegments,
+        )
+        assertEquals(HttpMethod.parse("PUT"), it.method)
+        assertJsonBody(
+          """{"objectID":"recommend-winter-boots","conditions":[{"anchoring":"is","pattern":"Winter boots"}],"consequence":{"behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}}}""",
           it.body,
         )
       },
@@ -2349,6 +2593,38 @@ class CompositionTest {
         assertEquals(HttpMethod.parse("POST"), it.method)
         assertJsonBody(
           """{"params":{"query":"shoes","filters":"brand:acme"},"feeds":{"organic":{"params":{"filters":"brand:acme AND inStock:true","sortBy":"Price (asc)"}},"banner":{"params":{"query":"shoes sale","filters":""}}},"feedsOrder":["banner","organic"]}""",
+          it.body,
+        )
+      },
+    )
+  }
+
+  @Test
+  fun `runs with provider overrides and no search parameters6`() = runTest {
+    client.runTest(
+      call = {
+        search(
+          compositionID = "provider-only-run",
+          requestBody =
+            RequestBody(
+              externalProvider =
+                ExternalProvider(
+                  configurationParams =
+                    buildJsonObject {
+                      put(
+                        "customer_id",
+                        JsonPrimitive("customer123"),
+                      )
+                    },
+                ),
+            ),
+        )
+      },
+      intercept = {
+        assertEquals("/1/compositions/provider-only-run/run".toPathSegments(), it.url.pathSegments)
+        assertEquals(HttpMethod.parse("POST"), it.method)
+        assertJsonBody(
+          """{"externalProvider":{"configurationParams":{"customer_id":"customer123"}}}""",
           it.body,
         )
       },

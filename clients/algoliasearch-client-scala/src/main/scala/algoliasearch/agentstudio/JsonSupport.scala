@@ -86,7 +86,7 @@ object JsonSupport {
     NumericFiltersUnionSerializer :+
     OptionalFiltersUnionSerializer :+
     OptionalWordsUnionSerializer :+
-    ProviderInputNullableSerializer :+
+    ProviderInputSerializer :+
     ReRankingApplyFilterUnionSerializer :+
     RemoveStopWordsUnionSerializer :+
     TagFiltersUnionSerializer :+

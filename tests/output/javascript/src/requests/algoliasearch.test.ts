@@ -291,6 +291,82 @@ describe('getRecommendations', () => {
     expect(req.searchParams).toStrictEqual(undefined);
   });
 
+  test('get recommendations for recommended-for-you model with minimal parameters', async () => {
+    const req = (await client.getRecommendations({
+      requests: [
+        {
+          indexName: 'indexName',
+          model: 'recommended-for-you',
+          threshold: 0.0,
+          queryParameters: { userToken: 'user-1' },
+        },
+      ],
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/indexes/*/recommendations');
+    expect(req.method).toEqual('POST');
+    expect(req.data).toEqual({
+      requests: [
+        {
+          indexName: 'indexName',
+          model: 'recommended-for-you',
+          threshold: 0.0,
+          queryParameters: { userToken: 'user-1' },
+        },
+      ],
+    });
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+
+  test('get recommendations for recommended-for-you model with all parameters', async () => {
+    const req = (await client.getRecommendations({
+      requests: [
+        {
+          indexName: 'indexName',
+          model: 'recommended-for-you',
+          threshold: 42.1,
+          maxRecommendations: 10,
+          queryParameters: {
+            userToken: 'user-1',
+            filters: 'category:shoes',
+            facetFilters: ['brand:apple'],
+            numericFilters: ['price<100'],
+            tagFilters: ['new'],
+            attributesToRetrieve: ['name', 'price'],
+            analytics: true,
+            clickAnalytics: true,
+            analyticsTags: ['home-page'],
+          },
+        },
+      ],
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/indexes/*/recommendations');
+    expect(req.method).toEqual('POST');
+    expect(req.data).toEqual({
+      requests: [
+        {
+          indexName: 'indexName',
+          model: 'recommended-for-you',
+          threshold: 42.1,
+          maxRecommendations: 10,
+          queryParameters: {
+            userToken: 'user-1',
+            filters: 'category:shoes',
+            facetFilters: ['brand:apple'],
+            numericFilters: ['price<100'],
+            tagFilters: ['new'],
+            attributesToRetrieve: ['name', 'price'],
+            analytics: true,
+            clickAnalytics: true,
+            analyticsTags: ['home-page'],
+          },
+        },
+      ],
+    });
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+
   test('get multiple recommendations with minimal parameters', async () => {
     const req = (await client.getRecommendations({
       requests: [

@@ -1606,6 +1606,143 @@ void main() {
     ),
   );
 
+  // putComposition
+  test(
+    'puts a passthrough composition',
+    () => runTest(
+      builder: (requester) => CompositionClient(
+        appId: 'appId',
+        apiKey: 'apiKey',
+        options: ClientOptions(requester: requester),
+      ),
+      call: (client) => client.putComposition(
+        compositionID: "winter-recommendations",
+        composition: Composition(
+          objectID: "winter-recommendations",
+          name: "Winter recommendations",
+          behavior: CompositionPassthroughBehavior(
+            passthrough: Passthrough(
+              source: PassthroughSource(
+                externalProvider: PassthroughExternalProvider(
+                  configurationID: "recommendations-provider",
+                  configurationParams: {
+                    'locale': "fr-CA",
+                    'campaign': "Winter ski sale",
+                  },
+                  params: {
+                    'filters': "inStock:true",
+                  },
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+      intercept: (request) {
+        expectPath(request.path, '/1/compositions/winter-recommendations');
+        expect(request.method, 'put');
+        expectBody(request.body,
+            """{"objectID":"winter-recommendations","name":"Winter recommendations","behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}}""");
+      },
+    ),
+  );
+
+  // putComposition
+  test(
+    'puts passthrough with only the required provider configuration',
+    () => runTest(
+      builder: (requester) => CompositionClient(
+        appId: 'appId',
+        apiKey: 'apiKey',
+        options: ClientOptions(requester: requester),
+      ),
+      call: (client) => client.putComposition(
+        compositionID: "provider-only-passthrough",
+        composition: Composition(
+          objectID: "provider-only-passthrough",
+          name: "Provider-only passthrough",
+          behavior: CompositionPassthroughBehavior(
+            passthrough: Passthrough(
+              source: PassthroughSource(
+                externalProvider: PassthroughExternalProvider(
+                  configurationID: "recommendations-provider",
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+      intercept: (request) {
+        expectPath(request.path, '/1/compositions/provider-only-passthrough');
+        expect(request.method, 'put');
+        expectBody(request.body,
+            """{"objectID":"provider-only-passthrough","name":"Provider-only passthrough","behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider"}}}}}""");
+      },
+    ),
+  );
+
+  // putComposition
+  test(
+    'puts mixed injection and passthrough feeds',
+    () => runTest(
+      builder: (requester) => CompositionClient(
+        appId: 'appId',
+        apiKey: 'apiKey',
+        options: ClientOptions(requester: requester),
+      ),
+      call: (client) => client.putComposition(
+        compositionID: "winter-storefront",
+        composition: Composition(
+          objectID: "winter-storefront",
+          name: "Winter storefront",
+          behavior: CompositionMultifeedBehavior(
+            multifeed: Multifeed(
+              feeds: {
+                'products': FeedInjection(
+                  injection: Injection(
+                    main: InjectionMain(
+                      source: InjectionMainSearchSource(
+                        search: InjectionMainSearch(
+                          index: "products",
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                'recommendations': FeedPassthrough(
+                  passthrough: Passthrough(
+                    source: PassthroughSource(
+                      externalProvider: PassthroughExternalProvider(
+                        configurationID: "recommendations-provider",
+                        configurationParams: {
+                          'locale': "fr-CA",
+                          'campaign': "Winter ski sale",
+                        },
+                        params: {
+                          'filters': "inStock:true",
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              },
+              feedsOrder: [
+                "recommendations",
+                "products",
+              ],
+            ),
+          ),
+        ),
+      ),
+      intercept: (request) {
+        expectPath(request.path, '/1/compositions/winter-storefront');
+        expect(request.method, 'put');
+        expectBody(request.body,
+            """{"objectID":"winter-storefront","name":"Winter storefront","behavior":{"multifeed":{"feeds":{"products":{"injection":{"main":{"source":{"search":{"index":"products"}}}}},"recommendations":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}},"feedsOrder":["recommendations","products"]}}}""");
+      },
+    ),
+  );
+
   // putCompositionRule
   test(
     'putCompositionRule',
@@ -1936,6 +2073,56 @@ void main() {
         expect(request.method, 'put');
         expectBody(request.body,
             """{"objectID":"rule-with-external-provider-source","conditions":[{"anchoring":"contains","pattern":"harry"}],"consequence":{"behavior":{"injection":{"main":{"source":{"search":{"index":"my-index"}}},"injectedItems":[{"key":"my-unique-external-provider-group-from-rule-key","source":{"externalProvider":{"index":"my-index","configurationID":"my-rmn-connection","configurationParams":{"campaign_id":"summer-sale"},"ordering":"providerDefined"}},"position":0,"length":3}]}}}}""");
+      },
+    ),
+  );
+
+  // putCompositionRule
+  test(
+    'puts a passthrough rule consequence',
+    () => runTest(
+      builder: (requester) => CompositionClient(
+        appId: 'appId',
+        apiKey: 'apiKey',
+        options: ClientOptions(requester: requester),
+      ),
+      call: (client) => client.putCompositionRule(
+        compositionID: "winter-storefront",
+        objectID: "recommend-winter-boots",
+        compositionRule: CompositionRule(
+          objectID: "recommend-winter-boots",
+          conditions: [
+            Condition(
+              anchoring: Anchoring.fromJson("is"),
+              pattern: "Winter boots",
+            ),
+          ],
+          consequence: CompositionRuleConsequence(
+            behavior: CompositionPassthroughBehavior(
+              passthrough: Passthrough(
+                source: PassthroughSource(
+                  externalProvider: PassthroughExternalProvider(
+                    configurationID: "recommendations-provider",
+                    configurationParams: {
+                      'locale': "fr-CA",
+                      'campaign': "Winter ski sale",
+                    },
+                    params: {
+                      'filters': "inStock:true",
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+      intercept: (request) {
+        expectPath(request.path,
+            '/1/compositions/winter-storefront/rules/recommend-winter-boots');
+        expect(request.method, 'put');
+        expectBody(request.body,
+            """{"objectID":"recommend-winter-boots","conditions":[{"anchoring":"is","pattern":"Winter boots"}],"consequence":{"behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}}}""");
       },
     ),
   );
@@ -2626,6 +2813,34 @@ void main() {
         expect(request.method, 'post');
         expectBody(request.body,
             """{"params":{"query":"shoes","filters":"brand:acme"},"feeds":{"organic":{"params":{"filters":"brand:acme AND inStock:true","sortBy":"Price (asc)"}},"banner":{"params":{"query":"shoes sale","filters":""}}},"feedsOrder":["banner","organic"]}""");
+      },
+    ),
+  );
+
+  // search
+  test(
+    'runs with provider overrides and no search parameters',
+    () => runTest(
+      builder: (requester) => CompositionClient(
+        appId: 'appId',
+        apiKey: 'apiKey',
+        options: ClientOptions(requester: requester),
+      ),
+      call: (client) => client.search(
+        compositionID: "provider-only-run",
+        requestBody: RequestBody(
+          externalProvider: ExternalProvider(
+            configurationParams: {
+              'customer_id': "customer123",
+            },
+          ),
+        ),
+      ),
+      intercept: (request) {
+        expectPath(request.path, '/1/compositions/provider-only-run/run');
+        expect(request.method, 'post');
+        expectBody(request.body,
+            """{"externalProvider":{"configurationParams":{"customer_id":"customer123"}}}""");
       },
     ),
   );

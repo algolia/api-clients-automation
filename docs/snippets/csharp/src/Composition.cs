@@ -1546,30 +1546,32 @@ public class SnippetCompositionClient
           {
             Multifeed = new Multifeed
             {
-              Feeds = new Dictionary<string, FeedInjection>
+              Feeds = new Dictionary<string, FeedID>
               {
                 {
                   "trending",
-                  new FeedInjection
-                  {
-                    Injection = new Injection
+                  new FeedID(
+                    new FeedInjection
                     {
-                      Main = new InjectionMain
+                      Injection = new Injection
                       {
-                        Source = new InjectionMainSource(
-                          new InjectionMainRecommendSource
-                          {
-                            Recommend = new InjectionMainRecommend
+                        Main = new InjectionMain
+                        {
+                          Source = new InjectionMainSource(
+                            new InjectionMainRecommendSource
                             {
-                              IndexName = "<YOUR_INDEX_NAME>",
-                              Model = Enum.Parse<Model>("TrendingItems"),
-                              Threshold = 50,
-                            },
-                          }
-                        ),
+                              Recommend = new InjectionMainRecommend
+                              {
+                                IndexName = "<YOUR_INDEX_NAME>",
+                                Model = Enum.Parse<Model>("TrendingItems"),
+                                Threshold = 50,
+                              },
+                            }
+                          ),
+                        },
                       },
-                    },
-                  }
+                    }
+                  )
                 },
               },
               FeedsOrder = new List<string> { "trending" },
@@ -1609,135 +1611,141 @@ public class SnippetCompositionClient
           {
             Multifeed = new Multifeed
             {
-              Feeds = new Dictionary<string, FeedInjection>
+              Feeds = new Dictionary<string, FeedID>
               {
                 {
                   "products",
-                  new FeedInjection
-                  {
-                    Injection = new Injection
+                  new FeedID(
+                    new FeedInjection
                     {
-                      Main = new InjectionMain
+                      Injection = new Injection
                       {
-                        Source = new InjectionMainSource(
-                          new InjectionMainSearchSource
-                          {
-                            Search = new InjectionMainSearch
-                            {
-                              Index = "products",
-                              Params = new MainInjectionQueryParameters { HitsPerPage = 12 },
-                            },
-                          }
-                        ),
-                      },
-                      InjectedItems = new List<InjectionInjectedItem>
-                      {
-                        new InjectionInjectedItem
+                        Main = new InjectionMain
                         {
-                          Key = "featured-products",
-                          Source = new InjectedItemSource(
-                            new InjectedItemSearchSource
+                          Source = new InjectionMainSource(
+                            new InjectionMainSearchSource
                             {
-                              Search = new InjectedItemSearch
+                              Search = new InjectionMainSearch
                               {
                                 Index = "products",
-                                Params = new BaseInjectionQueryParameters
-                                {
-                                  Filters = "featured:true",
-                                },
+                                Params = new MainInjectionQueryParameters { HitsPerPage = 12 },
                               },
                             }
                           ),
-                          Position = 0,
-                          Length = 2,
+                        },
+                        InjectedItems = new List<InjectionInjectedItem>
+                        {
+                          new InjectionInjectedItem
+                          {
+                            Key = "featured-products",
+                            Source = new InjectedItemSource(
+                              new InjectedItemSearchSource
+                              {
+                                Search = new InjectedItemSearch
+                                {
+                                  Index = "products",
+                                  Params = new BaseInjectionQueryParameters
+                                  {
+                                    Filters = "featured:true",
+                                  },
+                                },
+                              }
+                            ),
+                            Position = 0,
+                            Length = 2,
+                          },
                         },
                       },
-                    },
-                  }
+                    }
+                  )
                 },
                 {
                   "articles",
-                  new FeedInjection
-                  {
-                    Injection = new Injection
+                  new FeedID(
+                    new FeedInjection
                     {
-                      Main = new InjectionMain
+                      Injection = new Injection
                       {
-                        Source = new InjectionMainSource(
-                          new InjectionMainSearchSource
-                          {
-                            Search = new InjectionMainSearch
-                            {
-                              Index = "articles",
-                              Params = new MainInjectionQueryParameters
-                              {
-                                HitsPerPage = 5,
-                                AttributesToRetrieve = new List<string>
-                                {
-                                  "title",
-                                  "excerpt",
-                                  "publishedAt",
-                                },
-                              },
-                            },
-                          }
-                        ),
-                      },
-                      InjectedItems = new List<InjectionInjectedItem>
-                      {
-                        new InjectionInjectedItem
+                        Main = new InjectionMain
                         {
-                          Key = "editorial-picks",
-                          Source = new InjectedItemSource(
-                            new InjectedItemSearchSource
+                          Source = new InjectionMainSource(
+                            new InjectionMainSearchSource
                             {
-                              Search = new InjectedItemSearch
+                              Search = new InjectionMainSearch
                               {
                                 Index = "articles",
-                                Params = new BaseInjectionQueryParameters
+                                Params = new MainInjectionQueryParameters
                                 {
-                                  Filters = "editorial_pick:true",
+                                  HitsPerPage = 5,
+                                  AttributesToRetrieve = new List<string>
+                                  {
+                                    "title",
+                                    "excerpt",
+                                    "publishedAt",
+                                  },
                                 },
                               },
                             }
                           ),
-                          Position = 0,
-                          Length = 1,
+                        },
+                        InjectedItems = new List<InjectionInjectedItem>
+                        {
+                          new InjectionInjectedItem
+                          {
+                            Key = "editorial-picks",
+                            Source = new InjectedItemSource(
+                              new InjectedItemSearchSource
+                              {
+                                Search = new InjectedItemSearch
+                                {
+                                  Index = "articles",
+                                  Params = new BaseInjectionQueryParameters
+                                  {
+                                    Filters = "editorial_pick:true",
+                                  },
+                                },
+                              }
+                            ),
+                            Position = 0,
+                            Length = 1,
+                          },
                         },
                       },
-                    },
-                  }
+                    }
+                  )
                 },
                 {
                   "videos",
-                  new FeedInjection
-                  {
-                    Injection = new Injection
+                  new FeedID(
+                    new FeedInjection
                     {
-                      Main = new InjectionMain
+                      Injection = new Injection
                       {
-                        Source = new InjectionMainSource(
-                          new InjectionMainSearchSource
-                          {
-                            Search = new InjectionMainSearch
+                        Main = new InjectionMain
+                        {
+                          Source = new InjectionMainSource(
+                            new InjectionMainSearchSource
                             {
-                              Index = "videos",
-                              Params = new MainInjectionQueryParameters
+                              Search = new InjectionMainSearch
                               {
-                                HitsPerPage = 3,
-                                AttributesToRetrieve = new List<string>
+                                Index = "videos",
+                                Params = new MainInjectionQueryParameters
                                 {
-                                  "title",
-                                  "thumbnail",
-                                  "duration",
+                                  HitsPerPage = 3,
+                                  AttributesToRetrieve = new List<string>
+                                  {
+                                    "title",
+                                    "thumbnail",
+                                    "duration",
+                                  },
                                 },
                               },
-                            },
-                          }
-                        ),
+                            }
+                          ),
+                        },
                       },
-                    },
-                  }
+                    }
+                  )
                 },
               },
               FeedsOrder = new List<string> { "products", "articles", "videos" },
@@ -1820,6 +1828,185 @@ public class SnippetCompositionClient
                   Length = 2,
                 },
               },
+            },
+          }
+        ),
+      }
+    );
+    // >LOG
+    // print the response
+    Console.WriteLine(response);
+    // SEPARATOR<
+  }
+
+  /// <summary>
+  /// Snippet for the PutComposition method.
+  ///
+  /// puts a passthrough composition
+  /// </summary>
+  public async Task SnippetForCompositionClientPutComposition10()
+  {
+    // >SEPARATOR putComposition puts a passthrough composition
+    // Initialize the client
+    var client = new CompositionClient(
+      new CompositionConfig("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+    );
+
+    // Call the API
+    var response = await client.PutCompositionAsync(
+      "winter-recommendations",
+      new Composition
+      {
+        ObjectID = "winter-recommendations",
+        Name = "Winter recommendations",
+        Behavior = new CompositionBehavior(
+          new CompositionPassthroughBehavior
+          {
+            Passthrough = new Passthrough
+            {
+              Source = new PassthroughSource
+              {
+                ExternalProvider = new PassthroughExternalProvider
+                {
+                  ConfigurationID = "recommendations-provider",
+                  ConfigurationParams = new Dictionary<string, object>
+                  {
+                    { "locale", "fr-CA" },
+                    { "campaign", "Winter ski sale" },
+                  },
+                  Params = new Dictionary<string, object> { { "filters", "inStock:true" } },
+                },
+              },
+            },
+          }
+        ),
+      }
+    );
+    // >LOG
+    // print the response
+    Console.WriteLine(response);
+    // SEPARATOR<
+  }
+
+  /// <summary>
+  /// Snippet for the PutComposition method.
+  ///
+  /// puts passthrough with only the required provider configuration
+  /// </summary>
+  public async Task SnippetForCompositionClientPutComposition11()
+  {
+    // >SEPARATOR putComposition puts passthrough with only the required provider configuration
+    // Initialize the client
+    var client = new CompositionClient(
+      new CompositionConfig("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+    );
+
+    // Call the API
+    var response = await client.PutCompositionAsync(
+      "provider-only-passthrough",
+      new Composition
+      {
+        ObjectID = "provider-only-passthrough",
+        Name = "Provider-only passthrough",
+        Behavior = new CompositionBehavior(
+          new CompositionPassthroughBehavior
+          {
+            Passthrough = new Passthrough
+            {
+              Source = new PassthroughSource
+              {
+                ExternalProvider = new PassthroughExternalProvider
+                {
+                  ConfigurationID = "recommendations-provider",
+                },
+              },
+            },
+          }
+        ),
+      }
+    );
+    // >LOG
+    // print the response
+    Console.WriteLine(response);
+    // SEPARATOR<
+  }
+
+  /// <summary>
+  /// Snippet for the PutComposition method.
+  ///
+  /// puts mixed injection and passthrough feeds
+  /// </summary>
+  public async Task SnippetForCompositionClientPutComposition12()
+  {
+    // >SEPARATOR putComposition puts mixed injection and passthrough feeds
+    // Initialize the client
+    var client = new CompositionClient(
+      new CompositionConfig("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+    );
+
+    // Call the API
+    var response = await client.PutCompositionAsync(
+      "winter-storefront",
+      new Composition
+      {
+        ObjectID = "winter-storefront",
+        Name = "Winter storefront",
+        Behavior = new CompositionBehavior(
+          new CompositionMultifeedBehavior
+          {
+            Multifeed = new Multifeed
+            {
+              Feeds = new Dictionary<string, FeedID>
+              {
+                {
+                  "products",
+                  new FeedID(
+                    new FeedInjection
+                    {
+                      Injection = new Injection
+                      {
+                        Main = new InjectionMain
+                        {
+                          Source = new InjectionMainSource(
+                            new InjectionMainSearchSource
+                            {
+                              Search = new InjectionMainSearch { Index = "products" },
+                            }
+                          ),
+                        },
+                      },
+                    }
+                  )
+                },
+                {
+                  "recommendations",
+                  new FeedID(
+                    new FeedPassthrough
+                    {
+                      Passthrough = new Passthrough
+                      {
+                        Source = new PassthroughSource
+                        {
+                          ExternalProvider = new PassthroughExternalProvider
+                          {
+                            ConfigurationID = "recommendations-provider",
+                            ConfigurationParams = new Dictionary<string, object>
+                            {
+                              { "locale", "fr-CA" },
+                              { "campaign", "Winter ski sale" },
+                            },
+                            Params = new Dictionary<string, object>
+                            {
+                              { "filters", "inStock:true" },
+                            },
+                          },
+                        },
+                      },
+                    }
+                  )
+                },
+              },
+              FeedsOrder = new List<string> { "recommendations", "products" },
             },
           }
         ),
@@ -2205,6 +2392,62 @@ public class SnippetCompositionClient
                     ),
                     Position = 0,
                     Length = 3,
+                  },
+                },
+              },
+            }
+          ),
+        },
+      }
+    );
+    // >LOG
+    // print the response
+    Console.WriteLine(response);
+    // SEPARATOR<
+  }
+
+  /// <summary>
+  /// Snippet for the PutCompositionRule method.
+  ///
+  /// puts a passthrough rule consequence
+  /// </summary>
+  public async Task SnippetForCompositionClientPutCompositionRule5()
+  {
+    // >SEPARATOR putCompositionRule puts a passthrough rule consequence
+    // Initialize the client
+    var client = new CompositionClient(
+      new CompositionConfig("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+    );
+
+    // Call the API
+    var response = await client.PutCompositionRuleAsync(
+      "winter-storefront",
+      "recommend-winter-boots",
+      new CompositionRule
+      {
+        ObjectID = "recommend-winter-boots",
+        Conditions = new List<Condition>
+        {
+          new Condition { Anchoring = Enum.Parse<Anchoring>("Is"), Pattern = "Winter boots" },
+        },
+        Consequence = new CompositionRuleConsequence
+        {
+          Behavior = new CompositionBehavior(
+            new CompositionPassthroughBehavior
+            {
+              Passthrough = new Passthrough
+              {
+                Source = new PassthroughSource
+                {
+                  ExternalProvider = new PassthroughExternalProvider
+                  {
+                    ConfigurationID = "recommendations-provider",
+                    ConfigurationParams = new Dictionary<string, object>
+                    {
+                      { "locale", "fr-CA" },
+                      { "campaign", "Winter ski sale" },
+                    },
+                    Params = new Dictionary<string, object> { { "filters", "inStock:true" } },
                   },
                 },
               },
@@ -2714,30 +2957,32 @@ public class SnippetCompositionClient
                     {
                       Multifeed = new Multifeed
                       {
-                        Feeds = new Dictionary<string, FeedInjection>
+                        Feeds = new Dictionary<string, FeedID>
                         {
                           {
                             "trending",
-                            new FeedInjection
-                            {
-                              Injection = new Injection
+                            new FeedID(
+                              new FeedInjection
                               {
-                                Main = new InjectionMain
+                                Injection = new Injection
                                 {
-                                  Source = new InjectionMainSource(
-                                    new InjectionMainRecommendSource
-                                    {
-                                      Recommend = new InjectionMainRecommend
+                                  Main = new InjectionMain
+                                  {
+                                    Source = new InjectionMainSource(
+                                      new InjectionMainRecommendSource
                                       {
-                                        IndexName = "<YOUR_INDEX_NAME>",
-                                        Model = Enum.Parse<Model>("TrendingItems"),
-                                        Threshold = 50,
-                                      },
-                                    }
-                                  ),
+                                        Recommend = new InjectionMainRecommend
+                                        {
+                                          IndexName = "<YOUR_INDEX_NAME>",
+                                          Model = Enum.Parse<Model>("TrendingItems"),
+                                          Threshold = 50,
+                                        },
+                                      }
+                                    ),
+                                  },
                                 },
-                              },
-                            }
+                              }
+                            )
                           },
                         },
                         FeedsOrder = new List<string> { "trending" },
@@ -3054,6 +3299,36 @@ public class SnippetCompositionClient
           },
         },
         FeedsOrder = new List<string> { "banner", "organic" },
+      }
+    );
+    // >LOG
+    // print the response
+    Console.WriteLine(response);
+    // SEPARATOR<
+  }
+
+  /// <summary>
+  /// Snippet for the Search method.
+  ///
+  /// runs with provider overrides and no search parameters
+  /// </summary>
+  public async Task SnippetForCompositionClientSearch6()
+  {
+    // >SEPARATOR search runs with provider overrides and no search parameters
+    // Initialize the client
+    var client = new CompositionClient(
+      new CompositionConfig("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+    );
+
+    // Call the API
+    var response = await client.SearchAsync<Hit>(
+      "provider-only-run",
+      new RequestBody
+      {
+        ExternalProvider = new ExternalProvider
+        {
+          ConfigurationParams = new Dictionary<string, object> { { "customer_id", "customer123" } },
+        },
       }
     );
     // >LOG

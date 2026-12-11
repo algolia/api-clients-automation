@@ -27,6 +27,13 @@
   */
 package algoliasearch.composition
 
+import algoliasearch.composition.Exhaustive
+import algoliasearch.composition.FacetStats
+import algoliasearch.composition.Hit
+import algoliasearch.composition.Redirect
+import algoliasearch.composition.RenderingContent
+import algoliasearch.composition.ResultsCompositionInfoResponse
+
 import org.json4s._
 
 /** SearchResultsItem
@@ -134,7 +141,7 @@ case class SearchResultsItem(
     query: Option[String] = scala.None,
     feedID: Option[String] = scala.None,
     compositions: Map[String, ResultsCompositionInfoResponse]
-)
+) extends CompositionResultTrait
 
 class SearchResultsItemSerializer extends Serializer[SearchResultsItem] {
 

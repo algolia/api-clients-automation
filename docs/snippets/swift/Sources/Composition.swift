@@ -1064,16 +1064,19 @@ final class CompositionClientSnippet {
                 behavior: CompositionBehavior
                     .compositionMultifeedBehavior(CompositionMultifeedBehavior(multifeed: Multifeed(
                         feeds: [
-                            "trending": FeedInjection(injection: Injection(main: InjectionMain(
-                                source: InjectionMainSource
-                                    .injectionMainRecommendSource(
-                                        InjectionMainRecommendSource(recommend: InjectionMainRecommend(
-                                            indexName: "<YOUR_INDEX_NAME>",
-                                            model: Model.trendingItems,
-                                            threshold: 50
-                                        ))
-                                    )
-                            ))),
+                            "trending": FeedID
+                                .feedInjection(
+                                    FeedInjection(injection: Injection(main: InjectionMain(
+                                        source: InjectionMainSource
+                                            .injectionMainRecommendSource(
+                                                InjectionMainRecommendSource(recommend: InjectionMainRecommend(
+                                                    indexName: "<YOUR_INDEX_NAME>",
+                                                    model: Model.trendingItems,
+                                                    threshold: 50
+                                                ))
+                                            )
+                                    )))
+                                ),
                         ],
                         feedsOrder: ["trending"]
                     )))
@@ -1102,7 +1105,7 @@ final class CompositionClientSnippet {
                 behavior: CompositionBehavior
                     .compositionMultifeedBehavior(CompositionMultifeedBehavior(multifeed: Multifeed(
                         feeds: [
-                            "products": FeedInjection(injection: Injection(
+                            "products": FeedID.feedInjection(FeedInjection(injection: Injection(
                                 main: InjectionMain(
                                     source: InjectionMainSource
                                         .injectionMainSearchSource(
@@ -1122,8 +1125,8 @@ final class CompositionClientSnippet {
                                     position: 0,
                                     length: 2
                                 )]
-                            )),
-                            "articles": FeedInjection(injection: Injection(
+                            ))),
+                            "articles": FeedID.feedInjection(FeedInjection(injection: Injection(
                                 main: InjectionMain(
                                     source: InjectionMainSource
                                         .injectionMainSearchSource(
@@ -1146,17 +1149,22 @@ final class CompositionClientSnippet {
                                     position: 0,
                                     length: 1
                                 )]
-                            )),
-                            "videos": FeedInjection(injection: Injection(main: InjectionMain(
-                                source: InjectionMainSource
-                                    .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
-                                        index: "videos",
-                                        params: MainInjectionQueryParameters(
-                                            attributesToRetrieve: ["title", "thumbnail", "duration"],
-                                            hitsPerPage: 3
-                                        )
-                                    )))
                             ))),
+                            "videos": FeedID
+                                .feedInjection(
+                                    FeedInjection(injection: Injection(main: InjectionMain(
+                                        source: InjectionMainSource
+                                            .injectionMainSearchSource(
+                                                InjectionMainSearchSource(search: InjectionMainSearch(
+                                                    index: "videos",
+                                                    params: MainInjectionQueryParameters(
+                                                        attributesToRetrieve: ["title", "thumbnail", "duration"],
+                                                        hitsPerPage: 3
+                                                    )
+                                                ))
+                                            )
+                                    )))
+                                ),
                         ],
                         feedsOrder: ["products", "articles", "videos"]
                     )))
@@ -1212,6 +1220,131 @@ final class CompositionClientSnippet {
                             position: 0,
                             length: 2
                         )]
+                    )))
+            )
+        )
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the putComposition method.
+    ///
+    /// puts a passthrough composition
+    func snippetForPutComposition10() async throws {
+        // >SEPARATOR putComposition puts a passthrough composition
+        // Initialize the client
+        let client = try CompositionClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client.putComposition(
+            compositionID: "winter-recommendations",
+            composition: Composition(
+                objectID: "winter-recommendations",
+                name: "Winter recommendations",
+                behavior: CompositionBehavior
+                    .compositionPassthroughBehavior(
+                        CompositionPassthroughBehavior(
+                            passthrough: Passthrough(
+                                source: PassthroughSource(externalProvider: PassthroughExternalProvider(
+                                    configurationID: "recommendations-provider",
+                                    configurationParams: [
+                                        "locale": AnyCodable("fr-CA"),
+                                        "campaign": AnyCodable("Winter ski sale"),
+                                    ],
+                                    params: ["filters": AnyCodable("inStock:true")]
+                                ))
+                            )
+                        )
+                    )
+            )
+        )
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the putComposition method.
+    ///
+    /// puts passthrough with only the required provider configuration
+    func snippetForPutComposition11() async throws {
+        // >SEPARATOR putComposition puts passthrough with only the required provider configuration
+        // Initialize the client
+        let client = try CompositionClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client.putComposition(
+            compositionID: "provider-only-passthrough",
+            composition: Composition(
+                objectID: "provider-only-passthrough",
+                name: "Provider-only passthrough",
+                behavior: CompositionBehavior
+                    .compositionPassthroughBehavior(
+                        CompositionPassthroughBehavior(
+                            passthrough: Passthrough(
+                                source: PassthroughSource(
+                                    externalProvider: PassthroughExternalProvider(
+                                        configurationID: "recommendations-provider"
+                                    )
+                                )
+                            )
+                        )
+                    )
+            )
+        )
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the putComposition method.
+    ///
+    /// puts mixed injection and passthrough feeds
+    func snippetForPutComposition12() async throws {
+        // >SEPARATOR putComposition puts mixed injection and passthrough feeds
+        // Initialize the client
+        let client = try CompositionClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client.putComposition(
+            compositionID: "winter-storefront",
+            composition: Composition(
+                objectID: "winter-storefront",
+                name: "Winter storefront",
+                behavior: CompositionBehavior
+                    .compositionMultifeedBehavior(CompositionMultifeedBehavior(multifeed: Multifeed(
+                        feeds: [
+                            "products": FeedID
+                                .feedInjection(
+                                    FeedInjection(injection: Injection(main: InjectionMain(
+                                        source: InjectionMainSource
+                                            .injectionMainSearchSource(
+                                                InjectionMainSearchSource(
+                                                    search: InjectionMainSearch(index: "products")
+                                                )
+                                            )
+                                    )))
+                                ),
+                            "recommendations": FeedID
+                                .feedPassthrough(
+                                    FeedPassthrough(
+                                        passthrough: Passthrough(
+                                            source: PassthroughSource(externalProvider: PassthroughExternalProvider(
+                                                configurationID: "recommendations-provider",
+                                                configurationParams: [
+                                                    "locale": AnyCodable("fr-CA"),
+                                                    "campaign": AnyCodable("Winter ski sale"),
+                                                ],
+                                                params: ["filters": AnyCodable("inStock:true")]
+                                            ))
+                                        )
+                                    )
+                                ),
+                        ],
+                        feedsOrder: ["recommendations", "products"]
                     )))
             )
         )
@@ -1459,6 +1592,46 @@ final class CompositionClientSnippet {
                                 length: 3
                             )]
                         )))
+                )
+            )
+        )
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the putCompositionRule method.
+    ///
+    /// puts a passthrough rule consequence
+    func snippetForPutCompositionRule5() async throws {
+        // >SEPARATOR putCompositionRule puts a passthrough rule consequence
+        // Initialize the client
+        let client = try CompositionClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client.putCompositionRule(
+            compositionID: "winter-storefront",
+            objectID: "recommend-winter-boots",
+            compositionRule: CompositionRule(
+                objectID: "recommend-winter-boots",
+                conditions: [CompositionCondition(pattern: "Winter boots", anchoring: CompositionAnchoring.`is`)],
+                consequence: CompositionRuleConsequence(
+                    behavior: CompositionBehavior
+                        .compositionPassthroughBehavior(
+                            CompositionPassthroughBehavior(
+                                passthrough: Passthrough(
+                                    source: PassthroughSource(externalProvider: PassthroughExternalProvider(
+                                        configurationID: "recommendations-provider",
+                                        configurationParams: [
+                                            "locale": AnyCodable("fr-CA"),
+                                            "campaign": AnyCodable("Winter ski sale"),
+                                        ],
+                                        params: ["filters": AnyCodable("inStock:true")]
+                                    ))
+                                )
+                            )
+                        )
                 )
             )
         )
@@ -1750,18 +1923,19 @@ final class CompositionClientSnippet {
                         behavior: CompositionBehavior
                             .compositionMultifeedBehavior(CompositionMultifeedBehavior(multifeed: Multifeed(
                                 feeds: [
-                                    "trending": FeedInjection(
-                                        injection: Injection(main: InjectionMain(
-                                            source: InjectionMainSource
-                                                .injectionMainRecommendSource(
-                                                    InjectionMainRecommendSource(recommend: InjectionMainRecommend(
-                                                        indexName: "<YOUR_INDEX_NAME>",
-                                                        model: Model.trendingItems,
-                                                        threshold: 50
-                                                    ))
-                                                )
-                                        ))
-                                    ),
+                                    "trending": FeedID
+                                        .feedInjection(
+                                            FeedInjection(injection: Injection(main: InjectionMain(
+                                                source: InjectionMainSource
+                                                    .injectionMainRecommendSource(
+                                                        InjectionMainRecommendSource(recommend: InjectionMainRecommend(
+                                                            indexName: "<YOUR_INDEX_NAME>",
+                                                            model: Model.trendingItems,
+                                                            threshold: 50
+                                                        ))
+                                                    )
+                                            )))
+                                        ),
                                 ],
                                 feedsOrder: ["trending"]
                             )))
@@ -1962,6 +2136,27 @@ final class CompositionClientSnippet {
                     )),
                     "banner": FeedRequest(params: FeedParams(filters: "", query: "shoes sale")),
                 ]
+            )
+        )
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the search method.
+    ///
+    /// runs with provider overrides and no search parameters
+    func snippetForSearch6() async throws {
+        // >SEPARATOR search runs with provider overrides and no search parameters
+        // Initialize the client
+        let client = try CompositionClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response: CompositionSearchResponse<CompositionHit> = try await client.search(
+            compositionID: "provider-only-run",
+            requestBody: RequestBody(
+                externalProvider: ExternalProvider(configurationParams: ["customer_id": AnyCodable("customer123")])
             )
         )
         // >LOG

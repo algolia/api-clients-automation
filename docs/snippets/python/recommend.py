@@ -945,6 +945,92 @@ def snippet_for_get_recommendations5():
     """
     Snippet for the getRecommendations method.
 
+    get recommendations for recommended-for-you model with minimal parameters
+    """
+    # >SEPARATOR getRecommendations get recommendations for recommended-for-you model with minimal parameters
+    # Initialize the client
+    # In an asynchronous context, you can use RecommendClient instead, which exposes the exact same methods.
+    client = RecommendClientSync("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+    # Call the API
+    response = client.get_recommendations(
+        get_recommendations_params={
+            "requests": [
+                {
+                    "indexName": "<YOUR_INDEX_NAME>",
+                    "model": "recommended-for-you",
+                    "threshold": 0.0,
+                    "queryParameters": {
+                        "userToken": "user-1",
+                    },
+                },
+            ],
+        },
+    )
+
+    # >LOG
+    # print the response
+    print(response)
+    # SEPARATOR<
+
+
+def snippet_for_get_recommendations6():
+    """
+    Snippet for the getRecommendations method.
+
+    get recommendations for recommended-for-you model with all parameters
+    """
+    # >SEPARATOR getRecommendations get recommendations for recommended-for-you model with all parameters
+    # Initialize the client
+    # In an asynchronous context, you can use RecommendClient instead, which exposes the exact same methods.
+    client = RecommendClientSync("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+    # Call the API
+    response = client.get_recommendations(
+        get_recommendations_params={
+            "requests": [
+                {
+                    "indexName": "<YOUR_INDEX_NAME>",
+                    "model": "recommended-for-you",
+                    "threshold": 42.1,
+                    "maxRecommendations": 10,
+                    "queryParameters": {
+                        "userToken": "user-1",
+                        "filters": "category:shoes",
+                        "facetFilters": [
+                            "brand:apple",
+                        ],
+                        "numericFilters": [
+                            "price<100",
+                        ],
+                        "tagFilters": [
+                            "new",
+                        ],
+                        "attributesToRetrieve": [
+                            "name",
+                            "price",
+                        ],
+                        "analytics": True,
+                        "clickAnalytics": True,
+                        "analyticsTags": [
+                            "home-page",
+                        ],
+                    },
+                },
+            ],
+        },
+    )
+
+    # >LOG
+    # print the response
+    print(response)
+    # SEPARATOR<
+
+
+def snippet_for_get_recommendations7():
+    """
+    Snippet for the getRecommendations method.
+
     get multiple recommendations with minimal parameters
     """
     # >SEPARATOR getRecommendations get multiple recommendations with minimal parameters
@@ -978,7 +1064,7 @@ def snippet_for_get_recommendations5():
     # SEPARATOR<
 
 
-def snippet_for_get_recommendations6():
+def snippet_for_get_recommendations8():
     """
     Snippet for the getRecommendations method.
 
@@ -1041,7 +1127,7 @@ def snippet_for_get_recommendations6():
     # SEPARATOR<
 
 
-def snippet_for_get_recommendations7():
+def snippet_for_get_recommendations9():
     """
     Snippet for the getRecommendations method.
 

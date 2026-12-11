@@ -368,8 +368,71 @@ export async function snippetForGetRecommendations4(): Promise<void> {
 
 // Snippet for the getRecommendations method.
 //
-// get multiple recommendations with minimal parameters
+// get recommendations for recommended-for-you model with minimal parameters
 export async function snippetForGetRecommendations5(): Promise<void> {
+  // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with minimal parameters
+  // Initialize the client
+  const client = liteClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+  // Call the API
+  const response = await client.getRecommendations({
+    requests: [
+      {
+        indexName: 'indexName',
+        model: 'recommended-for-you',
+        threshold: 0.0,
+        queryParameters: { userToken: 'user-1' },
+      },
+    ],
+  });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
+// Snippet for the getRecommendations method.
+//
+// get recommendations for recommended-for-you model with all parameters
+export async function snippetForGetRecommendations6(): Promise<void> {
+  // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with all parameters
+  // Initialize the client
+  const client = liteClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+  // Call the API
+  const response = await client.getRecommendations({
+    requests: [
+      {
+        indexName: 'indexName',
+        model: 'recommended-for-you',
+        threshold: 42.1,
+        maxRecommendations: 10,
+        queryParameters: {
+          userToken: 'user-1',
+          filters: 'category:shoes',
+          facetFilters: ['brand:apple'],
+          numericFilters: ['price<100'],
+          tagFilters: ['new'],
+          attributesToRetrieve: ['name', 'price'],
+          analytics: true,
+          clickAnalytics: true,
+          analyticsTags: ['home-page'],
+        },
+      },
+    ],
+  });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
+// Snippet for the getRecommendations method.
+//
+// get multiple recommendations with minimal parameters
+export async function snippetForGetRecommendations7(): Promise<void> {
   // >SEPARATOR getRecommendations get multiple recommendations with minimal parameters
   // Initialize the client
   const client = liteClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
@@ -391,7 +454,7 @@ export async function snippetForGetRecommendations5(): Promise<void> {
 // Snippet for the getRecommendations method.
 //
 // get multiple recommendations with all parameters
-export async function snippetForGetRecommendations6(): Promise<void> {
+export async function snippetForGetRecommendations8(): Promise<void> {
   // >SEPARATOR getRecommendations get multiple recommendations with all parameters
   // Initialize the client
   const client = liteClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
@@ -429,7 +492,7 @@ export async function snippetForGetRecommendations6(): Promise<void> {
 // Snippet for the getRecommendations method.
 //
 // get frequently bought together recommendations
-export async function snippetForGetRecommendations7(): Promise<void> {
+export async function snippetForGetRecommendations9(): Promise<void> {
   // >SEPARATOR getRecommendations get frequently bought together recommendations
   // Initialize the client
   const client = liteClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');

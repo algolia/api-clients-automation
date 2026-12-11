@@ -1336,16 +1336,13 @@ func SnippetForPutCompositionOfComposition7() {
 			SetName("multifeed with recommend main").
 			SetBehavior(composition.CompositionMultifeedBehaviorAsCompositionBehavior(
 				composition.NewEmptyCompositionMultifeedBehavior().SetMultifeed(
-					composition.NewEmptyMultifeed().
-						SetFeeds(map[string]composition.FeedInjection{"trending": *composition.NewEmptyFeedInjection().SetInjection(
+					composition.NewEmptyMultifeed().SetFeeds(map[string]composition.FeedID{"trending": *composition.FeedInjectionAsFeedID(
+						composition.NewEmptyFeedInjection().SetInjection(
 							composition.NewEmptyInjection().SetMain(
 								composition.NewEmptyInjectionMain().SetSource(composition.InjectionMainRecommendSourceAsInjectionMainSource(
 									composition.NewEmptyInjectionMainRecommendSource().SetRecommend(
-										composition.NewEmptyInjectionMainRecommend().SetIndexName("<YOUR_INDEX_NAME>").SetModel(composition.Model("trending-items")).SetThreshold(50))))))}).
-						SetFeedsOrder(
-							[]string{"trending"}),
-				),
-			)),
+										composition.NewEmptyInjectionMainRecommend().SetIndexName("<YOUR_INDEX_NAME>").SetModel(composition.Model("trending-items")).SetThreshold(50)))))))}).SetFeedsOrder(
+						[]string{"trending"})))),
 	))
 	if err != nil {
 		// handle the eventual error
@@ -1381,8 +1378,8 @@ func SnippetForPutCompositionOfComposition8() {
 			SetName("my composition").
 			SetBehavior(composition.CompositionMultifeedBehaviorAsCompositionBehavior(
 				composition.NewEmptyCompositionMultifeedBehavior().SetMultifeed(
-					composition.NewEmptyMultifeed().
-						SetFeeds(map[string]composition.FeedInjection{"products": *composition.NewEmptyFeedInjection().SetInjection(
+					composition.NewEmptyMultifeed().SetFeeds(map[string]composition.FeedID{"products": *composition.FeedInjectionAsFeedID(
+						composition.NewEmptyFeedInjection().SetInjection(
 							composition.NewEmptyInjection().SetMain(
 								composition.NewEmptyInjectionMain().SetSource(composition.InjectionMainSearchSourceAsInjectionMainSource(
 									composition.NewEmptyInjectionMainSearchSource().SetSearch(
@@ -1391,7 +1388,8 @@ func SnippetForPutCompositionOfComposition8() {
 								[]composition.InjectionInjectedItem{*composition.NewEmptyInjectionInjectedItem().SetKey("featured-products").SetSource(composition.InjectedItemSearchSourceAsInjectedItemSource(
 									composition.NewEmptyInjectedItemSearchSource().SetSearch(
 										composition.NewEmptyInjectedItemSearch().SetIndex("products").SetParams(
-											composition.NewEmptyBaseInjectionQueryParameters().SetFilters("featured:true"))))).SetPosition(0).SetLength(2)})), "articles": *composition.NewEmptyFeedInjection().SetInjection(
+											composition.NewEmptyBaseInjectionQueryParameters().SetFilters("featured:true"))))).SetPosition(0).SetLength(2)}))), "articles": *composition.FeedInjectionAsFeedID(
+						composition.NewEmptyFeedInjection().SetInjection(
 							composition.NewEmptyInjection().SetMain(
 								composition.NewEmptyInjectionMain().SetSource(composition.InjectionMainSearchSourceAsInjectionMainSource(
 									composition.NewEmptyInjectionMainSearchSource().SetSearch(
@@ -1401,17 +1399,15 @@ func SnippetForPutCompositionOfComposition8() {
 								[]composition.InjectionInjectedItem{*composition.NewEmptyInjectionInjectedItem().SetKey("editorial-picks").SetSource(composition.InjectedItemSearchSourceAsInjectedItemSource(
 									composition.NewEmptyInjectedItemSearchSource().SetSearch(
 										composition.NewEmptyInjectedItemSearch().SetIndex("articles").SetParams(
-											composition.NewEmptyBaseInjectionQueryParameters().SetFilters("editorial_pick:true"))))).SetPosition(0).SetLength(1)})), "videos": *composition.NewEmptyFeedInjection().SetInjection(
+											composition.NewEmptyBaseInjectionQueryParameters().SetFilters("editorial_pick:true"))))).SetPosition(0).SetLength(1)}))), "videos": *composition.FeedInjectionAsFeedID(
+						composition.NewEmptyFeedInjection().SetInjection(
 							composition.NewEmptyInjection().SetMain(
 								composition.NewEmptyInjectionMain().SetSource(composition.InjectionMainSearchSourceAsInjectionMainSource(
 									composition.NewEmptyInjectionMainSearchSource().SetSearch(
 										composition.NewEmptyInjectionMainSearch().SetIndex("videos").SetParams(
 											composition.NewEmptyMainInjectionQueryParameters().SetHitsPerPage(3).SetAttributesToRetrieve(
-												[]string{"title", "thumbnail", "duration"})))))))}).
-						SetFeedsOrder(
-							[]string{"products", "articles", "videos"}),
-				),
-			)),
+												[]string{"title", "thumbnail", "duration"}))))))))}).SetFeedsOrder(
+						[]string{"products", "articles", "videos"})))),
 	))
 	if err != nil {
 		// handle the eventual error
@@ -1467,6 +1463,133 @@ func SnippetForPutCompositionOfComposition9() {
 									composition.NewEmptyInjectedItemExternalProvider().SetIndex("products").SetConfigurationID("my-rmn-connection").SetConfigurationParams(map[string]any{"campaign_id": "summer-sale"})))).SetPosition(0).SetLength(2),
 						}),
 				))),
+	))
+	if err != nil {
+		// handle the eventual error
+		panic(err)
+	}
+
+	// >LOG
+	// print the response
+	print(response)
+	// SEPARATOR<
+}
+
+func SnippetForPutCompositionOfComposition10() {
+	/*
+	   Snippet for the putComposition method.
+
+	   puts a passthrough composition
+	*/
+
+	// >SEPARATOR putComposition puts a passthrough composition
+	// Initialize the client
+	client, err := composition.NewClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+	if err != nil {
+		// The client can fail to initialize if you pass an invalid parameter.
+		panic(err)
+	}
+
+	// Call the API
+	response, err := client.PutComposition(client.NewApiPutCompositionRequest(
+		"winter-recommendations",
+		composition.NewEmptyComposition().
+			SetObjectID("winter-recommendations").
+			SetName("Winter recommendations").
+			SetBehavior(composition.CompositionPassthroughBehaviorAsCompositionBehavior(
+				composition.NewEmptyCompositionPassthroughBehavior().SetPassthrough(
+					composition.NewEmptyPassthrough().SetSource(
+						composition.NewEmptyPassthroughSource().SetExternalProvider(
+							composition.NewEmptyPassthroughExternalProvider().
+								SetConfigurationID("recommendations-provider").
+								SetConfigurationParams(map[string]any{"locale": "fr-CA", "campaign": "Winter ski sale"}).
+								SetParams(map[string]any{"filters": "inStock:true"}),
+						),
+					)))),
+	))
+	if err != nil {
+		// handle the eventual error
+		panic(err)
+	}
+
+	// >LOG
+	// print the response
+	print(response)
+	// SEPARATOR<
+}
+
+func SnippetForPutCompositionOfComposition11() {
+	/*
+	   Snippet for the putComposition method.
+
+	   puts passthrough with only the required provider configuration
+	*/
+
+	// >SEPARATOR putComposition puts passthrough with only the required provider configuration
+	// Initialize the client
+	client, err := composition.NewClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+	if err != nil {
+		// The client can fail to initialize if you pass an invalid parameter.
+		panic(err)
+	}
+
+	// Call the API
+	response, err := client.PutComposition(client.NewApiPutCompositionRequest(
+		"provider-only-passthrough",
+		composition.NewEmptyComposition().
+			SetObjectID("provider-only-passthrough").
+			SetName("Provider-only passthrough").
+			SetBehavior(composition.CompositionPassthroughBehaviorAsCompositionBehavior(
+				composition.NewEmptyCompositionPassthroughBehavior().SetPassthrough(
+					composition.NewEmptyPassthrough().SetSource(
+						composition.NewEmptyPassthroughSource().SetExternalProvider(
+							composition.NewEmptyPassthroughExternalProvider().SetConfigurationID("recommendations-provider")))))),
+	))
+	if err != nil {
+		// handle the eventual error
+		panic(err)
+	}
+
+	// >LOG
+	// print the response
+	print(response)
+	// SEPARATOR<
+}
+
+func SnippetForPutCompositionOfComposition12() {
+	/*
+	   Snippet for the putComposition method.
+
+	   puts mixed injection and passthrough feeds
+	*/
+
+	// >SEPARATOR putComposition puts mixed injection and passthrough feeds
+	// Initialize the client
+	client, err := composition.NewClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+	if err != nil {
+		// The client can fail to initialize if you pass an invalid parameter.
+		panic(err)
+	}
+
+	// Call the API
+	response, err := client.PutComposition(client.NewApiPutCompositionRequest(
+		"winter-storefront",
+		composition.NewEmptyComposition().
+			SetObjectID("winter-storefront").
+			SetName("Winter storefront").
+			SetBehavior(composition.CompositionMultifeedBehaviorAsCompositionBehavior(
+				composition.NewEmptyCompositionMultifeedBehavior().SetMultifeed(
+					composition.NewEmptyMultifeed().SetFeeds(map[string]composition.FeedID{"products": *composition.FeedInjectionAsFeedID(
+						composition.NewEmptyFeedInjection().SetInjection(
+							composition.NewEmptyInjection().SetMain(
+								composition.NewEmptyInjectionMain().SetSource(composition.InjectionMainSearchSourceAsInjectionMainSource(
+									composition.NewEmptyInjectionMainSearchSource().SetSearch(
+										composition.NewEmptyInjectionMainSearch().SetIndex("products"))))))), "recommendations": *composition.FeedPassthroughAsFeedID(
+						composition.NewEmptyFeedPassthrough().SetPassthrough(
+							composition.NewEmptyPassthrough().SetSource(
+								composition.NewEmptyPassthroughSource().SetExternalProvider(
+									composition.NewEmptyPassthroughExternalProvider().SetConfigurationID("recommendations-provider").SetConfigurationParams(map[string]any{"locale": "fr-CA", "campaign": "Winter ski sale"}).SetParams(map[string]any{"filters": "inStock:true"})))))}).SetFeedsOrder(
+						[]string{"recommendations", "products"})))),
 	))
 	if err != nil {
 		// handle the eventual error
@@ -1701,6 +1824,50 @@ func SnippetForPutCompositionRuleOfComposition4() {
 										composition.NewEmptyInjectedItemExternalProvider().SetIndex("my-index").SetConfigurationID("my-rmn-connection").SetConfigurationParams(map[string]any{"campaign_id": "summer-sale"}).SetOrdering(composition.ExternalProviderOrdering("providerDefined"))))).SetPosition(0).SetLength(3),
 							}),
 					))))))
+	if err != nil {
+		// handle the eventual error
+		panic(err)
+	}
+
+	// >LOG
+	// print the response
+	print(response)
+	// SEPARATOR<
+}
+
+func SnippetForPutCompositionRuleOfComposition5() {
+	/*
+	   Snippet for the putCompositionRule method.
+
+	   puts a passthrough rule consequence
+	*/
+
+	// >SEPARATOR putCompositionRule puts a passthrough rule consequence
+	// Initialize the client
+	client, err := composition.NewClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+	if err != nil {
+		// The client can fail to initialize if you pass an invalid parameter.
+		panic(err)
+	}
+
+	// Call the API
+	response, err := client.PutCompositionRule(client.NewApiPutCompositionRuleRequest(
+		"winter-storefront", "recommend-winter-boots",
+		composition.NewEmptyCompositionRule().SetObjectID("recommend-winter-boots").SetConditions(
+			[]composition.Condition{
+				*composition.NewEmptyCondition().SetAnchoring(composition.Anchoring("is")).SetPattern("Winter boots"),
+			}).
+			SetConsequence(
+				composition.NewEmptyCompositionRuleConsequence().SetBehavior(composition.CompositionPassthroughBehaviorAsCompositionBehavior(
+					composition.NewEmptyCompositionPassthroughBehavior().SetPassthrough(
+						composition.NewEmptyPassthrough().SetSource(
+							composition.NewEmptyPassthroughSource().SetExternalProvider(
+								composition.NewEmptyPassthroughExternalProvider().
+									SetConfigurationID("recommendations-provider").
+									SetConfigurationParams(map[string]any{"locale": "fr-CA", "campaign": "Winter ski sale"}).
+									SetParams(map[string]any{"filters": "inStock:true"}),
+							),
+						)))))))
 	if err != nil {
 		// handle the eventual error
 		panic(err)
@@ -1968,11 +2135,12 @@ func SnippetForSaveRulesOfComposition5() {
 						[]composition.Condition{*composition.NewEmptyCondition().SetAnchoring(composition.Anchoring("is")).SetPattern("trending")}).SetConsequence(
 						composition.NewEmptyCompositionRuleConsequence().SetBehavior(composition.CompositionMultifeedBehaviorAsCompositionBehavior(
 							composition.NewEmptyCompositionMultifeedBehavior().SetMultifeed(
-								composition.NewEmptyMultifeed().SetFeeds(map[string]composition.FeedInjection{"trending": *composition.NewEmptyFeedInjection().SetInjection(
-									composition.NewEmptyInjection().SetMain(
-										composition.NewEmptyInjectionMain().SetSource(composition.InjectionMainRecommendSourceAsInjectionMainSource(
-											composition.NewEmptyInjectionMainRecommendSource().SetRecommend(
-												composition.NewEmptyInjectionMainRecommend().SetIndexName("<YOUR_INDEX_NAME>").SetModel(composition.Model("trending-items")).SetThreshold(50))))))}).SetFeedsOrder(
+								composition.NewEmptyMultifeed().SetFeeds(map[string]composition.FeedID{"trending": *composition.FeedInjectionAsFeedID(
+									composition.NewEmptyFeedInjection().SetInjection(
+										composition.NewEmptyInjection().SetMain(
+											composition.NewEmptyInjectionMain().SetSource(composition.InjectionMainRecommendSourceAsInjectionMainSource(
+												composition.NewEmptyInjectionMainRecommendSource().SetRecommend(
+													composition.NewEmptyInjectionMainRecommend().SetIndexName("<YOUR_INDEX_NAME>").SetModel(composition.Model("trending-items")).SetThreshold(50)))))))}).SetFeedsOrder(
 									[]string{"trending"}))))))),
 			}),
 	))
@@ -2222,6 +2390,37 @@ func SnippetForSearchOfComposition5() {
 				composition.NewEmptyFeedParams().SetFilters("brand:acme AND inStock:true").SetSortBy("Price (asc)")), "banner": *composition.NewEmptyFeedRequest().SetParams(
 				composition.NewEmptyFeedParams().SetQuery("shoes sale").SetFilters(""))}).SetFeedsOrder(
 			[]string{"banner", "organic"})))
+	if err != nil {
+		// handle the eventual error
+		panic(err)
+	}
+
+	// >LOG
+	// print the response
+	print(response)
+	// SEPARATOR<
+}
+
+func SnippetForSearchOfComposition6() {
+	/*
+	   Snippet for the search method.
+
+	   runs with provider overrides and no search parameters
+	*/
+
+	// >SEPARATOR search runs with provider overrides and no search parameters
+	// Initialize the client
+	client, err := composition.NewClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+	if err != nil {
+		// The client can fail to initialize if you pass an invalid parameter.
+		panic(err)
+	}
+
+	// Call the API
+	response, err := client.Search(client.NewApiSearchRequest(
+		"provider-only-run",
+		composition.NewEmptyRequestBody().SetExternalProvider(
+			composition.NewEmptyExternalProvider().SetConfigurationParams(map[string]any{"customer_id": "customer123"}))))
 	if err != nil {
 		// handle the eventual error
 		panic(err)

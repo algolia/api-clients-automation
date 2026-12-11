@@ -3143,7 +3143,7 @@
           }
         }
       },
-      "feedID": {
+      "responseFeedID": {
         "type": "string",
         "description": "The ID of the feed.",
         "example": "products-feed"
@@ -3202,7 +3202,7 @@
         "type": "object",
         "properties": {
           "feedID": {
-            "$ref": "#/components/schemas/feedID"
+            "$ref": "#/components/schemas/responseFeedID"
           },
           "compositions": {
             "additionalProperties": {
@@ -3227,6 +3227,56 @@
           }
         ]
       },
+      "passthroughResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Result from a passthrough behavior, returned exactly under the `payload` field.\n\nIn a multifeed response, `feedID` identifies the entry in `feeds` that produced this result.\n",
+        "x-discriminator-fields": [
+          "payload"
+        ],
+        "properties": {
+          "feedID": {
+            "$ref": "#/components/schemas/responseFeedID"
+          },
+          "payload": {
+            "description": "Unmodified JSON response body returned by the external provider.\n\nThe value can be any valid JSON, including an object, an array, a scalar, or `null`.\n",
+            "example": {
+              "banners": [
+                {
+                  "banner-id": "boots-123",
+                  "name": "Waterproof winter boots"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "payload"
+        ],
+        "example": {
+          "feedID": "recommendations-feed",
+          "payload": {
+            "banners": [
+              {
+                "banner-id": "boots-123",
+                "name": "Waterproof winter boots"
+              }
+            ]
+          }
+        }
+      },
+      "compositionResult": {
+        "type": "object",
+        "description": "Search result set from an injection feed or unmodified JSON payload from a passthrough feed.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/searchResultsItem"
+          },
+          {
+            "$ref": "#/components/schemas/passthroughResult"
+          }
+        ]
+      },
       "processingError": {
         "type": "object",
         "additionalProperties": false,
@@ -3246,9 +3296,9 @@
         "properties": {
           "results": {
             "type": "array",
-            "description": "Search results.",
+            "description": "Search result sets or provider payloads, in feed order.",
             "items": {
-              "$ref": "#/components/schemas/searchResultsItem"
+              "$ref": "#/components/schemas/compositionResult"
             }
           },
           "errors": {
@@ -4564,11 +4614,122 @@
           "injection"
         ]
       },
-      "Behaviour_feedID": {
+      "configurationID": {
+        "type": "string",
+        "description": "Identifier of the external provider configuration.",
+        "example": "my-rmn-connection"
+      },
+      "configurationParams": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "Default values for the configuration placeholders that are not reserved Composition placeholders.",
+        "example": {
+          "campaign_id": "winter-sale",
+          "customer_id": "user123"
+        }
+      },
+      "passthroughExternalProvider": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Configuration of the external provider used by this behavior.\n\nSet `configurationID` to the ID of an existing external provider configuration, which defines how to send the request to the provider.\n\nUse `configurationParams` to supply values for the provider configuration's default placeholders.\n",
+        "properties": {
+          "configurationID": {
+            "$ref": "#/components/schemas/configurationID"
+          },
+          "configurationParams": {
+            "$ref": "#/components/schemas/configurationParams"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Default Composition search parameters used to resolve placeholders in the provider request.\n\nFor example, `query` supplies the default search text. These parameters do not trigger an Algolia index search.\n",
+            "example": {
+              "query": "winter boots"
+            }
+          }
+        },
+        "required": [
+          "configurationID"
+        ],
+        "example": {
+          "configurationID": "banner-provider"
+        }
+      },
+      "passthroughSource": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "The source used to retrieve the passthrough payload, unprocessed and unchanged.",
+        "properties": {
+          "externalProvider": {
+            "$ref": "#/components/schemas/passthroughExternalProvider"
+          }
+        },
+        "required": [
+          "externalProvider"
+        ],
+        "example": {
+          "externalProvider": {
+            "configurationID": "banner-provider"
+          }
+        }
+      },
+      "passthrough": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Behavior that returns an external provider's JSON response without querying an Algolia index.\n\nUse this behavior to include external content, such as product banners, in a Composition response. The provider's JSON response body is returned unchanged in `payload`, rather than converted to Algolia hits.\n",
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/passthroughSource"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "example": {
+          "source": {
+            "externalProvider": {
+              "configurationID": "banner-provider",
+              "configurationParams": {
+                "campaign_id": "winter-sale"
+              },
+              "params": {
+                "query": "winter boots",
+                "hitsPerPage": 5
+              }
+            }
+          }
+        }
+      },
+      "feedPassthrough": {
+        "type": "object",
+        "description": "Passthrough feed in a multifeed Composition.\n\nConfigure this feed under a key such as `banner-feed` in the multifeed `feeds` object. The result includes this key as `feedID` alongside the provider's `payload`.\n",
+        "additionalProperties": false,
+        "properties": {
+          "passthrough": {
+            "$ref": "#/components/schemas/passthrough"
+          }
+        },
+        "required": [
+          "passthrough"
+        ],
+        "example": {
+          "passthrough": {
+            "source": {
+              "externalProvider": {
+                "configurationID": "recommendations-provider"
+              }
+            }
+          }
+        }
+      },
+      "feedID": {
         "type": "object",
         "oneOf": [
           {
             "$ref": "#/components/schemas/feedInjection"
+          },
+          {
+            "$ref": "#/components/schemas/feedPassthrough"
           }
         ]
       },
@@ -4579,9 +4740,9 @@
         "properties": {
           "feeds": {
             "type": "object",
-            "description": "A key-value store of Feed ID to Feed. Currently, the only supported Feed type is an Injection.",
+            "description": "A mapping of feed IDs to injection or passthrough feeds.",
             "additionalProperties": {
-              "$ref": "#/components/schemas/Behaviour_feedID"
+              "$ref": "#/components/schemas/feedID"
             }
           },
           "feedsOrder": {
@@ -4633,11 +4794,21 @@
                   }
                 }
               }
+            },
+            "banner-feed": {
+              "passthrough": {
+                "source": {
+                  "externalProvider": {
+                    "configurationID": "external-provider"
+                  }
+                }
+              }
             }
           },
           "feedsOrder": [
             "products-feed",
-            "articles-feed"
+            "articles-feed",
+            "banner-feed"
           ]
         }
       },
@@ -4654,16 +4825,43 @@
           "multifeed"
         ]
       },
-      "compositionBehavior": {
+      "compositionPassthroughBehavior": {
         "type": "object",
         "additionalProperties": false,
-        "description": "An object containing either an `injection` or `multifeed` behavior schema, but not both.",
+        "description": "Standalone Composition behavior that returns an external provider's JSON response.\n\nUse this behavior when the Composition only needs to return provider content. To combine provider content with other feeds, configure a passthrough feed in a multifeed behavior instead.\n",
+        "x-discriminator-fields": [
+          "passthrough"
+        ],
+        "properties": {
+          "passthrough": {
+            "$ref": "#/components/schemas/passthrough"
+          }
+        },
+        "required": [
+          "passthrough"
+        ],
+        "example": {
+          "passthrough": {
+            "source": {
+              "externalProvider": {
+                "configurationID": "banner-provider"
+              }
+            }
+          }
+        }
+      },
+      "compositionBehavior": {
+        "type": "object",
+        "description": "An object containing exactly one `injection`, `multifeed`, or `passthrough` behavior schema.",
         "oneOf": [
           {
             "$ref": "#/components/schemas/compositionInjectionBehavior"
           },
           {
             "$ref": "#/components/schemas/compositionMultifeedBehavior"
+          },
+          {
+            "$ref": "#/components/schemas/compositionPassthroughBehavior"
           }
         ]
       },

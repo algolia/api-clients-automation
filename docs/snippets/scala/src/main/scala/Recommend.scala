@@ -962,9 +962,84 @@ class SnippetRecommendClient {
 
   /** Snippet for the getRecommendations method.
     *
-    * get multiple recommendations with minimal parameters
+    * get recommendations for recommended-for-you model with minimal parameters
     */
   def snippetForRecommendClientGetRecommendations5(): Unit = {
+    // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with minimal parameters
+    // Initialize the client
+    val client = RecommendClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
+
+    // Call the API
+    val response = Await.result(
+      client.getRecommendations(
+        getRecommendationsParams = GetRecommendationsParams(
+          requests = Seq(
+            RecommendedForYouQuery(
+              indexName = "<YOUR_INDEX_NAME>",
+              model = RecommendedForYouModel.withName("recommended-for-you"),
+              threshold = 0.0,
+              queryParameters = RecommendedForYouQueryParameters(
+                userToken = "user-1"
+              )
+            )
+          )
+        )
+      ),
+      Duration(100, "sec")
+    )
+    // >LOG
+    // print the response
+    println(response)
+    // SEPARATOR<
+  }
+
+  /** Snippet for the getRecommendations method.
+    *
+    * get recommendations for recommended-for-you model with all parameters
+    */
+  def snippetForRecommendClientGetRecommendations6(): Unit = {
+    // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with all parameters
+    // Initialize the client
+    val client = RecommendClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
+
+    // Call the API
+    val response = Await.result(
+      client.getRecommendations(
+        getRecommendationsParams = GetRecommendationsParams(
+          requests = Seq(
+            RecommendedForYouQuery(
+              indexName = "<YOUR_INDEX_NAME>",
+              model = RecommendedForYouModel.withName("recommended-for-you"),
+              threshold = 42.1,
+              maxRecommendations = Some(10),
+              queryParameters = RecommendedForYouQueryParameters(
+                userToken = "user-1",
+                filters = Some("category:shoes"),
+                facetFilters = Some(FacetFilters(Seq(FacetFilters("brand:apple")))),
+                numericFilters = Some(NumericFilters(Seq(NumericFilters("price<100")))),
+                tagFilters = Some(TagFilters(Seq(TagFilters("new")))),
+                attributesToRetrieve = Some(Seq("name", "price")),
+                analytics = Some(true),
+                clickAnalytics = Some(true),
+                analyticsTags = Some(Seq("home-page"))
+              )
+            )
+          )
+        )
+      ),
+      Duration(100, "sec")
+    )
+    // >LOG
+    // print the response
+    println(response)
+    // SEPARATOR<
+  }
+
+  /** Snippet for the getRecommendations method.
+    *
+    * get multiple recommendations with minimal parameters
+    */
+  def snippetForRecommendClientGetRecommendations7(): Unit = {
     // >SEPARATOR getRecommendations get multiple recommendations with minimal parameters
     // Initialize the client
     val client = RecommendClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -1001,7 +1076,7 @@ class SnippetRecommendClient {
     *
     * get multiple recommendations with all parameters
     */
-  def snippetForRecommendClientGetRecommendations6(): Unit = {
+  def snippetForRecommendClientGetRecommendations8(): Unit = {
     // >SEPARATOR getRecommendations get multiple recommendations with all parameters
     // Initialize the client
     val client = RecommendClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")
@@ -1064,7 +1139,7 @@ class SnippetRecommendClient {
     *
     * get frequently bought together recommendations
     */
-  def snippetForRecommendClientGetRecommendations7(): Unit = {
+  def snippetForRecommendClientGetRecommendations9(): Unit = {
     // >SEPARATOR getRecommendations get frequently bought together recommendations
     // Initialize the client
     val client = RecommendClient(appId = "ALGOLIA_APPLICATION_ID", apiKey = "ALGOLIA_API_KEY")

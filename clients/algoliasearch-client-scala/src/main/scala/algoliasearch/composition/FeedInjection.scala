@@ -27,8 +27,10 @@
   */
 package algoliasearch.composition
 
+import algoliasearch.composition.Injection
+
 /** Feed formatted as an injection.
   */
 case class FeedInjection(
     injection: Injection
-)
+) extends FeedIDTrait

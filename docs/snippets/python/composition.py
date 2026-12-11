@@ -1605,6 +1605,146 @@ def snippet_for_put_composition9():
     # SEPARATOR<
 
 
+def snippet_for_put_composition10():
+    """
+    Snippet for the putComposition method.
+
+    puts a passthrough composition
+    """
+    # >SEPARATOR putComposition puts a passthrough composition
+    # Initialize the client
+    # In an asynchronous context, you can use CompositionClient instead, which exposes the exact same methods.
+    client = CompositionClientSync("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+    # Call the API
+    response = client.put_composition(
+        composition_id="winter-recommendations",
+        composition={
+            "objectID": "winter-recommendations",
+            "name": "Winter recommendations",
+            "behavior": {
+                "passthrough": {
+                    "source": {
+                        "externalProvider": {
+                            "configurationID": "recommendations-provider",
+                            "configurationParams": {
+                                "locale": "fr-CA",
+                                "campaign": "Winter ski sale",
+                            },
+                            "params": {
+                                "filters": "inStock:true",
+                            },
+                        },
+                    },
+                },
+            },
+        },
+    )
+
+    # >LOG
+    # print the response
+    print(response)
+    # SEPARATOR<
+
+
+def snippet_for_put_composition11():
+    """
+    Snippet for the putComposition method.
+
+    puts passthrough with only the required provider configuration
+    """
+    # >SEPARATOR putComposition puts passthrough with only the required provider configuration
+    # Initialize the client
+    # In an asynchronous context, you can use CompositionClient instead, which exposes the exact same methods.
+    client = CompositionClientSync("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+    # Call the API
+    response = client.put_composition(
+        composition_id="provider-only-passthrough",
+        composition={
+            "objectID": "provider-only-passthrough",
+            "name": "Provider-only passthrough",
+            "behavior": {
+                "passthrough": {
+                    "source": {
+                        "externalProvider": {
+                            "configurationID": "recommendations-provider",
+                        },
+                    },
+                },
+            },
+        },
+    )
+
+    # >LOG
+    # print the response
+    print(response)
+    # SEPARATOR<
+
+
+def snippet_for_put_composition12():
+    """
+    Snippet for the putComposition method.
+
+    puts mixed injection and passthrough feeds
+    """
+    # >SEPARATOR putComposition puts mixed injection and passthrough feeds
+    # Initialize the client
+    # In an asynchronous context, you can use CompositionClient instead, which exposes the exact same methods.
+    client = CompositionClientSync("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+    # Call the API
+    response = client.put_composition(
+        composition_id="winter-storefront",
+        composition={
+            "objectID": "winter-storefront",
+            "name": "Winter storefront",
+            "behavior": {
+                "multifeed": {
+                    "feeds": {
+                        "products": {
+                            "injection": {
+                                "main": {
+                                    "source": {
+                                        "search": {
+                                            "index": "products",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        "recommendations": {
+                            "passthrough": {
+                                "source": {
+                                    "externalProvider": {
+                                        "configurationID": "recommendations-provider",
+                                        "configurationParams": {
+                                            "locale": "fr-CA",
+                                            "campaign": "Winter ski sale",
+                                        },
+                                        "params": {
+                                            "filters": "inStock:true",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    },
+                    "feedsOrder": [
+                        "recommendations",
+                        "products",
+                    ],
+                },
+            },
+        },
+    )
+
+    # >LOG
+    # print the response
+    print(response)
+    # SEPARATOR<
+
+
 def snippet_for_put_composition_rule():
     """
     Snippet for the putCompositionRule method.
@@ -1925,6 +2065,56 @@ def snippet_for_put_composition_rule4():
                                 "length": 3,
                             },
                         ],
+                    },
+                },
+            },
+        },
+    )
+
+    # >LOG
+    # print the response
+    print(response)
+    # SEPARATOR<
+
+
+def snippet_for_put_composition_rule5():
+    """
+    Snippet for the putCompositionRule method.
+
+    puts a passthrough rule consequence
+    """
+    # >SEPARATOR putCompositionRule puts a passthrough rule consequence
+    # Initialize the client
+    # In an asynchronous context, you can use CompositionClient instead, which exposes the exact same methods.
+    client = CompositionClientSync("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+    # Call the API
+    response = client.put_composition_rule(
+        composition_id="winter-storefront",
+        object_id="recommend-winter-boots",
+        composition_rule={
+            "objectID": "recommend-winter-boots",
+            "conditions": [
+                {
+                    "anchoring": "is",
+                    "pattern": "Winter boots",
+                },
+            ],
+            "consequence": {
+                "behavior": {
+                    "passthrough": {
+                        "source": {
+                            "externalProvider": {
+                                "configurationID": "recommendations-provider",
+                                "configurationParams": {
+                                    "locale": "fr-CA",
+                                    "campaign": "Winter ski sale",
+                                },
+                                "params": {
+                                    "filters": "inStock:true",
+                                },
+                            },
+                        },
                     },
                 },
             },
@@ -2623,6 +2813,35 @@ def snippet_for_search5():
                 "banner",
                 "organic",
             ],
+        },
+    )
+
+    # >LOG
+    # print the response
+    print(response)
+    # SEPARATOR<
+
+
+def snippet_for_search6():
+    """
+    Snippet for the search method.
+
+    runs with provider overrides and no search parameters
+    """
+    # >SEPARATOR search runs with provider overrides and no search parameters
+    # Initialize the client
+    # In an asynchronous context, you can use CompositionClient instead, which exposes the exact same methods.
+    client = CompositionClientSync("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+    # Call the API
+    response = client.search(
+        composition_id="provider-only-run",
+        request_body={
+            "externalProvider": {
+                "configurationParams": {
+                    "customer_id": "customer123",
+                },
+            },
         },
     )
 

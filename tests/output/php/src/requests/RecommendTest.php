@@ -793,8 +793,79 @@ class RecommendTest extends TestCase implements HttpClientInterface
         ]);
     }
 
-    #[TestDox('get multiple recommendations with minimal parameters')]
+    #[TestDox('get recommendations for recommended-for-you model with minimal parameters')]
     public function testGetRecommendations5(): void
+    {
+        $client = $this->getClient();
+        $client->getRecommendations(
+            ['requests' => [
+                ['indexName' => 'indexName',
+                    'model' => 'recommended-for-you',
+                    'threshold' => 0.0,
+                    'queryParameters' => ['userToken' => 'user-1',
+                    ],
+                ],
+            ],
+            ],
+        );
+
+        $this->assertRequests([
+            [
+                'path' => '/1/indexes/*/recommendations',
+                'method' => 'POST',
+                'body' => json_decode('{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":0.0,"queryParameters":{"userToken":"user-1"}}]}'),
+            ],
+        ]);
+    }
+
+    #[TestDox('get recommendations for recommended-for-you model with all parameters')]
+    public function testGetRecommendations6(): void
+    {
+        $client = $this->getClient();
+        $client->getRecommendations(
+            ['requests' => [
+                ['indexName' => 'indexName',
+                    'model' => 'recommended-for-you',
+                    'threshold' => 42.1,
+                    'maxRecommendations' => 10,
+                    'queryParameters' => ['userToken' => 'user-1',
+                        'filters' => 'category:shoes',
+                        'facetFilters' => [
+                            'brand:apple',
+                        ],
+                        'numericFilters' => [
+                            'price<100',
+                        ],
+                        'tagFilters' => [
+                            'new',
+                        ],
+                        'attributesToRetrieve' => [
+                            'name',
+
+                            'price',
+                        ],
+                        'analytics' => true,
+                        'clickAnalytics' => true,
+                        'analyticsTags' => [
+                            'home-page',
+                        ],
+                    ],
+                ],
+            ],
+            ],
+        );
+
+        $this->assertRequests([
+            [
+                'path' => '/1/indexes/*/recommendations',
+                'method' => 'POST',
+                'body' => json_decode('{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"]}}]}'),
+            ],
+        ]);
+    }
+
+    #[TestDox('get multiple recommendations with minimal parameters')]
+    public function testGetRecommendations7(): void
     {
         $client = $this->getClient();
         $client->getRecommendations(
@@ -824,7 +895,7 @@ class RecommendTest extends TestCase implements HttpClientInterface
     }
 
     #[TestDox('get multiple recommendations with all parameters')]
-    public function testGetRecommendations6(): void
+    public function testGetRecommendations8(): void
     {
         $client = $this->getClient();
         $client->getRecommendations(
@@ -876,7 +947,7 @@ class RecommendTest extends TestCase implements HttpClientInterface
     }
 
     #[TestDox('get frequently bought together recommendations')]
-    public function testGetRecommendations7(): void
+    public function testGetRecommendations9(): void
     {
         $client = $this->getClient();
         $client->getRecommendations(

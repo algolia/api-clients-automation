@@ -876,16 +876,13 @@ func TestComposition_PutComposition(t *testing.T) {
 				SetName("multifeed with recommend main").
 				SetBehavior(composition.CompositionMultifeedBehaviorAsCompositionBehavior(
 					composition.NewEmptyCompositionMultifeedBehavior().SetMultifeed(
-						composition.NewEmptyMultifeed().
-							SetFeeds(map[string]composition.FeedInjection{"trending": *composition.NewEmptyFeedInjection().SetInjection(
+						composition.NewEmptyMultifeed().SetFeeds(map[string]composition.FeedID{"trending": *composition.FeedInjectionAsFeedID(
+							composition.NewEmptyFeedInjection().SetInjection(
 								composition.NewEmptyInjection().SetMain(
 									composition.NewEmptyInjectionMain().SetSource(composition.InjectionMainRecommendSourceAsInjectionMainSource(
 										composition.NewEmptyInjectionMainRecommendSource().SetRecommend(
-											composition.NewEmptyInjectionMainRecommend().SetIndexName("products").SetModel(composition.Model("trending-items")).SetThreshold(50))))))}).
-							SetFeedsOrder(
-								[]string{"trending"}),
-					),
-				)),
+											composition.NewEmptyInjectionMainRecommend().SetIndexName("products").SetModel(composition.Model("trending-items")).SetThreshold(50)))))))}).SetFeedsOrder(
+							[]string{"trending"})))),
 		))
 		require.NoError(t, err)
 
@@ -903,8 +900,8 @@ func TestComposition_PutComposition(t *testing.T) {
 				SetName("my composition").
 				SetBehavior(composition.CompositionMultifeedBehaviorAsCompositionBehavior(
 					composition.NewEmptyCompositionMultifeedBehavior().SetMultifeed(
-						composition.NewEmptyMultifeed().
-							SetFeeds(map[string]composition.FeedInjection{"products": *composition.NewEmptyFeedInjection().SetInjection(
+						composition.NewEmptyMultifeed().SetFeeds(map[string]composition.FeedID{"products": *composition.FeedInjectionAsFeedID(
+							composition.NewEmptyFeedInjection().SetInjection(
 								composition.NewEmptyInjection().SetMain(
 									composition.NewEmptyInjectionMain().SetSource(composition.InjectionMainSearchSourceAsInjectionMainSource(
 										composition.NewEmptyInjectionMainSearchSource().SetSearch(
@@ -913,7 +910,8 @@ func TestComposition_PutComposition(t *testing.T) {
 									[]composition.InjectionInjectedItem{*composition.NewEmptyInjectionInjectedItem().SetKey("featured-products").SetSource(composition.InjectedItemSearchSourceAsInjectedItemSource(
 										composition.NewEmptyInjectedItemSearchSource().SetSearch(
 											composition.NewEmptyInjectedItemSearch().SetIndex("products").SetParams(
-												composition.NewEmptyBaseInjectionQueryParameters().SetFilters("featured:true"))))).SetPosition(0).SetLength(2)})), "articles": *composition.NewEmptyFeedInjection().SetInjection(
+												composition.NewEmptyBaseInjectionQueryParameters().SetFilters("featured:true"))))).SetPosition(0).SetLength(2)}))), "articles": *composition.FeedInjectionAsFeedID(
+							composition.NewEmptyFeedInjection().SetInjection(
 								composition.NewEmptyInjection().SetMain(
 									composition.NewEmptyInjectionMain().SetSource(composition.InjectionMainSearchSourceAsInjectionMainSource(
 										composition.NewEmptyInjectionMainSearchSource().SetSearch(
@@ -923,17 +921,15 @@ func TestComposition_PutComposition(t *testing.T) {
 									[]composition.InjectionInjectedItem{*composition.NewEmptyInjectionInjectedItem().SetKey("editorial-picks").SetSource(composition.InjectedItemSearchSourceAsInjectedItemSource(
 										composition.NewEmptyInjectedItemSearchSource().SetSearch(
 											composition.NewEmptyInjectedItemSearch().SetIndex("articles").SetParams(
-												composition.NewEmptyBaseInjectionQueryParameters().SetFilters("editorial_pick:true"))))).SetPosition(0).SetLength(1)})), "videos": *composition.NewEmptyFeedInjection().SetInjection(
+												composition.NewEmptyBaseInjectionQueryParameters().SetFilters("editorial_pick:true"))))).SetPosition(0).SetLength(1)}))), "videos": *composition.FeedInjectionAsFeedID(
+							composition.NewEmptyFeedInjection().SetInjection(
 								composition.NewEmptyInjection().SetMain(
 									composition.NewEmptyInjectionMain().SetSource(composition.InjectionMainSearchSourceAsInjectionMainSource(
 										composition.NewEmptyInjectionMainSearchSource().SetSearch(
 											composition.NewEmptyInjectionMainSearch().SetIndex("videos").SetParams(
 												composition.NewEmptyMainInjectionQueryParameters().SetHitsPerPage(3).SetAttributesToRetrieve(
-													[]string{"title", "thumbnail", "duration"})))))))}).
-							SetFeedsOrder(
-								[]string{"products", "articles", "videos"}),
-					),
-				)),
+													[]string{"title", "thumbnail", "duration"}))))))))}).SetFeedsOrder(
+							[]string{"products", "articles", "videos"})))),
 		))
 		require.NoError(t, err)
 
@@ -979,6 +975,79 @@ func TestComposition_PutComposition(t *testing.T) {
 
 		jsonassert.New(t).
 			Assertf(*echo.Body, "%s", `{"objectID":"my-external-provider-compo","name":"my external provider composition","behavior":{"injection":{"main":{"source":{"externalProvider":{"index":"products","configurationID":"my-rmn-connection","configurationParams":{"campaign_id":"summer-sale","customer_id":"customer-default"},"params":{"filters":"instock:true"},"ordering":"providerDefined"}}},"injectedItems":[{"key":"sponsored","source":{"externalProvider":{"index":"products","configurationID":"my-rmn-connection","configurationParams":{"campaign_id":"summer-sale"}}},"position":0,"length":2}]}}}`)
+	})
+	t.Run("puts a passthrough composition", func(t *testing.T) {
+		_, err := client.PutComposition(client.NewApiPutCompositionRequest(
+			"winter-recommendations",
+			composition.NewEmptyComposition().
+				SetObjectID("winter-recommendations").
+				SetName("Winter recommendations").
+				SetBehavior(composition.CompositionPassthroughBehaviorAsCompositionBehavior(
+					composition.NewEmptyCompositionPassthroughBehavior().SetPassthrough(
+						composition.NewEmptyPassthrough().SetSource(
+							composition.NewEmptyPassthroughSource().SetExternalProvider(
+								composition.NewEmptyPassthroughExternalProvider().
+									SetConfigurationID("recommendations-provider").
+									SetConfigurationParams(map[string]any{"locale": "fr-CA", "campaign": "Winter ski sale"}).
+									SetParams(map[string]any{"filters": "inStock:true"}),
+							),
+						)))),
+		))
+		require.NoError(t, err)
+
+		require.Equal(t, "/1/compositions/winter-recommendations", echo.Path)
+		require.Equal(t, "PUT", echo.Method)
+
+		jsonassert.New(t).
+			Assertf(*echo.Body, "%s", `{"objectID":"winter-recommendations","name":"Winter recommendations","behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}}`)
+	})
+	t.Run("puts passthrough with only the required provider configuration", func(t *testing.T) {
+		_, err := client.PutComposition(client.NewApiPutCompositionRequest(
+			"provider-only-passthrough",
+			composition.NewEmptyComposition().
+				SetObjectID("provider-only-passthrough").
+				SetName("Provider-only passthrough").
+				SetBehavior(composition.CompositionPassthroughBehaviorAsCompositionBehavior(
+					composition.NewEmptyCompositionPassthroughBehavior().SetPassthrough(
+						composition.NewEmptyPassthrough().SetSource(
+							composition.NewEmptyPassthroughSource().SetExternalProvider(
+								composition.NewEmptyPassthroughExternalProvider().SetConfigurationID("recommendations-provider")))))),
+		))
+		require.NoError(t, err)
+
+		require.Equal(t, "/1/compositions/provider-only-passthrough", echo.Path)
+		require.Equal(t, "PUT", echo.Method)
+
+		jsonassert.New(t).
+			Assertf(*echo.Body, "%s", `{"objectID":"provider-only-passthrough","name":"Provider-only passthrough","behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider"}}}}}`)
+	})
+	t.Run("puts mixed injection and passthrough feeds", func(t *testing.T) {
+		_, err := client.PutComposition(client.NewApiPutCompositionRequest(
+			"winter-storefront",
+			composition.NewEmptyComposition().
+				SetObjectID("winter-storefront").
+				SetName("Winter storefront").
+				SetBehavior(composition.CompositionMultifeedBehaviorAsCompositionBehavior(
+					composition.NewEmptyCompositionMultifeedBehavior().SetMultifeed(
+						composition.NewEmptyMultifeed().SetFeeds(map[string]composition.FeedID{"products": *composition.FeedInjectionAsFeedID(
+							composition.NewEmptyFeedInjection().SetInjection(
+								composition.NewEmptyInjection().SetMain(
+									composition.NewEmptyInjectionMain().SetSource(composition.InjectionMainSearchSourceAsInjectionMainSource(
+										composition.NewEmptyInjectionMainSearchSource().SetSearch(
+											composition.NewEmptyInjectionMainSearch().SetIndex("products"))))))), "recommendations": *composition.FeedPassthroughAsFeedID(
+							composition.NewEmptyFeedPassthrough().SetPassthrough(
+								composition.NewEmptyPassthrough().SetSource(
+									composition.NewEmptyPassthroughSource().SetExternalProvider(
+										composition.NewEmptyPassthroughExternalProvider().SetConfigurationID("recommendations-provider").SetConfigurationParams(map[string]any{"locale": "fr-CA", "campaign": "Winter ski sale"}).SetParams(map[string]any{"filters": "inStock:true"})))))}).SetFeedsOrder(
+							[]string{"recommendations", "products"})))),
+		))
+		require.NoError(t, err)
+
+		require.Equal(t, "/1/compositions/winter-storefront", echo.Path)
+		require.Equal(t, "PUT", echo.Method)
+
+		jsonassert.New(t).
+			Assertf(*echo.Body, "%s", `{"objectID":"winter-storefront","name":"Winter storefront","behavior":{"multifeed":{"feeds":{"products":{"injection":{"main":{"source":{"search":{"index":"products"}}}}},"recommendations":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}},"feedsOrder":["recommendations","products"]}}}`)
 	})
 }
 
@@ -1143,6 +1212,32 @@ func TestComposition_PutCompositionRule(t *testing.T) {
 		jsonassert.New(t).
 			Assertf(*echo.Body, "%s", `{"objectID":"rule-with-external-provider-source","conditions":[{"anchoring":"contains","pattern":"harry"}],"consequence":{"behavior":{"injection":{"main":{"source":{"search":{"index":"my-index"}}},"injectedItems":[{"key":"my-unique-external-provider-group-from-rule-key","source":{"externalProvider":{"index":"my-index","configurationID":"my-rmn-connection","configurationParams":{"campaign_id":"summer-sale"},"ordering":"providerDefined"}},"position":0,"length":3}]}}}}`)
 	})
+	t.Run("puts a passthrough rule consequence", func(t *testing.T) {
+		_, err := client.PutCompositionRule(client.NewApiPutCompositionRuleRequest(
+			"winter-storefront", "recommend-winter-boots",
+			composition.NewEmptyCompositionRule().SetObjectID("recommend-winter-boots").SetConditions(
+				[]composition.Condition{
+					*composition.NewEmptyCondition().SetAnchoring(composition.Anchoring("is")).SetPattern("Winter boots"),
+				}).
+				SetConsequence(
+					composition.NewEmptyCompositionRuleConsequence().SetBehavior(composition.CompositionPassthroughBehaviorAsCompositionBehavior(
+						composition.NewEmptyCompositionPassthroughBehavior().SetPassthrough(
+							composition.NewEmptyPassthrough().SetSource(
+								composition.NewEmptyPassthroughSource().SetExternalProvider(
+									composition.NewEmptyPassthroughExternalProvider().
+										SetConfigurationID("recommendations-provider").
+										SetConfigurationParams(map[string]any{"locale": "fr-CA", "campaign": "Winter ski sale"}).
+										SetParams(map[string]any{"filters": "inStock:true"}),
+								),
+							)))))))
+		require.NoError(t, err)
+
+		require.Equal(t, "/1/compositions/winter-storefront/rules/recommend-winter-boots", echo.Path)
+		require.Equal(t, "PUT", echo.Method)
+
+		jsonassert.New(t).
+			Assertf(*echo.Body, "%s", `{"objectID":"recommend-winter-boots","conditions":[{"anchoring":"is","pattern":"Winter boots"}],"consequence":{"behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}}}`)
+	})
 }
 
 func TestComposition_SaveRules(t *testing.T) {
@@ -1302,11 +1397,12 @@ func TestComposition_SaveRules(t *testing.T) {
 							[]composition.Condition{*composition.NewEmptyCondition().SetAnchoring(composition.Anchoring("is")).SetPattern("trending")}).SetConsequence(
 							composition.NewEmptyCompositionRuleConsequence().SetBehavior(composition.CompositionMultifeedBehaviorAsCompositionBehavior(
 								composition.NewEmptyCompositionMultifeedBehavior().SetMultifeed(
-									composition.NewEmptyMultifeed().SetFeeds(map[string]composition.FeedInjection{"trending": *composition.NewEmptyFeedInjection().SetInjection(
-										composition.NewEmptyInjection().SetMain(
-											composition.NewEmptyInjectionMain().SetSource(composition.InjectionMainRecommendSourceAsInjectionMainSource(
-												composition.NewEmptyInjectionMainRecommendSource().SetRecommend(
-													composition.NewEmptyInjectionMainRecommend().SetIndexName("products").SetModel(composition.Model("trending-items")).SetThreshold(50))))))}).SetFeedsOrder(
+									composition.NewEmptyMultifeed().SetFeeds(map[string]composition.FeedID{"trending": *composition.FeedInjectionAsFeedID(
+										composition.NewEmptyFeedInjection().SetInjection(
+											composition.NewEmptyInjection().SetMain(
+												composition.NewEmptyInjectionMain().SetSource(composition.InjectionMainRecommendSourceAsInjectionMainSource(
+													composition.NewEmptyInjectionMainRecommendSource().SetRecommend(
+														composition.NewEmptyInjectionMainRecommend().SetIndexName("products").SetModel(composition.Model("trending-items")).SetThreshold(50)))))))}).SetFeedsOrder(
 										[]string{"trending"}))))))),
 				}),
 		))
@@ -1442,6 +1538,18 @@ func TestComposition_Search(t *testing.T) {
 
 		jsonassert.New(t).
 			Assertf(*echo.Body, "%s", `{"params":{"query":"shoes","filters":"brand:acme"},"feeds":{"organic":{"params":{"filters":"brand:acme AND inStock:true","sortBy":"Price (asc)"}},"banner":{"params":{"query":"shoes sale","filters":""}}},"feedsOrder":["banner","organic"]}`)
+	})
+	t.Run("runs with provider overrides and no search parameters", func(t *testing.T) {
+		_, err := client.Search(client.NewApiSearchRequest(
+			"provider-only-run",
+			composition.NewEmptyRequestBody().SetExternalProvider(
+				composition.NewEmptyExternalProvider().SetConfigurationParams(map[string]any{"customer_id": "customer123"}))))
+		require.NoError(t, err)
+
+		require.Equal(t, "/1/compositions/provider-only-run/run", echo.Path)
+		require.Equal(t, "POST", echo.Method)
+
+		jsonassert.New(t).Assertf(*echo.Body, "%s", `{"externalProvider":{"configurationParams":{"customer_id":"customer123"}}}`)
 	})
 }
 

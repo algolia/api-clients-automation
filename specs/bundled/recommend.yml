@@ -3102,6 +3102,85 @@ components:
       allOf:
         - $ref: '#/components/schemas/baseRecommendRequest'
         - $ref: '#/components/schemas/lookingSimilar'
+    threshold:
+      type: number
+      format: double
+      minimum: 0
+      maximum: 100
+      description: Minimum score a recommendation must have to be included in the response.
+    maxRecommendations:
+      type: integer
+      minimum: 1
+      maximum: 30
+      default: 30
+      description: >
+        Maximum number of recommendations to retrieve.
+
+        By default, all recommendations are returned and no fallback request is
+        made.
+
+        Depending on the available recommendations and the other request
+        parameters,
+
+        the actual number of recommendations may be lower than this value.
+    recommendedForYouModel:
+      type: string
+      description: >
+        Recommended for you model.
+
+
+        This model recommends items based on the personalization profile of the
+        user with the ID `userToken`.
+
+        Users without a profile get no recommendations.
+      enum:
+        - recommended-for-you
+    recommendedForYouQueryParameters:
+      title: Recommended for you query parameters
+      description: Parameters for filtering the recommendations.
+      type: object
+      additionalProperties: false
+      properties:
+        userToken:
+          $ref: '#/components/schemas/userToken'
+        filters:
+          $ref: '#/components/schemas/filters'
+        facetFilters:
+          $ref: '#/components/schemas/facetFilters'
+        numericFilters:
+          $ref: '#/components/schemas/numericFilters'
+        tagFilters:
+          $ref: '#/components/schemas/tagFilters'
+        attributesToRetrieve:
+          $ref: '#/components/schemas/attributesToRetrieve'
+        analytics:
+          $ref: '#/components/schemas/analytics'
+        clickAnalytics:
+          $ref: '#/components/schemas/clickAnalytics'
+        analyticsTags:
+          $ref: '#/components/schemas/analyticsTags'
+      required:
+        - userToken
+    recommendedForYouQuery:
+      title: Recommended for you
+      type: object
+      additionalProperties: false
+      properties:
+        indexName:
+          $ref: '#/components/schemas/indexName'
+        threshold:
+          $ref: '#/components/schemas/threshold'
+        maxRecommendations:
+          $ref: '#/components/schemas/maxRecommendations'
+        model:
+          $ref: '#/components/schemas/recommendedForYouModel'
+        queryParameters:
+          $ref: '#/components/schemas/recommendedForYouQueryParameters'
+      required:
+        - indexName
+        - threshold
+        - model
+        - queryParameters
     recommendationsRequest:
       oneOf:
         - $ref: '#/components/schemas/boughtTogetherQuery'
@@ -3109,6 +3188,7 @@ components:
         - $ref: '#/components/schemas/trendingItemsQuery'
         - $ref: '#/components/schemas/trendingFacetsQuery'
         - $ref: '#/components/schemas/lookingSimilarQuery'
+        - $ref: '#/components/schemas/recommendedForYouQuery'
     processingTimeMS:
       type: integer
       description: Time the server took to process the request, in milliseconds.

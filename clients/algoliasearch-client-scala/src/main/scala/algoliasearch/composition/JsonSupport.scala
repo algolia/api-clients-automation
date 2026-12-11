@@ -55,8 +55,10 @@ object JsonSupport {
     AroundRadiusSerializer :+
     BatchCompositionActionSerializer :+
     CompositionBehaviorSerializer :+
+    CompositionResultSerializer :+
     DistinctSerializer :+
     FacetFiltersSerializer :+
+    FeedIDSerializer :+
     HighlightResultSerializer :+
     IgnorePluralsSerializer :+
     InjectedItemSourceSerializer :+

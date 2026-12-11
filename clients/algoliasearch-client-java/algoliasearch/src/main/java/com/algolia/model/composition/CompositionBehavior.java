@@ -11,7 +11,7 @@ import com.fasterxml.jackson.databind.annotation.*;
 import java.io.IOException;
 import java.util.logging.Logger;
 
-/** An object containing either an `injection` or `multifeed` behavior schema, but not both. */
+/** An object containing exactly one `injection`, `multifeed`, or `passthrough` behavior schema. */
 @JsonDeserialize(using = CompositionBehavior.Deserializer.class)
 public interface CompositionBehavior {
   class Deserializer extends JsonDeserializer<CompositionBehavior> {
@@ -40,6 +40,19 @@ public interface CompositionBehavior {
           // deserialization failed, continue
           LOGGER.finest(
             "Failed to deserialize oneOf CompositionMultifeedBehavior (error: " + e.getMessage() + ") (type: CompositionMultifeedBehavior)"
+          );
+        }
+      }
+      // deserialize CompositionPassthroughBehavior
+      if (tree.isObject() && tree.has("passthrough")) {
+        try (JsonParser parser = tree.traverse(jp.getCodec())) {
+          return parser.readValueAs(CompositionPassthroughBehavior.class);
+        } catch (Exception e) {
+          // deserialization failed, continue
+          LOGGER.finest(
+            "Failed to deserialize oneOf CompositionPassthroughBehavior (error: " +
+              e.getMessage() +
+              ") (type: CompositionPassthroughBehavior)"
           );
         }
       }

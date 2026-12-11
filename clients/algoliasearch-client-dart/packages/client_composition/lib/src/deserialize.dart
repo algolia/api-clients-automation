@@ -21,6 +21,7 @@ import 'package:algolia_client_composition/src/model/composition_id_ranking_info
 import 'package:algolia_client_composition/src/model/composition_injection_behavior.dart';
 import 'package:algolia_client_composition/src/model/composition_metadata.dart';
 import 'package:algolia_client_composition/src/model/composition_multifeed_behavior.dart';
+import 'package:algolia_client_composition/src/model/composition_passthrough_behavior.dart';
 import 'package:algolia_client_composition/src/model/composition_ranking_info.dart';
 import 'package:algolia_client_composition/src/model/composition_rule.dart';
 import 'package:algolia_client_composition/src/model/composition_rule_consequence.dart';
@@ -46,6 +47,7 @@ import 'package:algolia_client_composition/src/model/facet_ordering.dart';
 import 'package:algolia_client_composition/src/model/facet_stats.dart';
 import 'package:algolia_client_composition/src/model/feed_injection.dart';
 import 'package:algolia_client_composition/src/model/feed_params.dart';
+import 'package:algolia_client_composition/src/model/feed_passthrough.dart';
 import 'package:algolia_client_composition/src/model/feed_request.dart';
 import 'package:algolia_client_composition/src/model/get_task_response.dart';
 import 'package:algolia_client_composition/src/model/highlight_result_option.dart';
@@ -81,6 +83,10 @@ import 'package:algolia_client_composition/src/model/multifeed.dart';
 import 'package:algolia_client_composition/src/model/multiple_batch_request.dart';
 import 'package:algolia_client_composition/src/model/multiple_batch_response.dart';
 import 'package:algolia_client_composition/src/model/params.dart';
+import 'package:algolia_client_composition/src/model/passthrough.dart';
+import 'package:algolia_client_composition/src/model/passthrough_external_provider.dart';
+import 'package:algolia_client_composition/src/model/passthrough_result.dart';
+import 'package:algolia_client_composition/src/model/passthrough_source.dart';
 import 'package:algolia_client_composition/src/model/personalization.dart';
 import 'package:algolia_client_composition/src/model/processing_error.dart';
 import 'package:algolia_client_composition/src/model/query_type.dart';
@@ -197,6 +203,9 @@ ReturnType deserialize<ReturnType, BaseType>(dynamic value, String targetType,
     case 'CompositionMultifeedBehavior':
       return CompositionMultifeedBehavior.fromJson(
           value as Map<String, dynamic>) as ReturnType;
+    case 'CompositionPassthroughBehavior':
+      return CompositionPassthroughBehavior.fromJson(
+          value as Map<String, dynamic>) as ReturnType;
     case 'CompositionRankingInfo':
       return CompositionRankingInfo.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -262,6 +271,9 @@ ReturnType deserialize<ReturnType, BaseType>(dynamic value, String targetType,
           as ReturnType;
     case 'FeedParams':
       return FeedParams.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'FeedPassthrough':
+      return FeedPassthrough.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'FeedRequest':
       return FeedRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'GetTaskResponse':
@@ -359,6 +371,17 @@ ReturnType deserialize<ReturnType, BaseType>(dynamic value, String targetType,
           as ReturnType;
     case 'Params':
       return Params.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'Passthrough':
+      return Passthrough.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'PassthroughExternalProvider':
+      return PassthroughExternalProvider.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'PassthroughResult':
+      return PassthroughResult.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'PassthroughSource':
+      return PassthroughSource.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'Personalization':
       return Personalization.fromJson(value as Map<String, dynamic>)
           as ReturnType;

@@ -603,6 +603,41 @@ func TestRecommend_GetRecommendations(t *testing.T) {
 		jsonassert.New(t).
 			Assertf(*echo.Body, "%s", `{"requests":[{"indexName":"indexName","model":"trending-items","threshold":42.1,"maxRecommendations":10,"facetName":"myFacetName","facetValue":"myFacetValue","queryParameters":{"query":"myQuery","optionalFilters":["brand:apple"]},"fallbackParameters":{"query":"myQuery","optionalFilters":["brand:samsung"]}}]}`)
 	})
+	t.Run("get recommendations for recommended-for-you model with minimal parameters", func(t *testing.T) {
+		_, err := client.GetRecommendations(client.NewApiGetRecommendationsRequest(
+
+			recommend.NewEmptyGetRecommendationsParams().SetRequests(
+				[]recommend.RecommendationsRequest{*recommend.RecommendedForYouQueryAsRecommendationsRequest(
+					recommend.NewEmptyRecommendedForYouQuery().SetIndexName("indexName").SetModel(recommend.RecommendedForYouModel("recommended-for-you")).SetThreshold(0.0).SetQueryParameters(
+						recommend.NewEmptyRecommendedForYouQueryParameters().SetUserToken("user-1")))})))
+		require.NoError(t, err)
+
+		require.Equal(t, "/1/indexes/*/recommendations", echo.Path)
+		require.Equal(t, "POST", echo.Method)
+
+		jsonassert.New(t).
+			Assertf(*echo.Body, "%s", `{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":0.0,"queryParameters":{"userToken":"user-1"}}]}`)
+	})
+	t.Run("get recommendations for recommended-for-you model with all parameters", func(t *testing.T) {
+		_, err := client.GetRecommendations(client.NewApiGetRecommendationsRequest(
+
+			recommend.NewEmptyGetRecommendationsParams().SetRequests(
+				[]recommend.RecommendationsRequest{*recommend.RecommendedForYouQueryAsRecommendationsRequest(
+					recommend.NewEmptyRecommendedForYouQuery().SetIndexName("indexName").SetModel(recommend.RecommendedForYouModel("recommended-for-you")).SetThreshold(42.1).SetMaxRecommendations(10).SetQueryParameters(
+						recommend.NewEmptyRecommendedForYouQueryParameters().SetUserToken("user-1").SetFilters("category:shoes").SetFacetFilters(recommend.ArrayOfFacetFiltersAsFacetFilters(
+							[]recommend.FacetFilters{*recommend.StringAsFacetFilters("brand:apple")})).SetNumericFilters(recommend.ArrayOfNumericFiltersAsNumericFilters(
+							[]recommend.NumericFilters{*recommend.StringAsNumericFilters("price<100")})).SetTagFilters(recommend.ArrayOfTagFiltersAsTagFilters(
+							[]recommend.TagFilters{*recommend.StringAsTagFilters("new")})).SetAttributesToRetrieve(
+							[]string{"name", "price"}).SetAnalytics(true).SetClickAnalytics(true).SetAnalyticsTags(
+							[]string{"home-page"})))})))
+		require.NoError(t, err)
+
+		require.Equal(t, "/1/indexes/*/recommendations", echo.Path)
+		require.Equal(t, "POST", echo.Method)
+
+		jsonassert.New(t).
+			Assertf(*echo.Body, "%s", `{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"]}}]}`)
+	})
 	t.Run("get multiple recommendations with minimal parameters", func(t *testing.T) {
 		_, err := client.GetRecommendations(client.NewApiGetRecommendationsRequest(
 

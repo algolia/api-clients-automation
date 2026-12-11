@@ -1616,6 +1616,123 @@ class CompositionTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
+  test("puts a passthrough composition10") {
+    val (client, echo) = testClient()
+    val future = client.putComposition(
+      compositionID = "winter-recommendations",
+      composition = Composition(
+        objectID = "winter-recommendations",
+        name = "Winter recommendations",
+        behavior = CompositionPassthroughBehavior(
+          passthrough = Passthrough(
+            source = PassthroughSource(
+              externalProvider = PassthroughExternalProvider(
+                configurationID = "recommendations-provider",
+                configurationParams = Some(Map("locale" -> "fr-CA", "campaign" -> "Winter ski sale")),
+                params = Some(Map("filters" -> "inStock:true"))
+              )
+            )
+          )
+        )
+      )
+    )
+
+    Await.ready(future, Duration.Inf)
+    val res = echo.lastResponse.get
+
+    assert(res.path == "/1/compositions/winter-recommendations")
+    assert(res.method == "PUT")
+    val expectedBody = parse(
+      """{"objectID":"winter-recommendations","name":"Winter recommendations","behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}}"""
+    )
+    val actualBody = parse(res.body.get)
+    assert(actualBody == expectedBody)
+  }
+
+  test("puts passthrough with only the required provider configuration11") {
+    val (client, echo) = testClient()
+    val future = client.putComposition(
+      compositionID = "provider-only-passthrough",
+      composition = Composition(
+        objectID = "provider-only-passthrough",
+        name = "Provider-only passthrough",
+        behavior = CompositionPassthroughBehavior(
+          passthrough = Passthrough(
+            source = PassthroughSource(
+              externalProvider = PassthroughExternalProvider(
+                configurationID = "recommendations-provider"
+              )
+            )
+          )
+        )
+      )
+    )
+
+    Await.ready(future, Duration.Inf)
+    val res = echo.lastResponse.get
+
+    assert(res.path == "/1/compositions/provider-only-passthrough")
+    assert(res.method == "PUT")
+    val expectedBody = parse(
+      """{"objectID":"provider-only-passthrough","name":"Provider-only passthrough","behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider"}}}}}"""
+    )
+    val actualBody = parse(res.body.get)
+    assert(actualBody == expectedBody)
+  }
+
+  test("puts mixed injection and passthrough feeds12") {
+    val (client, echo) = testClient()
+    val future = client.putComposition(
+      compositionID = "winter-storefront",
+      composition = Composition(
+        objectID = "winter-storefront",
+        name = "Winter storefront",
+        behavior = CompositionMultifeedBehavior(
+          multifeed = Multifeed(
+            feeds = Map(
+              "products" -> FeedInjection(
+                injection = Injection(
+                  main = InjectionMain(
+                    source = Some(
+                      InjectionMainSearchSource(
+                        search = InjectionMainSearch(
+                          index = "products"
+                        )
+                      )
+                    )
+                  )
+                )
+              ),
+              "recommendations" -> FeedPassthrough(
+                passthrough = Passthrough(
+                  source = PassthroughSource(
+                    externalProvider = PassthroughExternalProvider(
+                      configurationID = "recommendations-provider",
+                      configurationParams = Some(Map("locale" -> "fr-CA", "campaign" -> "Winter ski sale")),
+                      params = Some(Map("filters" -> "inStock:true"))
+                    )
+                  )
+                )
+              )
+            ),
+            feedsOrder = Some(Seq("recommendations", "products"))
+          )
+        )
+      )
+    )
+
+    Await.ready(future, Duration.Inf)
+    val res = echo.lastResponse.get
+
+    assert(res.path == "/1/compositions/winter-storefront")
+    assert(res.method == "PUT")
+    val expectedBody = parse(
+      """{"objectID":"winter-storefront","name":"Winter storefront","behavior":{"multifeed":{"feeds":{"products":{"injection":{"main":{"source":{"search":{"index":"products"}}}}},"recommendations":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}},"feedsOrder":["recommendations","products"]}}}"""
+    )
+    val actualBody = parse(res.body.get)
+    assert(actualBody == expectedBody)
+  }
+
   test("putCompositionRule") {
     val (client, echo) = testClient()
     val future = client.putCompositionRule(
@@ -1968,6 +2085,49 @@ class CompositionTest extends AnyFunSuite {
     assert(res.method == "PUT")
     val expectedBody = parse(
       """{"objectID":"rule-with-external-provider-source","conditions":[{"anchoring":"contains","pattern":"harry"}],"consequence":{"behavior":{"injection":{"main":{"source":{"search":{"index":"my-index"}}},"injectedItems":[{"key":"my-unique-external-provider-group-from-rule-key","source":{"externalProvider":{"index":"my-index","configurationID":"my-rmn-connection","configurationParams":{"campaign_id":"summer-sale"},"ordering":"providerDefined"}},"position":0,"length":3}]}}}}"""
+    )
+    val actualBody = parse(res.body.get)
+    assert(actualBody == expectedBody)
+  }
+
+  test("puts a passthrough rule consequence5") {
+    val (client, echo) = testClient()
+    val future = client.putCompositionRule(
+      compositionID = "winter-storefront",
+      objectID = "recommend-winter-boots",
+      compositionRule = CompositionRule(
+        objectID = "recommend-winter-boots",
+        conditions = Some(
+          Seq(
+            Condition(
+              anchoring = Some(Anchoring.withName("is")),
+              pattern = Some("Winter boots")
+            )
+          )
+        ),
+        consequence = CompositionRuleConsequence(
+          behavior = CompositionPassthroughBehavior(
+            passthrough = Passthrough(
+              source = PassthroughSource(
+                externalProvider = PassthroughExternalProvider(
+                  configurationID = "recommendations-provider",
+                  configurationParams = Some(Map("locale" -> "fr-CA", "campaign" -> "Winter ski sale")),
+                  params = Some(Map("filters" -> "inStock:true"))
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+
+    Await.ready(future, Duration.Inf)
+    val res = echo.lastResponse.get
+
+    assert(res.path == "/1/compositions/winter-storefront/rules/recommend-winter-boots")
+    assert(res.method == "PUT")
+    val expectedBody = parse(
+      """{"objectID":"recommend-winter-boots","conditions":[{"anchoring":"is","pattern":"Winter boots"}],"consequence":{"behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}}}"""
     )
     val actualBody = parse(res.body.get)
     assert(actualBody == expectedBody)
@@ -2695,6 +2855,29 @@ class CompositionTest extends AnyFunSuite {
     val expectedBody = parse(
       """{"params":{"query":"shoes","filters":"brand:acme"},"feeds":{"organic":{"params":{"filters":"brand:acme AND inStock:true","sortBy":"Price (asc)"}},"banner":{"params":{"query":"shoes sale","filters":""}}},"feedsOrder":["banner","organic"]}"""
     )
+    val actualBody = parse(res.body.get)
+    assert(actualBody == expectedBody)
+  }
+
+  test("runs with provider overrides and no search parameters6") {
+    val (client, echo) = testClient()
+    val future = client.search(
+      compositionID = "provider-only-run",
+      requestBody = RequestBody(
+        externalProvider = Some(
+          ExternalProvider(
+            configurationParams = Some(Map("customer_id" -> "customer123"))
+          )
+        )
+      )
+    )
+
+    Await.ready(future, Duration.Inf)
+    val res = echo.lastResponse.get
+
+    assert(res.path == "/1/compositions/provider-only-run/run")
+    assert(res.method == "POST")
+    val expectedBody = parse("""{"externalProvider":{"configurationParams":{"customer_id":"customer123"}}}""")
     val actualBody = parse(res.body.get)
     assert(actualBody == expectedBody)
   }

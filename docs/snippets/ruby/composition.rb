@@ -1294,6 +1294,122 @@ def snippet_for_put_composition9
   # SEPARATOR<
 end
 
+# Snippet for the putComposition method.
+#
+# puts a passthrough composition
+def snippet_for_put_composition10
+  # >SEPARATOR putComposition puts a passthrough composition
+  # Initialize the client
+  client = Algolia::CompositionClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+  # Call the API
+  response = client.put_composition(
+    "winter-recommendations",
+    Algolia::Composition::Composition.new(
+      algolia_object_id: "winter-recommendations",
+      name: "Winter recommendations",
+      behavior: Algolia::Composition::CompositionPassthroughBehavior.new(
+        passthrough: Algolia::Composition::Passthrough.new(
+          source: Algolia::Composition::PassthroughSource.new(
+            external_provider: Algolia::Composition::PassthroughExternalProvider.new(
+              configuration_id: "recommendations-provider",
+              configuration_params: {locale: "fr-CA", campaign: "Winter ski sale"},
+              params: {filters: "inStock:true"}
+            )
+          )
+        )
+      )
+    )
+  )
+
+  # >LOG
+  # print the response
+  puts(response)
+  # SEPARATOR<
+end
+
+# Snippet for the putComposition method.
+#
+# puts passthrough with only the required provider configuration
+def snippet_for_put_composition11
+  # >SEPARATOR putComposition puts passthrough with only the required provider configuration
+  # Initialize the client
+  client = Algolia::CompositionClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+  # Call the API
+  response = client.put_composition(
+    "provider-only-passthrough",
+    Algolia::Composition::Composition.new(
+      algolia_object_id: "provider-only-passthrough",
+      name: "Provider-only passthrough",
+      behavior: Algolia::Composition::CompositionPassthroughBehavior.new(
+        passthrough: Algolia::Composition::Passthrough.new(
+          source: Algolia::Composition::PassthroughSource.new(
+            external_provider: Algolia::Composition::PassthroughExternalProvider.new(
+              configuration_id: "recommendations-provider"
+            )
+          )
+        )
+      )
+    )
+  )
+
+  # >LOG
+  # print the response
+  puts(response)
+  # SEPARATOR<
+end
+
+# Snippet for the putComposition method.
+#
+# puts mixed injection and passthrough feeds
+def snippet_for_put_composition12
+  # >SEPARATOR putComposition puts mixed injection and passthrough feeds
+  # Initialize the client
+  client = Algolia::CompositionClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+  # Call the API
+  response = client.put_composition(
+    "winter-storefront",
+    Algolia::Composition::Composition.new(
+      algolia_object_id: "winter-storefront",
+      name: "Winter storefront",
+      behavior: Algolia::Composition::CompositionMultifeedBehavior.new(
+        multifeed: Algolia::Composition::Multifeed.new(
+          feeds: {
+            products: Algolia::Composition::FeedInjection.new(
+              injection: Algolia::Composition::Injection.new(
+                main: Algolia::Composition::InjectionMain.new(
+                  source: Algolia::Composition::InjectionMainSearchSource.new(
+                    search: Algolia::Composition::InjectionMainSearch.new(index: "products")
+                  )
+                )
+              )
+            ),
+            recommendations: Algolia::Composition::FeedPassthrough.new(
+              passthrough: Algolia::Composition::Passthrough.new(
+                source: Algolia::Composition::PassthroughSource.new(
+                  external_provider: Algolia::Composition::PassthroughExternalProvider.new(
+                    configuration_id: "recommendations-provider",
+                    configuration_params: {locale: "fr-CA", campaign: "Winter ski sale"},
+                    params: {filters: "inStock:true"}
+                  )
+                )
+              )
+            )
+          },
+          feeds_order: ["recommendations", "products"]
+        )
+      )
+    )
+  )
+
+  # >LOG
+  # print the response
+  puts(response)
+  # SEPARATOR<
+end
+
 # Snippet for the putCompositionRule method.
 #
 # putCompositionRule
@@ -1543,6 +1659,43 @@ def snippet_for_put_composition_rule4
                 length: 3
               )
             ]
+          )
+        )
+      )
+    )
+  )
+
+  # >LOG
+  # print the response
+  puts(response)
+  # SEPARATOR<
+end
+
+# Snippet for the putCompositionRule method.
+#
+# puts a passthrough rule consequence
+def snippet_for_put_composition_rule5
+  # >SEPARATOR putCompositionRule puts a passthrough rule consequence
+  # Initialize the client
+  client = Algolia::CompositionClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+  # Call the API
+  response = client.put_composition_rule(
+    "winter-storefront",
+    "recommend-winter-boots",
+    Algolia::Composition::CompositionRule.new(
+      algolia_object_id: "recommend-winter-boots",
+      conditions: [Algolia::Composition::Condition.new(anchoring: "is", pattern: "Winter boots")],
+      consequence: Algolia::Composition::CompositionRuleConsequence.new(
+        behavior: Algolia::Composition::CompositionPassthroughBehavior.new(
+          passthrough: Algolia::Composition::Passthrough.new(
+            source: Algolia::Composition::PassthroughSource.new(
+              external_provider: Algolia::Composition::PassthroughExternalProvider.new(
+                configuration_id: "recommendations-provider",
+                configuration_params: {locale: "fr-CA", campaign: "Winter ski sale"},
+                params: {filters: "inStock:true"}
+              )
+            )
           )
         )
       )
@@ -2105,6 +2258,28 @@ def snippet_for_search5
         )
       },
       feeds_order: ["banner", "organic"]
+    )
+  )
+
+  # >LOG
+  # print the response
+  puts(response)
+  # SEPARATOR<
+end
+
+# Snippet for the search method.
+#
+# runs with provider overrides and no search parameters
+def snippet_for_search6
+  # >SEPARATOR search runs with provider overrides and no search parameters
+  # Initialize the client
+  client = Algolia::CompositionClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+  # Call the API
+  response = client.search(
+    "provider-only-run",
+    Algolia::Composition::RequestBody.new(
+      external_provider: Algolia::Composition::ExternalProvider.new(configuration_params: {customer_id: "customer123"})
     )
   )
 

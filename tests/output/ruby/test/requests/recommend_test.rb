@@ -581,8 +581,73 @@ class TestRecommendClient < Test::Unit::TestCase
     )
   end
 
-  # get multiple recommendations with minimal parameters
+  # get recommendations for recommended-for-you model with minimal parameters
   def test_get_recommendations5
+    req = @client.get_recommendations_with_http_info(
+      Algolia::Recommend::GetRecommendationsParams.new(
+        requests: [
+          Algolia::Recommend::RecommendedForYouQuery.new(
+            index_name: "indexName",
+            model: "recommended-for-you",
+            threshold: 0.0,
+            query_parameters: Algolia::Recommend::RecommendedForYouQueryParameters.new(user_token: "user-1")
+          )
+        ]
+      )
+    )
+
+    assert_equal(:post, req.method)
+    assert_equal("/1/indexes/*/recommendations", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(
+      JSON.parse(
+        "{\"requests\":[{\"indexName\":\"indexName\",\"model\":\"recommended-for-you\",\"threshold\":0.0,\"queryParameters\":{\"userToken\":\"user-1\"}}]}"
+      ),
+      JSON.parse(req.body)
+    )
+  end
+
+  # get recommendations for recommended-for-you model with all parameters
+  def test_get_recommendations6
+    req = @client.get_recommendations_with_http_info(
+      Algolia::Recommend::GetRecommendationsParams.new(
+        requests: [
+          Algolia::Recommend::RecommendedForYouQuery.new(
+            index_name: "indexName",
+            model: "recommended-for-you",
+            threshold: 42.1,
+            max_recommendations: 10,
+            query_parameters: Algolia::Recommend::RecommendedForYouQueryParameters.new(
+              user_token: "user-1",
+              filters: "category:shoes",
+              facet_filters: ["brand:apple"],
+              numeric_filters: ["price<100"],
+              tag_filters: ["new"],
+              attributes_to_retrieve: ["name", "price"],
+              analytics: true,
+              click_analytics: true,
+              analytics_tags: ["home-page"]
+            )
+          )
+        ]
+      )
+    )
+
+    assert_equal(:post, req.method)
+    assert_equal("/1/indexes/*/recommendations", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(
+      JSON.parse(
+        "{\"requests\":[{\"indexName\":\"indexName\",\"model\":\"recommended-for-you\",\"threshold\":42.1,\"maxRecommendations\":10,\"queryParameters\":{\"userToken\":\"user-1\",\"filters\":\"category:shoes\",\"facetFilters\":[\"brand:apple\"],\"numericFilters\":[\"price<100\"],\"tagFilters\":[\"new\"],\"attributesToRetrieve\":[\"name\",\"price\"],\"analytics\":true,\"clickAnalytics\":true,\"analyticsTags\":[\"home-page\"]}}]}"
+      ),
+      JSON.parse(req.body)
+    )
+  end
+
+  # get multiple recommendations with minimal parameters
+  def test_get_recommendations7
     req = @client.get_recommendations_with_http_info(
       Algolia::Recommend::GetRecommendationsParams.new(
         requests: [
@@ -615,7 +680,7 @@ class TestRecommendClient < Test::Unit::TestCase
   end
 
   # get multiple recommendations with all parameters
-  def test_get_recommendations6
+  def test_get_recommendations8
     req = @client.get_recommendations_with_http_info(
       Algolia::Recommend::GetRecommendationsParams.new(
         requests: [
@@ -666,7 +731,7 @@ class TestRecommendClient < Test::Unit::TestCase
   end
 
   # get frequently bought together recommendations
-  def test_get_recommendations7
+  def test_get_recommendations9
     req = @client.get_recommendations_with_http_info(
       Algolia::Recommend::GetRecommendationsParams.new(
         requests: [

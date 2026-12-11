@@ -1553,16 +1553,19 @@ final class CompositionClientRequestsTests: XCTestCase {
                 behavior: CompositionBehavior
                     .compositionMultifeedBehavior(CompositionMultifeedBehavior(multifeed: Multifeed(
                         feeds: [
-                            "trending": FeedInjection(injection: Injection(main: InjectionMain(
-                                source: InjectionMainSource
-                                    .injectionMainRecommendSource(
-                                        InjectionMainRecommendSource(recommend: InjectionMainRecommend(
-                                            indexName: "products",
-                                            model: Model.trendingItems,
-                                            threshold: 50
-                                        ))
-                                    )
-                            ))),
+                            "trending": FeedID
+                                .feedInjection(
+                                    FeedInjection(injection: Injection(main: InjectionMain(
+                                        source: InjectionMainSource
+                                            .injectionMainRecommendSource(
+                                                InjectionMainRecommendSource(recommend: InjectionMainRecommend(
+                                                    indexName: "products",
+                                                    model: Model.trendingItems,
+                                                    threshold: 50
+                                                ))
+                                            )
+                                    )))
+                                ),
                         ],
                         feedsOrder: ["trending"]
                     )))
@@ -1603,7 +1606,7 @@ final class CompositionClientRequestsTests: XCTestCase {
                 behavior: CompositionBehavior
                     .compositionMultifeedBehavior(CompositionMultifeedBehavior(multifeed: Multifeed(
                         feeds: [
-                            "products": FeedInjection(injection: Injection(
+                            "products": FeedID.feedInjection(FeedInjection(injection: Injection(
                                 main: InjectionMain(
                                     source: InjectionMainSource
                                         .injectionMainSearchSource(
@@ -1623,8 +1626,8 @@ final class CompositionClientRequestsTests: XCTestCase {
                                     position: 0,
                                     length: 2
                                 )]
-                            )),
-                            "articles": FeedInjection(injection: Injection(
+                            ))),
+                            "articles": FeedID.feedInjection(FeedInjection(injection: Injection(
                                 main: InjectionMain(
                                     source: InjectionMainSource
                                         .injectionMainSearchSource(
@@ -1647,17 +1650,22 @@ final class CompositionClientRequestsTests: XCTestCase {
                                     position: 0,
                                     length: 1
                                 )]
-                            )),
-                            "videos": FeedInjection(injection: Injection(main: InjectionMain(
-                                source: InjectionMainSource
-                                    .injectionMainSearchSource(InjectionMainSearchSource(search: InjectionMainSearch(
-                                        index: "videos",
-                                        params: MainInjectionQueryParameters(
-                                            attributesToRetrieve: ["title", "thumbnail", "duration"],
-                                            hitsPerPage: 3
-                                        )
-                                    )))
                             ))),
+                            "videos": FeedID
+                                .feedInjection(
+                                    FeedInjection(injection: Injection(main: InjectionMain(
+                                        source: InjectionMainSource
+                                            .injectionMainSearchSource(
+                                                InjectionMainSearchSource(search: InjectionMainSearch(
+                                                    index: "videos",
+                                                    params: MainInjectionQueryParameters(
+                                                        attributesToRetrieve: ["title", "thumbnail", "duration"],
+                                                        hitsPerPage: 3
+                                                    )
+                                                ))
+                                            )
+                                    )))
+                                ),
                         ],
                         feedsOrder: ["products", "articles", "videos"]
                     )))
@@ -1741,6 +1749,167 @@ final class CompositionClientRequestsTests: XCTestCase {
         XCTAssertEqual(echoResponseBodyJSON, expectedBodyJSON)
 
         XCTAssertEqual(echoResponse.path, "/1/compositions/my-external-provider-compo")
+        XCTAssertEqual(echoResponse.method, HTTPMethod.put)
+
+        XCTAssertNil(echoResponse.queryParameters)
+    }
+
+    /// puts a passthrough composition
+    func testPutCompositionTest10() async throws {
+        let configuration = try CompositionClientConfiguration(
+            appID: CompositionClientRequestsTests.APPLICATION_ID,
+            apiKey: CompositionClientRequestsTests.API_KEY
+        )
+        let transporter = Transporter(configuration: configuration, requestBuilder: EchoRequestBuilder())
+        let client = CompositionClient(configuration: configuration, transporter: transporter)
+
+        let response = try await client.putCompositionWithHTTPInfo(
+            compositionID: "winter-recommendations",
+            composition: Composition(
+                objectID: "winter-recommendations",
+                name: "Winter recommendations",
+                behavior: CompositionBehavior
+                    .compositionPassthroughBehavior(
+                        CompositionPassthroughBehavior(
+                            passthrough: Passthrough(
+                                source: PassthroughSource(externalProvider: PassthroughExternalProvider(
+                                    configurationID: "recommendations-provider",
+                                    configurationParams: [
+                                        "locale": AnyCodable("fr-CA"),
+                                        "campaign": AnyCodable("Winter ski sale"),
+                                    ],
+                                    params: ["filters": AnyCodable("inStock:true")]
+                                ))
+                            )
+                        )
+                    )
+            )
+        )
+        let responseBodyData = try XCTUnwrap(response.bodyData)
+        let echoResponse = try CodableHelper.jsonDecoder.decode(EchoResponse.self, from: responseBodyData)
+
+        let echoResponseBodyData = try XCTUnwrap(echoResponse.originalBodyData)
+        let echoResponseBodyJSON = try XCTUnwrap(echoResponseBodyData.jsonString)
+
+        let expectedBodyData = "{\"objectID\":\"winter-recommendations\",\"name\":\"Winter recommendations\",\"behavior\":{\"passthrough\":{\"source\":{\"externalProvider\":{\"configurationID\":\"recommendations-provider\",\"configurationParams\":{\"locale\":\"fr-CA\",\"campaign\":\"Winter ski sale\"},\"params\":{\"filters\":\"inStock:true\"}}}}}}"
+            .data(using: .utf8)
+        let expectedBodyJSON = try XCTUnwrap(expectedBodyData?.jsonString)
+
+        XCTAssertEqual(echoResponseBodyJSON, expectedBodyJSON)
+
+        XCTAssertEqual(echoResponse.path, "/1/compositions/winter-recommendations")
+        XCTAssertEqual(echoResponse.method, HTTPMethod.put)
+
+        XCTAssertNil(echoResponse.queryParameters)
+    }
+
+    /// puts passthrough with only the required provider configuration
+    func testPutCompositionTest11() async throws {
+        let configuration = try CompositionClientConfiguration(
+            appID: CompositionClientRequestsTests.APPLICATION_ID,
+            apiKey: CompositionClientRequestsTests.API_KEY
+        )
+        let transporter = Transporter(configuration: configuration, requestBuilder: EchoRequestBuilder())
+        let client = CompositionClient(configuration: configuration, transporter: transporter)
+
+        let response = try await client.putCompositionWithHTTPInfo(
+            compositionID: "provider-only-passthrough",
+            composition: Composition(
+                objectID: "provider-only-passthrough",
+                name: "Provider-only passthrough",
+                behavior: CompositionBehavior
+                    .compositionPassthroughBehavior(
+                        CompositionPassthroughBehavior(
+                            passthrough: Passthrough(
+                                source: PassthroughSource(
+                                    externalProvider: PassthroughExternalProvider(
+                                        configurationID: "recommendations-provider"
+                                    )
+                                )
+                            )
+                        )
+                    )
+            )
+        )
+        let responseBodyData = try XCTUnwrap(response.bodyData)
+        let echoResponse = try CodableHelper.jsonDecoder.decode(EchoResponse.self, from: responseBodyData)
+
+        let echoResponseBodyData = try XCTUnwrap(echoResponse.originalBodyData)
+        let echoResponseBodyJSON = try XCTUnwrap(echoResponseBodyData.jsonString)
+
+        let expectedBodyData = "{\"objectID\":\"provider-only-passthrough\",\"name\":\"Provider-only passthrough\",\"behavior\":{\"passthrough\":{\"source\":{\"externalProvider\":{\"configurationID\":\"recommendations-provider\"}}}}}"
+            .data(using: .utf8)
+        let expectedBodyJSON = try XCTUnwrap(expectedBodyData?.jsonString)
+
+        XCTAssertEqual(echoResponseBodyJSON, expectedBodyJSON)
+
+        XCTAssertEqual(echoResponse.path, "/1/compositions/provider-only-passthrough")
+        XCTAssertEqual(echoResponse.method, HTTPMethod.put)
+
+        XCTAssertNil(echoResponse.queryParameters)
+    }
+
+    /// puts mixed injection and passthrough feeds
+    func testPutCompositionTest12() async throws {
+        let configuration = try CompositionClientConfiguration(
+            appID: CompositionClientRequestsTests.APPLICATION_ID,
+            apiKey: CompositionClientRequestsTests.API_KEY
+        )
+        let transporter = Transporter(configuration: configuration, requestBuilder: EchoRequestBuilder())
+        let client = CompositionClient(configuration: configuration, transporter: transporter)
+
+        let response = try await client.putCompositionWithHTTPInfo(
+            compositionID: "winter-storefront",
+            composition: Composition(
+                objectID: "winter-storefront",
+                name: "Winter storefront",
+                behavior: CompositionBehavior
+                    .compositionMultifeedBehavior(CompositionMultifeedBehavior(multifeed: Multifeed(
+                        feeds: [
+                            "products": FeedID
+                                .feedInjection(
+                                    FeedInjection(injection: Injection(main: InjectionMain(
+                                        source: InjectionMainSource
+                                            .injectionMainSearchSource(
+                                                InjectionMainSearchSource(
+                                                    search: InjectionMainSearch(index: "products")
+                                                )
+                                            )
+                                    )))
+                                ),
+                            "recommendations": FeedID
+                                .feedPassthrough(
+                                    FeedPassthrough(
+                                        passthrough: Passthrough(
+                                            source: PassthroughSource(externalProvider: PassthroughExternalProvider(
+                                                configurationID: "recommendations-provider",
+                                                configurationParams: [
+                                                    "locale": AnyCodable("fr-CA"),
+                                                    "campaign": AnyCodable("Winter ski sale"),
+                                                ],
+                                                params: ["filters": AnyCodable("inStock:true")]
+                                            ))
+                                        )
+                                    )
+                                ),
+                        ],
+                        feedsOrder: ["recommendations", "products"]
+                    )))
+            )
+        )
+        let responseBodyData = try XCTUnwrap(response.bodyData)
+        let echoResponse = try CodableHelper.jsonDecoder.decode(EchoResponse.self, from: responseBodyData)
+
+        let echoResponseBodyData = try XCTUnwrap(echoResponse.originalBodyData)
+        let echoResponseBodyJSON = try XCTUnwrap(echoResponseBodyData.jsonString)
+
+        let expectedBodyData = "{\"objectID\":\"winter-storefront\",\"name\":\"Winter storefront\",\"behavior\":{\"multifeed\":{\"feeds\":{\"products\":{\"injection\":{\"main\":{\"source\":{\"search\":{\"index\":\"products\"}}}}},\"recommendations\":{\"passthrough\":{\"source\":{\"externalProvider\":{\"configurationID\":\"recommendations-provider\",\"configurationParams\":{\"locale\":\"fr-CA\",\"campaign\":\"Winter ski sale\"},\"params\":{\"filters\":\"inStock:true\"}}}}}},\"feedsOrder\":[\"recommendations\",\"products\"]}}}"
+            .data(using: .utf8)
+        let expectedBodyJSON = try XCTUnwrap(expectedBodyData?.jsonString)
+
+        XCTAssertEqual(echoResponseBodyJSON, expectedBodyJSON)
+
+        XCTAssertEqual(echoResponse.path, "/1/compositions/winter-storefront")
         XCTAssertEqual(echoResponse.method, HTTPMethod.put)
 
         XCTAssertNil(echoResponse.queryParameters)
@@ -2048,6 +2217,58 @@ final class CompositionClientRequestsTests: XCTestCase {
         XCTAssertEqual(echoResponseBodyJSON, expectedBodyJSON)
 
         XCTAssertEqual(echoResponse.path, "/1/compositions/compositionID/rules/rule-with-external-provider-source")
+        XCTAssertEqual(echoResponse.method, HTTPMethod.put)
+
+        XCTAssertNil(echoResponse.queryParameters)
+    }
+
+    /// puts a passthrough rule consequence
+    func testPutCompositionRuleTest5() async throws {
+        let configuration = try CompositionClientConfiguration(
+            appID: CompositionClientRequestsTests.APPLICATION_ID,
+            apiKey: CompositionClientRequestsTests.API_KEY
+        )
+        let transporter = Transporter(configuration: configuration, requestBuilder: EchoRequestBuilder())
+        let client = CompositionClient(configuration: configuration, transporter: transporter)
+
+        let response = try await client.putCompositionRuleWithHTTPInfo(
+            compositionID: "winter-storefront",
+            objectID: "recommend-winter-boots",
+            compositionRule: CompositionRule(
+                objectID: "recommend-winter-boots",
+                conditions: [CompositionCondition(pattern: "Winter boots", anchoring: CompositionAnchoring.`is`)],
+                consequence: CompositionRuleConsequence(
+                    behavior: CompositionBehavior
+                        .compositionPassthroughBehavior(
+                            CompositionPassthroughBehavior(
+                                passthrough: Passthrough(
+                                    source: PassthroughSource(externalProvider: PassthroughExternalProvider(
+                                        configurationID: "recommendations-provider",
+                                        configurationParams: [
+                                            "locale": AnyCodable("fr-CA"),
+                                            "campaign": AnyCodable("Winter ski sale"),
+                                        ],
+                                        params: ["filters": AnyCodable("inStock:true")]
+                                    ))
+                                )
+                            )
+                        )
+                )
+            )
+        )
+        let responseBodyData = try XCTUnwrap(response.bodyData)
+        let echoResponse = try CodableHelper.jsonDecoder.decode(EchoResponse.self, from: responseBodyData)
+
+        let echoResponseBodyData = try XCTUnwrap(echoResponse.originalBodyData)
+        let echoResponseBodyJSON = try XCTUnwrap(echoResponseBodyData.jsonString)
+
+        let expectedBodyData = "{\"objectID\":\"recommend-winter-boots\",\"conditions\":[{\"anchoring\":\"is\",\"pattern\":\"Winter boots\"}],\"consequence\":{\"behavior\":{\"passthrough\":{\"source\":{\"externalProvider\":{\"configurationID\":\"recommendations-provider\",\"configurationParams\":{\"locale\":\"fr-CA\",\"campaign\":\"Winter ski sale\"},\"params\":{\"filters\":\"inStock:true\"}}}}}}}"
+            .data(using: .utf8)
+        let expectedBodyJSON = try XCTUnwrap(expectedBodyData?.jsonString)
+
+        XCTAssertEqual(echoResponseBodyJSON, expectedBodyJSON)
+
+        XCTAssertEqual(echoResponse.path, "/1/compositions/winter-storefront/rules/recommend-winter-boots")
         XCTAssertEqual(echoResponse.method, HTTPMethod.put)
 
         XCTAssertNil(echoResponse.queryParameters)
@@ -2395,18 +2616,19 @@ final class CompositionClientRequestsTests: XCTestCase {
                         behavior: CompositionBehavior
                             .compositionMultifeedBehavior(CompositionMultifeedBehavior(multifeed: Multifeed(
                                 feeds: [
-                                    "trending": FeedInjection(
-                                        injection: Injection(main: InjectionMain(
-                                            source: InjectionMainSource
-                                                .injectionMainRecommendSource(
-                                                    InjectionMainRecommendSource(recommend: InjectionMainRecommend(
-                                                        indexName: "products",
-                                                        model: Model.trendingItems,
-                                                        threshold: 50
-                                                    ))
-                                                )
-                                        ))
-                                    ),
+                                    "trending": FeedID
+                                        .feedInjection(
+                                            FeedInjection(injection: Injection(main: InjectionMain(
+                                                source: InjectionMainSource
+                                                    .injectionMainRecommendSource(
+                                                        InjectionMainRecommendSource(recommend: InjectionMainRecommend(
+                                                            indexName: "products",
+                                                            model: Model.trendingItems,
+                                                            threshold: 50
+                                                        ))
+                                                    )
+                                            )))
+                                        ),
                                 ],
                                 feedsOrder: ["trending"]
                             )))
@@ -2704,6 +2926,39 @@ final class CompositionClientRequestsTests: XCTestCase {
         XCTAssertEqual(echoResponseBodyJSON, expectedBodyJSON)
 
         XCTAssertEqual(echoResponse.path, "/1/compositions/foo/run")
+        XCTAssertEqual(echoResponse.method, HTTPMethod.post)
+
+        XCTAssertNil(echoResponse.queryParameters)
+    }
+
+    /// runs with provider overrides and no search parameters
+    func testSearchTest6() async throws {
+        let configuration = try CompositionClientConfiguration(
+            appID: CompositionClientRequestsTests.APPLICATION_ID,
+            apiKey: CompositionClientRequestsTests.API_KEY
+        )
+        let transporter = Transporter(configuration: configuration, requestBuilder: EchoRequestBuilder())
+        let client = CompositionClient(configuration: configuration, transporter: transporter)
+
+        let response: Response<CompositionSearchResponse<CompositionHit>> = try await client.searchWithHTTPInfo(
+            compositionID: "provider-only-run",
+            requestBody: RequestBody(
+                externalProvider: ExternalProvider(configurationParams: ["customer_id": AnyCodable("customer123")])
+            )
+        )
+        let responseBodyData = try XCTUnwrap(response.bodyData)
+        let echoResponse = try CodableHelper.jsonDecoder.decode(EchoResponse.self, from: responseBodyData)
+
+        let echoResponseBodyData = try XCTUnwrap(echoResponse.originalBodyData)
+        let echoResponseBodyJSON = try XCTUnwrap(echoResponseBodyData.jsonString)
+
+        let expectedBodyData = "{\"externalProvider\":{\"configurationParams\":{\"customer_id\":\"customer123\"}}}"
+            .data(using: .utf8)
+        let expectedBodyJSON = try XCTUnwrap(expectedBodyData?.jsonString)
+
+        XCTAssertEqual(echoResponseBodyJSON, expectedBodyJSON)
+
+        XCTAssertEqual(echoResponse.path, "/1/compositions/provider-only-run/run")
         XCTAssertEqual(echoResponse.method, HTTPMethod.post)
 
         XCTAssertNil(echoResponse.queryParameters)

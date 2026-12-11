@@ -1156,6 +1156,119 @@ class TestCompositionClient < Test::Unit::TestCase
     )
   end
 
+  # puts a passthrough composition
+  def test_put_composition10
+    req = @client.put_composition_with_http_info(
+      "winter-recommendations",
+      Algolia::Composition::Composition.new(
+        algolia_object_id: "winter-recommendations",
+        name: "Winter recommendations",
+        behavior: Algolia::Composition::CompositionPassthroughBehavior.new(
+          passthrough: Algolia::Composition::Passthrough.new(
+            source: Algolia::Composition::PassthroughSource.new(
+              external_provider: Algolia::Composition::PassthroughExternalProvider.new(
+                configuration_id: "recommendations-provider",
+                configuration_params: {locale: "fr-CA", campaign: "Winter ski sale"},
+                params: {filters: "inStock:true"}
+              )
+            )
+          )
+        )
+      )
+    )
+
+    assert_equal(:put, req.method)
+    assert_equal("/1/compositions/winter-recommendations", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(
+      JSON.parse(
+        "{\"objectID\":\"winter-recommendations\",\"name\":\"Winter recommendations\",\"behavior\":{\"passthrough\":{\"source\":{\"externalProvider\":{\"configurationID\":\"recommendations-provider\",\"configurationParams\":{\"locale\":\"fr-CA\",\"campaign\":\"Winter ski sale\"},\"params\":{\"filters\":\"inStock:true\"}}}}}}"
+      ),
+      JSON.parse(req.body)
+    )
+  end
+
+  # puts passthrough with only the required provider configuration
+  def test_put_composition11
+    req = @client.put_composition_with_http_info(
+      "provider-only-passthrough",
+      Algolia::Composition::Composition.new(
+        algolia_object_id: "provider-only-passthrough",
+        name: "Provider-only passthrough",
+        behavior: Algolia::Composition::CompositionPassthroughBehavior.new(
+          passthrough: Algolia::Composition::Passthrough.new(
+            source: Algolia::Composition::PassthroughSource.new(
+              external_provider: Algolia::Composition::PassthroughExternalProvider.new(
+                configuration_id: "recommendations-provider"
+              )
+            )
+          )
+        )
+      )
+    )
+
+    assert_equal(:put, req.method)
+    assert_equal("/1/compositions/provider-only-passthrough", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(
+      JSON.parse(
+        "{\"objectID\":\"provider-only-passthrough\",\"name\":\"Provider-only passthrough\",\"behavior\":{\"passthrough\":{\"source\":{\"externalProvider\":{\"configurationID\":\"recommendations-provider\"}}}}}"
+      ),
+      JSON.parse(req.body)
+    )
+  end
+
+  # puts mixed injection and passthrough feeds
+  def test_put_composition12
+    req = @client.put_composition_with_http_info(
+      "winter-storefront",
+      Algolia::Composition::Composition.new(
+        algolia_object_id: "winter-storefront",
+        name: "Winter storefront",
+        behavior: Algolia::Composition::CompositionMultifeedBehavior.new(
+          multifeed: Algolia::Composition::Multifeed.new(
+            feeds: {
+              products: Algolia::Composition::FeedInjection.new(
+                injection: Algolia::Composition::Injection.new(
+                  main: Algolia::Composition::InjectionMain.new(
+                    source: Algolia::Composition::InjectionMainSearchSource.new(
+                      search: Algolia::Composition::InjectionMainSearch.new(index: "products")
+                    )
+                  )
+                )
+              ),
+              recommendations: Algolia::Composition::FeedPassthrough.new(
+                passthrough: Algolia::Composition::Passthrough.new(
+                  source: Algolia::Composition::PassthroughSource.new(
+                    external_provider: Algolia::Composition::PassthroughExternalProvider.new(
+                      configuration_id: "recommendations-provider",
+                      configuration_params: {locale: "fr-CA", campaign: "Winter ski sale"},
+                      params: {filters: "inStock:true"}
+                    )
+                  )
+                )
+              )
+            },
+            feeds_order: ["recommendations", "products"]
+          )
+        )
+      )
+    )
+
+    assert_equal(:put, req.method)
+    assert_equal("/1/compositions/winter-storefront", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(
+      JSON.parse(
+        "{\"objectID\":\"winter-storefront\",\"name\":\"Winter storefront\",\"behavior\":{\"multifeed\":{\"feeds\":{\"products\":{\"injection\":{\"main\":{\"source\":{\"search\":{\"index\":\"products\"}}}}},\"recommendations\":{\"passthrough\":{\"source\":{\"externalProvider\":{\"configurationID\":\"recommendations-provider\",\"configurationParams\":{\"locale\":\"fr-CA\",\"campaign\":\"Winter ski sale\"},\"params\":{\"filters\":\"inStock:true\"}}}}}},\"feedsOrder\":[\"recommendations\",\"products\"]}}}"
+      ),
+      JSON.parse(req.body)
+    )
+  end
+
   # putCompositionRule
   def test_put_composition_rule
     req = @client.put_composition_rule_with_http_info(
@@ -1407,6 +1520,42 @@ class TestCompositionClient < Test::Unit::TestCase
     assert_equal(
       JSON.parse(
         "{\"objectID\":\"rule-with-external-provider-source\",\"conditions\":[{\"anchoring\":\"contains\",\"pattern\":\"harry\"}],\"consequence\":{\"behavior\":{\"injection\":{\"main\":{\"source\":{\"search\":{\"index\":\"my-index\"}}},\"injectedItems\":[{\"key\":\"my-unique-external-provider-group-from-rule-key\",\"source\":{\"externalProvider\":{\"index\":\"my-index\",\"configurationID\":\"my-rmn-connection\",\"configurationParams\":{\"campaign_id\":\"summer-sale\"},\"ordering\":\"providerDefined\"}},\"position\":0,\"length\":3}]}}}}"
+      ),
+      JSON.parse(req.body)
+    )
+  end
+
+  # puts a passthrough rule consequence
+  def test_put_composition_rule5
+    req = @client.put_composition_rule_with_http_info(
+      "winter-storefront",
+      "recommend-winter-boots",
+      Algolia::Composition::CompositionRule.new(
+        algolia_object_id: "recommend-winter-boots",
+        conditions: [Algolia::Composition::Condition.new(anchoring: "is", pattern: "Winter boots")],
+        consequence: Algolia::Composition::CompositionRuleConsequence.new(
+          behavior: Algolia::Composition::CompositionPassthroughBehavior.new(
+            passthrough: Algolia::Composition::Passthrough.new(
+              source: Algolia::Composition::PassthroughSource.new(
+                external_provider: Algolia::Composition::PassthroughExternalProvider.new(
+                  configuration_id: "recommendations-provider",
+                  configuration_params: {locale: "fr-CA", campaign: "Winter ski sale"},
+                  params: {filters: "inStock:true"}
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+
+    assert_equal(:put, req.method)
+    assert_equal("/1/compositions/winter-storefront/rules/recommend-winter-boots", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(
+      JSON.parse(
+        "{\"objectID\":\"recommend-winter-boots\",\"conditions\":[{\"anchoring\":\"is\",\"pattern\":\"Winter boots\"}],\"consequence\":{\"behavior\":{\"passthrough\":{\"source\":{\"externalProvider\":{\"configurationID\":\"recommendations-provider\",\"configurationParams\":{\"locale\":\"fr-CA\",\"campaign\":\"Winter ski sale\"},\"params\":{\"filters\":\"inStock:true\"}}}}}}}"
       ),
       JSON.parse(req.body)
     )
@@ -1944,6 +2093,27 @@ class TestCompositionClient < Test::Unit::TestCase
       JSON.parse(
         "{\"params\":{\"query\":\"shoes\",\"filters\":\"brand:acme\"},\"feeds\":{\"organic\":{\"params\":{\"filters\":\"brand:acme AND inStock:true\",\"sortBy\":\"Price (asc)\"}},\"banner\":{\"params\":{\"query\":\"shoes sale\",\"filters\":\"\"}}},\"feedsOrder\":[\"banner\",\"organic\"]}"
       ),
+      JSON.parse(req.body)
+    )
+  end
+
+  # runs with provider overrides and no search parameters
+  def test_search6
+    req = @client.search_with_http_info(
+      "provider-only-run",
+      Algolia::Composition::RequestBody.new(
+        external_provider: Algolia::Composition::ExternalProvider.new(
+          configuration_params: {customer_id: "customer123"}
+        )
+      )
+    )
+
+    assert_equal(:post, req.method)
+    assert_equal("/1/compositions/provider-only-run/run", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(
+      JSON.parse("{\"externalProvider\":{\"configurationParams\":{\"customer_id\":\"customer123\"}}}"),
       JSON.parse(req.body)
     )
   end

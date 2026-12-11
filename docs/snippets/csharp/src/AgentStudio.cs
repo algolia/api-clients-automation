@@ -2268,7 +2268,7 @@ public class SnippetAgentStudioClient
       new ProviderAuthenticationPatch
       {
         Name = "Updated Provider",
-        Input = new ProviderInputNullable(new OpenAIProviderInput { ApiKey = "sk-new-key-5678" }),
+        Input = new ProviderInput(new OpenAIProviderInput { ApiKey = "sk-new-key-5678" }),
       }
     );
     // >LOG

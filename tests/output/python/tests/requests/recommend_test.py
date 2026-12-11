@@ -756,6 +756,80 @@ class TestRecommendClient:
 
     async def test_get_recommendations_5(self):
         """
+        get recommendations for recommended-for-you model with minimal parameters
+        """
+        _req = await self._client.get_recommendations_with_http_info(
+            get_recommendations_params={
+                "requests": [
+                    {
+                        "indexName": "indexName",
+                        "model": "recommended-for-you",
+                        "threshold": 0.0,
+                        "queryParameters": {
+                            "userToken": "user-1",
+                        },
+                    },
+                ],
+            },
+        )
+
+        assert _req.path == "/1/indexes/*/recommendations"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":0.0,"queryParameters":{"userToken":"user-1"}}]}"""
+        )
+
+    async def test_get_recommendations_6(self):
+        """
+        get recommendations for recommended-for-you model with all parameters
+        """
+        _req = await self._client.get_recommendations_with_http_info(
+            get_recommendations_params={
+                "requests": [
+                    {
+                        "indexName": "indexName",
+                        "model": "recommended-for-you",
+                        "threshold": 42.1,
+                        "maxRecommendations": 10,
+                        "queryParameters": {
+                            "userToken": "user-1",
+                            "filters": "category:shoes",
+                            "facetFilters": [
+                                "brand:apple",
+                            ],
+                            "numericFilters": [
+                                "price<100",
+                            ],
+                            "tagFilters": [
+                                "new",
+                            ],
+                            "attributesToRetrieve": [
+                                "name",
+                                "price",
+                            ],
+                            "analytics": True,
+                            "clickAnalytics": True,
+                            "analyticsTags": [
+                                "home-page",
+                            ],
+                        },
+                    },
+                ],
+            },
+        )
+
+        assert _req.path == "/1/indexes/*/recommendations"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"]}}]}"""
+        )
+
+    async def test_get_recommendations_7(self):
+        """
         get multiple recommendations with minimal parameters
         """
         _req = await self._client.get_recommendations_with_http_info(
@@ -785,7 +859,7 @@ class TestRecommendClient:
             """{"requests":[{"indexName":"indexName1","objectID":"objectID1","model":"related-products","threshold":21.7},{"indexName":"indexName2","objectID":"objectID2","model":"related-products","threshold":21.7}]}"""
         )
 
-    async def test_get_recommendations_6(self):
+    async def test_get_recommendations_8(self):
         """
         get multiple recommendations with all parameters
         """
@@ -842,7 +916,7 @@ class TestRecommendClient:
             """{"requests":[{"indexName":"indexName1","objectID":"objectID1","model":"related-products","threshold":21.7,"maxRecommendations":10,"queryParameters":{"query":"myQuery","optionalFilters":["brand:apple"]},"fallbackParameters":{"query":"myQuery","optionalFilters":["brand:samsung"]}},{"indexName":"indexName2","objectID":"objectID2","model":"related-products","threshold":21.7,"maxRecommendations":10,"queryParameters":{"query":"myQuery","optionalFilters":["brand:google"]},"fallbackParameters":{"query":"myQuery","optionalFilters":["brand:microsoft"]}}]}"""
         )
 
-    async def test_get_recommendations_7(self):
+    async def test_get_recommendations_9(self):
         """
         get frequently bought together recommendations
         """
@@ -1666,6 +1740,80 @@ class TestRecommendClientSync:
 
     def test_get_recommendations_5(self):
         """
+        get recommendations for recommended-for-you model with minimal parameters
+        """
+        _req = self._client.get_recommendations_with_http_info(
+            get_recommendations_params={
+                "requests": [
+                    {
+                        "indexName": "indexName",
+                        "model": "recommended-for-you",
+                        "threshold": 0.0,
+                        "queryParameters": {
+                            "userToken": "user-1",
+                        },
+                    },
+                ],
+            },
+        )
+
+        assert _req.path == "/1/indexes/*/recommendations"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":0.0,"queryParameters":{"userToken":"user-1"}}]}"""
+        )
+
+    def test_get_recommendations_6(self):
+        """
+        get recommendations for recommended-for-you model with all parameters
+        """
+        _req = self._client.get_recommendations_with_http_info(
+            get_recommendations_params={
+                "requests": [
+                    {
+                        "indexName": "indexName",
+                        "model": "recommended-for-you",
+                        "threshold": 42.1,
+                        "maxRecommendations": 10,
+                        "queryParameters": {
+                            "userToken": "user-1",
+                            "filters": "category:shoes",
+                            "facetFilters": [
+                                "brand:apple",
+                            ],
+                            "numericFilters": [
+                                "price<100",
+                            ],
+                            "tagFilters": [
+                                "new",
+                            ],
+                            "attributesToRetrieve": [
+                                "name",
+                                "price",
+                            ],
+                            "analytics": True,
+                            "clickAnalytics": True,
+                            "analyticsTags": [
+                                "home-page",
+                            ],
+                        },
+                    },
+                ],
+            },
+        )
+
+        assert _req.path == "/1/indexes/*/recommendations"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"]}}]}"""
+        )
+
+    def test_get_recommendations_7(self):
+        """
         get multiple recommendations with minimal parameters
         """
         _req = self._client.get_recommendations_with_http_info(
@@ -1695,7 +1843,7 @@ class TestRecommendClientSync:
             """{"requests":[{"indexName":"indexName1","objectID":"objectID1","model":"related-products","threshold":21.7},{"indexName":"indexName2","objectID":"objectID2","model":"related-products","threshold":21.7}]}"""
         )
 
-    def test_get_recommendations_6(self):
+    def test_get_recommendations_8(self):
         """
         get multiple recommendations with all parameters
         """
@@ -1752,7 +1900,7 @@ class TestRecommendClientSync:
             """{"requests":[{"indexName":"indexName1","objectID":"objectID1","model":"related-products","threshold":21.7,"maxRecommendations":10,"queryParameters":{"query":"myQuery","optionalFilters":["brand:apple"]},"fallbackParameters":{"query":"myQuery","optionalFilters":["brand:samsung"]}},{"indexName":"indexName2","objectID":"objectID2","model":"related-products","threshold":21.7,"maxRecommendations":10,"queryParameters":{"query":"myQuery","optionalFilters":["brand:google"]},"fallbackParameters":{"query":"myQuery","optionalFilters":["brand:microsoft"]}}]}"""
         )
 
-    def test_get_recommendations_7(self):
+    def test_get_recommendations_9(self):
         """
         get frequently bought together recommendations
         """
