@@ -135,7 +135,7 @@ describe('init', () => {
     })) as unknown as EchoResponse;
     expect(headerResult.headers).toEqual({
       accept: 'application/json',
-      'content-type': 'text/plain',
+      'content-type': 'application/json',
       'x-algolia-api-key': 'bar',
       'x-algolia-application-id': 'foo',
     });
