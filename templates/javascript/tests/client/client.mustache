@@ -43,7 +43,7 @@ describe('init', () => {
     expect(headerResult.headers).toEqual({
     {{/requestIdSupport}}
       accept: 'application/json',
-      'content-type': 'text/plain',
+      'content-type': '{{#isAgentStudioClient}}application/json{{/isAgentStudioClient}}{{^isAgentStudioClient}}text/plain{{/isAgentStudioClient}}',
       'x-algolia-api-key': 'bar',
       'x-algolia-application-id': 'foo',
     });
