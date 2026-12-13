@@ -37,7 +37,7 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
     "@types/node": "26.6.11",
-    "jsdom": "31.0.1",
+    "jsdom": "31.1.0",
     "publint": "0.3.25",
     "tsup": "9.0.0",
     "typescript": "6.0.3",
