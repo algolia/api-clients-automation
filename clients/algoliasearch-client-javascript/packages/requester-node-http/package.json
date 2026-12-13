@@ -39,7 +39,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "nock": "15.0.7",
     "publint": "0.3.25",
     "tsup": "9.0.0",

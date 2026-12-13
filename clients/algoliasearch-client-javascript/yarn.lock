@@ -14,7 +14,7 @@ __metadata:
     "@algolia/requester-fetch": "npm:5.66.0"
     "@algolia/requester-node-http": "npm:5.66.0"
     "@arethetypeswrong/cli": "npm:0.18.5"
-    "@types/node": "npm:26.6.11"
+    "@types/node": "npm:26.6.12"
     publint: "npm:0.3.25"
     rollup: "npm:4.70.2"
     tsup: "npm:9.0.0"
@@ -31,7 +31,7 @@ __metadata:
     "@algolia/requester-fetch": "npm:5.66.0"
     "@algolia/requester-node-http": "npm:5.66.0"
     "@arethetypeswrong/cli": "npm:0.18.5"
-    "@types/node": "npm:26.6.11"
+    "@types/node": "npm:26.6.12"
     publint: "npm:0.3.25"
     rollup: "npm:4.70.2"
     tsup: "npm:9.0.0"
@@ -48,7 +48,7 @@ __metadata:
     "@algolia/requester-fetch": "npm:5.66.0"
     "@algolia/requester-node-http": "npm:5.66.0"
     "@arethetypeswrong/cli": "npm:0.18.5"
-    "@types/node": "npm:26.6.11"
+    "@types/node": "npm:26.6.12"
     publint: "npm:0.3.25"
     rollup: "npm:4.70.2"
     tsup: "npm:9.0.0"
@@ -95,7 +95,7 @@ __metadata:
   resolution: "@algolia/client-common@workspace:packages/client-common"
   dependencies:
     "@arethetypeswrong/cli": "npm:0.18.5"
-    "@types/node": "npm:26.6.11"
+    "@types/node": "npm:26.6.12"
     jsdom: "npm:31.1.0"
     publint: "npm:0.3.25"
     ts-node: "npm:10.9.2"
@@ -183,7 +183,7 @@ __metadata:
     "@algolia/requester-fetch": "npm:5.66.0"
     "@algolia/requester-node-http": "npm:5.66.0"
     "@arethetypeswrong/cli": "npm:0.18.5"
-    "@types/node": "npm:26.6.11"
+    "@types/node": "npm:26.6.12"
     publint: "npm:0.3.25"
     rollup: "npm:4.70.2"
     tsup: "npm:9.0.0"
@@ -214,7 +214,7 @@ __metadata:
   dependencies:
     "@algolia/client-common": "npm:5.66.0"
     "@arethetypeswrong/cli": "npm:0.18.5"
-    "@types/node": "npm:26.6.11"
+    "@types/node": "npm:26.6.12"
     jsdom: "npm:31.1.0"
     publint: "npm:0.3.25"
     ts-node: "npm:10.9.2"
@@ -265,7 +265,7 @@ __metadata:
   dependencies:
     "@algolia/client-common": "npm:5.66.0"
     "@arethetypeswrong/cli": "npm:0.18.5"
-    "@types/node": "npm:26.6.11"
+    "@types/node": "npm:26.6.12"
     jsdom: "npm:31.1.0"
     publint: "npm:0.3.25"
     tsup: "npm:9.0.0"
@@ -282,7 +282,7 @@ __metadata:
   dependencies:
     "@algolia/client-common": "npm:5.66.0"
     "@arethetypeswrong/cli": "npm:0.18.5"
-    "@types/node": "npm:26.6.11"
+    "@types/node": "npm:26.6.12"
     cross-fetch: "npm:4.1.0"
     nock: "npm:15.0.7"
     publint: "npm:0.3.25"
@@ -299,7 +299,7 @@ __metadata:
   dependencies:
     "@algolia/client-common": "npm:5.66.0"
     "@arethetypeswrong/cli": "npm:0.18.5"
-    "@types/node": "npm:26.6.11"
+    "@types/node": "npm:26.6.12"
     nock: "npm:15.0.7"
     publint: "npm:0.3.25"
     tsup: "npm:9.0.0"
@@ -318,7 +318,7 @@ __metadata:
     "@algolia/requester-fetch": "npm:5.66.0"
     "@algolia/requester-node-http": "npm:5.66.0"
     "@arethetypeswrong/cli": "npm:0.18.5"
-    "@types/node": "npm:26.6.11"
+    "@types/node": "npm:26.6.12"
     publint: "npm:0.3.25"
     tsup: "npm:9.0.0"
     typescript: "npm:6.0.3"
@@ -334,7 +334,7 @@ __metadata:
     "@algolia/requester-fetch": "npm:5.66.0"
     "@algolia/requester-node-http": "npm:5.66.0"
     "@arethetypeswrong/cli": "npm:0.18.5"
-    "@types/node": "npm:26.6.11"
+    "@types/node": "npm:26.6.12"
     publint: "npm:0.3.25"
     rollup: "npm:4.70.2"
     tsup: "npm:9.0.0"
@@ -3134,6 +3134,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/node@npm:26.6.12":
+  version: 26.6.12
+  resolution: "@types/node@npm:26.6.12"
+  dependencies:
+    undici-types: "npm:~8.9.0"
+  checksum: 10/118a36a9f5d69ca8b2d4e7ced7ea3c79d283f6be064da4775235c7bc0917cb44257be1d4e75811da494a7434e52a7c687a0c1513b01ddd4197385e2ce1f40fe2
+  languageName: node
+  linkType: hard
+
 "@types/normalize-package-data@npm:^2.4.0":
   version: 2.4.4
   resolution: "@types/normalize-package-data@npm:2.4.4"
@@ -3267,7 +3276,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "algoliasearch-client-javascript@workspace:."
   dependencies:
-    "@types/node": "npm:26.6.11"
+    "@types/node": "npm:26.6.12"
     bundlewatch: "npm:1.2.0"
     execa: "npm:10.2.1"
     lerna: "npm:9.0.7"
