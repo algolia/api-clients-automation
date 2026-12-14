@@ -96,7 +96,7 @@ __metadata:
   dependencies:
     "@arethetypeswrong/cli": "npm:0.18.5"
     "@types/node": "npm:26.6.12"
-    jsdom: "npm:31.1.0"
+    jsdom: "npm:31.2.0"
     publint: "npm:0.3.25"
     ts-node: "npm:10.9.2"
     tsup: "npm:9.0.0"
@@ -215,7 +215,7 @@ __metadata:
     "@algolia/client-common": "npm:5.66.0"
     "@arethetypeswrong/cli": "npm:0.18.5"
     "@types/node": "npm:26.6.12"
-    jsdom: "npm:31.1.0"
+    jsdom: "npm:31.2.0"
     publint: "npm:0.3.25"
     ts-node: "npm:10.9.2"
     tsup: "npm:9.0.0"
@@ -266,7 +266,7 @@ __metadata:
     "@algolia/client-common": "npm:5.66.0"
     "@arethetypeswrong/cli": "npm:0.18.5"
     "@types/node": "npm:26.6.12"
-    jsdom: "npm:31.1.0"
+    jsdom: "npm:31.2.0"
     publint: "npm:0.3.25"
     tsup: "npm:9.0.0"
     typescript: "npm:6.0.3"
@@ -5730,9 +5730,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jsdom@npm:31.1.0":
-  version: 31.1.0
-  resolution: "jsdom@npm:31.1.0"
+"jsdom@npm:31.2.0":
+  version: 31.2.0
+  resolution: "jsdom@npm:31.2.0"
   dependencies:
     "@exodus/bytes": "npm:^1.16.0"
     bcp-47: "npm:^3.0.1"
@@ -5757,7 +5757,7 @@ __metadata:
   peerDependenciesMeta:
     "@napi-rs/canvas":
       optional: true
-  checksum: 10/756ae691c673fa196d996c0159af71f550a6eea78b89d6864486c2dc91cf4834be9244377517dd4552b057cdc4247a8633d48376bfb22108b2ec099245b4ae61
+  checksum: 10/2b02990f290c919a29323fa20b898f5ca7af09c3ec48f6c6983d925e4da9f7f03afdc7f3a2d65e429cf230b02605e4296a30543944a5275151f336010adb5060
   languageName: node
   linkType: hard
 
