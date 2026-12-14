@@ -1,15 +1,8 @@
-# Base shape of an external-provider source. Incomplete on its own — a
-# consumer MUST allOf-merge this with its own `params` property (the
-# query-parameter allowlist for its context) to form a complete, usable
-# source schema.
-baseExternalProviderSource:
+# Base configuration reference shared by injection and passthrough sources.
+baseExternalProviderConfiguration:
   type: object
   additionalProperties: false
   properties:
-    index:
-      type: string
-      description: Algolia index used to fetch the records.
-      example: Products
     configurationID:
       type: string
       description: Identifier of the external provider configuration.
@@ -19,6 +12,31 @@ baseExternalProviderSource:
       additionalProperties: true
       description: Default values for the configuration placeholders that are not reserved Composition placeholders.
       example: {campaign_id: 'winter-sale', customer_id: 'user123'}
+    params:
+      type: object
+      additionalProperties: true
+      description: |
+        Default Composition search parameters used to resolve placeholders in the provider request.
+
+        For example, `query` supplies the default search text. These parameters do not trigger an Algolia index search for a passthrough behavior.
+      example:
+        query: winter boots
+  required:
+    - configurationID
+
+# Injection sources use the shared configuration fields with index retrieval and ordering.
+baseExternalProviderSource:
+  type: object
+  additionalProperties: false
+  properties:
+    index:
+      type: string
+      description: Algolia index used to fetch the records.
+      example: Products
+    configurationID:
+      $ref: '#/baseExternalProviderConfiguration/properties/configurationID'
+    configurationParams:
+      $ref: '#/baseExternalProviderConfiguration/properties/configurationParams'
     ordering:
       $ref: '#/externalProviderOrdering'
   required:
