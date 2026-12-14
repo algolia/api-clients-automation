@@ -1,8 +1,26 @@
 import fsp from 'fs/promises';
+import path from 'path';
 
-import { hashElement } from 'folder-hash';
+import folderHash, { hashElement } from 'folder-hash';
 
 import { exists } from './common.ts';
+
+// folder-hash v6 defaults to base64url, keep base64 so hashes match the ones stored by v4.
+const hashOptions = { ...folderHash.defaults, encoding: 'base64' as const };
+
+function hashPath(target: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    void hashElement(path.basename(target), path.dirname(target), hashOptions, (err, result) => {
+      if (err) {
+        reject(err);
+      } else if (result && typeof result === 'object' && 'hash' in result && typeof result.hash === 'string') {
+        resolve(result.hash);
+      } else {
+        reject(new Error(`folder-hash returned no hash for ${target}`));
+      }
+    });
+  });
+}
 
 export class Cache {
   folder: string;
@@ -31,11 +49,11 @@ export class Cache {
     let hash = '';
 
     for (const generatedFile of this.generatedFiles) {
-      hash += (await hashElement(`${this.folder}/${generatedFile}`)).hash;
+      hash += await hashPath(`${this.folder}/${generatedFile}`);
     }
 
     for (const dependency of this.dependencies) {
-      hash += (await hashElement(`${this.folder}/${dependency}`)).hash;
+      hash += await hashPath(`${this.folder}/${dependency}`);
     }
 
     return hash;
