@@ -1,3 +1,8 @@
+## [2.55.0](https://github.com/algolia/algoliasearch-client-scala/compare/2.54.0...2.55.0)
+
+- [4a05e1b9ca](https://github.com/algolia/api-clients-automation/commit/4a05e1b9ca) fix(ci): install sbt in Scala release and publish Dart packages serially ([#7530](https://github.com/algolia/api-clients-automation/pull/7530)) by [@Fluf22](https://github.com/Fluf22/)
+- [78311699d2](https://github.com/algolia/api-clients-automation/commit/78311699d2) feat(specs): allow rules and getRankingInfo in recommended-for-you ([#7531](https://github.com/algolia/api-clients-automation/pull/7531)) by [@raed667](https://github.com/raed667/)
+
 ## [2.54.0](https://github.com/algolia/algoliasearch-client-scala/compare/2.53.1...2.54.0)
 
 - [e797814d2f](https://github.com/algolia/api-clients-automation/commit/e797814d2f) feat(specs): add goals operations to the suggested-actions API ([#7473](https://github.com/algolia/api-clients-automation/pull/7473)) by [@kennyh-alg](https://github.com/kennyh-alg/)
