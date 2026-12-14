@@ -57,10 +57,12 @@ object JsonSupport {
     CompositionBehaviorSerializer :+
     DistinctSerializer :+
     FacetFiltersSerializer :+
+    FeedResultSerializer :+
     HighlightResultSerializer :+
     IgnorePluralsSerializer :+
     InjectedItemSourceSerializer :+
     InjectionMainSourceSerializer :+
+    InnerFeedIDSerializer :+
     InsideBoundingBoxSerializer :+
     NumericFiltersSerializer :+
     OptionalFiltersSerializer :+

@@ -31,16 +31,16 @@ import algoliasearch.composition.ExternalProviderOrdering._
 
 /** BaseExternalProviderSource
   *
-  * @param index
-  *   Algolia index used to fetch the records.
   * @param configurationID
   *   Identifier of the external provider configuration.
   * @param configurationParams
   *   Default values for the configuration placeholders that are not reserved Composition placeholders.
+  * @param index
+  *   Algolia index used to fetch the records.
   */
 case class BaseExternalProviderSource(
-    index: String,
     configurationID: String,
     configurationParams: Option[Map[String, Any]] = scala.None,
+    index: String,
     ordering: Option[ExternalProviderOrdering] = scala.None
 )

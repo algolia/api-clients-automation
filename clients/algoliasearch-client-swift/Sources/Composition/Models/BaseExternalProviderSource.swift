@@ -7,30 +7,30 @@ import Foundation
 #endif
 
 public struct BaseExternalProviderSource: Codable, JSONEncodable {
-    /// Algolia index used to fetch the records.
-    public var index: String
     /// Identifier of the external provider configuration.
     public var configurationID: String
     /// Default values for the configuration placeholders that are not reserved Composition placeholders.
     public var configurationParams: [String: AnyCodable]?
+    /// Algolia index used to fetch the records.
+    public var index: String
     public var ordering: ExternalProviderOrdering?
 
     public init(
-        index: String,
         configurationID: String,
         configurationParams: [String: AnyCodable]? = nil,
+        index: String,
         ordering: ExternalProviderOrdering? = nil
     ) {
-        self.index = index
         self.configurationID = configurationID
         self.configurationParams = configurationParams
+        self.index = index
         self.ordering = ordering
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
-        case index
         case configurationID
         case configurationParams
+        case index
         case ordering
     }
 
@@ -38,9 +38,9 @@ public struct BaseExternalProviderSource: Codable, JSONEncodable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(self.index, forKey: .index)
         try container.encode(self.configurationID, forKey: .configurationID)
         try container.encodeIfPresent(self.configurationParams, forKey: .configurationParams)
+        try container.encode(self.index, forKey: .index)
         try container.encodeIfPresent(self.ordering, forKey: .ordering)
     }
 }
@@ -49,9 +49,9 @@ extension BaseExternalProviderSource: Equatable {}
 
 extension BaseExternalProviderSource: Hashable {
     public func hash(into hasher: inout Hasher) {
-        hasher.combine(self.index.hashValue)
         hasher.combine(self.configurationID.hashValue)
         hasher.combine(self.configurationParams?.hashValue)
+        hasher.combine(self.index.hashValue)
         hasher.combine(self.ordering?.hashValue)
     }
 }

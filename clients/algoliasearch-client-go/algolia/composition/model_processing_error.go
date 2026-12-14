@@ -6,7 +6,7 @@ import (
 	"fmt"
 )
 
-// ProcessingError struct for ProcessingError.
+// ProcessingError Non-critical error encountered while processing a composition run request.
 type ProcessingError struct {
 	// Description of the non-critical error.
 	Message string `json:"message"`

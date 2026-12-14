@@ -29,7 +29,7 @@ package algoliasearch.composition
 
 import org.json4s._
 
-/** An object containing either an `injection` or `multifeed` behavior schema, but not both.
+/** An object containing exactly one `injection`, `multifeed`, or `passthrough` behavior schema.
   */
 sealed trait CompositionBehavior
 
@@ -46,14 +46,17 @@ object CompositionBehaviorSerializer extends Serializer[CompositionBehavior] {
           Extraction.extract[CompositionInjectionBehavior](value)
         case value: JObject if value.obj.exists(_._1 == "multifeed") =>
           Extraction.extract[CompositionMultifeedBehavior](value)
+        case value: JObject if value.obj.exists(_._1 == "passthrough") =>
+          Extraction.extract[CompositionPassthroughBehavior](value)
         case _ => throw new MappingException("Can't convert " + json + " to CompositionBehavior")
       }
   }
 
   override def serialize(implicit format: Formats): PartialFunction[Any, JValue] = { case value: CompositionBehavior =>
     value match {
-      case value: CompositionInjectionBehavior => Extraction.decompose(value)(format - this)
-      case value: CompositionMultifeedBehavior => Extraction.decompose(value)(format - this)
+      case value: CompositionInjectionBehavior   => Extraction.decompose(value)(format - this)
+      case value: CompositionMultifeedBehavior   => Extraction.decompose(value)(format - this)
+      case value: CompositionPassthroughBehavior => Extraction.decompose(value)(format - this)
     }
   }
 }

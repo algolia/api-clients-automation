@@ -1188,6 +1188,122 @@ describe('putComposition', () => {
     });
     expect(req.searchParams).toStrictEqual(undefined);
   });
+
+  test('puts a passthrough composition', async () => {
+    const req = (await client.putComposition({
+      compositionID: 'winter-recommendations',
+      composition: {
+        objectID: 'winter-recommendations',
+        name: 'Winter recommendations',
+        behavior: {
+          passthrough: {
+            source: {
+              externalProvider: {
+                configurationID: 'recommendations-provider',
+                configurationParams: { locale: 'fr-CA', campaign: 'Winter ski sale' },
+                params: { filters: 'inStock:true' },
+              },
+            },
+          },
+        },
+      },
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/compositions/winter-recommendations');
+    expect(req.method).toEqual('PUT');
+    expect(req.data).toEqual({
+      objectID: 'winter-recommendations',
+      name: 'Winter recommendations',
+      behavior: {
+        passthrough: {
+          source: {
+            externalProvider: {
+              configurationID: 'recommendations-provider',
+              configurationParams: { locale: 'fr-CA', campaign: 'Winter ski sale' },
+              params: { filters: 'inStock:true' },
+            },
+          },
+        },
+      },
+    });
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+
+  test('puts passthrough with only the required provider configuration', async () => {
+    const req = (await client.putComposition({
+      compositionID: 'provider-only-passthrough',
+      composition: {
+        objectID: 'provider-only-passthrough',
+        name: 'Provider-only passthrough',
+        behavior: { passthrough: { source: { externalProvider: { configurationID: 'recommendations-provider' } } } },
+      },
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/compositions/provider-only-passthrough');
+    expect(req.method).toEqual('PUT');
+    expect(req.data).toEqual({
+      objectID: 'provider-only-passthrough',
+      name: 'Provider-only passthrough',
+      behavior: { passthrough: { source: { externalProvider: { configurationID: 'recommendations-provider' } } } },
+    });
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+
+  test('puts mixed injection and passthrough feeds', async () => {
+    const req = (await client.putComposition({
+      compositionID: 'winter-storefront',
+      composition: {
+        objectID: 'winter-storefront',
+        name: 'Winter storefront',
+        behavior: {
+          multifeed: {
+            feeds: {
+              products: { injection: { main: { source: { search: { index: 'products' } } } } },
+              recommendations: {
+                passthrough: {
+                  source: {
+                    externalProvider: {
+                      configurationID: 'recommendations-provider',
+                      configurationParams: { locale: 'fr-CA', campaign: 'Winter ski sale' },
+                      params: { filters: 'inStock:true' },
+                    },
+                  },
+                },
+              },
+            },
+            feedsOrder: ['recommendations', 'products'],
+          },
+        },
+      },
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/compositions/winter-storefront');
+    expect(req.method).toEqual('PUT');
+    expect(req.data).toEqual({
+      objectID: 'winter-storefront',
+      name: 'Winter storefront',
+      behavior: {
+        multifeed: {
+          feeds: {
+            products: { injection: { main: { source: { search: { index: 'products' } } } } },
+            recommendations: {
+              passthrough: {
+                source: {
+                  externalProvider: {
+                    configurationID: 'recommendations-provider',
+                    configurationParams: { locale: 'fr-CA', campaign: 'Winter ski sale' },
+                    params: { filters: 'inStock:true' },
+                  },
+                },
+              },
+            },
+          },
+          feedsOrder: ['recommendations', 'products'],
+        },
+      },
+    });
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
 });
 
 describe('putCompositionRule', () => {
@@ -1474,6 +1590,51 @@ describe('putCompositionRule', () => {
                 length: 3,
               },
             ],
+          },
+        },
+      },
+    });
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+
+  test('puts a passthrough rule consequence', async () => {
+    const req = (await client.putCompositionRule({
+      compositionID: 'winter-storefront',
+      objectID: 'recommend-winter-boots',
+      compositionRule: {
+        objectID: 'recommend-winter-boots',
+        conditions: [{ anchoring: 'is', pattern: 'Winter boots' }],
+        consequence: {
+          behavior: {
+            passthrough: {
+              source: {
+                externalProvider: {
+                  configurationID: 'recommendations-provider',
+                  configurationParams: { locale: 'fr-CA', campaign: 'Winter ski sale' },
+                  params: { filters: 'inStock:true' },
+                },
+              },
+            },
+          },
+        },
+      },
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/compositions/winter-storefront/rules/recommend-winter-boots');
+    expect(req.method).toEqual('PUT');
+    expect(req.data).toEqual({
+      objectID: 'recommend-winter-boots',
+      conditions: [{ anchoring: 'is', pattern: 'Winter boots' }],
+      consequence: {
+        behavior: {
+          passthrough: {
+            source: {
+              externalProvider: {
+                configurationID: 'recommendations-provider',
+                configurationParams: { locale: 'fr-CA', campaign: 'Winter ski sale' },
+                params: { filters: 'inStock:true' },
+              },
+            },
           },
         },
       },
@@ -2084,6 +2245,18 @@ describe('search', () => {
       },
       feedsOrder: ['banner', 'organic'],
     });
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+
+  test('runs with provider overrides and no search parameters', async () => {
+    const req = (await client.search({
+      compositionID: 'provider-only-run',
+      requestBody: { externalProvider: { configurationParams: { customer_id: 'customer123' } } },
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/compositions/provider-only-run/run');
+    expect(req.method).toEqual('POST');
+    expect(req.data).toEqual({ externalProvider: { configurationParams: { customer_id: 'customer123' } } });
     expect(req.searchParams).toStrictEqual(undefined);
   });
 });

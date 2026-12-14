@@ -6,14 +6,16 @@ import Foundation
     import AlgoliaCore
 #endif
 
+/// Response of a composition run request.  It contains the result of each feed in `results`, and the non-critical
+/// errors encountered while processing the request in `errors`.
 public struct SearchResults<T: Codable>: Codable, JSONEncodable {
-    /// Search results.
-    public var results: [SearchResultsItem<T>]
+    /// Composition run request results sets or provider payloads, in feed order.
+    public var results: [FeedResult<T>]
     /// Non-critical errors encountered while processing the request that may have affected the returned results (for
     /// example, an external provider failure that fell back to another result set).
     public var errors: [ProcessingError]?
 
-    public init(results: [SearchResultsItem<T>], errors: [ProcessingError]? = nil) {
+    public init(results: [FeedResult<T>], errors: [ProcessingError]? = nil) {
         self.results = results
         self.errors = errors
     }

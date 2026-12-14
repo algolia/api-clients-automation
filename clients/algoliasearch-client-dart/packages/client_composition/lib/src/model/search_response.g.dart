@@ -18,12 +18,7 @@ SearchResponse _$SearchResponseFromJson(Map<String, dynamic> json) =>
                   ? null
                   : CompositionsSearchResponse.fromJson(
                       v as Map<String, dynamic>)),
-          results: $checkedConvert(
-              'results',
-              (v) => (v as List<dynamic>)
-                  .map((e) =>
-                      SearchResultsItem.fromJson(e as Map<String, dynamic>))
-                  .toList()),
+          results: $checkedConvert('results', (v) => v as List<dynamic>),
           errors: $checkedConvert(
               'errors',
               (v) => (v as List<dynamic>?)
@@ -45,7 +40,7 @@ Map<String, dynamic> _$SearchResponseToJson(SearchResponse instance) {
   }
 
   writeNotNull('compositions', instance.compositions?.toJson());
-  val['results'] = instance.results.map((e) => e.toJson()).toList();
+  val['results'] = instance.results.toList();
   writeNotNull('errors', instance.errors?.map((e) => e.toJson()).toList());
   return val;
 }

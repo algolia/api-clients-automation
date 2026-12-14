@@ -13,7 +13,6 @@ BaseExternalProviderSource _$BaseExternalProviderSourceFromJson(
       json,
       ($checkedConvert) {
         final val = BaseExternalProviderSource(
-          index: $checkedConvert('index', (v) => v as String),
           configurationID:
               $checkedConvert('configurationID', (v) => v as String),
           configurationParams: $checkedConvert(
@@ -21,6 +20,7 @@ BaseExternalProviderSource _$BaseExternalProviderSourceFromJson(
               (v) => (v as Map<String, dynamic>?)?.map(
                     (k, e) => MapEntry(k, e as Object),
                   )),
+          index: $checkedConvert('index', (v) => v as String),
           ordering: $checkedConvert('ordering',
               (v) => $enumDecodeNullable(_$ExternalProviderOrderingEnumMap, v)),
         );
@@ -31,7 +31,6 @@ BaseExternalProviderSource _$BaseExternalProviderSourceFromJson(
 Map<String, dynamic> _$BaseExternalProviderSourceToJson(
     BaseExternalProviderSource instance) {
   final val = <String, dynamic>{
-    'index': instance.index,
     'configurationID': instance.configurationID,
   };
 
@@ -42,6 +41,7 @@ Map<String, dynamic> _$BaseExternalProviderSourceToJson(
   }
 
   writeNotNull('configurationParams', instance.configurationParams);
+  val['index'] = instance.index;
   writeNotNull('ordering', instance.ordering?.toJson());
   return val;
 }

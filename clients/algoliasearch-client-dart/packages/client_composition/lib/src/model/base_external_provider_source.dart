@@ -10,15 +10,11 @@ part 'base_external_provider_source.g.dart';
 final class BaseExternalProviderSource {
   /// Returns a new [BaseExternalProviderSource] instance.
   const BaseExternalProviderSource({
-    required this.index,
     required this.configurationID,
     this.configurationParams,
+    required this.index,
     this.ordering,
   });
-
-  /// Algolia index used to fetch the records.
-  @JsonKey(name: r'index')
-  final String index;
 
   /// Identifier of the external provider configuration.
   @JsonKey(name: r'configurationID')
@@ -28,6 +24,10 @@ final class BaseExternalProviderSource {
   @JsonKey(name: r'configurationParams')
   final Map<String, Object>? configurationParams;
 
+  /// Algolia index used to fetch the records.
+  @JsonKey(name: r'index')
+  final String index;
+
   @JsonKey(name: r'ordering')
   final ExternalProviderOrdering? ordering;
 
@@ -35,17 +35,17 @@ final class BaseExternalProviderSource {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is BaseExternalProviderSource &&
-          other.index == index &&
           other.configurationID == configurationID &&
           other.configurationParams == configurationParams &&
+          other.index == index &&
           other.ordering == ordering;
 
   @override
   int get hashCode =>
       0 +
-      index.hashCode +
       configurationID.hashCode +
       configurationParams.hashCode +
+      index.hashCode +
       ordering.hashCode;
 
   factory BaseExternalProviderSource.fromJson(Map<String, dynamic> json) =>

@@ -29,7 +29,7 @@ def _alias_generator(name: str) -> str:
 
 class ProcessingError(BaseModel):
     """
-    ProcessingError
+    Non-critical error encountered while processing a composition run request.
     """
 
     message: str

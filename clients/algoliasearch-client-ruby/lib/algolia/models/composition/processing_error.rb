@@ -7,6 +7,7 @@ require "time"
 
 module Algolia
   module Composition
+    # Non-critical error encountered while processing a composition run request.
     class ProcessingError
       # Description of the non-critical error.
       attr_accessor :message

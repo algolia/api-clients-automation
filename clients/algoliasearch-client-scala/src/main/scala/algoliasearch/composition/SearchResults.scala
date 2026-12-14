@@ -27,15 +27,16 @@
   */
 package algoliasearch.composition
 
-/** SearchResults
+/** Response of a composition run request. It contains the result of each feed in `results`, and the non-critical errors
+  * encountered while processing the request in `errors`.
   *
   * @param results
-  *   Search results.
+  *   Composition run request results sets or provider payloads, in feed order.
   * @param errors
   *   Non-critical errors encountered while processing the request that may have affected the returned results (for
   *   example, an external provider failure that fell back to another result set).
   */
 case class SearchResults(
-    results: Seq[SearchResultsItem],
+    results: Seq[FeedResult],
     errors: Option[Seq[ProcessingError]] = scala.None
 )

@@ -1427,6 +1427,120 @@ class SnippetCompositionClient
     }
 
     /**
+     * Snippet for the PutComposition method.
+     *
+     * puts a passthrough composition
+     */
+    public function snippetForPutComposition10(): void
+    {
+        // >SEPARATOR putComposition puts a passthrough composition
+        // Initialize the client
+        $client = CompositionClient::create('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+        // Call the API
+        $response = $client->putComposition(
+            'winter-recommendations',
+            ['objectID' => 'winter-recommendations',
+                'name' => 'Winter recommendations',
+                'behavior' => ['passthrough' => ['source' => ['externalProvider' => ['configurationID' => 'recommendations-provider',
+                    'configurationParams' => ['locale' => 'fr-CA',
+                        'campaign' => 'Winter ski sale',
+                    ],
+                    'params' => ['filters' => 'inStock:true',
+                    ],
+                ],
+                ],
+                ],
+                ],
+            ],
+        );
+
+        // >LOG
+        // print the response
+        var_dump($response);
+        // SEPARATOR<
+    }
+
+    /**
+     * Snippet for the PutComposition method.
+     *
+     * puts passthrough with only the required provider configuration
+     */
+    public function snippetForPutComposition11(): void
+    {
+        // >SEPARATOR putComposition puts passthrough with only the required provider configuration
+        // Initialize the client
+        $client = CompositionClient::create('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+        // Call the API
+        $response = $client->putComposition(
+            'provider-only-passthrough',
+            ['objectID' => 'provider-only-passthrough',
+                'name' => 'Provider-only passthrough',
+                'behavior' => ['passthrough' => ['source' => ['externalProvider' => ['configurationID' => 'recommendations-provider',
+                ],
+                ],
+                ],
+                ],
+            ],
+        );
+
+        // >LOG
+        // print the response
+        var_dump($response);
+        // SEPARATOR<
+    }
+
+    /**
+     * Snippet for the PutComposition method.
+     *
+     * puts mixed injection and passthrough feeds
+     */
+    public function snippetForPutComposition12(): void
+    {
+        // >SEPARATOR putComposition puts mixed injection and passthrough feeds
+        // Initialize the client
+        $client = CompositionClient::create('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+        // Call the API
+        $response = $client->putComposition(
+            'winter-storefront',
+            ['objectID' => 'winter-storefront',
+                'name' => 'Winter storefront',
+                'behavior' => ['multifeed' => ['feeds' => ['products' => ['injection' => ['main' => ['source' => ['search' => ['index' => 'products',
+                ],
+                ],
+                ],
+                ],
+                ],
+                    'recommendations' => ['passthrough' => ['source' => ['externalProvider' => ['configurationID' => 'recommendations-provider',
+                        'configurationParams' => ['locale' => 'fr-CA',
+                            'campaign' => 'Winter ski sale',
+                        ],
+                        'params' => ['filters' => 'inStock:true',
+                        ],
+                    ],
+                    ],
+                    ],
+                    ],
+                ],
+                    'feedsOrder' => [
+                        'recommendations',
+
+                        'products',
+                    ],
+                ],
+                ],
+            ],
+        );
+
+        // >LOG
+        // print the response
+        var_dump($response);
+        // SEPARATOR<
+    }
+
+    /**
      * Snippet for the PutCompositionRule method.
      *
      * putCompositionRule
@@ -1683,6 +1797,47 @@ class SnippetCompositionClient
                             'length' => 3,
                         ],
                     ],
+                ],
+                ],
+                ],
+            ],
+        );
+
+        // >LOG
+        // print the response
+        var_dump($response);
+        // SEPARATOR<
+    }
+
+    /**
+     * Snippet for the PutCompositionRule method.
+     *
+     * puts a passthrough rule consequence
+     */
+    public function snippetForPutCompositionRule5(): void
+    {
+        // >SEPARATOR putCompositionRule puts a passthrough rule consequence
+        // Initialize the client
+        $client = CompositionClient::create('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+        // Call the API
+        $response = $client->putCompositionRule(
+            'winter-storefront',
+            'recommend-winter-boots',
+            ['objectID' => 'recommend-winter-boots',
+                'conditions' => [
+                    ['anchoring' => 'is',
+                        'pattern' => 'Winter boots',
+                    ],
+                ],
+                'consequence' => ['behavior' => ['passthrough' => ['source' => ['externalProvider' => ['configurationID' => 'recommendations-provider',
+                    'configurationParams' => ['locale' => 'fr-CA',
+                        'campaign' => 'Winter ski sale',
+                    ],
+                    'params' => ['filters' => 'inStock:true',
+                    ],
+                ],
+                ],
                 ],
                 ],
                 ],
@@ -2261,6 +2416,32 @@ class SnippetCompositionClient
 
                     'organic',
                 ],
+            ],
+        );
+
+        // >LOG
+        // print the response
+        var_dump($response);
+        // SEPARATOR<
+    }
+
+    /**
+     * Snippet for the Search method.
+     *
+     * runs with provider overrides and no search parameters
+     */
+    public function snippetForSearch6(): void
+    {
+        // >SEPARATOR search runs with provider overrides and no search parameters
+        // Initialize the client
+        $client = CompositionClient::create('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+        // Call the API
+        $response = $client->search(
+            'provider-only-run',
+            ['externalProvider' => ['configurationParams' => ['customer_id' => 'customer123',
+            ],
+            ],
             ],
         );
 

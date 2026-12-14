@@ -7,7 +7,7 @@ import com.fasterxml.jackson.annotation.*;
 import com.fasterxml.jackson.databind.annotation.*;
 import java.util.Objects;
 
-/** ProcessingError */
+/** Non-critical error encountered while processing a composition run request. */
 public class ProcessingError {
 
   @JsonProperty("message")

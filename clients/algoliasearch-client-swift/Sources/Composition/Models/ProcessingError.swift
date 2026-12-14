@@ -6,6 +6,7 @@ import Foundation
     import AlgoliaCore
 #endif
 
+/// Non-critical error encountered while processing a composition run request.
 public struct ProcessingError: Codable, JSONEncodable {
     /// Description of the non-critical error.
     public var message: String

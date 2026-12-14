@@ -11,6 +11,8 @@ use Algolia\AlgoliaSearch\Model\ModelInterface;
  * ProcessingError Class Doc Comment.
  *
  * @category Class
+ *
+ * @description Non-critical error encountered while processing a composition run request.
  */
 class ProcessingError extends AbstractModel implements ModelInterface, \ArrayAccess, \JsonSerializable
 {

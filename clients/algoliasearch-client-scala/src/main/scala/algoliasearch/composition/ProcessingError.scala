@@ -27,7 +27,7 @@
   */
 package algoliasearch.composition
 
-/** ProcessingError
+/** Non-critical error encountered while processing a composition run request.
   *
   * @param message
   *   Description of the non-critical error.

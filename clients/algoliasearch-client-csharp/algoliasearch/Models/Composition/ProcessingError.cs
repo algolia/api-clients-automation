@@ -12,7 +12,7 @@ using Algolia.Search.Serializer;
 namespace Algolia.Search.Models.Composition;
 
 /// <summary>
-/// ProcessingError
+/// Non-critical error encountered while processing a composition run request.
 /// </summary>
 public partial class ProcessingError
 {
