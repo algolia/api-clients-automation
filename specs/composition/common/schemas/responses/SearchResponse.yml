@@ -7,12 +7,16 @@ searchResponse:
 searchResults:
   type: object
   additionalProperties: false
+  description: |
+    Response of a composition run request.
+
+    It contains the result of each feed in `results`, and the non-critical errors encountered while processing the request in `errors`.
   properties:
     results:
       type: array
-      description: Search results.
+      description: Composition run request results sets or provider payloads, in feed order.
       items:
-        $ref: './runResponseComponents/SingleResultSet.yml#/searchResultsItem'
+        $ref: '#/feedResult'
     errors:
       type: array
       description: Non-critical errors encountered while processing the request that may have affected the returned results (for example, an external provider failure that fell back to another result set).
@@ -21,9 +25,25 @@ searchResults:
   required:
     - results
 
+feedResult:
+  type: object
+  description: |
+    Result of a single feed.
+
+    For an injection feed, it is a search result set. For a passthrough feed, it is the unmodified provider response in `payload`.
+  oneOf:
+    - $ref: './runResponseComponents/SingleSearchResponse.yml#/searchResultsItem'
+    - $ref: './runResponseComponents/SinglePassthroughResponse.yml#/passthroughResult'
+
+feedID:
+  type: string
+  description: The ID of the feed.
+  example: products-feed
+
 processingError:
   type: object
   additionalProperties: false
+  description: Non-critical error encountered while processing a composition run request.
   properties:
     message:
       type: string

@@ -222,3 +222,128 @@ func TestInjectionMainSource_RoundTripSearchSource(t *testing.T) {
 	require.NoError(t, err)
 	require.JSONEq(t, input, string(output))
 }
+
+func TestFeedResult_UnmarshalSearchResultsItem(t *testing.T) {
+	t.Parallel()
+
+	input := `{"feedID": "products", "hits": [], "compositions": {}}`
+
+	var result composition.FeedResult
+
+	err := json.Unmarshal([]byte(input), &result)
+	require.NoError(t, err)
+
+	require.NotNil(t, result.SearchResultsItem, "expected SearchResultsItem to be set")
+	require.Nil(t, result.PassthroughResult, "expected PassthroughResult to be nil")
+	require.NotNil(t, result.SearchResultsItem.FeedID)
+	require.Equal(t, "products", *result.SearchResultsItem.FeedID)
+}
+
+func TestFeedResult_UnmarshalPassthroughResult(t *testing.T) {
+	t.Parallel()
+
+	feedIDBanner := "banner"
+
+	// The payload is the provider response as-is: any JSON value, including null (simulate).
+	for name, testcase := range map[string]struct {
+		input           string
+		expectedFeedID  *string
+		expectedPayload any
+	}{
+		"object": {
+			input:           `{"feedID": "banner", "payload": {"banners": [{"id": "boots-123"}]}}`,
+			expectedFeedID:  &feedIDBanner,
+			expectedPayload: map[string]any{"banners": []any{map[string]any{"id": "boots-123"}}},
+		},
+		"array": {
+			input:           `{"feedID": "banner", "payload": [{"adUrl": "a"}, {"adUrl": "b"}]}`,
+			expectedFeedID:  &feedIDBanner,
+			expectedPayload: []any{map[string]any{"adUrl": "a"}, map[string]any{"adUrl": "b"}},
+		},
+		"scalar": {
+			input:           `{"payload": "banner-html"}`,
+			expectedPayload: "banner-html",
+		},
+		"null": {
+			input:           `{"feedID": "banner", "payload": null}`,
+			expectedFeedID:  &feedIDBanner,
+			expectedPayload: nil,
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			var result composition.FeedResult
+			err := json.Unmarshal([]byte(testcase.input), &result)
+			require.NoError(t, err)
+			require.NotNil(t, result.PassthroughResult, "expected PassthroughResult to be set")
+			require.Nil(t, result.SearchResultsItem, "expected SearchResultsItem to be nil")
+			require.Equal(t, testcase.expectedFeedID, result.PassthroughResult.FeedID)
+			require.Equal(t, testcase.expectedPayload, result.PassthroughResult.Payload)
+		})
+	}
+}
+
+func TestFeedResult_RoundTrip(t *testing.T) {
+	t.Parallel()
+
+	for name, input := range map[string]string{
+		"search-results-item": `{"feedID":"products","hits":[],"compositions":{}}`,
+		"provider-payload":    `{"feedID":"banner","payload":{"banners":[{"id":"boots-123"}]}}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			var result composition.FeedResult
+			err := json.Unmarshal([]byte(input), &result)
+			require.NoError(t, err)
+
+			output, err := json.Marshal(&result)
+			require.NoError(t, err)
+			require.JSONEq(t, input, string(output))
+		})
+	}
+}
+
+func TestInnerFeedID_Unmarshal(t *testing.T) {
+	t.Parallel()
+
+	t.Run("injection", func(t *testing.T) {
+		input := `{"injection": {"main": {"source": {"search": {"index": "products"}}}}}`
+
+		var feed composition.InnerFeedID
+		err := json.Unmarshal([]byte(input), &feed)
+		require.NoError(t, err)
+		require.NotNil(t, feed.FeedInjection, "expected FeedInjection to be set")
+		require.Nil(t, feed.FeedPassthrough, "expected FeedPassthrough to be nil")
+	})
+
+	t.Run("passthrough", func(t *testing.T) {
+		input := `{"passthrough": {"source": {"externalProvider": {"configurationID": "banner-provider-id"}}}}`
+
+		var feed composition.InnerFeedID
+		err := json.Unmarshal([]byte(input), &feed)
+		require.NoError(t, err)
+		require.NotNil(t, feed.FeedPassthrough, "expected FeedPassthrough to be set")
+		require.Nil(t, feed.FeedInjection, "expected FeedInjection to be nil")
+	})
+}
+
+func TestMultifeed_RoundTripFeeds(t *testing.T) {
+	t.Parallel()
+
+	input := `{
+  "feeds": {
+    "products": {"injection": {"main": {"source": {"search": {"index": "products"}}}}},
+    "banner": {"passthrough": {"source": {"externalProvider": {"configurationID": "banner-provider-id", "configurationParams": {"zone": "us"}, "params": {"hitsPerPage": 5}}}}}
+  },
+  "feedsOrder": ["products", "banner"]
+}`
+
+	var multifeed composition.Multifeed
+
+	err := json.Unmarshal([]byte(input), &multifeed)
+	require.NoError(t, err)
+	require.NotNil(t, multifeed.Feeds["products"].FeedInjection, "expected products to be an injection feed")
+	require.NotNil(t, multifeed.Feeds["banner"].FeedPassthrough, "expected banner to be a passthrough feed")
+
+	output, err := json.Marshal(&multifeed)
+	require.NoError(t, err)
+	require.JSONEq(t, input, string(output))
+}

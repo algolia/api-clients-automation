@@ -913,5 +913,183 @@
         }
       }
     }
+  },
+  {
+    "testName": "puts a passthrough composition",
+    "parameters": {
+      "compositionID": "winter-recommendations",
+      "composition": {
+        "objectID": "winter-recommendations",
+        "name": "Winter recommendations",
+        "behavior": {
+          "passthrough": {
+            "source": {
+              "externalProvider": {
+                "configurationID": "recommendations-provider",
+                "configurationParams": {
+                  "locale": "fr-CA",
+                  "campaign": "Winter ski sale"
+                },
+                "params": {
+                  "filters": "inStock:true"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "request": {
+      "path": "/1/compositions/winter-recommendations",
+      "method": "PUT",
+      "body": {
+        "objectID": "winter-recommendations",
+        "name": "Winter recommendations",
+        "behavior": {
+          "passthrough": {
+            "source": {
+              "externalProvider": {
+                "configurationID": "recommendations-provider",
+                "configurationParams": {
+                  "locale": "fr-CA",
+                  "campaign": "Winter ski sale"
+                },
+                "params": {
+                  "filters": "inStock:true"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "testName": "puts passthrough with only the required provider configuration",
+    "parameters": {
+      "compositionID": "provider-only-passthrough",
+      "composition": {
+        "objectID": "provider-only-passthrough",
+        "name": "Provider-only passthrough",
+        "behavior": {
+          "passthrough": {
+            "source": {
+              "externalProvider": {
+                "configurationID": "recommendations-provider"
+              }
+            }
+          }
+        }
+      }
+    },
+    "request": {
+      "path": "/1/compositions/provider-only-passthrough",
+      "method": "PUT",
+      "body": {
+        "objectID": "provider-only-passthrough",
+        "name": "Provider-only passthrough",
+        "behavior": {
+          "passthrough": {
+            "source": {
+              "externalProvider": {
+                "configurationID": "recommendations-provider"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "testName": "puts mixed injection and passthrough feeds",
+    "parameters": {
+      "compositionID": "winter-storefront",
+      "composition": {
+        "objectID": "winter-storefront",
+        "name": "Winter storefront",
+        "behavior": {
+          "multifeed": {
+            "feeds": {
+              "products": {
+                "injection": {
+                  "main": {
+                    "source": {
+                      "search": {
+                        "index": "products"
+                      }
+                    }
+                  }
+                }
+              },
+              "recommendations": {
+                "passthrough": {
+                  "source": {
+                    "externalProvider": {
+                      "configurationID": "recommendations-provider",
+                      "configurationParams": {
+                        "locale": "fr-CA",
+                        "campaign": "Winter ski sale"
+                      },
+                      "params": {
+                        "filters": "inStock:true"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "feedsOrder": [
+              "recommendations",
+              "products"
+            ]
+          }
+        }
+      }
+    },
+    "request": {
+      "path": "/1/compositions/winter-storefront",
+      "method": "PUT",
+      "body": {
+        "objectID": "winter-storefront",
+        "name": "Winter storefront",
+        "behavior": {
+          "multifeed": {
+            "feeds": {
+              "products": {
+                "injection": {
+                  "main": {
+                    "source": {
+                      "search": {
+                        "index": "products"
+                      }
+                    }
+                  }
+                }
+              },
+              "recommendations": {
+                "passthrough": {
+                  "source": {
+                    "externalProvider": {
+                      "configurationID": "recommendations-provider",
+                      "configurationParams": {
+                        "locale": "fr-CA",
+                        "campaign": "Winter ski sale"
+                      },
+                      "params": {
+                        "filters": "inStock:true"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "feedsOrder": [
+              "recommendations",
+              "products"
+            ]
+          }
+        }
+      }
+    }
   }
 ]

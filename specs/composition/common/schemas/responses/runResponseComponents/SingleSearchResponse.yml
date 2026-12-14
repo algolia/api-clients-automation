@@ -107,17 +107,12 @@ resultsCompositionsResponse:
   type: object
   properties:
     feedID:
-      $ref: '#/feedID'
+      $ref: '../SearchResponse.yml#/feedID'
     compositions:
       additionalProperties:
         $ref: '#/resultsCompositionInfoResponse'
   required:
     - compositions
-
-feedID:
-  type: string
-  description: The ID of the feed.
-  example: products-feed
 
 resultsCompositionInfoResponse:
   type: object

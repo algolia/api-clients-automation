@@ -1,15 +1,11 @@
-# Base shape of an external-provider source. Incomplete on its own — a
-# consumer MUST allOf-merge this with its own `params` property (the
-# query-parameter allowlist for its context) to form a complete, usable
-# source schema.
-baseExternalProviderSource:
+# Base shape of an external-provider configuration reference, shared by every
+# behavior that calls a provider. Incomplete on its own — a consumer MUST
+# allOf-merge this with its own `params` property (the query-parameter
+# allowlist for its context) to form a complete, usable source schema.
+baseExternalProviderConfiguration:
   type: object
   additionalProperties: false
   properties:
-    index:
-      type: string
-      description: Algolia index used to fetch the records.
-      example: Products
     configurationID:
       type: string
       description: Identifier of the external provider configuration.
@@ -19,11 +15,30 @@ baseExternalProviderSource:
       additionalProperties: true
       description: Default values for the configuration placeholders that are not reserved Composition placeholders.
       example: {campaign_id: 'winter-sale', customer_id: 'user123'}
-    ordering:
-      $ref: '#/externalProviderOrdering'
   required:
-    - index
     - configurationID
+
+# Base shape of an external-provider source whose items are fetched from an
+# Algolia index: the configuration reference plus the index and ordering.
+baseExternalProviderSource:
+  type: object
+  additionalProperties: false
+  allOf:
+    - type: object
+      additionalProperties: false
+      properties:
+        index:
+          type: string
+          description: Algolia index used to fetch the records.
+          example: Products
+      required:
+        - index
+    - $ref: '#/baseExternalProviderConfiguration'
+    - type: object
+      additionalProperties: false
+      properties:
+        ordering:
+          $ref: '#/externalProviderOrdering'
 
 externalProviderOrdering:
   type: string
