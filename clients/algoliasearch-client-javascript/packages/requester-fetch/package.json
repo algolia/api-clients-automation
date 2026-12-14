@@ -1,6 +1,6 @@
 {
   "name": "@algolia/requester-fetch",
-  "version": "5.66.0",
+  "version": "5.67.0",
   "description": "Promise-based request library using Fetch.",
   "repository": {
     "type": "git",
@@ -48,17 +48,17 @@
     "test:bundle": "publint . && attw --pack ."
   },
   "dependencies": {
-    "@algolia/client-common": "5.66.0"
+    "@algolia/client-common": "5.67.0"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "cross-fetch": "4.1.0",
     "nock": "15.0.7",
     "publint": "0.3.25",
     "tsup": "9.0.0",
     "typescript": "6.0.3",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vitest": "5.1.2"
   },
   "engines": {

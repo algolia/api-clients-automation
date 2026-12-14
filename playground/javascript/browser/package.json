@@ -11,10 +11,10 @@
   },
   "dependencies": {
     "algoliasearch": "link:../../../clients/algoliasearch-client-javascript/packages/algoliasearch",
-    "instantsearch.css": "8.25.1",
+    "instantsearch.css": "8.26.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-instantsearch": "7.55.1"
+    "react-instantsearch": "7.56.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -26,7 +26,7 @@
     "eslint-plugin-react-refresh": "0.5.8",
     "globals": "17.15.0",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0",
-    "vite": "8.4.1"
+    "typescript-eslint": "8.75.0",
+    "vite": "8.4.2"
   }
 }

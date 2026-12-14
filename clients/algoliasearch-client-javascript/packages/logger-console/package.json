@@ -1,6 +1,6 @@
 {
   "name": "@algolia/logger-console",
-  "version": "5.66.0",
+  "version": "5.67.0",
   "description": "Promise-based log library using console log.",
   "repository": {
     "type": "git",
@@ -36,17 +36,17 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
-    "@types/node": "26.6.11",
-    "jsdom": "31.0.1",
+    "@types/node": "26.6.12",
+    "jsdom": "31.2.0",
     "publint": "0.3.25",
     "ts-node": "10.9.2",
     "tsup": "9.0.0",
     "typescript": "6.0.3",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vitest": "5.1.2"
   },
   "dependencies": {
-    "@algolia/client-common": "5.66.0"
+    "@algolia/client-common": "5.67.0"
   },
   "engines": {
     "node": ">= 14.0.0"
