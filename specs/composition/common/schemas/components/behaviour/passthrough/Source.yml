@@ -1,0 +1,48 @@
+passthroughSource:
+  type: object
+  description: The source used to retrieve the passthrough payload.
+  oneOf:
+    - $ref: '#/passthroughExternalProviderSource'
+
+passthroughExternalProviderSource:
+  type: object
+  additionalProperties: false
+  description: External provider source for a passthrough behavior.
+  x-discriminator-fields:
+    - externalProvider
+  properties:
+    externalProvider:
+      $ref: '#/passthroughExternalProvider'
+  required:
+    - externalProvider
+  example:
+    externalProvider:
+      configurationID: my-banner-provider-id
+
+passthroughExternalProvider:
+  type: object
+  additionalProperties: false
+  description: |
+    Configuration of the external provider used by this behavior.
+
+    Set `configurationID` to the ID of an existing external provider configuration, which defines how to send the request to the provider.
+
+    Use `configurationParams` to supply values for the provider configuration's default placeholders.
+  properties:
+    configurationID:
+      $ref: '../../source/ExternalProvider.yml#/baseExternalProviderSource/properties/configurationID'
+    configurationParams:
+      $ref: '../../source/ExternalProvider.yml#/baseExternalProviderSource/properties/configurationParams'
+    params:
+      type: object
+      additionalProperties: true
+      description: |
+        Default Composition search parameters used to resolve placeholders in the provider request.
+
+        For example, `query` supplies the default search text. These parameters do not trigger an Algolia index search.
+      example:
+        query: winter boots
+  required:
+    - configurationID
+  example:
+    configurationID: my-banner-provider-id

@@ -42,7 +42,7 @@ multifeed:
         passthrough:
           source:
             externalProvider:
-              configurationID: external-provider
+              configurationID: my-banner-provider-id
     feedsOrder:
       - products-feed
       - articles-feed
@@ -80,4 +80,4 @@ feedPassthrough:
     passthrough:
       source:
         externalProvider:
-          configurationID: recommendations-provider
+          configurationID: my-third-party-system-id

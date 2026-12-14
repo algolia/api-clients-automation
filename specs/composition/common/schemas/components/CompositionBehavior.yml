@@ -44,4 +44,4 @@ compositionPassthroughBehavior:
     passthrough:
       source:
         externalProvider:
-          configurationID: banner-provider
+          configurationID: my-banner-provider-id
