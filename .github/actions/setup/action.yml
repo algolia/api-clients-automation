@@ -181,9 +181,8 @@ runs:
 
     # Swift deps
     - name: Install swift
-      id: install-swift
       if: ${{ inputs.language == 'swift' }}
-      uses: SwiftyLab/setup-swift@d60245579ea3836a3f2fa65ebbe1e8891d577c76 # v1.14.2
+      uses: swift-actions/setup-swift@7ca6abe6b3b0e8b5421b88be48feee39cbf52c6a # v2.4.0
       with:
         swift-version: ${{ inputs.version }}
 
@@ -194,7 +193,7 @@ runs:
       with:
         path: |
           clients/algoliasearch-client-swift/.build
-        key: swift-build-${{ steps.install-swift.outputs.swift-version }}-${{ runner.os }}
+        key: swift-build-${{ inputs.version }}-${{ runner.os }}
 
     # SWIFTFORMAT_SHA is the commit the SWIFTFORMAT_VERSION tag points at; the checkout below is
     # built from source and put on PATH, so it must not follow a tag that can be moved
@@ -220,7 +219,7 @@ runs:
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: swiftformat/.build
-        key: swiftformat-build-${{ steps.swiftformat-version.outputs.SWIFTFORMAT_SHA }}-${{ runner.os }}-swift-${{ steps.install-swift.outputs.swift-version }}
+        key: swiftformat-build-${{ steps.swiftformat-version.outputs.SWIFTFORMAT_SHA }}-${{ runner.os }}-swift-${{ inputs.version }}
 
     - name: Build swiftformat
       if: ${{ inputs.language == 'swift' && steps.cache-swiftformat.outputs.cache-hit != 'true' }}
