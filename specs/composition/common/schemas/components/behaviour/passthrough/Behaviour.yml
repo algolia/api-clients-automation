@@ -17,5 +17,4 @@ passthrough:
         configurationParams:
           campaign_id: winter-sale
         params:
-          query: winter boots
           hitsPerPage: 5

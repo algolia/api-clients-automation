@@ -30,5 +30,8 @@ passthroughExternalProvider:
     Use `configurationParams` to supply values for the provider configuration's default placeholders.
   allOf:
     - $ref: '../../source/ExternalProvider.yml#/baseExternalProviderConfiguration'
-  example:
-    configurationID: my-banner-provider-id
+    - type: object
+      additionalProperties: false
+      properties:
+        params:
+          $ref: '../injection/SearchQueryParams.yml#/mainInjectionQueryParameters'

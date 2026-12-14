@@ -1,4 +1,7 @@
-# Base configuration reference shared by injection and passthrough sources.
+# Base shape of an external-provider configuration reference, shared by every
+# behavior that calls a provider. Incomplete on its own — a consumer MUST
+# allOf-merge this with its own `params` property (the query-parameter
+# allowlist for its context) to form a complete, usable source schema.
 baseExternalProviderConfiguration:
   type: object
   additionalProperties: false
@@ -12,20 +15,10 @@ baseExternalProviderConfiguration:
       additionalProperties: true
       description: Default values for the configuration placeholders that are not reserved Composition placeholders.
       example: {campaign_id: 'winter-sale', customer_id: 'user123'}
-    params:
-      type: object
-      additionalProperties: true
-      description: |
-        Default Composition search parameters used to resolve placeholders in the provider request.
-
-        For example, `query` supplies the default search text. These parameters do not trigger an Algolia index search for a passthrough behavior.
-      example:
-        query: winter boots
   required:
     - configurationID
 
-# Injection sources use the shared configuration fields with index retrieval and ordering.
-baseExternalProviderSource:
+baseExternalProviderIndex:
   type: object
   additionalProperties: false
   properties:
@@ -33,16 +26,19 @@ baseExternalProviderSource:
       type: string
       description: Algolia index used to fetch the records.
       example: Products
-    configurationID:
-      $ref: '#/baseExternalProviderConfiguration/properties/configurationID'
-    configurationParams:
-      $ref: '#/baseExternalProviderConfiguration/properties/configurationParams'
     ordering:
       $ref: '#/externalProviderOrdering'
   required:
     - index
-    - configurationID
 
+# Base shape of an external-provider source whose items are fetched from an
+# Algolia index: the configuration reference plus the index and ordering.
+baseExternalProviderSource:
+  type: object
+  additionalProperties: false
+  allOf:
+    - $ref: '#/baseExternalProviderIndex'
+    - $ref: '#/baseExternalProviderConfiguration'
 externalProviderOrdering:
   type: string
   description: |
