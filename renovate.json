@@ -92,17 +92,6 @@
       ]
     },
     {
-      "description": "swift-actions/setup-swift v2.4.0 (the CI swift installer, latest stable release) ships a hardcoded version list that stops at 6.2.1, so a newer config/.swift-ci-version fails CI with 'Version X is not available'. Keep the CI toolchain and its docker image on 6.2.x until the installer supports newer versions. config/.swift-version (published minimum) is not affected",
-      "matchFileNames": [
-        "config/.swift-ci-version",
-        "scripts/docker/Dockerfile.swift"
-      ],
-      "matchDepNames": [
-        "swift"
-      ],
-      "allowedVersions": "/^6\\.2\\./"
-    },
-    {
       "description": "Move the dart docker tag and its config/.*-version file in one PR so scripts/docker/check-version-drift.sh stays green",
       "groupName": "dart language version",
       "matchDepNames": [
