@@ -2725,7 +2725,7 @@ components:
         augmented with additional attributes, such as, for highlighting.
       items:
         $ref: '#/components/schemas/hit'
-    SingleResultSet_hitsPerPage:
+    SingleSearchResponse_hitsPerPage:
       type: integer
       description: Number of hits returned per page.
       example: 20
@@ -2737,15 +2737,15 @@ components:
       type: integer
       description: Number of pages of results.
       example: 1
-    SingleResultSet_page:
+    SingleSearchResponse_page:
       type: integer
       description: The current page of the results.
       example: 0
-    SingleResultSet_params:
+    SingleSearchResponse_params:
       type: string
       description: URL-encoded string of all search parameters.
       example: query=a&hitsPerPage=20
-    SingleResultSet_query:
+    SingleSearchResponse_query:
       type: string
       description: The search query string.
       example: shoes
@@ -2756,17 +2756,17 @@ components:
         hits:
           $ref: '#/components/schemas/hits'
         hitsPerPage:
-          $ref: '#/components/schemas/SingleResultSet_hitsPerPage'
+          $ref: '#/components/schemas/SingleSearchResponse_hitsPerPage'
         nbHits:
           $ref: '#/components/schemas/nbHits'
         nbPages:
           $ref: '#/components/schemas/nbPages'
         page:
-          $ref: '#/components/schemas/SingleResultSet_page'
+          $ref: '#/components/schemas/SingleSearchResponse_page'
         params:
-          $ref: '#/components/schemas/SingleResultSet_params'
+          $ref: '#/components/schemas/SingleSearchResponse_params'
         query:
-          $ref: '#/components/schemas/SingleResultSet_query'
+          $ref: '#/components/schemas/SingleSearchResponse_query'
     feedID:
       type: string
       description: The ID of the feed.
@@ -2820,6 +2820,44 @@ components:
         - $ref: '#/components/schemas/baseSearchResponse'
         - $ref: '#/components/schemas/SearchFields'
         - $ref: '#/components/schemas/resultsCompositionsResponse'
+    passthroughResult:
+      type: object
+      additionalProperties: false
+      description: >-
+        Result from a passthrough behavior, returned exactly under the `payload`
+        field.
+      x-discriminator-fields:
+        - payload
+      properties:
+        feedID:
+          $ref: '#/components/schemas/feedID'
+        payload:
+          description: >
+            Unmodified JSON response body returned by the external provider.
+
+
+            The value can be any valid JSON, including an object, an array, a
+            scalar, or `null`.
+          example:
+            banners:
+              - banner-id: boots-123
+                name: Waterproof winter boots
+      required:
+        - payload
+      example:
+        feedID: banner-feed
+        payload:
+          banners:
+            - banner-id: boots-123
+              name: Waterproof winter boots
+    feedResult:
+      type: object
+      description: >-
+        Search result set from an injection feed or unmodified JSON payload from
+        a passthrough feed.
+      oneOf:
+        - $ref: '#/components/schemas/searchResultsItem'
+        - $ref: '#/components/schemas/passthroughResult'
     processingError:
       type: object
       additionalProperties: false
@@ -2835,9 +2873,9 @@ components:
       properties:
         results:
           type: array
-          description: Search results.
+          description: Search result sets or provider payloads, in feed order.
           items:
-            $ref: '#/components/schemas/searchResultsItem'
+            $ref: '#/components/schemas/feedResult'
         errors:
           type: array
           description: >-
@@ -3887,18 +3925,7 @@ components:
           $ref: '#/components/schemas/injectionMainRecommend'
       required:
         - recommend
-    externalProviderOrdering:
-      type: string
-      description: >
-        Ordering to apply on the items retrieved from the external provider.
-        'algoliaDefined' uses the relevance ranking from the Algolia retrieval
-        step. 'providerDefined' uses the ordering returned by the external
-        provider.
-      enum:
-        - algoliaDefined
-        - providerDefined
-      default: providerDefined
-    baseExternalProviderSource:
+    baseExternalProviderIndex:
       type: object
       additionalProperties: false
       properties:
@@ -3906,6 +3933,12 @@ components:
           type: string
           description: Algolia index used to fetch the records.
           example: Products
+      required:
+        - index
+    baseExternalProviderConfiguration:
+      type: object
+      additionalProperties: false
+      properties:
         configurationID:
           type: string
           description: Identifier of the external provider configuration.
@@ -3919,11 +3952,32 @@ components:
           example:
             campaign_id: winter-sale
             customer_id: user123
+      required:
+        - configurationID
+    externalProviderOrdering:
+      type: string
+      description: >
+        Ordering to apply on the items retrieved from the external provider.
+        'algoliaDefined' uses the relevance ranking from the Algolia retrieval
+        step. 'providerDefined' uses the ordering returned by the external
+        provider.
+      enum:
+        - algoliaDefined
+        - providerDefined
+      default: providerDefined
+    baseExternalProviderOrdering:
+      type: object
+      additionalProperties: false
+      properties:
         ordering:
           $ref: '#/components/schemas/externalProviderOrdering'
-      required:
-        - index
-        - configurationID
+    baseExternalProviderSource:
+      type: object
+      additionalProperties: false
+      allOf:
+        - $ref: '#/components/schemas/baseExternalProviderIndex'
+        - $ref: '#/components/schemas/baseExternalProviderConfiguration'
+        - $ref: '#/components/schemas/baseExternalProviderOrdering'
     injectionMainExternalProvider:
       type: object
       additionalProperties: false
@@ -4198,10 +4252,94 @@ components:
           $ref: '#/components/schemas/injection'
       required:
         - injection
-    Behaviour_feedID:
+    passthroughExternalProvider:
+      type: object
+      additionalProperties: false
+      description: >
+        Configuration of the external provider used by this behavior.
+
+
+        Set `configurationID` to the ID of an existing external provider
+        configuration, which defines how to send the request to the provider.
+
+
+        Use `configurationParams` to supply values for the provider
+        configuration's default placeholders.
+      allOf:
+        - $ref: '#/components/schemas/baseExternalProviderConfiguration'
+        - type: object
+          additionalProperties: false
+          properties:
+            params:
+              $ref: '#/components/schemas/mainInjectionQueryParameters'
+    passthroughExternalProviderSource:
+      type: object
+      additionalProperties: false
+      description: External provider source for a passthrough behavior.
+      x-discriminator-fields:
+        - externalProvider
+      properties:
+        externalProvider:
+          $ref: '#/components/schemas/passthroughExternalProvider'
+      required:
+        - externalProvider
+      example:
+        externalProvider:
+          configurationID: my-banner-provider-id
+    passthroughSource:
+      type: object
+      description: The source used to retrieve the passthrough payload.
+      oneOf:
+        - $ref: '#/components/schemas/passthroughExternalProviderSource'
+    passthrough:
+      type: object
+      additionalProperties: false
+      description: >
+        Behavior that returns an external provider's JSON response without any
+        transformation.
+
+
+        Use this behavior to include external content, such as product banners,
+        in a Composition response. The provider's JSON response body is returned
+        unchanged in `payload`.
+      properties:
+        source:
+          $ref: '#/components/schemas/passthroughSource'
+      required:
+        - source
+      example:
+        source:
+          externalProvider:
+            configurationID: my-banner-provider-id
+            configurationParams:
+              campaign_id: winter-sale
+            params:
+              hitsPerPage: 5
+    feedPassthrough:
+      type: object
+      description: >
+        Passthrough feed in a multifeed Composition.
+
+
+        Configure this feed under a key such as `banner-feed` in the multifeed
+        `feeds` object. The result includes this key as `feedID` alongside the
+        provider's `payload`.
+      additionalProperties: false
+      properties:
+        passthrough:
+          $ref: '#/components/schemas/passthrough'
+      required:
+        - passthrough
+      example:
+        passthrough:
+          source:
+            externalProvider:
+              configurationID: my-third-party-system-id
+    innerFeedID:
       type: object
       oneOf:
         - $ref: '#/components/schemas/feedInjection'
+        - $ref: '#/components/schemas/feedPassthrough'
     multifeed:
       title: multifeed
       type: object
@@ -4209,11 +4347,9 @@ components:
       properties:
         feeds:
           type: object
-          description: >-
-            A key-value store of Feed ID to Feed. Currently, the only supported
-            Feed type is an Injection.
+          description: A mapping of feed IDs to injection or passthrough feeds.
           additionalProperties:
-            $ref: '#/components/schemas/Behaviour_feedID'
+            $ref: '#/components/schemas/innerFeedID'
         feedsOrder:
           type: array
           description: >-
@@ -4249,9 +4385,15 @@ components:
                 source:
                   search:
                     index: articles
+          banner-feed:
+            passthrough:
+              source:
+                externalProvider:
+                  configurationID: my-banner-provider-id
         feedsOrder:
           - products-feed
           - articles-feed
+          - banner-feed
     compositionMultifeedBehavior:
       type: object
       additionalProperties: false
@@ -4261,15 +4403,38 @@ components:
           $ref: '#/components/schemas/multifeed'
       required:
         - multifeed
-    compositionBehavior:
+    compositionPassthroughBehavior:
       type: object
       additionalProperties: false
+      description: >
+        Standalone Composition behavior that returns an external provider's JSON
+        response.
+
+
+        Use this behavior when the Composition only needs to return provider
+        content. To combine provider content with other feeds, configure a
+        passthrough feed in a multifeed behavior instead.
+      x-discriminator-fields:
+        - passthrough
+      properties:
+        passthrough:
+          $ref: '#/components/schemas/passthrough'
+      required:
+        - passthrough
+      example:
+        passthrough:
+          source:
+            externalProvider:
+              configurationID: my-banner-provider-id
+    compositionBehavior:
+      type: object
       description: >-
-        An object containing either an `injection` or `multifeed` behavior
-        schema, but not both.
+        An object containing exactly one `injection`, `multifeed`, or
+        `passthrough` behavior schema.
       oneOf:
         - $ref: '#/components/schemas/compositionInjectionBehavior'
         - $ref: '#/components/schemas/compositionMultifeedBehavior'
+        - $ref: '#/components/schemas/compositionPassthroughBehavior'
     sortingStrategy:
       type: object
       description: >
