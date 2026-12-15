@@ -17,10 +17,6 @@ import {
 // This empty matrix is required by the CI, otherwise it throws
 const EMPTY_MATRIX = { client: ['no-run'] };
 
-// The macOS jobs use the swift toolchain bundled with an installed Xcode, the first entry is the main version.
-// The macOS runners only ship Xcode 16+: its SDK cannot be imported by swift < 6.0, and swift 6.0 cannot run the tests
-// against its XCTest, so the oldest one is the swift bundled with Xcode 16.4, the newest the one bundled with Xcode 27.
-// The minimum supported version (config/.swift-version) and the CI toolchain (config/.swift-ci-version) are checked on linux.
 const SWIFT_MACOS_TOOLCHAINS = [
   { version: '6.1', runner: 'macos-15' },
   { version: '6.4', runner: 'xcode-27' },
@@ -152,7 +148,6 @@ async function createClientMatrix(baseBranch: string): Promise<void> {
             minimumVersion: languageMatrix.version?.trim(),
           }),
         );
-        // the matrix entries are the macOS jobs
         SWIFT_MACOS_TOOLCHAINS.forEach(({ version: macosVersion, runner }, idx) => {
           clientMatrix.client.push({
             ...languageMatrix,
