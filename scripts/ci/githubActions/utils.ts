@@ -82,6 +82,8 @@ export const DEPENDENCIES = {
     'clients/algoliasearch-client-ruby/.github/workflows/release.yml',
     'clients/algoliasearch-client-swift/.github/workflows/release.yml',
     'clients/algoliasearch-client-csharp/.github/workflows/release.yml',
+    // the swift images of the linux swift jobs, compared with their config file by the tag drift check
+    '.github/workflows/check.yml',
   ],
   // per image, so a change to one Dockerfile does not rebuild the other two. the three images
   // are independent (none is built FROM another), and only the base one consumes java and node
