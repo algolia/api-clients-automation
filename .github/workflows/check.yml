@@ -341,8 +341,8 @@ jobs:
 
   client_gen:
     timeout-minutes: 20 # swift CTS is excruciatingly slow
-    # swift runs on macOS with the version set in createMatrix.ts, not the minimum supported one
-    runs-on: ${{ matrix.client.language == 'swift' && 'macos-15' || 'ubuntu-24.04' }}
+    # swift runs on the macOS runners and versions set in createMatrix.ts
+    runs-on: ${{ matrix.client.runner || 'ubuntu-24.04' }}
     needs:
       - setup
       - specs
@@ -541,19 +541,21 @@ jobs:
         id: setoutput
         run: echo "success=true" >> "$GITHUB_OUTPUT"
 
-  # builds with the CI toolchain (config/.swift-ci-version) on ubuntu-24.04, and with the minimum supported swift version
-  # (config/.swift-version) on ubuntu-22.04 because swift 5.9 has no ubuntu-24.04 toolchain.
-  # the macOS job in client_gen runs a newer one
+  # builds in the official swift images with the CI toolchain (config/.swift-ci-version) and the minimum supported
+  # swift version (config/.swift-version, jammy because there is no noble image for 5.9).
+  # renovate keeps each image in sync with the config file named in its comment, scripts/docker/check-version-drift.sh
+  # checks they match. The macOS jobs in client_gen use the Xcode toolchains
   swift_build_linux:
-    timeout-minutes: 10
-    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    container: ${{ matrix.image }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - runner: ubuntu-24.04
+          - image: swift:6.4.3-noble@sha256:2bc2056cd84d930f86b8a292858f7696b0e469e95d06cd74f4a542666dd32222 # config/.swift-ci-version
             version: ${{ fromJSON(needs.setup.outputs.SWIFT_DATA).version }}
-          - runner: ubuntu-22.04
+          - image: swift:5.9-jammy@sha256:006635153a77dfc9d096dfc954b362d9017f1560d74c357100b50429bf5174c7 # config/.swift-version
             version: ${{ fromJSON(needs.setup.outputs.SWIFT_DATA).minimumVersion }}
     needs:
       - setup

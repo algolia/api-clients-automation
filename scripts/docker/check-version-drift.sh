@@ -409,6 +409,11 @@ check_release_copy clients/algoliasearch-client-ruby/.github/workflows/release.y
 check_release_copy clients/algoliasearch-client-swift/.github/workflows/release.yml 'ruby-version: ([0-9.]+)' .ruby-version
 check_release_copy clients/algoliasearch-client-csharp/.github/workflows/release.yml 'dotnet-version: ([0-9.]+)' .csharp-version
 
+# the swift images of the linux swift jobs, each annotated with the config file it follows; a missing digest
+# fails as well, the regex requires it
+check_release_copy .github/workflows/check.yml 'swift:([0-9.]+)-[a-z]+@sha256:[a-f0-9]{64} # config/\.swift-ci-version' .swift-ci-version
+check_release_copy .github/workflows/check.yml 'swift:([0-9.]+)-[a-z]+@sha256:[a-f0-9]{64} # config/\.swift-version' .swift-version
+
 # no config/.*-version file governs these two, renovate owns their versions
 check_digest Dockerfile.base composer
 check_digest Dockerfile.swift ghcr.io/nicklockwood/swiftformat

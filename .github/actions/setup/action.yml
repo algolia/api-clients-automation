@@ -16,6 +16,18 @@ inputs:
 runs:
   using: composite
   steps:
+    # the linux swift jobs run in the official swift images, which ship without curl, perl (shasum) and yarn.
+    # Node 25+ has no corepack, so yarn is a shim to the release pinned by yarnPath in .yarnrc.yml
+    - name: Prepare the swift container
+      if: ${{ inputs.language == 'swift' && runner.os == 'Linux' }}
+      shell: bash
+      run: |
+        apt-get -q update
+        apt-get -q install -y --no-install-recommends ca-certificates curl perl
+        rm -rf /var/lib/apt/lists/*
+        printf '#!/bin/sh\nexec node "%s" "$@"\n' "$PWD/$(sed -n 's/^yarnPath: //p' .yarnrc.yml)" > /usr/local/bin/yarn
+        chmod +x /usr/local/bin/yarn
+
     # Java for code generation
     - name: Install Java
       if: inputs.type != 'minimal'
@@ -180,46 +192,25 @@ runs:
       uses: sbt/setup-sbt@20cf087132cf939c160f0e53f87ba33634003e3e # v1.5.16
 
     # Swift deps
-    # linux: swiftly from swift.org installs the toolchain and verifies its signature against the swift.org keys.
-    # SWIFTLY_PIN is <version>@<sha256 of the x86_64 tarball>, bumped by hand: check the tarball's .sig with gpg
-    # against https://www.swift.org/keys/all-keys.asc before updating the checksum.
-    # macOS: the toolchain bundled with the Xcode that ships the requested version, nothing is downloaded.
-    - name: Install swift
-      id: install-swift
+    # linux: the toolchain of the job's swift image. macOS: the toolchain bundled with the newest installed Xcode
+    # that ships the requested version, nothing is installed
+    - name: Select the swift toolchain
+      id: swift-toolchain
       if: ${{ inputs.language == 'swift' }}
       shell: bash
       env:
         SWIFT_VERSION: ${{ inputs.version }}
-        SWIFTLY_PIN: 1.2.0@0b26b568811404374c7d7f07276b6aad4145db5d1893a45f307de6a94ca8d9c3
       run: |
         set -euo pipefail
         if [[ "$RUNNER_OS" == "macOS" ]]; then
           for xcode in $(ls -d /Applications/Xcode_*.app | sort -rV); do
-            if DEVELOPER_DIR="$xcode" xcrun swift --version 2>/dev/null | grep -qE "Swift version ${SWIFT_VERSION//./\\.}(\.|[[:space:]])"; then
+            bundled=$(DEVELOPER_DIR="$xcode" xcrun swift --version 2>/dev/null | sed -nE 's/.*Swift version ([0-9.]+).*/\1/p' | head -n 1)
+            echo "$xcode bundles swift $bundled"
+            if [[ "$bundled" == "$SWIFT_VERSION" || "$bundled" == "$SWIFT_VERSION".* ]]; then
               sudo xcode-select --switch "$xcode"
               break
             fi
           done
-        else
-          [[ "$(uname -m)" == "x86_64" ]] || { echo "no swiftly pin for $(uname -m)"; exit 1; }
-          cd "$RUNNER_TEMP"
-          version="${SWIFTLY_PIN%@*}"
-          curl -fsSL --retry 3 "https://download.swift.org/swiftly/linux/swiftly-${version}-x86_64.tar.gz" -o swiftly.tar.gz
-          echo "${SWIFTLY_PIN#*@}  swiftly.tar.gz" | shasum -a 256 -c -
-          tar -xzf swiftly.tar.gz swiftly
-          export SWIFTLY_HOME_DIR="$HOME/.local/share/swiftly"
-          export SWIFTLY_BIN_DIR="$SWIFTLY_HOME_DIR/bin" SWIFTLY_TOOLCHAINS_DIR="$SWIFTLY_HOME_DIR/toolchains"
-          ./swiftly init --no-modify-profile --skip-install --quiet-shell-followup --assume-yes
-          . "$SWIFTLY_HOME_DIR/env.sh"
-          swiftly install "$SWIFT_VERSION" --use --verify --assume-yes --post-install-file swiftly-post-install.sh
-          if [[ -s swiftly-post-install.sh ]]; then
-            sudo apt-get update -q
-            sudo bash swiftly-post-install.sh
-          fi
-          # the toolchain itself, not the swiftly proxies that pick a toolchain from any .swift-version file in the cwd
-          toolchain="$(swiftly use --print-location)/usr/bin"
-          echo "$toolchain" >> "$GITHUB_PATH"
-          export PATH="$toolchain:$PATH"
         fi
         swift --version
         version=$(swift --version 2>&1 | sed -nE 's/.*Swift version ([0-9.]+).*/\1/p' | head -n 1)
@@ -227,7 +218,7 @@ runs:
           echo "expected swift $SWIFT_VERSION, got '$version'"
           exit 1
         fi
-        echo "toolchain=${RUNNER_OS}-$( [[ "$RUNNER_OS" == "macOS" ]] && echo xcode || echo swiftly )-${version}" >> "$GITHUB_OUTPUT"
+        echo "toolchain=${RUNNER_OS}-$( [[ "$RUNNER_OS" == "macOS" ]] && echo xcode || echo image )-${version}" >> "$GITHUB_OUTPUT"
 
     - name: Cache the build folder
       id: cache-swift-build
@@ -236,7 +227,7 @@ runs:
       with:
         path: |
           clients/algoliasearch-client-swift/.build
-        key: swift-build-${{ steps.install-swift.outputs.toolchain }}
+        key: swift-build-${{ steps.swift-toolchain.outputs.toolchain }}
 
     # SWIFTFORMAT_SHA is the commit the SWIFTFORMAT_VERSION tag points at; the checkout below is
     # built from source and put on PATH, so it must not follow a tag that can be moved
@@ -262,7 +253,7 @@ runs:
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: swiftformat/.build
-        key: swiftformat-build-${{ steps.swiftformat-version.outputs.SWIFTFORMAT_SHA }}-${{ steps.install-swift.outputs.toolchain }}
+        key: swiftformat-build-${{ steps.swiftformat-version.outputs.SWIFTFORMAT_SHA }}-${{ steps.swift-toolchain.outputs.toolchain }}
 
     - name: Build swiftformat
       if: ${{ inputs.language == 'swift' && steps.cache-swiftformat.outputs.cache-hit != 'true' }}

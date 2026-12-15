@@ -92,6 +92,18 @@
       ]
     },
     {
+      "description": "The minimum supported swift version only moves by hand with config/.swift-version: renovate only refreshes the digest of its image",
+      "matchDepNames": [
+        "swift-minimum"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch"
+      ],
+      "enabled": false
+    },
+    {
       "description": "Move the dart docker tag and its config/.*-version file in one PR so scripts/docker/check-version-drift.sh stays green",
       "groupName": "dart language version",
       "matchDepNames": [
@@ -460,6 +472,33 @@
       ],
       "datasourceTemplate": "docker",
       "depNameTemplate": "swift",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "swift image of the CI toolchain linux job in check.yml, a matrix value the github-actions manager does not read. Same depName as config/.swift-ci-version and scripts/docker/Dockerfile.swift, so it moves in the swift language version group",
+      "managerFilePatterns": [
+        "/(^|/)\\.github/workflows/check\\.yml$/"
+      ],
+      "matchStrings": [
+        "image: swift:(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64}) # config/\\.swift-ci-version"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "swift",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "swift image of the minimum supported version linux job in check.yml, it follows config/.swift-version (the published minimum, bumped by hand). Its own depName keeps it out of the swift language version group",
+      "managerFilePatterns": [
+        "/(^|/)\\.github/workflows/check\\.yml$/"
+      ],
+      "matchStrings": [
+        "image: swift:(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64}) # config/\\.swift-version"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "swift-minimum",
+      "packageNameTemplate": "swift",
       "versioningTemplate": "docker"
     },
     {
