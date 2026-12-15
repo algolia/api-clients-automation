@@ -6,7 +6,7 @@ passthroughResult:
     - payload
   properties:
     feedID:
-      $ref: './SingleResultSet.yml#/responseFeedID'
+      $ref: './SingleSearchResponse.yml#/feedID'
     payload:
       description: |
         Unmodified JSON response body returned by the external provider.

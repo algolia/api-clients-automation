@@ -26,10 +26,15 @@ baseExternalProviderIndex:
       type: string
       description: Algolia index used to fetch the records.
       example: Products
-    ordering:
-      $ref: '#/externalProviderOrdering'
   required:
     - index
+
+baseExternalProviderOrdering:
+  type: object
+  additionalProperties: false
+  properties:
+    ordering:
+      $ref: '#/externalProviderOrdering'
 
 # Base shape of an external-provider source whose items are fetched from an
 # Algolia index: the configuration reference plus the index and ordering.
@@ -39,6 +44,8 @@ baseExternalProviderSource:
   allOf:
     - $ref: '#/baseExternalProviderIndex'
     - $ref: '#/baseExternalProviderConfiguration'
+    - $ref: '#/baseExternalProviderOrdering'
+
 externalProviderOrdering:
   type: string
   description: |

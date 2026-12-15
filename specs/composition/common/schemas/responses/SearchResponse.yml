@@ -25,8 +25,8 @@ feedResult:
   type: object
   description: Search result set from an injection feed or unmodified JSON payload from a passthrough feed.
   oneOf:
-    - $ref: './runResponseComponents/SingleResultSet.yml#/searchResultsItem'
-    - $ref: './runResponseComponents/PassthroughResponse.yml#/passthroughResult'
+    - $ref: './runResponseComponents/SingleSearchResponse.yml#/searchResultsItem'
+    - $ref: './runResponseComponents/SinglePassthroughResponse.yml#/passthroughResult'
 
 processingError:
   type: object
