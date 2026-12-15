@@ -76,7 +76,7 @@ import type {
   UpdateSecretKeyProps,
 } from '../model/clientMethodProps';
 
-export const apiClientVersion = '1.10.1';
+export const apiClientVersion = '1.12.0';
 
 function getDefaultHosts(appId: string): Host[] {
   return (
@@ -130,7 +130,7 @@ export function createAgentStudioClient({
       version: apiClientVersion,
     }),
     baseHeaders: {
-      'content-type': 'text/plain',
+      'content-type': 'application/json',
       ...auth.headers(),
       ...options.baseHeaders,
     },

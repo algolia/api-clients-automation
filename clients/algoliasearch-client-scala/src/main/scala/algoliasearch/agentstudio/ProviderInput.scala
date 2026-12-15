@@ -39,18 +39,18 @@ import algoliasearch.agentstudio.ApiModeEnum._
 
 import org.json4s._
 
-/** ProviderInputNullable
+/** ProviderInput
   */
-sealed trait ProviderInputNullable
+sealed trait ProviderInput
 
-trait ProviderInputNullableTrait extends ProviderInputNullable
+trait ProviderInputTrait extends ProviderInput
 
-object ProviderInputNullable {}
+object ProviderInput {}
 
-object ProviderInputNullableSerializer extends Serializer[ProviderInputNullable] {
-  override def deserialize(implicit format: Formats): PartialFunction[(TypeInfo, JValue), ProviderInputNullable] = {
+object ProviderInputSerializer extends Serializer[ProviderInput] {
+  override def deserialize(implicit format: Formats): PartialFunction[(TypeInfo, JValue), ProviderInput] = {
 
-    case (TypeInfo(clazz, _), json) if clazz == classOf[ProviderInputNullable] =>
+    case (TypeInfo(clazz, _), json) if clazz == classOf[ProviderInput] =>
       json match {
         case value: JObject
             if value.obj.exists(_._1 == "azureDeployment") && value.obj.exists(_._1 == "azureEndpoint") =>
@@ -63,21 +63,20 @@ object ProviderInputNullableSerializer extends Serializer[ProviderInputNullable]
         case value: JObject => Extraction.extract[XAIProviderInput](value)
         case value: JObject => Extraction.extract[MistralProviderInput](value)
         case value: JObject => Extraction.extract[VertexAIProviderInput](value)
-        case _              => throw new MappingException("Can't convert " + json + " to ProviderInputNullable")
+        case _              => throw new MappingException("Can't convert " + json + " to ProviderInput")
       }
   }
 
-  override def serialize(implicit format: Formats): PartialFunction[Any, JValue] = {
-    case value: ProviderInputNullable =>
-      value match {
-        case value: AzureOpenAIProviderInput      => Extraction.decompose(value)(format - this)
-        case value: OpenAICompatibleProviderInput => Extraction.decompose(value)(format - this)
-        case value: OpenAIProviderInput           => Extraction.decompose(value)(format - this)
-        case value: BaseProviderInput             => Extraction.decompose(value)(format - this)
-        case value: AnthropicProviderInput        => Extraction.decompose(value)(format - this)
-        case value: XAIProviderInput              => Extraction.decompose(value)(format - this)
-        case value: MistralProviderInput          => Extraction.decompose(value)(format - this)
-        case value: VertexAIProviderInput         => Extraction.decompose(value)(format - this)
-      }
+  override def serialize(implicit format: Formats): PartialFunction[Any, JValue] = { case value: ProviderInput =>
+    value match {
+      case value: AzureOpenAIProviderInput      => Extraction.decompose(value)(format - this)
+      case value: OpenAICompatibleProviderInput => Extraction.decompose(value)(format - this)
+      case value: OpenAIProviderInput           => Extraction.decompose(value)(format - this)
+      case value: BaseProviderInput             => Extraction.decompose(value)(format - this)
+      case value: AnthropicProviderInput        => Extraction.decompose(value)(format - this)
+      case value: XAIProviderInput              => Extraction.decompose(value)(format - this)
+      case value: MistralProviderInput          => Extraction.decompose(value)(format - this)
+      case value: VertexAIProviderInput         => Extraction.decompose(value)(format - this)
+    }
   }
 }

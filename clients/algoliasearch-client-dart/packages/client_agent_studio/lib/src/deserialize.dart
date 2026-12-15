@@ -55,6 +55,7 @@ import 'package:algolia_client_agent_studio/src/model/facets_param.dart';
 import 'package:algolia_client_agent_studio/src/model/feedback_creation_request.dart';
 import 'package:algolia_client_agent_studio/src/model/feedback_response.dart';
 import 'package:algolia_client_agent_studio/src/model/feedback_update_request.dart';
+import 'package:algolia_client_agent_studio/src/model/filters_param.dart';
 import 'package:algolia_client_agent_studio/src/model/forwarded_props.dart';
 import 'package:algolia_client_agent_studio/src/model/function_call_agui.dart';
 import 'package:algolia_client_agent_studio/src/model/google_service_account_key.dart';
@@ -318,6 +319,8 @@ ReturnType deserialize<ReturnType, BaseType>(dynamic value, String targetType,
     case 'FeedbackUpdateRequest':
       return FeedbackUpdateRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'FiltersParam':
+      return FiltersParam.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'ForwardedProps':
       return ForwardedProps.fromJson(value as Map<String, dynamic>)
           as ReturnType;

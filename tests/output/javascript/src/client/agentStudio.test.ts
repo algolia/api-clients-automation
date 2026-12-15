@@ -50,7 +50,7 @@ describe('commonApi', () => {
 
     const result = (await client.customPost({ path: '1/test' })) as unknown as EchoResponse;
 
-    expect(decodeURIComponent(result.algoliaAgent)).toMatch(/^Algolia for JavaScript \(1.10.1\).*/);
+    expect(decodeURIComponent(result.algoliaAgent)).toMatch(/^Algolia for JavaScript \(1.12.0\).*/);
   }, 25000);
 });
 
@@ -135,7 +135,7 @@ describe('init', () => {
     })) as unknown as EchoResponse;
     expect(headerResult.headers).toEqual({
       accept: 'application/json',
-      'content-type': 'text/plain',
+      'content-type': 'application/json',
       'x-algolia-api-key': 'bar',
       'x-algolia-application-id': 'foo',
     });

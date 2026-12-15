@@ -50,4 +50,4 @@ case class AzureOpenAIProviderInput(
     apiVersion: Option[String] = scala.None
 ) extends InputUnionTrait
     with InputUnionProviderAuthenticationResponseTrait
-    with ProviderInputNullableTrait
+    with ProviderInputTrait

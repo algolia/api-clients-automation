@@ -1,3 +1,19 @@
+## [2.55.0](https://github.com/algolia/algoliasearch-client-scala/compare/2.54.0...2.55.0)
+
+- [4a05e1b9ca](https://github.com/algolia/api-clients-automation/commit/4a05e1b9ca) fix(ci): install sbt in Scala release and publish Dart packages serially ([#7530](https://github.com/algolia/api-clients-automation/pull/7530)) by [@Fluf22](https://github.com/Fluf22/)
+- [78311699d2](https://github.com/algolia/api-clients-automation/commit/78311699d2) feat(specs): allow rules and getRankingInfo in recommended-for-you ([#7531](https://github.com/algolia/api-clients-automation/pull/7531)) by [@raed667](https://github.com/raed667/)
+
+## [2.54.0](https://github.com/algolia/algoliasearch-client-scala/compare/2.53.1...2.54.0)
+
+- [e797814d2f](https://github.com/algolia/api-clients-automation/commit/e797814d2f) feat(specs): add goals operations to the suggested-actions API ([#7473](https://github.com/algolia/api-clients-automation/pull/7473)) by [@kennyh-alg](https://github.com/kennyh-alg/)
+- [24c4755109](https://github.com/algolia/api-clients-automation/commit/24c4755109) chore(deps): dependencies 2026-12-07 ([#7474](https://github.com/algolia/api-clients-automation/pull/7474)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+- [048db93a69](https://github.com/algolia/api-clients-automation/commit/048db93a69) fix(specs): clarify attributesForFaceting modifiers ([#7517](https://github.com/algolia/api-clients-automation/pull/7517)) by [@kai687](https://github.com/kai687/)
+- [c14c1632e7](https://github.com/algolia/api-clients-automation/commit/c14c1632e7) fix(scala): only rename top-level fields when serializing models ([#7519](https://github.com/algolia/api-clients-automation/pull/7519)) by [@gavinwade12](https://github.com/gavinwade12/)
+- [baf21e0ddb](https://github.com/algolia/api-clients-automation/commit/baf21e0ddb) feat(specs): add nbInnerQueries to Composition Get, List, and Run responses ([#7515](https://github.com/algolia/api-clients-automation/pull/7515)) by [@gavinwade12](https://github.com/gavinwade12/)
+- [f996346969](https://github.com/algolia/api-clients-automation/commit/f996346969) feat(specs): add `excludeContexts` property to rule condition schema ([#7459](https://github.com/algolia/api-clients-automation/pull/7459)) by [@princess-myra](https://github.com/princess-myra/)
+- [79f93a4ba6](https://github.com/algolia/api-clients-automation/commit/79f93a4ba6) feat(specs): add recommended-for-you to getRecommendations ([#7518](https://github.com/algolia/api-clients-automation/pull/7518)) by [@raed667](https://github.com/raed667/)
+- [b17c37cf84](https://github.com/algolia/api-clients-automation/commit/b17c37cf84) fix(specs): sync agent-studio OpenAPI from conversational-ai ([#7468](https://github.com/algolia/api-clients-automation/pull/7468)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+
 ## [2.53.1](https://github.com/algolia/algoliasearch-client-scala/compare/2.53.0...2.53.1)
 
 - [4dfc5a62a1](https://github.com/algolia/api-clients-automation/commit/4dfc5a62a1) fix(scala): pass release secrets to sbt ci-release ([#7327](https://github.com/algolia/api-clients-automation/pull/7327)) by [@Fluf22](https://github.com/Fluf22/)

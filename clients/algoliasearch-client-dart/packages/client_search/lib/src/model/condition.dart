@@ -15,6 +15,7 @@ final class Condition {
     this.alternatives,
     this.context,
     this.filters,
+    this.excludeContexts,
   });
 
   /// Query pattern that triggers the rule.  You can use either a literal string, or a special pattern `{facet:ATTRIBUTE}`, where `ATTRIBUTE` is a facet name. The rule is triggered if the query matches the literal string or a value of the specified facet. For example, with `pattern: {facet:genre}`, the rule is triggered when users search for a genre, such as \"comedy\".
@@ -36,6 +37,10 @@ final class Condition {
   @JsonKey(name: r'filters')
   final String? filters;
 
+  /// Rule contexts that stop the condition from matching.  If the search's `ruleContexts` include one of these values, the condition doesn't match, even if `context` matches. Requires `context`.
+  @JsonKey(name: r'excludeContexts')
+  final List<String>? excludeContexts;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -44,7 +49,8 @@ final class Condition {
           other.anchoring == anchoring &&
           other.alternatives == alternatives &&
           other.context == context &&
-          other.filters == filters;
+          other.filters == filters &&
+          other.excludeContexts == excludeContexts;
 
   @override
   int get hashCode =>
@@ -53,7 +59,8 @@ final class Condition {
       anchoring.hashCode +
       alternatives.hashCode +
       context.hashCode +
-      filters.hashCode;
+      filters.hashCode +
+      excludeContexts.hashCode;
 
   factory Condition.fromJson(Map<String, dynamic> json) =>
       _$ConditionFromJson(json);

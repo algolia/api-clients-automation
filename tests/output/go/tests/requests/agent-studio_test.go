@@ -1850,11 +1850,8 @@ func TestAgentStudio_UpdateProvider(t *testing.T) {
 	t.Run("updateProvider with input", func(t *testing.T) {
 		_, err := client.UpdateProvider(client.NewApiUpdateProviderRequest(
 			"c2905529-b933-4b69-87ec-75f9829d5f59",
-			agentStudio.NewEmptyProviderAuthenticationPatch().
-				SetName("Updated Provider").
-				SetInput(agentStudio.OpenAIProviderInputAsProviderInputNullable(
-					agentStudio.NewEmptyOpenAIProviderInput().SetApiKey("sk-new-key-5678"))),
-		))
+			agentStudio.NewEmptyProviderAuthenticationPatch().SetName("Updated Provider").SetInput(agentStudio.OpenAIProviderInputAsProviderInput(
+				agentStudio.NewEmptyOpenAIProviderInput().SetApiKey("sk-new-key-5678")))))
 		require.NoError(t, err)
 
 		require.Equal(t, "/agent-studio/1/providers/c2905529-b933-4b69-87ec-75f9829d5f59", echo.Path)

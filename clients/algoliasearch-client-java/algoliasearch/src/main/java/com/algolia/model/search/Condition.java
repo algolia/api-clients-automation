@@ -5,6 +5,8 @@ package com.algolia.model.search;
 
 import com.fasterxml.jackson.annotation.*;
 import com.fasterxml.jackson.databind.annotation.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /** Condition */
@@ -24,6 +26,9 @@ public class Condition {
 
   @JsonProperty("filters")
   private String filters;
+
+  @JsonProperty("excludeContexts")
+  private List<String> excludeContexts;
 
   public Condition setPattern(String pattern) {
     this.pattern = pattern;
@@ -95,6 +100,28 @@ public class Condition {
     return filters;
   }
 
+  public Condition setExcludeContexts(List<String> excludeContexts) {
+    this.excludeContexts = excludeContexts;
+    return this;
+  }
+
+  public Condition addExcludeContexts(String excludeContextsItem) {
+    if (this.excludeContexts == null) {
+      this.excludeContexts = new ArrayList<>();
+    }
+    this.excludeContexts.add(excludeContextsItem);
+    return this;
+  }
+
+  /**
+   * Rule contexts that stop the condition from matching. If the search's `ruleContexts` include one
+   * of these values, the condition doesn't match, even if `context` matches. Requires `context`.
+   */
+  @javax.annotation.Nullable
+  public List<String> getExcludeContexts() {
+    return excludeContexts;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -109,13 +136,14 @@ public class Condition {
       Objects.equals(this.anchoring, condition.anchoring) &&
       Objects.equals(this.alternatives, condition.alternatives) &&
       Objects.equals(this.context, condition.context) &&
-      Objects.equals(this.filters, condition.filters)
+      Objects.equals(this.filters, condition.filters) &&
+      Objects.equals(this.excludeContexts, condition.excludeContexts)
     );
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(pattern, anchoring, alternatives, context, filters);
+    return Objects.hash(pattern, anchoring, alternatives, context, filters, excludeContexts);
   }
 
   @Override
@@ -127,6 +155,7 @@ public class Condition {
     sb.append("    alternatives: ").append(toIndentedString(alternatives)).append("\n");
     sb.append("    context: ").append(toIndentedString(context)).append("\n");
     sb.append("    filters: ").append(toIndentedString(filters)).append("\n");
+    sb.append("    excludeContexts: ").append(toIndentedString(excludeContexts)).append("\n");
     sb.append("}");
     return sb.toString();
   }

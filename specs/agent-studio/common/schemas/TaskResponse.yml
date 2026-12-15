@@ -4,6 +4,14 @@ TaskResponse:
       additionalProperties: true
       type: object
       title: output
+    probabilities:
+      oneOf:
+        - additionalProperties: true
+          type: object
+        - type: 'null'
+      title: probabilities
+      description: 'Only for a decision task: the probability behind each output field.
+        A number for a boolean field, and one number per option for a choice field.'
   type: object
   required:
     - output

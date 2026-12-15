@@ -62,6 +62,7 @@ export 'src/model/facets_param.dart';
 export 'src/model/feedback_creation_request.dart';
 export 'src/model/feedback_response.dart';
 export 'src/model/feedback_update_request.dart';
+export 'src/model/filters_param.dart';
 export 'src/model/forwarded_props.dart';
 export 'src/model/function_call_agui.dart';
 export 'src/model/google_service_account_key.dart';

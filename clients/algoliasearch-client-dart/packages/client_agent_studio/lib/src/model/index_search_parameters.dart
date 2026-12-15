@@ -4,6 +4,7 @@ import 'package:algolia_client_agent_studio/src/model/text_param.dart';
 import 'package:algolia_client_agent_studio/src/model/facets_param.dart';
 import 'package:algolia_client_agent_studio/src/model/boolean_param.dart';
 import 'package:algolia_client_agent_studio/src/model/string_array_param.dart';
+import 'package:algolia_client_agent_studio/src/model/filters_param.dart';
 import 'package:algolia_client_agent_studio/src/model/number_param.dart';
 
 import 'package:json_annotation/json_annotation.dart';
@@ -22,6 +23,7 @@ final class IndexSearchParameters {
     this.distinct,
     this.facets,
     this.custom,
+    this.filters,
   });
 
   @JsonKey(name: r'query')
@@ -48,6 +50,9 @@ final class IndexSearchParameters {
   @JsonKey(name: r'custom')
   final Map<String, Object>? custom;
 
+  @JsonKey(name: r'filters')
+  final FiltersParam? filters;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -59,7 +64,8 @@ final class IndexSearchParameters {
           other.responseFields == responseFields &&
           other.distinct == distinct &&
           other.facets == facets &&
-          other.custom == custom;
+          other.custom == custom &&
+          other.filters == filters;
 
   @override
   int get hashCode =>
@@ -71,7 +77,8 @@ final class IndexSearchParameters {
       responseFields.hashCode +
       (distinct == null ? 0 : distinct.hashCode) +
       (facets == null ? 0 : facets.hashCode) +
-      (custom == null ? 0 : custom.hashCode);
+      (custom == null ? 0 : custom.hashCode) +
+      (filters == null ? 0 : filters.hashCode);
 
   factory IndexSearchParameters.fromJson(Map<String, dynamic> json) =>
       _$IndexSearchParametersFromJson(json);

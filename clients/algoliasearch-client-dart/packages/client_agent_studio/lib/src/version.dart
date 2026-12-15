@@ -1,2 +1,2 @@
 /// Current package version
-const packageVersion = '1.59.1';
+const packageVersion = '1.61.0';

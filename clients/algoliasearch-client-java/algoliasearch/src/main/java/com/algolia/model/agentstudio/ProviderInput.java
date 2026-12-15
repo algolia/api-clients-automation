@@ -11,15 +11,15 @@ import com.fasterxml.jackson.databind.annotation.*;
 import java.io.IOException;
 import java.util.logging.Logger;
 
-/** ProviderInputNullable */
-@JsonDeserialize(using = ProviderInputNullable.Deserializer.class)
-public interface ProviderInputNullable {
-  class Deserializer extends JsonDeserializer<ProviderInputNullable> {
+/** ProviderInput */
+@JsonDeserialize(using = ProviderInput.Deserializer.class)
+public interface ProviderInput {
+  class Deserializer extends JsonDeserializer<ProviderInput> {
 
     private static final Logger LOGGER = Logger.getLogger(Deserializer.class.getName());
 
     @Override
-    public ProviderInputNullable deserialize(JsonParser jp, DeserializationContext ctxt) throws IOException {
+    public ProviderInput deserialize(JsonParser jp, DeserializationContext ctxt) throws IOException {
       JsonNode tree = jp.readValueAsTree();
       // deserialize AzureOpenAIProviderInput
       if (tree.isObject() && tree.has("azureDeployment") && tree.has("azureEndpoint")) {
@@ -106,8 +106,8 @@ public interface ProviderInputNullable {
 
     /** Handle deserialization of the 'null' value. */
     @Override
-    public ProviderInputNullable getNullValue(DeserializationContext ctxt) throws JsonMappingException {
-      return null;
+    public ProviderInput getNullValue(DeserializationContext ctxt) throws JsonMappingException {
+      throw new JsonMappingException(ctxt.getParser(), "ProviderInput cannot be null");
     }
   }
 }

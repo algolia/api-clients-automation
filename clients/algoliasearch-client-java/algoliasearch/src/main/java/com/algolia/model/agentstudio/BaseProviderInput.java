@@ -9,7 +9,7 @@ import java.util.Objects;
 
 /** Base input that all providers must have. */
 @JsonDeserialize(as = BaseProviderInput.class)
-public class BaseProviderInput implements InputUnion, InputUnionProviderAuthenticationResponse, ProviderInputNullable {
+public class BaseProviderInput implements InputUnion, InputUnionProviderAuthenticationResponse, ProviderInput {
 
   @JsonProperty("apiKey")
   private String apiKey;

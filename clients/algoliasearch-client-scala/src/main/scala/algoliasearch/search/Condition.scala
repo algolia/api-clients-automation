@@ -57,11 +57,15 @@ import algoliasearch.search.Anchoring._
   *   Filters that trigger the rule. You can add filters using the syntax `facet:value` so that the rule is triggered,
   *   when the specific filter is selected. You can use `filters` on its own or combine it with the `pattern` parameter.
   *   You can't combine multiple filters with `OR` and you can't use numeric filters.
+  * @param excludeContexts
+  *   Rule contexts that stop the condition from matching. If the search's `ruleContexts` include one of these values,
+  *   the condition doesn't match, even if `context` matches. Requires `context`.
   */
 case class Condition(
     pattern: Option[String] = scala.None,
     anchoring: Option[Anchoring] = scala.None,
     alternatives: Option[Boolean] = scala.None,
     context: Option[String] = scala.None,
-    filters: Option[String] = scala.None
+    filters: Option[String] = scala.None,
+    excludeContexts: Option[Seq[String]] = scala.None
 )

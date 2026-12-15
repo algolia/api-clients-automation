@@ -13632,6 +13632,14 @@ components:
           type: boolean
       title: facetsParam
       type: object
+    FiltersParam:
+      properties:
+        merge:
+          default: false
+          title: merge
+          type: boolean
+      title: filtersParam
+      type: object
     IndexSearchParameters:
       description: >-
         Structured search parameters configuration for an Algolia index.
@@ -13658,6 +13666,10 @@ components:
         facets:
           oneOf:
             - $ref: '#/components/schemas/FacetsParam'
+            - type: 'null'
+        filters:
+          oneOf:
+            - $ref: '#/components/schemas/FiltersParam'
             - type: 'null'
         hitsPerPage:
           $ref: '#/components/schemas/NumberParam'
@@ -14020,6 +14032,11 @@ components:
         type:
           type: string
           title: errorType
+        ctx:
+          type: object
+          title: context
+        input:
+          title: input
       type: object
       required:
         - loc
@@ -16176,6 +16193,16 @@ components:
           additionalProperties: true
           type: object
           title: output
+        probabilities:
+          oneOf:
+            - additionalProperties: true
+              type: object
+            - type: 'null'
+          title: probabilities
+          description: >-
+            Only for a decision task: the probability behind each output field.
+            A number for a boolean field, and one number per option for a choice
+            field.
       type: object
       required:
         - output
@@ -16652,7 +16679,7 @@ components:
         - providerName
         - input
       title: providerAuthenticationCreate
-    ProviderInputNullable:
+    ProviderInput:
       oneOf:
         - $ref: '#/components/schemas/OpenAIProviderInput'
         - $ref: '#/components/schemas/AzureOpenAIProviderInput'
@@ -16662,17 +16689,14 @@ components:
         - $ref: '#/components/schemas/XAIProviderInput'
         - $ref: '#/components/schemas/MistralProviderInput'
         - $ref: '#/components/schemas/VertexAIProviderInput'
-        - type: 'null'
     ProviderAuthenticationPatch:
       properties:
         input:
-          $ref: '#/components/schemas/ProviderInputNullable'
+          $ref: '#/components/schemas/ProviderInput'
         name:
-          oneOf:
-            - type: string
-              maxLength: 128
-              minLength: 1
-            - type: 'null'
+          type: string
+          maxLength: 128
+          minLength: 1
           title: name
       additionalProperties: false
       type: object

@@ -13,7 +13,7 @@ import java.util.Objects;
  * (https://docs.mistral.ai/inference/regional-inference.md).
  */
 @JsonDeserialize(as = MistralProviderInput.class)
-public class MistralProviderInput implements InputUnion, InputUnionProviderAuthenticationResponse, ProviderInputNullable {
+public class MistralProviderInput implements InputUnion, InputUnionProviderAuthenticationResponse, ProviderInput {
 
   @JsonProperty("apiKey")
   private String apiKey;

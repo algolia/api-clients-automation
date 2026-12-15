@@ -2711,7 +2711,7 @@ final class AgentStudioClientRequestsTests: XCTestCase {
             providerId: "c2905529-b933-4b69-87ec-75f9829d5f59",
             providerAuthenticationPatch: ProviderAuthenticationPatch(
                 name: "Updated Provider",
-                input: ProviderInputNullable.openAIProviderInput(OpenAIProviderInput(apiKey: "sk-new-key-5678"))
+                input: ProviderInput.openAIProviderInput(OpenAIProviderInput(apiKey: "sk-new-key-5678"))
             )
         )
         let responseBodyData = try XCTUnwrap(response.bodyData)

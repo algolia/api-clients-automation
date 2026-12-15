@@ -9,7 +9,7 @@ import java.util.Objects;
 
 /** Input for a provider with an OpenAI-compatible API. */
 @JsonDeserialize(as = OpenAICompatibleProviderInput.class)
-public class OpenAICompatibleProviderInput implements InputUnion, InputUnionProviderAuthenticationResponse, ProviderInputNullable {
+public class OpenAICompatibleProviderInput implements InputUnion, InputUnionProviderAuthenticationResponse, ProviderInput {
 
   @JsonProperty("apiKey")
   private String apiKey;

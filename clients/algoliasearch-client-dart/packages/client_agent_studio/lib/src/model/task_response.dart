@@ -10,17 +10,28 @@ final class TaskResponse {
   /// Returns a new [TaskResponse] instance.
   const TaskResponse({
     required this.output,
+    this.probabilities,
   });
 
   @JsonKey(name: r'output')
   final Map<String, Object> output;
 
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) || other is TaskResponse && other.output == output;
+  /// Only for a decision task: the probability behind each output field. A number for a boolean field, and one number per option for a choice field.
+  @JsonKey(name: r'probabilities')
+  final Map<String, Object>? probabilities;
 
   @override
-  int get hashCode => 0 + output.hashCode;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is TaskResponse &&
+          other.output == output &&
+          other.probabilities == probabilities;
+
+  @override
+  int get hashCode =>
+      0 +
+      output.hashCode +
+      (probabilities == null ? 0 : probabilities.hashCode);
 
   factory TaskResponse.fromJson(Map<String, dynamic> json) =>
       _$TaskResponseFromJson(json);

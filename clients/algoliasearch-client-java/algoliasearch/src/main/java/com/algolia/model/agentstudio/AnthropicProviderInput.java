@@ -9,7 +9,7 @@ import java.util.Objects;
 
 /** Anthropic-specific provider input. */
 @JsonDeserialize(as = AnthropicProviderInput.class)
-public class AnthropicProviderInput implements InputUnion, InputUnionProviderAuthenticationResponse, ProviderInputNullable {
+public class AnthropicProviderInput implements InputUnion, InputUnionProviderAuthenticationResponse, ProviderInput {
 
   @JsonProperty("apiKey")
   private String apiKey;

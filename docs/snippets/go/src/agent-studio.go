@@ -2989,7 +2989,7 @@ func SnippetForUpdateProviderOfAgentStudio1() {
 	// Call the API
 	response, err := client.UpdateProvider(client.NewApiUpdateProviderRequest(
 		"c2905529-b933-4b69-87ec-75f9829d5f59",
-		agentStudio.NewEmptyProviderAuthenticationPatch().SetName("Updated Provider").SetInput(agentStudio.OpenAIProviderInputAsProviderInputNullable(
+		agentStudio.NewEmptyProviderAuthenticationPatch().SetName("Updated Provider").SetInput(agentStudio.OpenAIProviderInputAsProviderInput(
 			agentStudio.NewEmptyOpenAIProviderInput().SetApiKey("sk-new-key-5678")))))
 	if err != nil {
 		// handle the eventual error

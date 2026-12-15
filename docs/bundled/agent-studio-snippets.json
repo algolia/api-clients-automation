@@ -184,7 +184,7 @@
     },
     "updateProvider": {
       "updateProvider": "var response = await client.UpdateProviderAsync(\n  \"c2905529-b933-4b69-87ec-75f9829d5f59\",\n  new ProviderAuthenticationPatch { Name = \"Updated Provider Name\" }\n);",
-      "updateProvider with input": "var response = await client.UpdateProviderAsync(\n  \"c2905529-b933-4b69-87ec-75f9829d5f59\",\n  new ProviderAuthenticationPatch\n  {\n    Name = \"Updated Provider\",\n    Input = new ProviderInputNullable(new OpenAIProviderInput { ApiKey = \"sk-new-key-5678\" }),\n  }\n);"
+      "updateProvider with input": "var response = await client.UpdateProviderAsync(\n  \"c2905529-b933-4b69-87ec-75f9829d5f59\",\n  new ProviderAuthenticationPatch\n  {\n    Name = \"Updated Provider\",\n    Input = new ProviderInput(new OpenAIProviderInput { ApiKey = \"sk-new-key-5678\" }),\n  }\n);"
     },
     "updateSecretKey": {
       "default": "var response = await client.UpdateSecretKeyAsync(\n  \"a1b2c3d4-5678-90ab-cdef-123456789abc\",\n  new SecretKeyPatch\n  {\n    Name = \"renamed-key\",\n    AgentIds = new List<string> { \"76710f1b-8231-42e5-b0d1-f43aac618e15\" },\n  }\n);"
@@ -576,7 +576,7 @@
     },
     "updateProvider": {
       "updateProvider": "response, err := client.UpdateProvider(client.NewApiUpdateProviderRequest(\n  \"c2905529-b933-4b69-87ec-75f9829d5f59\",\n  agentStudio.NewEmptyProviderAuthenticationPatch().SetName(\"Updated Provider Name\")))\nif err != nil {\n  // handle the eventual error\n  panic(err)\n}",
-      "updateProvider with input": "response, err := client.UpdateProvider(client.NewApiUpdateProviderRequest(\n  \"c2905529-b933-4b69-87ec-75f9829d5f59\",\n  agentStudio.NewEmptyProviderAuthenticationPatch().SetName(\"Updated Provider\").SetInput(agentStudio.OpenAIProviderInputAsProviderInputNullable(\n    agentStudio.NewEmptyOpenAIProviderInput().SetApiKey(\"sk-new-key-5678\")))))\nif err != nil {\n  // handle the eventual error\n  panic(err)\n}"
+      "updateProvider with input": "response, err := client.UpdateProvider(client.NewApiUpdateProviderRequest(\n  \"c2905529-b933-4b69-87ec-75f9829d5f59\",\n  agentStudio.NewEmptyProviderAuthenticationPatch().SetName(\"Updated Provider\").SetInput(agentStudio.OpenAIProviderInputAsProviderInput(\n    agentStudio.NewEmptyOpenAIProviderInput().SetApiKey(\"sk-new-key-5678\")))))\nif err != nil {\n  // handle the eventual error\n  panic(err)\n}"
     },
     "updateSecretKey": {
       "default": "response, err := client.UpdateSecretKey(client.NewApiUpdateSecretKeyRequest(\n  \"a1b2c3d4-5678-90ab-cdef-123456789abc\",\n  agentStudio.NewEmptySecretKeyPatch().SetName(\"renamed-key\").SetAgentIds(\n    []string{\"76710f1b-8231-42e5-b0d1-f43aac618e15\"})))\nif err != nil {\n  // handle the eventual error\n  panic(err)\n}"
@@ -2133,7 +2133,7 @@
     },
     "updateProvider": {
       "updateProvider": "let response = try await client.updateProvider(\n    providerId: \"c2905529-b933-4b69-87ec-75f9829d5f59\",\n    providerAuthenticationPatch: ProviderAuthenticationPatch(name: \"Updated Provider Name\")\n)",
-      "updateProvider with input": "let response = try await client.updateProvider(\n    providerId: \"c2905529-b933-4b69-87ec-75f9829d5f59\",\n    providerAuthenticationPatch: ProviderAuthenticationPatch(\n        name: \"Updated Provider\",\n        input: ProviderInputNullable.openAIProviderInput(OpenAIProviderInput(apiKey: \"sk-new-key-5678\"))\n    )\n)"
+      "updateProvider with input": "let response = try await client.updateProvider(\n    providerId: \"c2905529-b933-4b69-87ec-75f9829d5f59\",\n    providerAuthenticationPatch: ProviderAuthenticationPatch(\n        name: \"Updated Provider\",\n        input: ProviderInput.openAIProviderInput(OpenAIProviderInput(apiKey: \"sk-new-key-5678\"))\n    )\n)"
     },
     "updateSecretKey": {
       "default": "let response = try await client.updateSecretKey(\n    secretKeyId: \"a1b2c3d4-5678-90ab-cdef-123456789abc\",\n    secretKeyPatch: SecretKeyPatch(name: \"renamed-key\", agentIds: [\"76710f1b-8231-42e5-b0d1-f43aac618e15\"])\n)"

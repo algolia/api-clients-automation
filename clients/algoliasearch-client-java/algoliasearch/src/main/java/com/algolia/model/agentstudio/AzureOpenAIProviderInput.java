@@ -9,7 +9,7 @@ import java.util.Objects;
 
 /** Azure OpenAI-specific provider input. */
 @JsonDeserialize(as = AzureOpenAIProviderInput.class)
-public class AzureOpenAIProviderInput implements InputUnion, InputUnionProviderAuthenticationResponse, ProviderInputNullable {
+public class AzureOpenAIProviderInput implements InputUnion, InputUnionProviderAuthenticationResponse, ProviderInput {
 
   @JsonProperty("apiKey")
   private String apiKey;

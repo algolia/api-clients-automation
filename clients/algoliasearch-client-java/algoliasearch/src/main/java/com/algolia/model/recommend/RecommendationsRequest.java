@@ -30,6 +30,17 @@ public interface RecommendationsRequest {
           LOGGER.finest("Failed to deserialize oneOf TrendingFacetsQuery (error: " + e.getMessage() + ") (type: TrendingFacetsQuery)");
         }
       }
+      // deserialize RecommendedForYouQuery
+      if (tree.isObject() && tree.has("queryParameters")) {
+        try (JsonParser parser = tree.traverse(jp.getCodec())) {
+          return parser.readValueAs(RecommendedForYouQuery.class);
+        } catch (Exception e) {
+          // deserialization failed, continue
+          LOGGER.finest(
+            "Failed to deserialize oneOf RecommendedForYouQuery (error: " + e.getMessage() + ") (type: RecommendedForYouQuery)"
+          );
+        }
+      }
       // deserialize BoughtTogetherQuery
       if (tree.isObject()) {
         try (JsonParser parser = tree.traverse(jp.getCodec())) {

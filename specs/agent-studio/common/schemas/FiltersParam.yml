@@ -1,0 +1,8 @@
+FiltersParam:
+  properties:
+    merge:
+      default: false
+      title: merge
+      type: boolean
+  title: filtersParam
+  type: object

@@ -15,6 +15,9 @@ public class TaskResponse {
   @JsonProperty("output")
   private Map<String, Object> output = new HashMap<>();
 
+  @JsonProperty("probabilities")
+  private Map<String, Object> probabilities;
+
   public TaskResponse setOutput(Map<String, Object> output) {
     this.output = output;
     return this;
@@ -31,6 +34,28 @@ public class TaskResponse {
     return output;
   }
 
+  public TaskResponse setProbabilities(Map<String, Object> probabilities) {
+    this.probabilities = probabilities;
+    return this;
+  }
+
+  public TaskResponse putProbabilities(String key, Object probabilitiesItem) {
+    if (this.probabilities == null) {
+      this.probabilities = new HashMap<>();
+    }
+    this.probabilities.put(key, probabilitiesItem);
+    return this;
+  }
+
+  /**
+   * Only for a decision task: the probability behind each output field. A number for a boolean
+   * field, and one number per option for a choice field.
+   */
+  @javax.annotation.Nullable
+  public Map<String, Object> getProbabilities() {
+    return probabilities;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -40,12 +65,12 @@ public class TaskResponse {
       return false;
     }
     TaskResponse taskResponse = (TaskResponse) o;
-    return Objects.equals(this.output, taskResponse.output);
+    return Objects.equals(this.output, taskResponse.output) && Objects.equals(this.probabilities, taskResponse.probabilities);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(output);
+    return Objects.hash(output, probabilities);
   }
 
   @Override
@@ -53,6 +78,7 @@ public class TaskResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class TaskResponse {\n");
     sb.append("    output: ").append(toIndentedString(output)).append("\n");
+    sb.append("    probabilities: ").append(toIndentedString(probabilities)).append("\n");
     sb.append("}");
     return sb.toString();
   }
