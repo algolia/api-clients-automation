@@ -1,3 +1,7 @@
+## [5.67.1](https://github.com/algolia/algoliasearch-client-javascript/compare/5.67.0...5.67.1)
+
+- [90ecefd470](https://github.com/algolia/api-clients-automation/commit/90ecefd470) fix(javascript): send application/json content-type in agent-studio client ([#7563](https://github.com/algolia/api-clients-automation/pull/7563)) by [@Fluf22](https://github.com/Fluf22/)
+
 ## [5.67.0](https://github.com/algolia/algoliasearch-client-javascript/compare/5.66.0...5.67.0)
 
 - [78311699d2](https://github.com/algolia/api-clients-automation/commit/78311699d2) feat(specs): allow rules and getRankingInfo in recommended-for-you ([#7531](https://github.com/algolia/api-clients-automation/pull/7531)) by [@raed667](https://github.com/raed667/)

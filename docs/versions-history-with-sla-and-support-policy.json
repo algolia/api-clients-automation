@@ -971,9 +971,9 @@
       "releaseDate": "2026-12-10"
     },
     "7.57.0": {
-      "releaseDate": "2026-12-11",
       "slaStatus": "eligible",
-      "supportStatus": "eligible"
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-11"
     }
   },
   "dart": {
@@ -1548,9 +1548,9 @@
       "releaseDate": "2026-12-10"
     },
     "1.61.0": {
-      "releaseDate": "2026-12-11",
       "slaStatus": "eligible",
-      "supportStatus": "eligible"
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-11"
     }
   },
   "go": {
@@ -2639,9 +2639,9 @@
       "releaseDate": "2026-12-10"
     },
     "4.55.0": {
-      "releaseDate": "2026-12-11",
       "slaStatus": "eligible",
-      "supportStatus": "eligible"
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-11"
     }
   },
   "java": {
@@ -3688,9 +3688,9 @@
       "releaseDate": "2026-12-10"
     },
     "4.52.0": {
-      "releaseDate": "2026-12-11",
       "slaStatus": "eligible",
-      "supportStatus": "eligible"
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-11"
     }
   },
   "javascript": {
@@ -5399,7 +5399,12 @@
       "releaseDate": "2026-12-10"
     },
     "5.67.0": {
-      "releaseDate": "2026-12-11",
+      "slaStatus": "eligible",
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-11"
+    },
+    "5.67.1": {
+      "releaseDate": "2026-12-15",
       "slaStatus": "eligible",
       "supportStatus": "eligible"
     }
@@ -6152,9 +6157,9 @@
       "releaseDate": "2026-12-10"
     },
     "3.57.0": {
-      "releaseDate": "2026-12-11",
       "slaStatus": "eligible",
-      "supportStatus": "eligible"
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-11"
     }
   },
   "php": {
@@ -7188,9 +7193,9 @@
       "releaseDate": "2026-12-10"
     },
     "4.57.0": {
-      "releaseDate": "2026-12-11",
       "slaStatus": "eligible",
-      "supportStatus": "eligible"
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-11"
     }
   },
   "python": {
@@ -8122,9 +8127,9 @@
       "releaseDate": "2026-12-10"
     },
     "4.55.0": {
-      "releaseDate": "2026-12-11",
       "slaStatus": "eligible",
-      "supportStatus": "eligible"
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-11"
     }
   },
   "ruby": {
@@ -9097,9 +9102,9 @@
       "releaseDate": "2026-12-10"
     },
     "3.53.0": {
-      "releaseDate": "2026-12-11",
       "slaStatus": "eligible",
-      "supportStatus": "eligible"
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-11"
     }
   },
   "scala": {
@@ -10006,9 +10011,9 @@
       "releaseDate": "2026-12-10"
     },
     "2.55.0": {
-      "releaseDate": "2026-12-11",
       "slaStatus": "eligible",
-      "supportStatus": "eligible"
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-11"
     }
   },
   "swift": {
@@ -10986,9 +10991,9 @@
       "releaseDate": "2026-12-10"
     },
     "9.57.0": {
-      "releaseDate": "2026-12-11",
       "slaStatus": "eligible",
-      "supportStatus": "eligible"
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-11"
     }
   }
 }
