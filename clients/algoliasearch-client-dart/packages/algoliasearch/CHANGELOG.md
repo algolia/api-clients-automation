@@ -1,3 +1,7 @@
+## [1.62.0](https://github.com/algolia/algoliasearch-client-dart/compare/1.61.0...1.62.0)
+
+- [cd3ea5e44b](https://github.com/algolia/api-clients-automation/commit/cd3ea5e44b) feat(specs): support passthrough composition feeds ([#7522](https://github.com/algolia/api-clients-automation/pull/7522)) by [@ben-kalmus](https://github.com/ben-kalmus/)
+
 ## [1.61.0](https://github.com/algolia/algoliasearch-client-dart/compare/1.60.0...1.61.0)
 
 - [4a05e1b9ca](https://github.com/algolia/api-clients-automation/commit/4a05e1b9ca) fix(ci): install sbt in Scala release and publish Dart packages serially ([#7530](https://github.com/algolia/api-clients-automation/pull/7530)) by [@Fluf22](https://github.com/Fluf22/)
