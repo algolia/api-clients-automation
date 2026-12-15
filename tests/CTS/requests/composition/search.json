@@ -213,5 +213,29 @@
         ]
       }
     }
+  },
+  {
+    "testName": "runs with provider overrides and no search parameters",
+    "parameters": {
+      "compositionID": "provider-only-run",
+      "requestBody": {
+        "externalProvider": {
+          "configurationParams": {
+            "customer_id": "customer123"
+          }
+        }
+      }
+    },
+    "request": {
+      "path": "/1/compositions/provider-only-run/run",
+      "method": "POST",
+      "body": {
+        "externalProvider": {
+          "configurationParams": {
+            "customer_id": "customer123"
+          }
+        }
+      }
+    }
   }
 ]
