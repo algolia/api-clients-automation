@@ -79,6 +79,10 @@ MessageResponse:
           type: object
         - type: 'null'
       title: metadata
+    promptShortcut:
+      oneOf:
+        - $ref: 'PromptShortcutResponse.yml#/PromptShortcutResponse'
+        - type: 'null'
   type: object
   required:
     - id
