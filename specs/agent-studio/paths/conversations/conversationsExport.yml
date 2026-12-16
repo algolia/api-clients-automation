@@ -11,8 +11,7 @@ get:
       in: path
       required: true
       schema:
-        type: string
-        title: agentId
+        $ref: '../../common/schemas/AgentIdUnion.yml#/AgentIdUnion'
       description: The agentId.
     - name: startDate
       in: query
@@ -46,6 +45,15 @@ get:
         title: ephemeral
       description: Filter by ephemeral (not retained) conversations; omit to include
         both.
+    - name: X-Algolia-Secure-User-Token
+      in: header
+      required: false
+      schema:
+        oneOf:
+          - type: string
+          - type: 'null'
+        title: x-Algolia-Secure-User-Token
+      description: The X-Algolia-Secure-User-Token.
   responses:
     '200':
       description: Successful Response.
