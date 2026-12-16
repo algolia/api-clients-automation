@@ -57,6 +57,11 @@ MessageResponse _$MessageResponseFromJson(Map<String, dynamic> json) =>
               (v) => (v as Map<String, dynamic>?)?.map(
                     (k, e) => MapEntry(k, e as Object),
                   )),
+          promptShortcut: $checkedConvert(
+              'promptShortcut',
+              (v) => v == null
+                  ? null
+                  : PromptShortcutResponse.fromJson(v as Map<String, dynamic>)),
         );
         return val;
       },
@@ -89,6 +94,7 @@ Map<String, dynamic> _$MessageResponseToJson(MessageResponse instance) {
   writeNotNull('events', instance.events?.map((e) => e.toJson()).toList());
   writeNotNull('guardrail', instance.guardrail?.toJson());
   writeNotNull('metadata', instance.metadata);
+  writeNotNull('promptShortcut', instance.promptShortcut?.toJson());
   return val;
 }
 

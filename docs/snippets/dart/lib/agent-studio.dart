@@ -1124,6 +1124,7 @@ void snippetForexportConversations1() async {
     startDate: "2024-01-01",
     endDate: "2024-12-31",
     ephemeral: true,
+    xAlgoliaSecureUserToken: "secure-user-token",
   );
   // >LOG
   // print the response

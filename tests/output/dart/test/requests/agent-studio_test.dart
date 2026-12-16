@@ -1244,11 +1244,14 @@ void main() {
         startDate: "2024-01-01",
         endDate: "2024-12-31",
         ephemeral: true,
+        xAlgoliaSecureUserToken: "secure-user-token",
       ),
       intercept: (request) {
         expectPath(request.path,
             '/agent-studio/1/agents/76710f1b-8231-42e5-b0d1-f43aac618e15/conversations/export');
         expect(request.method, 'get');
+        expectHeaders(request.headers,
+            """{"x-algolia-secure-user-token":"secure-user-token"}""");
         expectParams(request.queryParameters,
             """{"startDate":"2024-01-01","endDate":"2024-12-31","ephemeral":"true"}""");
         expect(request.body, null);

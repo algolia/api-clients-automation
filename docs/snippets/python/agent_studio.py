@@ -1358,6 +1358,7 @@ def snippet_for_export_conversations1():
         start_date="2024-01-01",
         end_date="2024-12-31",
         ephemeral=True,
+        x_algolia_secure_user_token="secure-user-token",
     )
 
     # >LOG

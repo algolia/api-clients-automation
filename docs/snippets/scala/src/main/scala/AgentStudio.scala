@@ -1206,7 +1206,8 @@ class SnippetAgentStudioClient {
         agentId = "76710f1b-8231-42e5-b0d1-f43aac618e15",
         startDate = Some("2024-01-01"),
         endDate = Some("2024-12-31"),
-        ephemeral = Some(true)
+        ephemeral = Some(true),
+        xAlgoliaSecureUserToken = Some("secure-user-token")
       ),
       Duration(100, "sec")
     )

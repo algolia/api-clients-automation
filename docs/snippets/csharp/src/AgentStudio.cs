@@ -1205,7 +1205,8 @@ public class SnippetAgentStudioClient
       "76710f1b-8231-42e5-b0d1-f43aac618e15",
       "2024-01-01",
       "2024-12-31",
-      true
+      true,
+      "secure-user-token"
     );
     // >LOG
     // print the response

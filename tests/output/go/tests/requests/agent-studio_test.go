@@ -1100,13 +1100,21 @@ func TestAgentStudio_ExportConversations(t *testing.T) {
 	})
 	t.Run("exportConversations with all filters", func(t *testing.T) {
 		_, err := client.ExportConversations(client.NewApiExportConversationsRequest(
-			"76710f1b-8231-42e5-b0d1-f43aac618e15").WithStartDate("2024-01-01").WithEndDate("2024-12-31").WithEphemeral(true))
+			"76710f1b-8231-42e5-b0d1-f43aac618e15",
+		).WithStartDate("2024-01-01").WithEndDate("2024-12-31").WithEphemeral(true).WithXAlgoliaSecureUserToken("secure-user-token"))
 		require.NoError(t, err)
 
 		require.Equal(t, "/agent-studio/1/agents/76710f1b-8231-42e5-b0d1-f43aac618e15/conversations/export", echo.Path)
 		require.Equal(t, "GET", echo.Method)
 
 		require.Nil(t, echo.Body)
+
+		headers := map[string]string{}
+		require.NoError(t, json.Unmarshal([]byte(`{"x-algolia-secure-user-token":"secure-user-token"}`), &headers))
+
+		for k, v := range headers {
+			require.Equal(t, v, echo.Header.Get(k))
+		}
 
 		queryParams := map[string]string{}
 		require.NoError(t, json.Unmarshal([]byte(`{"startDate":"2024-01-01","endDate":"2024-12-31","ephemeral":"true"}`), &queryParams))

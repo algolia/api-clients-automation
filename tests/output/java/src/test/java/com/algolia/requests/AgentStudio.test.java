@@ -1267,7 +1267,7 @@ class AgentStudioClientRequestsTests {
   @DisplayName("exportConversations with all filters")
   void exportConversationsTest1() {
     assertDoesNotThrow(() -> {
-      client.exportConversations("76710f1b-8231-42e5-b0d1-f43aac618e15", "2024-01-01", "2024-12-31", true);
+      client.exportConversations("76710f1b-8231-42e5-b0d1-f43aac618e15", "2024-01-01", "2024-12-31", true, "secure-user-token");
     });
     EchoResponse req = echo.getLastResponse();
     assertEquals("/agent-studio/1/agents/76710f1b-8231-42e5-b0d1-f43aac618e15/conversations/export", req.path);
@@ -1287,6 +1287,20 @@ class AgentStudioClientRequestsTests {
       }
     } catch (JsonProcessingException e) {
       fail("failed to parse queryParameters json");
+    }
+
+    try {
+      Map<String, String> expectedHeaders = json.readValue(
+        "{\"x-algolia-secure-user-token\":\"secure-user-token\"}",
+        new TypeReference<HashMap<String, String>>() {}
+      );
+      Map<String, String> actualHeaders = req.headers;
+
+      for (Map.Entry<String, String> p : expectedHeaders.entrySet()) {
+        assertEquals(p.getValue(), actualHeaders.get(p.getKey()));
+      }
+    } catch (JsonProcessingException e) {
+      fail("failed to parse headers json");
     }
   }
 

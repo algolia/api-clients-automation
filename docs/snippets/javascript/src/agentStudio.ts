@@ -988,6 +988,7 @@ export async function snippetForExportConversations1(): Promise<void> {
     startDate: '2024-01-01',
     endDate: '2024-12-31',
     ephemeral: true,
+    xAlgoliaSecureUserToken: 'secure-user-token',
   });
 
   // >LOG

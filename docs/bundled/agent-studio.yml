@@ -4491,8 +4491,7 @@ paths:
           in: path
           required: true
           schema:
-            type: string
-            title: agentId
+            $ref: '#/components/schemas/AgentIdUnion'
           description: The agentId.
         - name: endDate
           in: query
@@ -4530,6 +4529,15 @@ paths:
             description: 'Filter conversations created after this date (format: YYYY-MM-DD).'
             title: startdate
           description: 'Filter conversations created after this date (format: YYYY-MM-DD).'
+        - name: X-Algolia-Secure-User-Token
+          in: header
+          required: false
+          schema:
+            oneOf:
+              - type: string
+              - type: 'null'
+            title: x-Algolia-Secure-User-Token
+          description: The X-Algolia-Secure-User-Token.
       responses:
         '200':
           description: Successful Response.
@@ -4773,7 +4781,8 @@ paths:
               --url 'https://example.algolia.net/agent-studio/1/agents/lorem/conversations/export?startDate=lorem&endDate=lorem&ephemeral=true' \
               --header 'accept: application/json' \
               --header 'x-algolia-api-key: ALGOLIA_API_KEY' \
-              --header 'x-algolia-application-id: ALGOLIA_APPLICATION_ID'
+              --header 'x-algolia-application-id: ALGOLIA_APPLICATION_ID' \
+              --header 'x-algolia-secure-user-token: lorem'
   /1/agents/{agentId}/conversations/{conversationId}:
     get:
       tags:
@@ -5086,7 +5095,8 @@ paths:
               --url 'https://example.algolia.net/agent-studio/1/agents/lorem/conversations/export?startDate=lorem&endDate=lorem&ephemeral=true' \
               --header 'accept: application/json' \
               --header 'x-algolia-api-key: ALGOLIA_API_KEY' \
-              --header 'x-algolia-application-id: ALGOLIA_APPLICATION_ID'
+              --header 'x-algolia-application-id: ALGOLIA_APPLICATION_ID' \
+              --header 'x-algolia-secure-user-token: lorem'
     delete:
       tags:
         - Conversations
@@ -15979,6 +15989,24 @@ components:
         told apart from a
 
         short reply using conversation data alone.
+    PromptShortcutResponse:
+      properties:
+        filledPrompt:
+          type: string
+          title: filledprompt
+        id:
+          type: string
+          title: id
+        promptText:
+          type: string
+          title: prompttext
+      type: object
+      required:
+        - id
+        - promptText
+        - filledPrompt
+      title: promptShortcutResponse
+      description: A generic prompt shortcut as a user message ran it.
     MessageResponse:
       properties:
         conversationId:
@@ -16049,6 +16077,10 @@ components:
             - type: integer
             - type: 'null'
           title: outputtokens
+        promptShortcut:
+          oneOf:
+            - $ref: '#/components/schemas/PromptShortcutResponse'
+            - type: 'null'
         reasoningTokens:
           oneOf:
             - type: integer

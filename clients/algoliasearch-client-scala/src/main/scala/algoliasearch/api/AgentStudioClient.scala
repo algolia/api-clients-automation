@@ -1337,12 +1337,15 @@ class AgentStudioClient(
     *   Filter conversations created before this date (format: YYYY-MM-DD).
     * @param ephemeral
     *   Filter by ephemeral (not retained) conversations; omit to include both.
+    * @param xAlgoliaSecureUserToken
+    *   The X-Algolia-Secure-User-Token.
     */
   def exportConversations(
       agentId: String,
       startDate: Option[String] = None,
       endDate: Option[String] = None,
       ephemeral: Option[Boolean] = None,
+      xAlgoliaSecureUserToken: Option[String] = None,
       requestOptions: Option[RequestOptions] = None
   )(implicit ec: ExecutionContext): Future[Seq[ConversationFullResponse]] = Future {
     execute[Seq[ConversationFullResponse]](
@@ -1350,7 +1353,8 @@ class AgentStudioClient(
         agentId = agentId,
         startDate = startDate,
         endDate = endDate,
-        ephemeral = ephemeral
+        ephemeral = ephemeral,
+        xAlgoliaSecureUserToken = xAlgoliaSecureUserToken
       ),
       requestOptions
     )
@@ -1370,12 +1374,15 @@ class AgentStudioClient(
     *   Filter conversations created before this date (format: YYYY-MM-DD).
     * @param ephemeral
     *   Filter by ephemeral (not retained) conversations; omit to include both.
+    * @param xAlgoliaSecureUserToken
+    *   The X-Algolia-Secure-User-Token.
     */
   def exportConversationsWithHTTPInfo(
       agentId: String,
       startDate: Option[String] = None,
       endDate: Option[String] = None,
       ephemeral: Option[Boolean] = None,
+      xAlgoliaSecureUserToken: Option[String] = None,
       requestOptions: Option[RequestOptions] = None
   )(implicit ec: ExecutionContext): Future[AlgoliaHttpResponse[Seq[ConversationFullResponse]]] = Future {
     executeWithHttpInfo[Seq[ConversationFullResponse]](
@@ -1383,7 +1390,8 @@ class AgentStudioClient(
         agentId = agentId,
         startDate = startDate,
         endDate = endDate,
-        ephemeral = ephemeral
+        ephemeral = ephemeral,
+        xAlgoliaSecureUserToken = xAlgoliaSecureUserToken
       ),
       requestOptions
     )
@@ -1396,7 +1404,8 @@ class AgentStudioClient(
       agentId: String,
       startDate: Option[String] = None,
       endDate: Option[String] = None,
-      ephemeral: Option[Boolean] = None
+      ephemeral: Option[Boolean] = None,
+      xAlgoliaSecureUserToken: Option[String] = None
   ): HttpRequest = {
     requireNotNull(agentId, "Parameter `agentId` is required when calling `exportConversations`.")
     requireNotEmpty(agentId, "Parameter `agentId` is required when calling `exportConversations`.")
@@ -1405,6 +1414,7 @@ class AgentStudioClient(
       .builder()
       .withMethod("GET")
       .withPath(s"/agent-studio/1/agents/${escape(agentId)}/conversations/export")
+      .withHeader("X-Algolia-Secure-User-Token", xAlgoliaSecureUserToken)
       .withQueryParameter("startDate", startDate)
       .withQueryParameter("endDate", endDate)
       .withQueryParameter("ephemeral", ephemeral)

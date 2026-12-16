@@ -1535,7 +1535,8 @@ final class AgentStudioClientRequestsTests: XCTestCase {
             agentId: "76710f1b-8231-42e5-b0d1-f43aac618e15",
             startDate: "2024-01-01",
             endDate: "2024-12-31",
-            ephemeral: true
+            ephemeral: true,
+            xAlgoliaSecureUserToken: "secure-user-token"
         )
         let responseBodyData = try XCTUnwrap(response.bodyData)
         let echoResponse = try CodableHelper.jsonDecoder.decode(EchoResponse.self, from: responseBodyData)
@@ -1558,6 +1559,17 @@ final class AgentStudioClientRequestsTests: XCTestCase {
         )
 
         XCTAssertEqual(echoResponse.queryParameters, expectedQueryParametersMap)
+
+        let expectedHeaders = try XCTUnwrap(
+            "{\"x-algolia-secure-user-token\":\"secure-user-token\"}"
+                .data(using: .utf8)
+        )
+        let expectedHeadersMap = try CodableHelper.jsonDecoder.decode([String: String?].self, from: expectedHeaders)
+
+        let echoResponseHeaders = try XCTUnwrap(echoResponse.headers)
+        for header in expectedHeadersMap {
+            XCTAssertEqual(echoResponseHeaders[header.key.capitalized], header.value)
+        }
     }
 
     /// e2e export conversations

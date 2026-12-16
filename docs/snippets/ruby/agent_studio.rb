@@ -900,7 +900,13 @@ def snippet_for_export_conversations1
   client = Algolia::AgentStudioClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
 
   # Call the API
-  response = client.export_conversations("76710f1b-8231-42e5-b0d1-f43aac618e15", "2024-01-01", "2024-12-31", true)
+  response = client.export_conversations(
+    "76710f1b-8231-42e5-b0d1-f43aac618e15",
+    "2024-01-01",
+    "2024-12-31",
+    true,
+    "secure-user-token"
+  )
 
   # >LOG
   # print the response

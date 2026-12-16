@@ -4154,6 +4154,7 @@ public class AgentStudioClient extends ApiClient {
    * @param endDate Filter conversations created before this date (format: YYYY-MM-DD). (optional)
    * @param ephemeral Filter by ephemeral (not retained) conversations; omit to include both.
    *     (optional)
+   * @param xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token. (optional)
    * @param requestOptions The requestOptions to send along with the query, they will be merged with
    *     the transporter requestOptions.
    * @throws AlgoliaRuntimeException If it fails to process the API call
@@ -4163,9 +4164,12 @@ public class AgentStudioClient extends ApiClient {
     String startDate,
     String endDate,
     Boolean ephemeral,
+    String xAlgoliaSecureUserToken,
     @Nullable RequestOptions requestOptions
   ) throws AlgoliaRuntimeException {
-    return LaunderThrowable.await(exportConversationsAsync(agentId, startDate, endDate, ephemeral, requestOptions));
+    return LaunderThrowable.await(
+      exportConversationsAsync(agentId, startDate, endDate, ephemeral, xAlgoliaSecureUserToken, requestOptions)
+    );
   }
 
   /**
@@ -4176,6 +4180,7 @@ public class AgentStudioClient extends ApiClient {
    * @param endDate Filter conversations created before this date (format: YYYY-MM-DD). (optional)
    * @param ephemeral Filter by ephemeral (not retained) conversations; omit to include both.
    *     (optional)
+   * @param xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token. (optional)
    * @param requestOptions The requestOptions to send along with the query, they will be merged with
    *     the transporter requestOptions.
    * @throws AlgoliaRuntimeException If it fails to process the API call
@@ -4185,9 +4190,12 @@ public class AgentStudioClient extends ApiClient {
     String startDate,
     String endDate,
     Boolean ephemeral,
+    String xAlgoliaSecureUserToken,
     @Nullable RequestOptions requestOptions
   ) throws AlgoliaRuntimeException {
-    return LaunderThrowable.await(exportConversationsWithHTTPInfoAsync(agentId, startDate, endDate, ephemeral, requestOptions));
+    return LaunderThrowable.await(
+      exportConversationsWithHTTPInfoAsync(agentId, startDate, endDate, ephemeral, xAlgoliaSecureUserToken, requestOptions)
+    );
   }
 
   /**
@@ -4198,15 +4206,17 @@ public class AgentStudioClient extends ApiClient {
    * @param endDate Filter conversations created before this date (format: YYYY-MM-DD). (optional)
    * @param ephemeral Filter by ephemeral (not retained) conversations; omit to include both.
    *     (optional)
+   * @param xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token. (optional)
    * @throws AlgoliaRuntimeException If it fails to process the API call
    */
   public List<ConversationFullResponse> exportConversations(
     @Nonnull String agentId,
     String startDate,
     String endDate,
-    Boolean ephemeral
+    Boolean ephemeral,
+    String xAlgoliaSecureUserToken
   ) throws AlgoliaRuntimeException {
-    return this.exportConversations(agentId, startDate, endDate, ephemeral, null);
+    return this.exportConversations(agentId, startDate, endDate, ephemeral, xAlgoliaSecureUserToken, null);
   }
 
   /**
@@ -4217,15 +4227,17 @@ public class AgentStudioClient extends ApiClient {
    * @param endDate Filter conversations created before this date (format: YYYY-MM-DD). (optional)
    * @param ephemeral Filter by ephemeral (not retained) conversations; omit to include both.
    *     (optional)
+   * @param xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token. (optional)
    * @throws AlgoliaRuntimeException If it fails to process the API call
    */
   public Response exportConversationsWithHTTPInfo(
     @Nonnull String agentId,
     String startDate,
     String endDate,
-    Boolean ephemeral
+    Boolean ephemeral,
+    String xAlgoliaSecureUserToken
   ) throws AlgoliaRuntimeException {
-    return this.exportConversationsWithHTTPInfo(agentId, startDate, endDate, ephemeral, null);
+    return this.exportConversationsWithHTTPInfo(agentId, startDate, endDate, ephemeral, xAlgoliaSecureUserToken, null);
   }
 
   /**
@@ -4240,7 +4252,7 @@ public class AgentStudioClient extends ApiClient {
     @Nonnull String agentId,
     @Nullable RequestOptions requestOptions
   ) throws AlgoliaRuntimeException {
-    return this.exportConversations(agentId, null, null, null, requestOptions);
+    return this.exportConversations(agentId, null, null, null, null, requestOptions);
   }
 
   /**
@@ -4255,7 +4267,7 @@ public class AgentStudioClient extends ApiClient {
     @Nonnull String agentId,
     @Nullable RequestOptions requestOptions
   ) throws AlgoliaRuntimeException {
-    return this.exportConversationsWithHTTPInfo(agentId, null, null, null, requestOptions);
+    return this.exportConversationsWithHTTPInfo(agentId, null, null, null, null, requestOptions);
   }
 
   /**
@@ -4265,7 +4277,7 @@ public class AgentStudioClient extends ApiClient {
    * @throws AlgoliaRuntimeException If it fails to process the API call
    */
   public List<ConversationFullResponse> exportConversations(@Nonnull String agentId) throws AlgoliaRuntimeException {
-    return this.exportConversations(agentId, null, null, null, null);
+    return this.exportConversations(agentId, null, null, null, null, null);
   }
 
   /**
@@ -4275,7 +4287,7 @@ public class AgentStudioClient extends ApiClient {
    * @throws AlgoliaRuntimeException If it fails to process the API call
    */
   public Response exportConversationsWithHTTPInfo(@Nonnull String agentId) throws AlgoliaRuntimeException {
-    return this.exportConversationsWithHTTPInfo(agentId, null, null, null, null);
+    return this.exportConversationsWithHTTPInfo(agentId, null, null, null, null, null);
   }
 
   /**
@@ -4286,6 +4298,7 @@ public class AgentStudioClient extends ApiClient {
    * @param endDate Filter conversations created before this date (format: YYYY-MM-DD). (optional)
    * @param ephemeral Filter by ephemeral (not retained) conversations; omit to include both.
    *     (optional)
+   * @param xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token. (optional)
    * @param requestOptions The requestOptions to send along with the query, they will be merged with
    *     the transporter requestOptions.
    * @throws AlgoliaRuntimeException If it fails to process the API call
@@ -4295,6 +4308,7 @@ public class AgentStudioClient extends ApiClient {
     String startDate,
     String endDate,
     Boolean ephemeral,
+    String xAlgoliaSecureUserToken,
     @Nullable RequestOptions requestOptions
   ) throws AlgoliaRuntimeException {
     Parameters.requireNonNull(agentId, "Parameter `agentId` is required when calling `exportConversations`.");
@@ -4303,6 +4317,7 @@ public class AgentStudioClient extends ApiClient {
     HttpRequest request = HttpRequest.builder()
       .setPath("/agent-studio/1/agents/{agentId}/conversations/export", agentId)
       .setMethod("GET")
+      .addHeader("X-Algolia-Secure-User-Token", xAlgoliaSecureUserToken)
       .addQueryParameter("startDate", startDate)
       .addQueryParameter("endDate", endDate)
       .addQueryParameter("ephemeral", ephemeral)
@@ -4318,6 +4333,7 @@ public class AgentStudioClient extends ApiClient {
    * @param endDate Filter conversations created before this date (format: YYYY-MM-DD). (optional)
    * @param ephemeral Filter by ephemeral (not retained) conversations; omit to include both.
    *     (optional)
+   * @param xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token. (optional)
    * @param requestOptions The requestOptions to send along with the query, they will be merged with
    *     the transporter requestOptions.
    * @throws AlgoliaRuntimeException If it fails to process the API call
@@ -4327,6 +4343,7 @@ public class AgentStudioClient extends ApiClient {
     String startDate,
     String endDate,
     Boolean ephemeral,
+    String xAlgoliaSecureUserToken,
     @Nullable RequestOptions requestOptions
   ) throws AlgoliaRuntimeException {
     Parameters.requireNonNull(agentId, "Parameter `agentId` is required when calling `exportConversations`.");
@@ -4335,6 +4352,7 @@ public class AgentStudioClient extends ApiClient {
     HttpRequest request = HttpRequest.builder()
       .setPath("/agent-studio/1/agents/{agentId}/conversations/export", agentId)
       .setMethod("GET")
+      .addHeader("X-Algolia-Secure-User-Token", xAlgoliaSecureUserToken)
       .addQueryParameter("startDate", startDate)
       .addQueryParameter("endDate", endDate)
       .addQueryParameter("ephemeral", ephemeral)
@@ -4350,15 +4368,17 @@ public class AgentStudioClient extends ApiClient {
    * @param endDate Filter conversations created before this date (format: YYYY-MM-DD). (optional)
    * @param ephemeral Filter by ephemeral (not retained) conversations; omit to include both.
    *     (optional)
+   * @param xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token. (optional)
    * @throws AlgoliaRuntimeException If it fails to process the API call
    */
   public CompletableFuture<List<ConversationFullResponse>> exportConversationsAsync(
     @Nonnull String agentId,
     String startDate,
     String endDate,
-    Boolean ephemeral
+    Boolean ephemeral,
+    String xAlgoliaSecureUserToken
   ) throws AlgoliaRuntimeException {
-    return this.exportConversationsAsync(agentId, startDate, endDate, ephemeral, null);
+    return this.exportConversationsAsync(agentId, startDate, endDate, ephemeral, xAlgoliaSecureUserToken, null);
   }
 
   /**
@@ -4369,15 +4389,17 @@ public class AgentStudioClient extends ApiClient {
    * @param endDate Filter conversations created before this date (format: YYYY-MM-DD). (optional)
    * @param ephemeral Filter by ephemeral (not retained) conversations; omit to include both.
    *     (optional)
+   * @param xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token. (optional)
    * @throws AlgoliaRuntimeException If it fails to process the API call
    */
   public CompletableFuture<Response> exportConversationsWithHTTPInfoAsync(
     @Nonnull String agentId,
     String startDate,
     String endDate,
-    Boolean ephemeral
+    Boolean ephemeral,
+    String xAlgoliaSecureUserToken
   ) throws AlgoliaRuntimeException {
-    return this.exportConversationsWithHTTPInfoAsync(agentId, startDate, endDate, ephemeral, null);
+    return this.exportConversationsWithHTTPInfoAsync(agentId, startDate, endDate, ephemeral, xAlgoliaSecureUserToken, null);
   }
 
   /**
@@ -4392,7 +4414,7 @@ public class AgentStudioClient extends ApiClient {
     @Nonnull String agentId,
     @Nullable RequestOptions requestOptions
   ) throws AlgoliaRuntimeException {
-    return this.exportConversationsAsync(agentId, null, null, null, requestOptions);
+    return this.exportConversationsAsync(agentId, null, null, null, null, requestOptions);
   }
 
   /**
@@ -4407,7 +4429,7 @@ public class AgentStudioClient extends ApiClient {
     @Nonnull String agentId,
     @Nullable RequestOptions requestOptions
   ) throws AlgoliaRuntimeException {
-    return this.exportConversationsWithHTTPInfoAsync(agentId, null, null, null, requestOptions);
+    return this.exportConversationsWithHTTPInfoAsync(agentId, null, null, null, null, requestOptions);
   }
 
   /**
@@ -4419,7 +4441,7 @@ public class AgentStudioClient extends ApiClient {
   public CompletableFuture<List<ConversationFullResponse>> exportConversationsAsync(
     @Nonnull String agentId
   ) throws AlgoliaRuntimeException {
-    return this.exportConversationsAsync(agentId, null, null, null, null);
+    return this.exportConversationsAsync(agentId, null, null, null, null, null);
   }
 
   /**
@@ -4429,7 +4451,7 @@ public class AgentStudioClient extends ApiClient {
    * @throws AlgoliaRuntimeException If it fails to process the API call
    */
   public CompletableFuture<Response> exportConversationsWithHTTPInfoAsync(@Nonnull String agentId) throws AlgoliaRuntimeException {
-    return this.exportConversationsWithHTTPInfoAsync(agentId, null, null, null, null);
+    return this.exportConversationsWithHTTPInfoAsync(agentId, null, null, null, null, null);
   }
 
   /**

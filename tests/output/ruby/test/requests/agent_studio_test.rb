@@ -774,13 +774,17 @@ class TestAgentStudioClient < Test::Unit::TestCase
       "76710f1b-8231-42e5-b0d1-f43aac618e15",
       "2024-01-01",
       "2024-12-31",
-      true
+      true,
+      "secure-user-token"
     )
 
     assert_equal(:get, req.method)
     assert_equal("/agent-studio/1/agents/76710f1b-8231-42e5-b0d1-f43aac618e15/conversations/export", req.path)
     assert_equal({"startDate": "2024-01-01", "endDate": "2024-12-31", "ephemeral": "true"}.to_a, req.query_params.to_a)
-    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert(
+      ({"x-algolia-secure-user-token": "secure-user-token"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
+      req.headers.to_s
+    )
 
     assert(req.body.nil?, "body is not nil")
   end

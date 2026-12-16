@@ -1187,6 +1187,7 @@ class TestAgentStudioClient:
             start_date="2024-01-01",
             end_date="2024-12-31",
             ephemeral=True,
+            x_algolia_secure_user_token="secure-user-token",
         )
 
         assert (
@@ -1202,7 +1203,10 @@ class TestAgentStudioClient:
                 "ephemeral": "true",
             }.items()
         )
-        assert _req.headers.items() >= {}.items()
+        assert (
+            _req.headers.items()
+            >= {"x-algolia-secure-user-token": "secure-user-token"}.items()
+        )
         assert _req.data is None
 
     async def test_export_conversations_2(self):
@@ -3224,6 +3228,7 @@ class TestAgentStudioClientSync:
             start_date="2024-01-01",
             end_date="2024-12-31",
             ephemeral=True,
+            x_algolia_secure_user_token="secure-user-token",
         )
 
         assert (
@@ -3239,7 +3244,10 @@ class TestAgentStudioClientSync:
                 "ephemeral": "true",
             }.items()
         )
-        assert _req.headers.items() >= {}.items()
+        assert (
+            _req.headers.items()
+            >= {"x-algolia-secure-user-token": "secure-user-token"}.items()
+        )
         assert _req.data is None
 
     def test_export_conversations_2(self):

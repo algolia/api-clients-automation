@@ -90,7 +90,7 @@
     },
     "exportConversations": {
       "exportConversations without filters": "var response = await client.ExportConversationsAsync(\"76710f1b-8231-42e5-b0d1-f43aac618e15\");",
-      "exportConversations with all filters": "var response = await client.ExportConversationsAsync(\n  \"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n  \"2024-01-01\",\n  \"2024-12-31\",\n  true\n);",
+      "exportConversations with all filters": "var response = await client.ExportConversationsAsync(\n  \"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n  \"2024-01-01\",\n  \"2024-12-31\",\n  true,\n  \"secure-user-token\"\n);",
       "e2e export conversations": "var response = await client.ExportConversationsAsync(\"76710f1b-8231-42e5-b0d1-f43aac618e15\");"
     },
     "getAgent": {
@@ -284,7 +284,7 @@
     },
     "exportConversations": {
       "exportConversations without filters": "final response = await client.exportConversations(\n  agentId: \"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n);",
-      "exportConversations with all filters": "final response = await client.exportConversations(\n  agentId: \"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n  startDate: \"2024-01-01\",\n  endDate: \"2024-12-31\",\n  ephemeral: true,\n);",
+      "exportConversations with all filters": "final response = await client.exportConversations(\n  agentId: \"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n  startDate: \"2024-01-01\",\n  endDate: \"2024-12-31\",\n  ephemeral: true,\n  xAlgoliaSecureUserToken: \"secure-user-token\",\n);",
       "e2e export conversations": "final response = await client.exportConversations(\n  agentId: \"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n);"
     },
     "getAgent": {
@@ -482,7 +482,7 @@
     },
     "exportConversations": {
       "exportConversations without filters": "response, err := client.ExportConversations(client.NewApiExportConversationsRequest(\n  \"76710f1b-8231-42e5-b0d1-f43aac618e15\"))\nif err != nil {\n  // handle the eventual error\n  panic(err)\n}",
-      "exportConversations with all filters": "response, err := client.ExportConversations(client.NewApiExportConversationsRequest(\n  \"76710f1b-8231-42e5-b0d1-f43aac618e15\").WithStartDate(\"2024-01-01\").WithEndDate(\"2024-12-31\").WithEphemeral(true))\nif err != nil {\n  // handle the eventual error\n  panic(err)\n}",
+      "exportConversations with all filters": "response, err := client.ExportConversations(client.NewApiExportConversationsRequest(\n  \"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n).WithStartDate(\"2024-01-01\").WithEndDate(\"2024-12-31\").WithEphemeral(true).WithXAlgoliaSecureUserToken(\"secure-user-token\"))\nif err != nil {\n  // handle the eventual error\n  panic(err)\n}",
       "e2e export conversations": "response, err := client.ExportConversations(client.NewApiExportConversationsRequest(\n  \"76710f1b-8231-42e5-b0d1-f43aac618e15\"))\nif err != nil {\n  // handle the eventual error\n  panic(err)\n}"
     },
     "getAgent": {
@@ -676,7 +676,7 @@
     },
     "exportConversations": {
       "exportConversations without filters": "List response = client.exportConversations(\"76710f1b-8231-42e5-b0d1-f43aac618e15\");",
-      "exportConversations with all filters": "List response = client.exportConversations(\"76710f1b-8231-42e5-b0d1-f43aac618e15\", \"2024-01-01\", \"2024-12-31\", true);",
+      "exportConversations with all filters": "List response = client.exportConversations(\n  \"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n  \"2024-01-01\",\n  \"2024-12-31\",\n  true,\n  \"secure-user-token\"\n);",
       "e2e export conversations": "List response = client.exportConversations(\"76710f1b-8231-42e5-b0d1-f43aac618e15\");"
     },
     "getAgent": {
@@ -874,7 +874,7 @@
     },
     "exportConversations": {
       "exportConversations without filters": "const response = await client.exportConversations({ agentId: '76710f1b-8231-42e5-b0d1-f43aac618e15' });",
-      "exportConversations with all filters": "const response = await client.exportConversations({\n  agentId: '76710f1b-8231-42e5-b0d1-f43aac618e15',\n  startDate: '2024-01-01',\n  endDate: '2024-12-31',\n  ephemeral: true,\n});",
+      "exportConversations with all filters": "const response = await client.exportConversations({\n  agentId: '76710f1b-8231-42e5-b0d1-f43aac618e15',\n  startDate: '2024-01-01',\n  endDate: '2024-12-31',\n  ephemeral: true,\n  xAlgoliaSecureUserToken: 'secure-user-token',\n});",
       "e2e export conversations": "const response = await client.exportConversations({ agentId: '76710f1b-8231-42e5-b0d1-f43aac618e15' });"
     },
     "getAgent": {
@@ -1065,7 +1065,7 @@
     },
     "exportConversations": {
       "exportConversations without filters": "var response = client.exportConversations(agentId = \"76710f1b-8231-42e5-b0d1-f43aac618e15\")",
-      "exportConversations with all filters": "var response =\n  client.exportConversations(\n    agentId = \"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n    startDate = \"2024-01-01\",\n    endDate = \"2024-12-31\",\n    ephemeral = true,\n  )",
+      "exportConversations with all filters": "var response =\n  client.exportConversations(\n    agentId = \"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n    startDate = \"2024-01-01\",\n    endDate = \"2024-12-31\",\n    ephemeral = true,\n    xAlgoliaSecureUserToken = \"secure-user-token\",\n  )",
       "e2e export conversations": "var response = client.exportConversations(agentId = \"76710f1b-8231-42e5-b0d1-f43aac618e15\")"
     },
     "getAgent": {
@@ -1259,7 +1259,7 @@
     },
     "exportConversations": {
       "exportConversations without filters": "$response = $client->exportConversations(\n    '76710f1b-8231-42e5-b0d1-f43aac618e15',\n);",
-      "exportConversations with all filters": "$response = $client->exportConversations(\n    '76710f1b-8231-42e5-b0d1-f43aac618e15',\n    '2024-01-01',\n    '2024-12-31',\n    true,\n);",
+      "exportConversations with all filters": "$response = $client->exportConversations(\n    '76710f1b-8231-42e5-b0d1-f43aac618e15',\n    '2024-01-01',\n    '2024-12-31',\n    true,\n    'secure-user-token',\n);",
       "e2e export conversations": "$response = $client->exportConversations(\n    '76710f1b-8231-42e5-b0d1-f43aac618e15',\n);"
     },
     "getAgent": {
@@ -1457,7 +1457,7 @@
     },
     "exportConversations": {
       "exportConversations without filters": "response = client.export_conversations(\n    agent_id=\"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n)",
-      "exportConversations with all filters": "response = client.export_conversations(\n    agent_id=\"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n    start_date=\"2024-01-01\",\n    end_date=\"2024-12-31\",\n    ephemeral=True,\n)",
+      "exportConversations with all filters": "response = client.export_conversations(\n    agent_id=\"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n    start_date=\"2024-01-01\",\n    end_date=\"2024-12-31\",\n    ephemeral=True,\n    x_algolia_secure_user_token=\"secure-user-token\",\n)",
       "e2e export conversations": "response = client.export_conversations(\n    agent_id=\"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n)"
     },
     "getAgent": {
@@ -1651,7 +1651,7 @@
     },
     "exportConversations": {
       "exportConversations without filters": "response = client.export_conversations(\"76710f1b-8231-42e5-b0d1-f43aac618e15\")",
-      "exportConversations with all filters": "response = client.export_conversations(\"76710f1b-8231-42e5-b0d1-f43aac618e15\", \"2024-01-01\", \"2024-12-31\", true)",
+      "exportConversations with all filters": "response = client.export_conversations(\n  \"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n  \"2024-01-01\",\n  \"2024-12-31\",\n  true,\n  \"secure-user-token\"\n)",
       "e2e export conversations": "response = client.export_conversations(\"76710f1b-8231-42e5-b0d1-f43aac618e15\")"
     },
     "getAgent": {
@@ -1845,7 +1845,7 @@
     },
     "exportConversations": {
       "exportConversations without filters": "val response = Await.result(\n  client.exportConversations(\n    agentId = \"76710f1b-8231-42e5-b0d1-f43aac618e15\"\n  ),\n  Duration(100, \"sec\")\n)",
-      "exportConversations with all filters": "val response = Await.result(\n  client.exportConversations(\n    agentId = \"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n    startDate = Some(\"2024-01-01\"),\n    endDate = Some(\"2024-12-31\"),\n    ephemeral = Some(true)\n  ),\n  Duration(100, \"sec\")\n)",
+      "exportConversations with all filters": "val response = Await.result(\n  client.exportConversations(\n    agentId = \"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n    startDate = Some(\"2024-01-01\"),\n    endDate = Some(\"2024-12-31\"),\n    ephemeral = Some(true),\n    xAlgoliaSecureUserToken = Some(\"secure-user-token\")\n  ),\n  Duration(100, \"sec\")\n)",
       "e2e export conversations": "val response = Await.result(\n  client.exportConversations(\n    agentId = \"76710f1b-8231-42e5-b0d1-f43aac618e15\"\n  ),\n  Duration(100, \"sec\")\n)"
     },
     "getAgent": {
@@ -2039,7 +2039,7 @@
     },
     "exportConversations": {
       "exportConversations without filters": "let response = try await client.exportConversations(agentId: \"76710f1b-8231-42e5-b0d1-f43aac618e15\")",
-      "exportConversations with all filters": "let response = try await client.exportConversations(\n    agentId: \"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n    startDate: \"2024-01-01\",\n    endDate: \"2024-12-31\",\n    ephemeral: true\n)",
+      "exportConversations with all filters": "let response = try await client.exportConversations(\n    agentId: \"76710f1b-8231-42e5-b0d1-f43aac618e15\",\n    startDate: \"2024-01-01\",\n    endDate: \"2024-12-31\",\n    ephemeral: true,\n    xAlgoliaSecureUserToken: \"secure-user-token\"\n)",
       "e2e export conversations": "let response = try await client.exportConversations(agentId: \"76710f1b-8231-42e5-b0d1-f43aac618e15\")"
     },
     "getAgent": {

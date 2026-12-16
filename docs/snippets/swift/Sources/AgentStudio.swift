@@ -910,7 +910,8 @@ final class AgentStudioClientSnippet {
             agentId: "76710f1b-8231-42e5-b0d1-f43aac618e15",
             startDate: "2024-01-01",
             endDate: "2024-12-31",
-            ephemeral: true
+            ephemeral: true,
+            xAlgoliaSecureUserToken: "secure-user-token"
         )
         // >LOG
         // print the response

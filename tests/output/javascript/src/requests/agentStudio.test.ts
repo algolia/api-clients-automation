@@ -808,12 +808,14 @@ describe('exportConversations', () => {
       startDate: '2024-01-01',
       endDate: '2024-12-31',
       ephemeral: true,
+      xAlgoliaSecureUserToken: 'secure-user-token',
     })) as unknown as EchoResponse;
 
     expect(req.path).toEqual('/agent-studio/1/agents/76710f1b-8231-42e5-b0d1-f43aac618e15/conversations/export');
     expect(req.method).toEqual('GET');
     expect(req.data).toEqual(undefined);
     expect(req.searchParams).toStrictEqual({ startDate: '2024-01-01', endDate: '2024-12-31', ephemeral: 'true' });
+    expect(req.headers).toEqual(expect.objectContaining({ 'x-algolia-secure-user-token': 'secure-user-token' }));
   });
 
   test('e2e export conversations', async () => {

@@ -1113,7 +1113,8 @@ class AgentStudioTest extends AnyFunSuite {
       agentId = "76710f1b-8231-42e5-b0d1-f43aac618e15",
       startDate = Some("2024-01-01"),
       endDate = Some("2024-12-31"),
-      ephemeral = Some(true)
+      ephemeral = Some(true),
+      xAlgoliaSecureUserToken = Some("secure-user-token")
     )
 
     Await.ready(future, Duration.Inf)
@@ -1129,6 +1130,13 @@ class AgentStudioTest extends AnyFunSuite {
     for ((k, v) <- actualQuery) {
       assert(expectedQuery.contains(k))
       assert(expectedQuery(k).values == v)
+    }
+    val expectedHeaders =
+      parse("""{"x-algolia-secure-user-token":"secure-user-token"}""").asInstanceOf[JObject].obj.toMap
+    val actualHeaders = res.headers
+    for ((k, v) <- expectedHeaders) {
+      assert(actualHeaders.contains(k))
+      assert(actualHeaders(k) == v.asInstanceOf[JString].s)
     }
   }
 

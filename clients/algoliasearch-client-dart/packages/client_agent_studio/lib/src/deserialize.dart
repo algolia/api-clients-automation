@@ -84,6 +84,7 @@ import 'package:algolia_client_agent_studio/src/model/paginated_conversations_re
 import 'package:algolia_client_agent_studio/src/model/paginated_provider_authentications_response.dart';
 import 'package:algolia_client_agent_studio/src/model/paginated_secret_keys_response.dart';
 import 'package:algolia_client_agent_studio/src/model/pagination_metadata.dart';
+import 'package:algolia_client_agent_studio/src/model/prompt_shortcut_response.dart';
 import 'package:algolia_client_agent_studio/src/model/provider_authentication_create.dart';
 import 'package:algolia_client_agent_studio/src/model/provider_authentication_patch.dart';
 import 'package:algolia_client_agent_studio/src/model/provider_authentication_response.dart';
@@ -397,6 +398,9 @@ ReturnType deserialize<ReturnType, BaseType>(dynamic value, String targetType,
           as ReturnType;
     case 'PaginationMetadata':
       return PaginationMetadata.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'PromptShortcutResponse':
+      return PromptShortcutResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'ProviderAuthenticationCreate':
       return ProviderAuthenticationCreate.fromJson(

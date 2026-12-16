@@ -805,12 +805,14 @@ final class AgentStudioClient implements ApiClient {
   /// * [startDate] Filter conversations created after this date (format: YYYY-MM-DD).
   /// * [endDate] Filter conversations created before this date (format: YYYY-MM-DD).
   /// * [ephemeral] Filter by ephemeral (not retained) conversations; omit to include both.
+  /// * [xAlgoliaSecureUserToken] The X-Algolia-Secure-User-Token.
   /// * [requestOptions] additional request configuration.
   Future<List<ConversationFullResponse>> exportConversations({
     required String agentId,
     String? startDate,
     String? endDate,
     bool? ephemeral,
+    String? xAlgoliaSecureUserToken,
     RequestOptions? requestOptions,
   }) async {
     if (agentId.isEmpty) {
@@ -821,6 +823,10 @@ final class AgentStudioClient implements ApiClient {
       method: RequestMethod.get,
       path: r'/agent-studio/1/agents/{agentId}/conversations/export'.replaceAll(
           '{' r'agentId' '}', Uri.encodeComponent(agentId.toString())),
+      headers: {
+        if (xAlgoliaSecureUserToken != null)
+          'X-Algolia-Secure-User-Token': xAlgoliaSecureUserToken,
+      },
       queryParams: {
         if (startDate != null) 'startDate': startDate,
         if (endDate != null) 'endDate': endDate,

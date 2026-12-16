@@ -1641,7 +1641,8 @@ func SnippetForExportConversationsOfAgentStudio1() {
 
 	// Call the API
 	response, err := client.ExportConversations(client.NewApiExportConversationsRequest(
-		"76710f1b-8231-42e5-b0d1-f43aac618e15").WithStartDate("2024-01-01").WithEndDate("2024-12-31").WithEphemeral(true))
+		"76710f1b-8231-42e5-b0d1-f43aac618e15",
+	).WithStartDate("2024-01-01").WithEndDate("2024-12-31").WithEphemeral(true).WithXAlgoliaSecureUserToken("secure-user-token"))
 	if err != nil {
 		// handle the eventual error
 		panic(err)

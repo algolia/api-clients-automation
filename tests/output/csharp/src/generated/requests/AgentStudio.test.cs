@@ -1167,7 +1167,8 @@ public class AgentStudioClientRequestTests
       "76710f1b-8231-42e5-b0d1-f43aac618e15",
       "2024-01-01",
       "2024-12-31",
-      true
+      true,
+      "secure-user-token"
     );
 
     var req = _echo.LastResponse;
@@ -1189,6 +1190,16 @@ public class AgentStudioClientRequestTests
     {
       expectedQuery.TryGetValue(actual.Key, out var expected);
       Assert.Equal(expected, actual.Value);
+    }
+    var expectedHeaders = JsonSerializer.Deserialize<Dictionary<string, string>>(
+      "{\"x-algolia-secure-user-token\":\"secure-user-token\"}"
+    );
+    var actualHeaders = req.Headers;
+    foreach (var expectedHeader in expectedHeaders)
+    {
+      string actualHeaderValue;
+      actualHeaders.TryGetValue(expectedHeader.Key, out actualHeaderValue);
+      Assert.Equal(expectedHeader.Value, actualHeaderValue);
     }
   }
 

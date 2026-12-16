@@ -958,8 +958,7 @@ paths:
           in: path
           required: true
           schema:
-            type: string
-            title: agentId
+            $ref: '#/components/schemas/AgentIdUnion'
           description: The agentId.
         - name: startDate
           in: query
@@ -997,6 +996,15 @@ paths:
           description: >-
             Filter by ephemeral (not retained) conversations; omit to include
             both.
+        - name: X-Algolia-Secure-User-Token
+          in: header
+          required: false
+          schema:
+            oneOf:
+              - type: string
+              - type: 'null'
+            title: x-Algolia-Secure-User-Token
+          description: The X-Algolia-Secure-User-Token.
       responses:
         '200':
           description: Successful Response.
@@ -5295,6 +5303,24 @@ components:
         told apart from a
 
         short reply using conversation data alone.
+    PromptShortcutResponse:
+      properties:
+        id:
+          type: string
+          title: id
+        promptText:
+          type: string
+          title: prompttext
+        filledPrompt:
+          type: string
+          title: filledprompt
+      type: object
+      required:
+        - id
+        - promptText
+        - filledPrompt
+      title: promptShortcutResponse
+      description: A generic prompt shortcut as a user message ran it.
     MessageResponse:
       properties:
         id:
@@ -5376,6 +5402,10 @@ components:
               type: object
             - type: 'null'
           title: metadata
+        promptShortcut:
+          oneOf:
+            - $ref: '#/components/schemas/PromptShortcutResponse'
+            - type: 'null'
       type: object
       required:
         - id

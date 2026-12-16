@@ -1290,6 +1290,7 @@ class AgentStudioTest {
           startDate = "2024-01-01",
           endDate = "2024-12-31",
           ephemeral = true,
+          xAlgoliaSecureUserToken = "secure-user-token",
         )
       },
       intercept = {
@@ -1299,6 +1300,7 @@ class AgentStudioTest {
           it.url.pathSegments,
         )
         assertEquals(HttpMethod.parse("GET"), it.method)
+        assertContainsAll("""{"x-algolia-secure-user-token":"secure-user-token"}""", it.headers)
         assertQueryParams(
           """{"startDate":"2024-01-01","endDate":"2024-12-31","ephemeral":"true"}""",
           it.url.encodedParameters,

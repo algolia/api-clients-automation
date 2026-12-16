@@ -1031,6 +1031,7 @@ class AgentStudioTest extends TestCase implements HttpClientInterface
             '2024-01-01',
             '2024-12-31',
             true,
+            'secure-user-token',
         );
 
         $this->assertRequests([
@@ -1039,6 +1040,7 @@ class AgentStudioTest extends TestCase implements HttpClientInterface
                 'method' => 'GET',
                 'expectEmptyBody' => true,
                 'queryParameters' => json_decode('{"startDate":"2024-01-01","endDate":"2024-12-31","ephemeral":"true"}', true),
+                'headers' => json_decode('{"x-algolia-secure-user-token":"secure-user-token"}', true),
             ],
         ]);
     }

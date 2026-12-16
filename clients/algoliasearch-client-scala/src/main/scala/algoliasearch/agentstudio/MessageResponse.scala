@@ -56,5 +56,6 @@ case class MessageResponse(
     turnContext: Option[Map[String, Any]] = scala.None,
     events: Option[Seq[MessageEvent]] = scala.None,
     guardrail: Option[GuardrailOutcome] = scala.None,
-    metadata: Option[Map[String, Any]] = scala.None
+    metadata: Option[Map[String, Any]] = scala.None,
+    promptShortcut: Option[PromptShortcutResponse] = scala.None
 )

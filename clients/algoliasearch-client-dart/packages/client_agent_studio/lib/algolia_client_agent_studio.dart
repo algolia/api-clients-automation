@@ -91,6 +91,7 @@ export 'src/model/paginated_conversations_response.dart';
 export 'src/model/paginated_provider_authentications_response.dart';
 export 'src/model/paginated_secret_keys_response.dart';
 export 'src/model/pagination_metadata.dart';
+export 'src/model/prompt_shortcut_response.dart';
 export 'src/model/provider_authentication_create.dart';
 export 'src/model/provider_authentication_patch.dart';
 export 'src/model/provider_authentication_response.dart';

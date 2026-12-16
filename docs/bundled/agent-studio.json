@@ -1227,8 +1227,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string",
-              "title": "agentId"
+              "$ref": "#/components/schemas/AgentIdUnion"
             },
             "description": "The agentId."
           },
@@ -1285,6 +1284,23 @@
               "title": "ephemeral"
             },
             "description": "Filter by ephemeral (not retained) conversations; omit to include both."
+          },
+          {
+            "name": "X-Algolia-Secure-User-Token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "x-Algolia-Secure-User-Token"
+            },
+            "description": "The X-Algolia-Secure-User-Token."
           }
         ],
         "responses": {
@@ -7654,6 +7670,30 @@
         "title": "guardrailOutcome",
         "description": "Minimal record of a guardrail decision, persisted on a blocked assistant message.\n\nPresent only when a guardrail blocks a turn (the persisted parts are then just the\nfallback text); ``null`` on ordinary messages. Lets a blocked turn be told apart from a\nshort reply using conversation data alone."
       },
+      "PromptShortcutResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "id"
+          },
+          "promptText": {
+            "type": "string",
+            "title": "prompttext"
+          },
+          "filledPrompt": {
+            "type": "string",
+            "title": "filledprompt"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "promptText",
+          "filledPrompt"
+        ],
+        "title": "promptShortcutResponse",
+        "description": "A generic prompt shortcut as a user message ran it."
+      },
       "MessageResponse": {
         "properties": {
           "id": {
@@ -7805,6 +7845,16 @@
               }
             ],
             "title": "metadata"
+          },
+          "promptShortcut": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PromptShortcutResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",

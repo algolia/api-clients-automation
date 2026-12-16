@@ -2,6 +2,7 @@
 // ignore_for_file: unused_element
 import 'package:algolia_client_agent_studio/src/model/message_event.dart';
 import 'package:algolia_client_agent_studio/src/model/message_role.dart';
+import 'package:algolia_client_agent_studio/src/model/prompt_shortcut_response.dart';
 import 'package:algolia_client_agent_studio/src/model/guardrail_outcome.dart';
 
 import 'package:json_annotation/json_annotation.dart';
@@ -29,6 +30,7 @@ final class MessageResponse {
     this.events,
     this.guardrail,
     this.metadata,
+    this.promptShortcut,
   });
 
   @JsonKey(name: r'id')
@@ -90,6 +92,9 @@ final class MessageResponse {
   @JsonKey(name: r'metadata')
   final Map<String, Object>? metadata;
 
+  @JsonKey(name: r'promptShortcut')
+  final PromptShortcutResponse? promptShortcut;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -110,7 +115,8 @@ final class MessageResponse {
           other.turnContext == turnContext &&
           other.events == events &&
           other.guardrail == guardrail &&
-          other.metadata == metadata;
+          other.metadata == metadata &&
+          other.promptShortcut == promptShortcut;
 
   @override
   int get hashCode =>
@@ -131,7 +137,8 @@ final class MessageResponse {
       (turnContext == null ? 0 : turnContext.hashCode) +
       events.hashCode +
       (guardrail == null ? 0 : guardrail.hashCode) +
-      (metadata == null ? 0 : metadata.hashCode);
+      (metadata == null ? 0 : metadata.hashCode) +
+      (promptShortcut == null ? 0 : promptShortcut.hashCode);
 
   factory MessageResponse.fromJson(Map<String, dynamic> json) =>
       _$MessageResponseFromJson(json);

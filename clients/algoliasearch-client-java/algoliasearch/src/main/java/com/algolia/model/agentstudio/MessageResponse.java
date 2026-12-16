@@ -65,6 +65,9 @@ public class MessageResponse {
   @JsonProperty("metadata")
   private Map<String, Object> metadata;
 
+  @JsonProperty("promptShortcut")
+  private PromptShortcutResponse promptShortcut;
+
   public MessageResponse setId(String id) {
     this.id = id;
     return this;
@@ -297,6 +300,17 @@ public class MessageResponse {
     return metadata;
   }
 
+  public MessageResponse setPromptShortcut(PromptShortcutResponse promptShortcut) {
+    this.promptShortcut = promptShortcut;
+    return this;
+  }
+
+  /** Get promptShortcut */
+  @javax.annotation.Nullable
+  public PromptShortcutResponse getPromptShortcut() {
+    return promptShortcut;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -323,7 +337,8 @@ public class MessageResponse {
       Objects.equals(this.turnContext, messageResponse.turnContext) &&
       Objects.equals(this.events, messageResponse.events) &&
       Objects.equals(this.guardrail, messageResponse.guardrail) &&
-      Objects.equals(this.metadata, messageResponse.metadata)
+      Objects.equals(this.metadata, messageResponse.metadata) &&
+      Objects.equals(this.promptShortcut, messageResponse.promptShortcut)
     );
   }
 
@@ -346,7 +361,8 @@ public class MessageResponse {
       turnContext,
       events,
       guardrail,
-      metadata
+      metadata,
+      promptShortcut
     );
   }
 
@@ -371,6 +387,7 @@ public class MessageResponse {
     sb.append("    events: ").append(toIndentedString(events)).append("\n");
     sb.append("    guardrail: ").append(toIndentedString(guardrail)).append("\n");
     sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
+    sb.append("    promptShortcut: ").append(toIndentedString(promptShortcut)).append("\n");
     sb.append("}");
     return sb.toString();
   }

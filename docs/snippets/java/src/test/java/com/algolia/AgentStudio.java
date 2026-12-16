@@ -999,7 +999,13 @@ class SnippetAgentStudioClient {
     AgentStudioClient client = new AgentStudioClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
 
     // Call the API
-    List response = client.exportConversations("76710f1b-8231-42e5-b0d1-f43aac618e15", "2024-01-01", "2024-12-31", true);
+    List response = client.exportConversations(
+      "76710f1b-8231-42e5-b0d1-f43aac618e15",
+      "2024-01-01",
+      "2024-12-31",
+      true,
+      "secure-user-token"
+    );
     // >LOG
     // print the response
     System.out.println(response);
