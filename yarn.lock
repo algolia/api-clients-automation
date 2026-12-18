@@ -6306,7 +6306,7 @@ __metadata:
     react-instantsearch: "npm:7.56.0"
     typescript: "npm:6.0.3"
     typescript-eslint: "npm:8.75.0"
-    vite: "npm:8.4.2"
+    vite: "npm:8.4.4"
   languageName: unknown
   linkType: soft
 
