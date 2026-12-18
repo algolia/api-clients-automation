@@ -9,7 +9,7 @@ const EXPIRATION_DELAY = 2 * 60 * 1000;
  * as a stable `hostsCache` key and sent to the requester.
  */
 export function createStatelessHost({ url, accept, protocol, port }: Host): Host {
-  return port === undefined ? { url, accept, protocol } : { url, accept, protocol, port };
+  return { url, accept, protocol, port };
 }
 
 /**
