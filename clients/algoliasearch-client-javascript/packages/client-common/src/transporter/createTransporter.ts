@@ -5,6 +5,7 @@ import type {
   EndRequest,
   Headers,
   Host,
+  HostState,
   QueryParameters,
   Request,
   RequestOptions,
@@ -14,7 +15,7 @@ import type {
   TransporterWithHttpInfo,
 } from '../types';
 import { COMPRESSION_THRESHOLD } from './compress';
-import { createStatefulHost } from './createStatefulHost';
+import { createHostState, createStatelessHost, isStatefulHostTimedOut, isStatefulHostUp } from './createStatefulHost';
 import { RetryError } from './errors';
 import {
   deserializeFailure,
@@ -79,22 +80,23 @@ export function createTransporter({
     });
 
   async function createRetryableOptions(compatibleHosts: Host[]): Promise<RetryableOptions> {
-    const statefulHosts = await Promise.all(
-      compatibleHosts.map((compatibleHost) => {
-        return hostsCache.get(compatibleHost, () => {
-          return Promise.resolve(createStatefulHost(compatibleHost));
+    const statelessHosts = compatibleHosts.map(createStatelessHost);
+    // Cached states are plain data: serializable caches (memory, local storage) drop functions.
+    const hostStates = await Promise.all(
+      statelessHosts.map((statelessHost) => {
+        return hostsCache.get<HostState>(statelessHost, () => {
+          return Promise.resolve(createHostState(statelessHost));
         });
       }),
     );
-    const hostsUp = statefulHosts.filter((host) => host.isUp());
-    const hostsTimedOut = statefulHosts.filter((host) => host.isTimedOut());
+    const hostsUp = hostStates.filter(isStatefulHostUp);
+    const hostsTimedOut = hostStates.filter(isStatefulHostTimedOut);
 
     // Note, we put the hosts that previously timed out on the end of the list.
-    const hostsAvailable = [...hostsUp, ...hostsTimedOut];
-    const compatibleHostsAvailable = hostsAvailable.length > 0 ? hostsAvailable : compatibleHosts;
+    const hostsAvailable = [...hostsUp, ...hostsTimedOut].map(createStatelessHost);
 
     return {
-      hosts: compatibleHostsAvailable,
+      hosts: hostsAvailable.length > 0 ? hostsAvailable : statelessHosts,
       getTimeout(timeoutsCount: number, baseTimeout: number): number {
         /**
          * Imagine that you have 4 hosts, if timeouts will increase
@@ -260,7 +262,7 @@ export function createTransporter({
          * down it will remain down for the next 2 minutes. In a timeout situation,
          * this host will be added end of the list of hosts on the next request.
          */
-        await hostsCache.set(host, createStatefulHost(host, response.isTimedOut ? 'timed out' : 'down'));
+        await hostsCache.set(host, createHostState(host, response.isTimedOut ? 'timed out' : 'down'));
 
         return retry(retryableHosts, getTimeout);
       }

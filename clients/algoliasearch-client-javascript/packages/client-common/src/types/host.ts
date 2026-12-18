@@ -20,7 +20,10 @@ export type Host = {
   port?: number | undefined;
 };
 
-export type StatefulHost = Host & {
+/**
+ * The state of a host, as stored in the `hostsCache`.
+ */
+export type HostState = Host & {
   /**
    * The status of the host.
    */
@@ -30,14 +33,20 @@ export type StatefulHost = Host & {
    * The last update of the host status, used to compare with the expiration delay.
    */
   lastUpdate: number;
+};
 
+export type StatefulHost = HostState & {
   /**
    * Returns whether the host is up or not.
+   *
+   * @deprecated Use `isStatefulHostUp(host)` instead.
    */
   isUp: () => boolean;
 
   /**
    * Returns whether the host is timed out or not.
+   *
+   * @deprecated Use `isStatefulHostTimedOut(host)` instead.
    */
   isTimedOut: () => boolean;
 };
