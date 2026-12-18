@@ -8,24 +8,46 @@ on:
 # the renovate action only uses the app token, never GITHUB_TOKEN
 permissions: {}
 
+env:
+  VAULT_ADDR: https://vault.algolia.net
+  # GitHub App slug, also the Vault mount: tokens are read from github/<VAULT_GITHUB_APP>/token/<permissionset>
+  VAULT_GITHUB_APP: algolia-api-clients-ci-bot
+
 jobs:
   renovate:
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
     steps:
-      - name: Generate GitHub App Token
-        id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - name: Generate GitHub App token from Vault
+        id: vault
+        uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
         with:
-          client-id: ${{ vars.ALGOLIA_BOT_CLIENT_ID }}
-          private-key: ${{ secrets.ALGOLIA_BOT_PRIVATE_KEY }}
+          url: ${{ env.VAULT_ADDR }}
+          method: jwt
+          path: github-oidc
+          role: api-clients-automation-renovate
+          jwtGithubAudience: https://github.com/algolia
+          outputToken: true
+          exportEnv: false
+          secrets: |
+            github/${{ env.VAULT_GITHUB_APP }}/token/api_clients_automation_renovate token | APP_TOKEN ;
 
       - name: Renovate Automatic Branch
         uses: bodinsamuel/renovate-automatic-branch@8a2f5201c591e669091cea33195ad108dbcf34a1 # v1.0.13
         with:
-          github-token: ${{ steps.app-token.outputs.token }}
+          github-token: ${{ steps.vault.outputs.APP_TOKEN }}
           repo-owner: algolia
           repo-name: api-clients-automation
           pull-request-title: 'chore(deps): dependencies'
           pull-request-body: |
             Weekly dependencies update.
             Contribute to #532
+
+      # revoking the Vault token also revokes the GitHub token minted under it, so this stays the last step
+      - name: Revoke Vault token
+        if: ${{ always() && steps.vault.outputs.vault_token != '' }}
+        env:
+          VAULT_TOKEN: ${{ steps.vault.outputs.vault_token }}
+        run: |
+          curl -fsS -X POST -H "X-Vault-Token: $VAULT_TOKEN" "$VAULT_ADDR/v1/auth/token/revoke-self" || echo "::warning::could not revoke the Vault token"
