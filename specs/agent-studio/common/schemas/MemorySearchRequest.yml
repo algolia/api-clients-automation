@@ -1,0 +1,44 @@
+MemorySearchRequest:
+  properties:
+    queries:
+      items:
+        type: string
+      type: array
+      maxItems: 5
+      minItems: 1
+      title: queries
+      description: 1-5 focused textual queries for multi-angle recall.
+    keywords:
+      items:
+        type: string
+      type: array
+      title: keywords
+      description: Optional keyword boosts to nudge relevant memories.
+    topics:
+      items:
+        type: string
+      type: array
+      title: topics
+      description: Optional topic boosts.
+    agentIds:
+      items:
+        type: string
+      type: array
+      maxItems: 100
+      title: agentids
+      description: 'Agent IDs to search: `null` or [] for all, [''agent1''] for specific
+        agents.'
+    memoryType:
+      $ref: 'MemoryType.yml#/MemoryType'
+    limit:
+      type: integer
+      maximum: 100.0
+      minimum: 1.0
+      title: limit
+      description: Max results per query.
+      default: 20
+  type: object
+  required:
+    - queries
+  title: memorySearchRequest
+  description: Request model for searching memories.
