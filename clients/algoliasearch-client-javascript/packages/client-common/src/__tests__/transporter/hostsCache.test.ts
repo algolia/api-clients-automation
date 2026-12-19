@@ -2,14 +2,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { createBrowserLocalStorageCache, createFallbackableCache, createMemoryCache } from '../../cache';
 import { createNullLogger } from '../../logger';
-import {
-  createHostState,
-  createStatefulHost,
-  createStatelessHost,
-  createTransporter,
-  isStatefulHostTimedOut,
-  isStatefulHostUp,
-} from '../../transporter';
+import { createStatefulHost, createTransporter } from '../../transporter';
 import type { AlgoliaAgent, Cache, EndRequest, Host, Response } from '../../types';
 
 const algoliaAgent: AlgoliaAgent = {
@@ -17,7 +10,6 @@ const algoliaAgent: AlgoliaAgent = {
   add: () => algoliaAgent,
 };
 
-// Keys in a different order than `createStatelessHost`, with a port, as users can pass them.
 const hostA: Host = { port: 8080, protocol: 'http', accept: 'readWrite', url: 'host-a.example' };
 const hostB: Host = { url: 'host-b.example', accept: 'readWrite', protocol: 'http' };
 
@@ -144,41 +136,28 @@ describe.each(caches)('transporter hosts cache with a %s', (_, createCache, skip
     }
 
     const namespace = JSON.parse(window.localStorage.getItem(localStorageKey ?? '') || '{}');
-    expect(Object.keys(namespace)).toEqual([
-      JSON.stringify(createStatelessHost(hostA)),
-      JSON.stringify(createStatelessHost(hostB)),
-    ]);
+    expect(Object.keys(namespace)).toEqual([JSON.stringify(hostA), JSON.stringify(hostB)]);
   });
 });
 
-describe('host state', () => {
+describe('createStatefulHost', () => {
   afterEach(() => {
     vi.useRealTimers();
   });
 
-  test('is plain data that survives serialization', () => {
-    const state = JSON.parse(JSON.stringify(createHostState(hostA, 'timed out')));
-
-    expect(state).toEqual({ ...createStatelessHost(hostA), status: 'timed out', lastUpdate: expect.any(Number) });
-    expect(isStatefulHostUp(state)).toBe(false);
-    expect(isStatefulHostTimedOut(state)).toBe(true);
-  });
-
-  test('expires after 2 minutes', () => {
+  test('is rebuilt from a serialized host with its original lastUpdate', () => {
     vi.useFakeTimers({ toFake: ['Date'] });
-    const state = createHostState(hostA, 'down');
+    const { status, lastUpdate } = JSON.parse(JSON.stringify(createStatefulHost(hostA, 'timed out')));
 
-    vi.setSystemTime(Date.now() + 2 * 60 * 1000 + 1);
+    vi.setSystemTime(Date.now() + 60 * 1000);
+    const host = createStatefulHost(hostA, status, lastUpdate);
 
-    expect(isStatefulHostUp(state)).toBe(true);
-    expect(isStatefulHostTimedOut(state)).toBe(false);
-  });
-
-  test('the deprecated createStatefulHost still exposes isUp and isTimedOut', () => {
-    const host = createStatefulHost(hostA, 'timed out');
-
-    expect(host).toMatchObject({ ...hostA, status: 'timed out' });
+    expect(host).toMatchObject({ ...hostA, status: 'timed out', lastUpdate });
     expect(host.isUp()).toBe(false);
     expect(host.isTimedOut()).toBe(true);
+
+    vi.setSystemTime(lastUpdate + 2 * 60 * 1000 + 1);
+    expect(host.isUp()).toBe(true);
+    expect(host.isTimedOut()).toBe(false);
   });
 });
