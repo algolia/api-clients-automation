@@ -79,15 +79,19 @@ export function createTransporter({
     });
 
   async function createRetryableOptions(compatibleHosts: Host[]): Promise<RetryableOptions> {
+    // Serializable caches drop the methods of the cached host: rebuild them from its status and lastUpdate.
     const statefulHosts = await Promise.all(
       compatibleHosts.map((compatibleHost) => {
-        return hostsCache.get(compatibleHost, () => {
-          return Promise.resolve(createStatefulHost(compatibleHost));
-        });
+        return hostsCache
+          .get(compatibleHost, () => {
+            return Promise.resolve(createStatefulHost(compatibleHost));
+          })
+          .then(({ status, lastUpdate }) => createStatefulHost(compatibleHost, status, lastUpdate));
       }),
     );
-    const hostsUp = statefulHosts.filter((host) => host.isUp());
-    const hostsTimedOut = statefulHosts.filter((host) => host.isTimedOut());
+    // Retry with the plain hosts, so the state is written under the key it is read with.
+    const hostsUp = compatibleHosts.filter((_, i) => statefulHosts[i].isUp());
+    const hostsTimedOut = compatibleHosts.filter((_, i) => statefulHosts[i].isTimedOut());
 
     // Note, we put the hosts that previously timed out on the end of the list.
     const hostsAvailable = [...hostsUp, ...hostsTimedOut];

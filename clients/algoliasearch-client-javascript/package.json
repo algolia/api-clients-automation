@@ -35,7 +35,7 @@
       },
       {
         "path": "packages/abtesting/dist/builds/browser.umd.js",
-        "maxSize": "6.75KB"
+        "maxSize": "7KB"
       },
       {
         "path": "packages/client-abtesting/dist/builds/browser.umd.js",

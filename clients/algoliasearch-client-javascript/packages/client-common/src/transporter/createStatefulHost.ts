@@ -4,9 +4,11 @@ import type { Host, StatefulHost } from '../types';
 // In the JavaScript client, we have 2 mins.
 const EXPIRATION_DELAY = 2 * 60 * 1000;
 
-export function createStatefulHost(host: Host, status: StatefulHost['status'] = 'up'): StatefulHost {
-  const lastUpdate = Date.now();
-
+export function createStatefulHost(
+  host: Host,
+  status: StatefulHost['status'] = 'up',
+  lastUpdate: number = Date.now(),
+): StatefulHost {
   function isUp(): boolean {
     return status === 'up' || Date.now() - lastUpdate > EXPIRATION_DELAY;
   }
