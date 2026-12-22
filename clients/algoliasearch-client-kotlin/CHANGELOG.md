@@ -1,3 +1,7 @@
+## [3.58.1](https://github.com/algolia/algoliasearch-client-kotlin/compare/3.58.0...3.58.1)
+
+- [8d911f5bb2](https://github.com/algolia/api-clients-automation/commit/8d911f5bb2) fix(specs): sync agent-studio OpenAPI from conversational-ai ([#7584](https://github.com/algolia/api-clients-automation/pull/7584)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+
 ## [3.58.0](https://github.com/algolia/algoliasearch-client-kotlin/compare/3.57.0...3.58.0)
 
 - [cd3ea5e44b](https://github.com/algolia/api-clients-automation/commit/cd3ea5e44b) feat(specs): support passthrough composition feeds ([#7522](https://github.com/algolia/api-clients-automation/pull/7522)) by [@ben-kalmus](https://github.com/ben-kalmus/)
