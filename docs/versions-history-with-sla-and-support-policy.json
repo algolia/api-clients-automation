@@ -976,7 +976,12 @@
       "releaseDate": "2026-12-11"
     },
     "7.58.0": {
-      "releaseDate": "2026-12-15",
+      "slaStatus": "eligible",
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-15"
+    },
+    "7.58.1": {
+      "releaseDate": "2026-12-22",
       "slaStatus": "eligible",
       "supportStatus": "eligible"
     }
@@ -1558,7 +1563,12 @@
       "releaseDate": "2026-12-11"
     },
     "1.62.0": {
-      "releaseDate": "2026-12-15",
+      "slaStatus": "eligible",
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-15"
+    },
+    "1.62.1": {
+      "releaseDate": "2026-12-22",
       "slaStatus": "eligible",
       "supportStatus": "eligible"
     }
@@ -2654,7 +2664,12 @@
       "releaseDate": "2026-12-11"
     },
     "4.56.0": {
-      "releaseDate": "2026-12-15",
+      "slaStatus": "eligible",
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-15"
+    },
+    "4.56.1": {
+      "releaseDate": "2026-12-22",
       "slaStatus": "eligible",
       "supportStatus": "eligible"
     }
@@ -3708,7 +3723,12 @@
       "releaseDate": "2026-12-11"
     },
     "4.53.0": {
-      "releaseDate": "2026-12-15",
+      "slaStatus": "eligible",
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-15"
+    },
+    "4.53.1": {
+      "releaseDate": "2026-12-22",
       "slaStatus": "eligible",
       "supportStatus": "eligible"
     }
@@ -5424,7 +5444,12 @@
       "releaseDate": "2026-12-11"
     },
     "5.68.0": {
-      "releaseDate": "2026-12-15",
+      "slaStatus": "eligible",
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-15"
+    },
+    "5.68.1": {
+      "releaseDate": "2026-12-22",
       "slaStatus": "eligible",
       "supportStatus": "eligible"
     }
@@ -6182,7 +6207,12 @@
       "releaseDate": "2026-12-11"
     },
     "3.58.0": {
-      "releaseDate": "2026-12-15",
+      "slaStatus": "eligible",
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-15"
+    },
+    "3.58.1": {
+      "releaseDate": "2026-12-22",
       "slaStatus": "eligible",
       "supportStatus": "eligible"
     }
@@ -7223,7 +7253,12 @@
       "releaseDate": "2026-12-11"
     },
     "4.58.0": {
-      "releaseDate": "2026-12-15",
+      "slaStatus": "eligible",
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-15"
+    },
+    "4.58.1": {
+      "releaseDate": "2026-12-22",
       "slaStatus": "eligible",
       "supportStatus": "eligible"
     }
@@ -8162,7 +8197,12 @@
       "releaseDate": "2026-12-11"
     },
     "4.56.0": {
-      "releaseDate": "2026-12-15",
+      "slaStatus": "eligible",
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-15"
+    },
+    "4.56.1": {
+      "releaseDate": "2026-12-22",
       "slaStatus": "eligible",
       "supportStatus": "eligible"
     }
@@ -9142,7 +9182,12 @@
       "releaseDate": "2026-12-11"
     },
     "3.54.0": {
-      "releaseDate": "2026-12-15",
+      "slaStatus": "eligible",
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-15"
+    },
+    "3.54.1": {
+      "releaseDate": "2026-12-22",
       "slaStatus": "eligible",
       "supportStatus": "eligible"
     }
@@ -10056,7 +10101,12 @@
       "releaseDate": "2026-12-11"
     },
     "2.56.0": {
-      "releaseDate": "2026-12-15",
+      "slaStatus": "eligible",
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-15"
+    },
+    "2.56.1": {
+      "releaseDate": "2026-12-22",
       "slaStatus": "eligible",
       "supportStatus": "eligible"
     }
@@ -11041,7 +11091,12 @@
       "releaseDate": "2026-12-11"
     },
     "9.58.0": {
-      "releaseDate": "2026-12-15",
+      "slaStatus": "eligible",
+      "supportStatus": "eligible",
+      "releaseDate": "2026-12-15"
+    },
+    "9.58.1": {
+      "releaseDate": "2026-12-22",
       "slaStatus": "eligible",
       "supportStatus": "eligible"
     }

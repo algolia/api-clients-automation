@@ -1,3 +1,8 @@
+## [4.58.1](https://github.com/algolia/algoliasearch-client-php/compare/4.58.0...4.58.1)
+
+- [8d911f5bb2](https://github.com/algolia/api-clients-automation/commit/8d911f5bb2) fix(specs): sync agent-studio OpenAPI from conversational-ai ([#7584](https://github.com/algolia/api-clients-automation/pull/7584)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+- [feec4800e8](https://github.com/algolia/api-clients-automation/commit/feec4800e8) fix(php): exclude composer.lock and dev files from the Composer dist archive ([#7587](https://github.com/algolia/api-clients-automation/pull/7587)) by [@seanmangar](https://github.com/seanmangar/)
+
 ## [4.58.0](https://github.com/algolia/algoliasearch-client-php/compare/4.57.0...4.58.0)
 
 - [cd3ea5e44b](https://github.com/algolia/api-clients-automation/commit/cd3ea5e44b) feat(specs): support passthrough composition feeds ([#7522](https://github.com/algolia/api-clients-automation/pull/7522)) by [@ben-kalmus](https://github.com/ben-kalmus/)
