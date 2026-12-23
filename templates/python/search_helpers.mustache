@@ -133,7 +133,9 @@
         """
         request_options = with_request_id(request_options, self._config)
         if isinstance(browse_params, dict):
-            browse_params = BrowseParamsObject().from_dict(browse_params)
+            browse_params = BrowseParamsObject().from_dict(deepcopy(browse_params))
+        elif browse_params is not None:
+            browse_params = browse_params.model_copy()
 
         if browse_params is None:
             browse_params = BrowseParamsObject(hits_per_page=1000)
@@ -168,7 +170,9 @@
         """
         request_options = with_request_id(request_options, self._config)
         if isinstance(search_rules_params, dict):
-            search_rules_params = SearchRulesParams().from_dict(search_rules_params)
+            search_rules_params = SearchRulesParams().from_dict(deepcopy(search_rules_params))
+        elif search_rules_params is not None:
+            search_rules_params = search_rules_params.model_copy()
 
         if search_rules_params is None:
             search_rules_params = SearchRulesParams(hits_per_page=1000)
@@ -204,7 +208,9 @@
         """
         request_options = with_request_id(request_options, self._config)
         if isinstance(search_synonyms_params, dict):
-            search_synonyms_params = SearchSynonymsParams().from_dict(search_synonyms_params)
+            search_synonyms_params = SearchSynonymsParams().from_dict(deepcopy(search_synonyms_params))
+        elif search_synonyms_params is not None:
+            search_synonyms_params = search_synonyms_params.model_copy()
 
         if search_synonyms_params is None:
             search_synonyms_params = SearchSynonymsParams(
