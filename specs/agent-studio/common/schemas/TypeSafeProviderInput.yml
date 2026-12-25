@@ -1,0 +1,21 @@
+TypeSafeProviderInput:
+  properties:
+    apiKey:
+      type: string
+      title: apikey
+    baseUrl:
+      oneOf:
+        - type: string
+          maxLength: 2083
+          minLength: 1
+        - type: 'null'
+      title: baseurl
+  type: object
+  required:
+    - apiKey
+  title: typeSafeProviderInput
+  description: |-
+    TypeSafe-specific provider input: decision models only (Jev), never chat.
+
+    api_key only, with an optional base_url override (defaults to https://api.typesafe.ai/v1), for any endpoint
+    that speaks TypeSafe's System One API.

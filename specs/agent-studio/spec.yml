@@ -112,6 +112,8 @@ tags:
     description: View, export, and delete conversation history.
   - name: Feedback
     description: Capture user feedback on agent responses.
+  - name: Memory
+    description: Operations related to Memory.
   - name: Providers
     description: Manage your LLM providers.
   - name: Secret Keys
@@ -162,6 +164,24 @@ paths:
     $ref: 'paths/configuration/conversationUsage.yml'
   /1/feedback:
     $ref: 'paths/feedback/feedback.yml'
+  /1/memory:
+    $ref: 'paths/memory/memory.yml'
+  /1/memory/consolidate:
+    $ref: 'paths/memory/consolidate.yml'
+  /1/memory/episodic:
+    $ref: 'paths/memory/episodic.yml'
+  /1/memory/extract/episodic:
+    $ref: 'paths/memory/extractEpisodic.yml'
+  /1/memory/extract/queries:
+    $ref: 'paths/memory/extractQueries.yml'
+  /1/memory/extract/semantic:
+    $ref: 'paths/memory/extractSemantic.yml'
+  /1/memory/search:
+    $ref: 'paths/memory/search.yml'
+  /1/memory/semantic:
+    $ref: 'paths/memory/semantic.yml'
+  /1/memory/{memoryId}:
+    $ref: 'paths/memory/{memory_id}.yml'
   /1/providers:
     $ref: 'paths/providers/providers.yml'
   /1/providers/models:
