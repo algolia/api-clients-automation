@@ -1,0 +1,25 @@
+TaskEvalContext:
+  properties:
+    experimentRunId:
+      type: string
+      title: experimentrunid
+    evalCaseId:
+      type: string
+      title: evalcaseid
+    iterationIndex:
+      type: integer
+      minimum: 0.0
+      title: iterationindex
+      default: 0
+  additionalProperties: false
+  type: object
+  required:
+    - experimentRunId
+    - evalCaseId
+  title: taskEvalContext
+  description: |-
+    Eval-run identity for a task call made by the External Evaluations run loop.
+
+    Its presence switches the call into eval mode: no cache, no analytics event, usage always
+    returned, and an unpublished agent is served. The run must exist for the calling app,
+    evaluate this agent's task, and be queued or running.

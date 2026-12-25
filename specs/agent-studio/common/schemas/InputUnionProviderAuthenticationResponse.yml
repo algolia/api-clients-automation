@@ -8,4 +8,5 @@ InputUnionProviderAuthenticationResponse:
     - $ref: 'XAIProviderInput.yml#/XAIProviderInput'
     - $ref: 'MistralProviderInput.yml#/MistralProviderInput'
     - $ref: 'VertexAIProviderInput.yml#/VertexAIProviderInput'
+    - $ref: 'TypeSafeProviderInput.yml#/TypeSafeProviderInput'
     - $ref: 'ManagedProviderResponseInput.yml#/ManagedProviderResponseInput'

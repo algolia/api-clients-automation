@@ -11,4 +11,5 @@ ProviderName:
     - xai
     - anthropic
     - mistralai
+    - typesafe
   title: providerName

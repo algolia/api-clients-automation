@@ -9,4 +9,5 @@ InputUnion:
     - $ref: 'XAIProviderInput.yml#/XAIProviderInput'
     - $ref: 'MistralProviderInput.yml#/MistralProviderInput'
     - $ref: 'VertexAIProviderInput.yml#/VertexAIProviderInput'
+    - $ref: 'TypeSafeProviderInput.yml#/TypeSafeProviderInput'
     - $ref: 'AlgoliaManagedLLMCreateInput.yml#/AlgoliaManagedLLMCreateInput'
