@@ -5788,12 +5788,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"globster@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "globster@npm:1.0.1"
+"globster@npm:^1.0.2":
+  version: 1.0.2
+  resolution: "globster@npm:1.0.2"
   dependencies:
     picomatch: "npm:^4.0.7"
-  checksum: 10/7e834d08903439195bf9df79c8dad0567b83a64ab0b376fb89fa07ded638fe27daa78a5da47e60aad6f3c806e90dbd28d45baa8f066e0db2b517f9d38160c350
+  checksum: 10/8651d345047d2a6aa7ca71c8ceb1d7c19013fad44dd7713eb0794e9c176bf0339e877e2f4bdf94446ec27141434b73b471da2b9a48c916687f9c7f0d14862043
   languageName: node
   linkType: hard
 
@@ -6506,13 +6506,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"knip@npm:6.56.2":
-  version: 6.56.2
-  resolution: "knip@npm:6.56.2"
+"knip@npm:6.57.0":
+  version: 6.57.0
+  resolution: "knip@npm:6.57.0"
   dependencies:
     formatly: "npm:^0.12.3"
     get-tsconfig: "npm:4.14.7"
-    globster: "npm:^1.0.1"
+    globster: "npm:^1.0.2"
     jiti: "npm:^2.7.0"
     oxc-parser: "npm:^0.162.0"
     oxc-resolver: "npm:11.25.0"
@@ -6524,7 +6524,7 @@ __metadata:
   bin:
     knip: bin/knip.js
     knip-bun: bin/knip-bun.js
-  checksum: 10/5615a91228552e461ad4bb5b51e9fbe4b9fb57d5fad9271a4393abeebc066570c971a052ec98e1e914fd42d3ece9489f41b350e2ab6860a591c09e9aefc18d25
+  checksum: 10/ebff7f79d8f2be861e2b32ce5af98531644b6b8c055b5abe356e92e6175e7cc68f27b65103429a087014b3c17d2efcc55b7b706fdf367071e7cd7048bc905feb
   languageName: node
   linkType: hard
 
@@ -8498,7 +8498,7 @@ __metadata:
     folder-hash: "npm:6.0.0"
     fs-extra: "npm:11.4.1"
     js-yaml: "npm:5.6.1"
-    knip: "npm:6.56.2"
+    knip: "npm:6.57.0"
     micromatch: "npm:4.0.8"
     semver: "npm:7.8.6"
     spinnies: "npm:0.5.1"
