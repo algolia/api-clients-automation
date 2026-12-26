@@ -47,7 +47,7 @@ runs:
 
     - name: Setup gradle
       if: inputs.type != 'minimal'
-      uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       with:
         validate-wrappers: true
         cache-provider: basic
@@ -78,7 +78,7 @@ runs:
     # Dart
     - name: Install dart
       if: ${{ inputs.language == 'dart' }}
-      uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+      uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
       with:
         sdk: ${{ inputs.version }}
         problem-matcher: 'false'
@@ -137,7 +137,7 @@ runs:
     # PHP
     - name: Install PHP
       if: ${{ inputs.language == 'php' }}
-      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
       with:
         php-version: ${{ inputs.version }}
         tools: composer
@@ -191,7 +191,7 @@ runs:
     # Scala
     - name: Install sbt
       if: ${{ inputs.language == 'scala' }}
-      uses: sbt/setup-sbt@20cf087132cf939c160f0e53f87ba33634003e3e # v1.5.16
+      uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895 # v1.6.1
 
     # Swift deps
     - name: Select the swift toolchain
