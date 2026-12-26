@@ -120,4 +120,20 @@ describe('transporter cache', () => {
     expect(secondResponse).toEqual({ value: 1 });
     expect(requestCount).toBe(1);
   });
+
+  test('allows disabling cache from request options', async () => {
+    const firstResponse = await transporter.request<{ value: number }>(
+      { method: 'GET', path: '/test-6', queryParameters: {}, headers: {}, cacheable: true },
+      { cacheable: false },
+    );
+    const secondResponse = await transporter.request<{ value: number }>(
+      { method: 'GET', path: '/test-6', queryParameters: {}, headers: {}, cacheable: true },
+      { cacheable: false },
+    );
+
+    // Should NOT use cache, so each request increments the counter
+    expect(firstResponse).toEqual({ value: 1 });
+    expect(secondResponse).toEqual({ value: 2 });
+    expect(requestCount).toBe(2);
+  });
 });
