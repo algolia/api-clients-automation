@@ -18,6 +18,7 @@ export default defineConfig({
             'src/__tests__/transporter/requestId.test.ts',
             'src/__tests__/transporter/rateLimit.test.ts',
             'src/__tests__/transporter/requestIdChannel.test.ts',
+            'src/__tests__/transporter/serializeHeaders.test.ts',
             'src/__tests__/transporter/withHttpInfo.test.ts',
           ],
           name: 'node',
