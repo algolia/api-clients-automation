@@ -67,18 +67,19 @@ export function serializeHeaders(
   requestHeaders: Headers,
   requestOptionsHeaders?: Headers | undefined,
 ): Headers {
-  const headers: Headers = {
-    Accept: 'application/json',
-    ...baseHeaders,
-    ...requestHeaders,
-    ...requestOptionsHeaders,
+  const serializedHeaders: Headers = {
+    accept: 'application/json',
   };
-  const serializedHeaders: Headers = {};
 
-  Object.keys(headers).forEach((header) => {
-    const value = headers[header];
-    serializedHeaders[header.toLowerCase()] = value;
-  });
+  for (const source of [baseHeaders, requestHeaders, requestOptionsHeaders]) {
+    if (!source) {
+      continue;
+    }
+
+    for (const header of Object.keys(source)) {
+      serializedHeaders[header.toLowerCase()] = source[header];
+    }
+  }
 
   return serializedHeaders;
 }
