@@ -6,9 +6,9 @@ function parseResponseHeaders(rawHeaders: string): Record<string, string> {
   const headers: Record<string, string> = {};
 
   for (const line of rawHeaders.trim().split(/[\r\n]+/)) {
-    const separatorIndex = line.indexOf(': ');
+    const separatorIndex = line.indexOf(':');
     if (separatorIndex > 0) {
-      headers[line.slice(0, separatorIndex).toLowerCase()] = line.slice(separatorIndex + 2);
+      headers[line.slice(0, separatorIndex).trim().toLowerCase()] = line.slice(separatorIndex + 1).trim();
     }
   }
 

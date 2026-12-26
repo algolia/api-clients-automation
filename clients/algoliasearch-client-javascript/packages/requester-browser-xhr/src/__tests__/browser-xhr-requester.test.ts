@@ -1,5 +1,5 @@
 import type http from 'http';
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { MockRequest, MockResponse } from 'xhr-mock';
 import mock from 'xhr-mock';
 
@@ -225,5 +225,36 @@ describe('error handling', () => {
     expect(response.status).toBe(0);
     expect(response.content).toBe('Network request failed');
     expect(response.isTimedOut).toBe(false);
+  });
+});
+
+describe('response headers handling', () => {
+  beforeEach(() => {
+    mock.setup();
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    mock.teardown();
+  });
+
+  test('parses response headers with and without space after colon', async () => {
+    mock.post(BASE_URL, {
+      status: 200,
+      body: requestStub.data,
+    });
+
+    vi.spyOn(XMLHttpRequest.prototype, 'getAllResponseHeaders').mockReturnValue(
+      'Content-Type: application/json\r\nCorrelation-ID:abc-123\r\nX-Empty:\r\nX-Padded:   value  \r\nX-With-Colon: a:b\r\n',
+    );
+
+    const response = await requester.send(requestStub);
+
+    expect(response.headers).toEqual({
+      'content-type': 'application/json',
+      'correlation-id': 'abc-123',
+      'x-empty': '',
+      'x-padded': 'value',
+      'x-with-colon': 'a:b',
+    });
   });
 });
