@@ -312,7 +312,7 @@ export function createTransporter({
      * request is "cacheable" - should be cached. Note that, once again,
      * the user can force this option.
      */
-    const cacheable = requestOptions.cacheable || request.cacheable;
+    const cacheable = requestOptions.cacheable ?? request.cacheable;
 
     /**
      * If is not "cacheable", we immediately trigger the retryable request, no
