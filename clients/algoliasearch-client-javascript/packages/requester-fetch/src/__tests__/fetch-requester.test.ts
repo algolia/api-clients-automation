@@ -2,7 +2,7 @@ import crossFetch from 'cross-fetch';
 import type http from 'http';
 import nock from 'nock';
 import { Readable } from 'stream';
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import type { EndRequest } from '@algolia/client-common';
 
@@ -172,6 +172,60 @@ describe('timeout handling', () => {
     expect(response.content).toBe('Socket timeout');
     expect(now - before).toBeGreaterThanOrEqual(2999);
     expect(now - before).toBeLessThanOrEqual(3200);
+  });
+
+  test('clears connect and response timeouts after a successful request', async () => {
+    const clearTimeoutSpy = vi.spyOn(globalThis, 'clearTimeout');
+    const body = getStringifiedBody();
+    window.fetch = vi.fn().mockResolvedValue({
+      status: 200,
+      headers: new Headers(),
+      text: vi.fn().mockResolvedValue(body),
+    });
+
+    try {
+      const response = await requester.send(requestStub);
+
+      expect(response.status).toBe(200);
+      expect(response.content).toBe(body);
+      expect(clearTimeoutSpy).toHaveBeenCalledTimes(2);
+    } finally {
+      clearTimeoutSpy.mockRestore();
+    }
+  });
+
+  test('clears connect timeout when fetch rejects', async () => {
+    const clearTimeoutSpy = vi.spyOn(globalThis, 'clearTimeout');
+    window.fetch = vi.fn().mockRejectedValue(new Error('Connection refused'));
+
+    try {
+      const response = await requester.send(requestStub);
+
+      expect(response.status).toBe(0);
+      expect(response.content).toBe('Connection refused');
+      expect(clearTimeoutSpy).toHaveBeenCalledTimes(1);
+    } finally {
+      clearTimeoutSpy.mockRestore();
+    }
+  });
+
+  test('clears response timeout when reading the response body fails', async () => {
+    const clearTimeoutSpy = vi.spyOn(globalThis, 'clearTimeout');
+    window.fetch = vi.fn().mockResolvedValue({
+      status: 200,
+      headers: new Headers(),
+      text: vi.fn().mockRejectedValue(new Error('Body read failed')),
+    });
+
+    try {
+      const response = await requester.send(requestStub);
+
+      expect(response.status).toBe(0);
+      expect(response.content).toBe('Body read failed');
+      expect(clearTimeoutSpy).toHaveBeenCalledTimes(2);
+    } finally {
+      clearTimeoutSpy.mockRestore();
+    }
   });
 
   test('do not timeouts if response appears before the timeout', async () => {

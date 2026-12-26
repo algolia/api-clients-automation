@@ -56,11 +56,11 @@ export function createFetchRequester({ requesterOptions = {} }: FetchRequesterOp
         content: getErrorMessage(error, 'Connection timeout'),
         isTimedOut: isAbortError(error),
       };
+    } finally {
+      clearTimeout(connectTimeout);
     }
 
-    clearTimeout(connectTimeout);
-
-    createTimeout(request.responseTimeout);
+    const responseTimeout = createTimeout(request.responseTimeout);
 
     try {
       const content = await fetchRes.text();
@@ -77,6 +77,8 @@ export function createFetchRequester({ requesterOptions = {} }: FetchRequesterOp
         content: getErrorMessage(error, 'Socket timeout'),
         isTimedOut: isAbortError(error),
       };
+    } finally {
+      clearTimeout(responseTimeout);
     }
   }
 
