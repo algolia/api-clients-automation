@@ -17,7 +17,18 @@ export function createFallbackableCache(options: FallbackableCacheOptions): Cach
         miss: (): Promise<void> => Promise.resolve(),
       },
     ): Promise<TValue> {
-      return current.get(key, defaultValue, events).catch(() => {
+      let defaultValueFailed = false;
+      const wrappedDefaultValue = (): Promise<TValue> =>
+        defaultValue().catch((error) => {
+          defaultValueFailed = true;
+          throw error;
+        });
+
+      return current.get(key, wrappedDefaultValue, events).catch((error) => {
+        if (defaultValueFailed) {
+          throw error;
+        }
+
         return createFallbackableCache({ caches }).get(key, defaultValue, events);
       });
     },

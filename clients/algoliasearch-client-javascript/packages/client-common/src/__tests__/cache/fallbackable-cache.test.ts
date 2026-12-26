@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 
 import {
   createBrowserLocalStorageCache,
@@ -122,5 +122,42 @@ describe('fallbackable cache', () => {
     expect(await cache.get(key, defaultValue)).toEqual({
       5: 6,
     });
+  });
+
+  test('does not fall back or re-run defaultValue when defaultValue rejects', async () => {
+    const error = new Error('request failed');
+    const failingDefaultValue = vi.fn(() => Promise.reject(error));
+    const fallbackCache = createMemoryCache();
+    const fallbackGet = vi.spyOn(fallbackCache, 'get');
+
+    const cache = createFallbackableCache({
+      caches: [createMemoryCache(), fallbackCache],
+    });
+
+    await expect(cache.get(key, failingDefaultValue)).rejects.toBe(error);
+    expect(failingDefaultValue).toHaveBeenCalledTimes(1);
+    expect(fallbackGet).not.toHaveBeenCalled();
+  });
+
+  test('falls back on cache error but stops once defaultValue rejects', async () => {
+    const error = new Error('request failed');
+    const failingDefaultValue = vi.fn(() => Promise.reject(error));
+    const thirdCache = createMemoryCache();
+    const thirdGet = vi.spyOn(thirdCache, 'get');
+
+    const cache = createFallbackableCache({
+      caches: [
+        createBrowserLocalStorageCache({
+          key: version,
+          localStorage: notAvailableStorage,
+        }),
+        createMemoryCache(),
+        thirdCache,
+      ],
+    });
+
+    await expect(cache.get(key, failingDefaultValue)).rejects.toBe(error);
+    expect(failingDefaultValue).toHaveBeenCalledTimes(1);
+    expect(thirdGet).not.toHaveBeenCalled();
   });
 });
