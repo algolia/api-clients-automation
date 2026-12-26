@@ -205,6 +205,16 @@
       "allowedVersions": "<1.2.0"
     },
     {
+      "description": "io.github.cdimascio:dotenv-java 3.x is compiled for Java 11 (class file version 55), but the Java CTS build file is rendered for every supported Java version, including java@8, where compilation fails with 'class file has wrong version 55.0'. Hold it below 3 in that template until Java 8 support is dropped; the Java playground runs on the docker JDK and keeps upgrading.",
+      "matchFileNames": [
+        "templates/java/tests/build.mustache"
+      ],
+      "matchPackageNames": [
+        "io.github.cdimascio:dotenv-java"
+      ],
+      "allowedVersions": "<3"
+    },
+    {
       "description": "Maven Central rate limits (429) the shared egress IPs of hosted Renovate, and Renovate aborts the whole run with an external-host-error on any 429 from repo.maven.apache.org or repo1.maven.org. Look the sbt libraries up on Google's Central mirror instead, a 429 there only skips that package. The mirror stamps files with its own copy time, so release timestamps (and the minimumReleaseAge gate) lag the real publish date by up to a day. Builds still resolve from Maven Central. Gradle dependencies are left alone because they declare several repositories (plugins.gradle.org, Google, ...) that a registryUrls override would replace.",
       "matchDatasources": [
         "sbt-package"
