@@ -169,12 +169,21 @@ export function createHttpRequester({
         const statusCode = response.statusCode || 0;
 
         if (statusCode < 200 || statusCode >= 300) {
-          let body = '';
-          response.on('data', (chunk) => {
-            body += chunk;
+          const chunks: Buffer[] = [];
+          response.on('data', (chunk: Buffer | string) => {
+            chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
           });
           response.on('end', () => {
-            reject(new StreamRequestError(statusCode, body, toResponseHeaders(response.headers)));
+            reject(
+              new StreamRequestError(
+                statusCode,
+                Buffer.concat(chunks).toString(),
+                toResponseHeaders(response.headers),
+              ),
+            );
+          });
+          response.on('error', (error) => {
+            reject(error);
           });
           return;
         }

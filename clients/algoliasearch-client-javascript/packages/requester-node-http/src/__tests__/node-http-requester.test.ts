@@ -347,3 +347,66 @@ describe('response stream error handling', () => {
     expect(response.isTimedOut).toBe(false);
   });
 });
+
+describe('sendStream error handling', () => {
+  test('rejects when a non-2xx response stream errors mid-body', async () => {
+    const server = http.createServer((_req, res) => {
+      res.writeHead(500, { 'content-type': 'text/plain', 'transfer-encoding': 'chunked' });
+      res.write('partial error');
+      setTimeout(() => {
+        res.socket?.destroy(new Error('Connection reset'));
+      }, 20);
+    });
+
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+
+    try {
+      const address = server.address();
+      if (!address || typeof address === 'string') {
+        throw new Error('Expected TCP server address');
+      }
+
+      await expect(
+        requester.sendStream!({
+          ...timeoutRequest,
+          url: `http://127.0.0.1:${address.port}/stream-error`,
+        }),
+      ).rejects.toThrow();
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
+  });
+
+  test('preserves multi-byte UTF-8 characters split across chunks in non-2xx error bodies', async () => {
+    const data = Buffer.from('äöü');
+    const server = http.createServer((_req, res) => {
+      res.writeHead(400, { 'content-type': 'text/plain; charset=utf-8', 'transfer-encoding': 'chunked' });
+      res.write(data.subarray(0, 3));
+      setTimeout(() => {
+        res.end(data.subarray(3));
+      }, 10);
+    });
+
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+
+    try {
+      const address = server.address();
+      if (!address || typeof address === 'string') {
+        throw new Error('Expected TCP server address');
+      }
+
+      await expect(
+        requester.sendStream!({
+          ...timeoutRequest,
+          url: `http://127.0.0.1:${address.port}/stream-utf8-error`,
+        }),
+      ).rejects.toMatchObject({
+        name: 'StreamRequestError',
+        status: 400,
+        message: 'HTTP 400: äöü',
+      });
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
+  });
+});
