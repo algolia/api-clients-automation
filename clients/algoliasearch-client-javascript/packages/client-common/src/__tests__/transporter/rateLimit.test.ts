@@ -74,6 +74,11 @@ describe('parseRetryAfterMs', () => {
     expect(parseRetryAfterMs({ 'retry-after': '2' })).toBe(2000);
   });
 
+  test('reads Retry-After case-insensitively', () => {
+    expect(parseRetryAfterMs({ 'Retry-After': '3' })).toBe(3000);
+    expect(parseRetryAfterMs({ 'RETRY-AFTER': ' 4 ' })).toBe(4000);
+  });
+
   test('falls back to 1s when missing, 0, HTTP-date, or junk', () => {
     expect(parseRetryAfterMs(undefined)).toBe(1000);
     expect(parseRetryAfterMs({})).toBe(1000);

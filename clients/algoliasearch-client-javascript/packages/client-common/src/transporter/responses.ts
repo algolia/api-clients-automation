@@ -44,7 +44,13 @@ export function headersFromError(error: unknown): Headers | undefined {
  * Only a positive whole-number-of-seconds string is honored; anything else (missing, `0`, HTTP-date, junk) waits 1s.
  */
 export function parseRetryAfterMs(headers: Headers | undefined): number {
-  const raw = headers?.['retry-after']?.trim();
+  const key =
+    headers === undefined
+      ? undefined
+      : headers['retry-after'] !== undefined
+        ? 'retry-after'
+        : Object.keys(headers).find((name) => name.toLowerCase() === 'retry-after');
+  const raw = key === undefined ? undefined : headers?.[key]?.trim();
   if (raw === undefined || raw.length === 0) {
     return DEFAULT_RATE_LIMIT_WAIT_MS;
   }
