@@ -134,6 +134,12 @@ describe('iterSSEEvents', () => {
       expect(events).toHaveLength(1);
       expect(events[0]).toEqual({ ...BASE, data: 'hello\nworld' });
     });
+
+    test('17b. trailingCR preserved across an empty chunk', async () => {
+      const events = await collectEvents('data: hello\r', '', '\ndata: world\r\n\r\n');
+      expect(events).toHaveLength(1);
+      expect(events[0]).toEqual({ ...BASE, data: 'hello\nworld' });
+    });
   });
 
   describe('safety limits', () => {

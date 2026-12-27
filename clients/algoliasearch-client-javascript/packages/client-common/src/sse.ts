@@ -93,9 +93,9 @@ async function* iterLines(stream: ReadableStream<Uint8Array> | AsyncIterable<Uin
 
     // Handle \r\n split across chunks: if the previous chunk ended with \r
     // and this one starts with \n, skip the \n (it's the second half of \r\n)
-    if (trailingCR) {
+    if (trailingCR && text.length > 0) {
       trailingCR = false;
-      if (text.length > 0 && text[0] === '\n') {
+      if (text[0] === '\n') {
         offset = 1;
       }
     }
