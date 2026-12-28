@@ -2489,14 +2489,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@readme/httpsnippet@npm:11.6.0":
-  version: 11.6.0
-  resolution: "@readme/httpsnippet@npm:11.6.0"
+"@readme/httpsnippet@npm:11.6.1":
+  version: 11.6.1
+  resolution: "@readme/httpsnippet@npm:11.6.1"
   dependencies:
     qs: "npm:^6.15.0"
     stringify-object: "npm:^3.3.0"
     type-fest: "npm:^6.0.3"
-  checksum: 10/2a0479646e957c953dd3518d10bb252356387ead9ab87f9bd9068eba4e29a080fc2e2786603d9b9b9fe86ba17bcbde3d8acd6e60f95d2fbc74b70e593c45238d
+  checksum: 10/3d72fcf789e23794f8a0209ffde3d8775ddb9a86fb6902f78b99af8ecf7f307e8a4b6175f12d823e08721ce5ef159e5879ab8a52441d6aba8e05269ad95cc924
   languageName: node
   linkType: hard
 
@@ -8475,7 +8475,7 @@ __metadata:
     "@algolia/client-insights": "npm:5.65.1"
     "@har-sdk/oas": "npm:2.12.2"
     "@octokit/rest": "npm:22.0.1"
-    "@readme/httpsnippet": "npm:11.6.0"
+    "@readme/httpsnippet": "npm:11.6.1"
     "@types/express": "npm:5.0.6"
     "@types/folder-hash": "npm:4.0.5"
     "@types/fs-extra": "npm:11.0.4"
