@@ -1,3 +1,8 @@
+## [5.68.1](https://github.com/algolia/algoliasearch-client-javascript/compare/5.68.0...5.68.1)
+
+- [8d911f5bb2](https://github.com/algolia/api-clients-automation/commit/8d911f5bb2) fix(specs): sync agent-studio OpenAPI from conversational-ai ([#7584](https://github.com/algolia/api-clients-automation/pull/7584)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+- [53e7f7b545](https://github.com/algolia/api-clients-automation/commit/53e7f7b545) chore(deps): bump node to 26.15.1 for CVE-2026-143945 ([#7588](https://github.com/algolia/api-clients-automation/pull/7588)) by [@Fluf22](https://github.com/Fluf22/)
+
 ## [5.68.0](https://github.com/algolia/algoliasearch-client-javascript/compare/5.67.0...5.68.0)
 
 - [90ecefd470](https://github.com/algolia/api-clients-automation/commit/90ecefd470) fix(javascript): send application/json content-type in agent-studio client ([#7563](https://github.com/algolia/api-clients-automation/pull/7563)) by [@Fluf22](https://github.com/Fluf22/)
