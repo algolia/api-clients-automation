@@ -52,7 +52,7 @@ use GuzzleHttp\Psr7\Query;
  */
 class AgentStudioClient
 {
-    public const VERSION = '4.58.0';
+    public const VERSION = '4.58.1';
 
     /**
      * @var ApiWrapperInterface
