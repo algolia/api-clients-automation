@@ -15,6 +15,7 @@ export default defineConfig({
             'src/__tests__/transporter/cache.test.ts',
             'src/__tests__/transporter/compression.test.ts',
             'src/__tests__/transporter/correlationId.test.ts',
+            'src/__tests__/transporter/queryParameters.test.ts',
             'src/__tests__/transporter/requestId.test.ts',
             'src/__tests__/transporter/rateLimit.test.ts',
             'src/__tests__/transporter/requestIdChannel.test.ts',
