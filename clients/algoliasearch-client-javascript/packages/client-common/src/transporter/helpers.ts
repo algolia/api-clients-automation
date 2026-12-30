@@ -37,18 +37,30 @@ export function serializeUrl(host: Host, path: string, queryParameters: QueryPar
   return url;
 }
 
+function isPlainObject(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+
+  const proto = Object.getPrototypeOf(value);
+  return proto === Object.prototype || proto === null;
+}
+
 export function serializeQueryParameters(parameters: QueryParameters): string {
   return Object.keys(parameters)
     .filter((key) => parameters[key] !== undefined)
     .sort()
-    .map(
-      (key) =>
-        `${key}=${encodeURIComponent(
-          Object.prototype.toString.call(parameters[key]) === '[object Array]'
-            ? parameters[key].join(',')
-            : parameters[key],
-        ).replace(/\+/g, '%20')}`,
-    )
+    .map((key) => {
+      const value = parameters[key];
+      const serializedValue =
+        Object.prototype.toString.call(value) === '[object Array]'
+          ? value.join(',')
+          : isPlainObject(value)
+            ? JSON.stringify(value)
+            : value;
+
+      return `${key}=${encodeURIComponent(serializedValue).replace(/\+/g, '%20')}`;
+    })
     .join('&');
 }
 
