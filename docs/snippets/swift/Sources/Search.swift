@@ -2103,7 +2103,7 @@ final class SearchClientSnippet {
     ///
     /// call replaceAllObjectsWithTransformation without error
     func snippetForReplaceAllObjectsWithTransformation() async throws {
-        // >SEPARATOR replaceAllObjectsWithTransformation default
+        // >SEPARATOR replaceAllObjectsWithTransformation call replaceAllObjectsWithTransformation without error
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
 
@@ -2123,6 +2123,27 @@ final class SearchClientSnippet {
                 ["objectID": "10", "name": "Julia"],
             ],
             batchSize: 3
+        )
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the replaceAllObjectsWithTransformation method.
+    ///
+    /// replaceAllObjectsWithTransformation should not move the tmp index when ingestion fails
+    func snippetForReplaceAllObjectsWithTransformation1() async throws {
+        // >SEPARATOR replaceAllObjectsWithTransformation replaceAllObjectsWithTransformation should not move the tmp
+        // index when ingestion fails
+        // Initialize the client
+        let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client.replaceAllObjectsWithTransformation(
+            indexName: "<YOUR_INDEX_NAME>",
+            objects: [["objectID": "1", "name": "Adam"], ["objectID": "2", "name": "Benoit"]],
+            batchSize: 2
         )
         // >LOG
         // print the response
@@ -2589,8 +2610,10 @@ final class SearchClientSnippet {
             rule: Rule(
                 objectID: "clearance-category-filter",
                 conditions: [SearchCondition(pattern: "", anchoring: SearchAnchoring.`is`, context: "landing")],
-                consequence: SearchConsequence(params: SearchConsequenceParams(optionalFilters: SearchOptionalFilters
-                        .string("clearance:true")))
+                consequence: SearchConsequence(params: SearchConsequenceParams(
+                    optionalFilters: SearchOptionalFilters
+                        .string("clearance:true")
+                ))
             )
         )
         // >LOG
@@ -2638,8 +2661,10 @@ final class SearchClientSnippet {
             rule: Rule(
                 objectID: "tomato-fruit",
                 conditions: [SearchCondition(pattern: "tomato", anchoring: SearchAnchoring.contains)],
-                consequence: SearchConsequence(params: SearchConsequenceParams(optionalFilters: SearchOptionalFilters
-                        .string("food_group:fruit")))
+                consequence: SearchConsequence(params: SearchConsequenceParams(
+                    optionalFilters: SearchOptionalFilters
+                        .string("food_group:fruit")
+                ))
             )
         )
         // >LOG
@@ -2762,8 +2787,32 @@ final class SearchClientSnippet {
 
     /// Snippet for the saveRule method.
     ///
-    /// query match
+    /// disable neural search in consequence params
     func snippetForSaveRule12() async throws {
+        // >SEPARATOR saveRule disable neural search in consequence params
+        // Initialize the client
+        let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client.saveRule(
+            indexName: "<YOUR_INDEX_NAME>",
+            objectID: "neural-rule",
+            rule: Rule(
+                objectID: "neural-rule",
+                conditions: [SearchCondition(pattern: "neural", anchoring: SearchAnchoring.startsWith)],
+                consequence: SearchConsequence(params: SearchConsequenceParams(disableNeuralSearch: true))
+            )
+        )
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the saveRule method.
+    ///
+    /// query match
+    func snippetForSaveRule13() async throws {
         // >SEPARATOR saveRule query match
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -2799,7 +2848,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// dynamic filtering
-    func snippetForSaveRule13() async throws {
+    func snippetForSaveRule14() async throws {
         // >SEPARATOR saveRule dynamic filtering
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -2812,8 +2861,10 @@ final class SearchClientSnippet {
                 objectID: "color-facets",
                 conditions: [SearchCondition(pattern: "{facet:color}")],
                 consequence: SearchConsequence(
-                    params: SearchConsequenceParams(automaticFacetFilters: SearchAutomaticFacetFilters
-                        .arrayOfSearchAutomaticFacetFilter([SearchAutomaticFacetFilter(facet: "color")]))
+                    params: SearchConsequenceParams(
+                        automaticFacetFilters: SearchAutomaticFacetFilters
+                            .arrayOfSearchAutomaticFacetFilter([SearchAutomaticFacetFilter(facet: "color")])
+                    )
                 )
             )
         )
@@ -2826,7 +2877,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// hide hits
-    func snippetForSaveRule14() async throws {
+    func snippetForSaveRule15() async throws {
         // >SEPARATOR saveRule hide hits
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -2850,7 +2901,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// one rule per facet
-    func snippetForSaveRule15() async throws {
+    func snippetForSaveRule16() async throws {
         // >SEPARATOR saveRule one rule per facet
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -2878,7 +2929,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// numerical filters
-    func snippetForSaveRule16() async throws {
+    func snippetForSaveRule17() async throws {
         // >SEPARATOR saveRule numerical filters
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -2906,7 +2957,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// negative filters
-    func snippetForSaveRule17() async throws {
+    func snippetForSaveRule18() async throws {
         // >SEPARATOR saveRule negative filters
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -2937,7 +2988,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// positive filters
-    func snippetForSaveRule18() async throws {
+    func snippetForSaveRule19() async throws {
         // >SEPARATOR saveRule positive filters
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -2968,7 +3019,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// conditionless
-    func snippetForSaveRule19() async throws {
+    func snippetForSaveRule20() async throws {
         // >SEPARATOR saveRule conditionless
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -2998,7 +3049,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// contextual
-    func snippetForSaveRule20() async throws {
+    func snippetForSaveRule21() async throws {
         // >SEPARATOR saveRule contextual
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -3022,7 +3073,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// saveRule always active rule
-    func snippetForSaveRule21() async throws {
+    func snippetForSaveRule22() async throws {
         // >SEPARATOR saveRule saveRule always active rule
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -3033,8 +3084,10 @@ final class SearchClientSnippet {
             objectID: "a-rule-id",
             rule: Rule(
                 objectID: "a-rule-id",
-                consequence: SearchConsequence(params: SearchConsequenceParams(aroundRadius: SearchAroundRadius
-                        .int(1000))),
+                consequence: SearchConsequence(params: SearchConsequenceParams(
+                    aroundRadius: SearchAroundRadius
+                        .int(1000)
+                )),
                 validity: [SearchTimeRange(from: Int64(1_577_836_800), until: Int64(1_577_836_800))]
             )
         )
@@ -3047,7 +3100,7 @@ final class SearchClientSnippet {
     /// Snippet for the saveRule method.
     ///
     /// one sided validity
-    func snippetForSaveRule22() async throws {
+    func snippetForSaveRule23() async throws {
         // >SEPARATOR saveRule one sided validity
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -3058,8 +3111,10 @@ final class SearchClientSnippet {
             objectID: "a-rule-id",
             rule: Rule(
                 objectID: "a-rule-id",
-                consequence: SearchConsequence(params: SearchConsequenceParams(aroundRadius: SearchAroundRadius
-                        .int(1000))),
+                consequence: SearchConsequence(params: SearchConsequenceParams(
+                    aroundRadius: SearchAroundRadius
+                        .int(1000)
+                )),
                 validity: [SearchTimeRange(from: Int64(1_577_836_800))]
             )
         )
@@ -3364,8 +3419,10 @@ final class SearchClientSnippet {
 
         // Call the API
         let response: SearchResponses<Hit> = try await client
-            .search(searchMethodParams: SearchMethodParams(requests: [SearchQuery
-                    .searchForHits(SearchForHits(indexName: "<YOUR_INDEX_NAME>"))]))
+            .search(searchMethodParams: SearchMethodParams(requests: [
+                SearchQuery
+                    .searchForHits(SearchForHits(indexName: "<YOUR_INDEX_NAME>")),
+            ]))
         // >LOG
         // print the response
         print(response)
@@ -4321,8 +4378,10 @@ final class SearchClientSnippet {
         let response: SearchResponse<Hit> = try await client.searchSingleIndex(
             indexName: "<YOUR_INDEX_NAME>",
             searchParams: SearchSearchParams
-                .searchSearchParamsObject(SearchSearchParamsObject(numericFilters: SearchNumericFilters
-                        .string("price>20")))
+                .searchSearchParamsObject(SearchSearchParamsObject(
+                    numericFilters: SearchNumericFilters
+                        .string("price>20")
+                ))
         )
         // >LOG
         // print the response
@@ -4342,14 +4401,16 @@ final class SearchClientSnippet {
         let response: SearchResponse<Hit> = try await client.searchSingleIndex(
             indexName: "<YOUR_INDEX_NAME>",
             searchParams: SearchSearchParams
-                .searchSearchParamsObject(SearchSearchParamsObject(facetFilters: SearchFacetFilters
+                .searchSearchParamsObject(SearchSearchParamsObject(
+                    facetFilters: SearchFacetFilters
                         .arrayOfSearchFacetFilters([
                             SearchFacetFilters.string("publisher:Penguin"),
                             SearchFacetFilters.arrayOfSearchFacetFilters([
                                 SearchFacetFilters.string("author:Stephen King"),
                                 SearchFacetFilters.string("genre:Horror"),
                             ]),
-                        ])))
+                        ])
+                ))
         )
         // >LOG
         // print the response
@@ -4470,8 +4531,10 @@ final class SearchClientSnippet {
         let response: SearchResponse<Hit> = try await client.searchSingleIndex(
             indexName: "<YOUR_INDEX_NAME>",
             searchParams: SearchSearchParams
-                .searchSearchParamsObject(SearchSearchParamsObject(facetFilters: SearchFacetFilters
-                        .string("category:-Ebook")))
+                .searchSearchParamsObject(SearchSearchParamsObject(
+                    facetFilters: SearchFacetFilters
+                        .string("category:-Ebook")
+                ))
         )
         // >LOG
         // print the response
@@ -4635,13 +4698,15 @@ final class SearchClientSnippet {
         let response: SearchResponse<Hit> = try await client.searchSingleIndex(
             indexName: "<YOUR_INDEX_NAME>",
             searchParams: SearchSearchParams
-                .searchSearchParamsObject(SearchSearchParamsObject(insideBoundingBox: SearchInsideBoundingBox
+                .searchSearchParamsObject(SearchSearchParamsObject(
+                    insideBoundingBox: SearchInsideBoundingBox
                         .arrayOfArrayOfDouble([[
                             49.067996905313834,
                             65.73828125,
                             25.905859247243498,
                             128.8046875,
-                        ]])))
+                        ]])
+                ))
         )
         // >LOG
         // print the response
@@ -4693,8 +4758,10 @@ final class SearchClientSnippet {
         let response: SearchResponse<Hit> = try await client.searchSingleIndex(
             indexName: "<YOUR_INDEX_NAME>",
             searchParams: SearchSearchParams
-                .searchSearchParamsObject(SearchSearchParamsObject(optionalFilters: SearchOptionalFilters
-                        .arrayOfSearchOptionalFilters([SearchOptionalFilters.string("can_deliver_quickly:true")])))
+                .searchSearchParamsObject(SearchSearchParamsObject(
+                    optionalFilters: SearchOptionalFilters
+                        .arrayOfSearchOptionalFilters([SearchOptionalFilters.string("can_deliver_quickly:true")])
+                ))
         )
         // >LOG
         // print the response
@@ -4714,12 +4781,14 @@ final class SearchClientSnippet {
         let response: SearchResponse<Hit> = try await client.searchSingleIndex(
             indexName: "<YOUR_INDEX_NAME>",
             searchParams: SearchSearchParams
-                .searchSearchParamsObject(SearchSearchParamsObject(optionalFilters: SearchOptionalFilters
+                .searchSearchParamsObject(SearchSearchParamsObject(
+                    optionalFilters: SearchOptionalFilters
                         .arrayOfSearchOptionalFilters([
                             SearchOptionalFilters.string("brand:Apple<score=3>"),
                             SearchOptionalFilters.string("brand:Samsung<score=2>"),
                             SearchOptionalFilters.string("brand:-Huawei"),
-                        ])))
+                        ])
+                ))
         )
         // >LOG
         // print the response
@@ -4739,11 +4808,13 @@ final class SearchClientSnippet {
         let response: SearchResponse<Hit> = try await client.searchSingleIndex(
             indexName: "<YOUR_INDEX_NAME>",
             searchParams: SearchSearchParams
-                .searchSearchParamsObject(SearchSearchParamsObject(optionalFilters: SearchOptionalFilters
+                .searchSearchParamsObject(SearchSearchParamsObject(
+                    optionalFilters: SearchOptionalFilters
                         .arrayOfSearchOptionalFilters([
                             SearchOptionalFilters.string("brand:Apple<score=2>"),
                             SearchOptionalFilters.string("type:tablet"),
-                        ])))
+                        ])
+                ))
         )
         // >LOG
         // print the response
@@ -4951,11 +5022,13 @@ final class SearchClientSnippet {
         let response: SearchResponse<Hit> = try await client.searchSingleIndex(
             indexName: "<YOUR_INDEX_NAME>",
             searchParams: SearchSearchParams
-                .searchSearchParamsObject(SearchSearchParamsObject(facetFilters: SearchFacetFilters
+                .searchSearchParamsObject(SearchSearchParamsObject(
+                    facetFilters: SearchFacetFilters
                         .arrayOfSearchFacetFilters([
                             SearchFacetFilters.string("user:user42"),
                             SearchFacetFilters.string("user:public"),
-                        ])))
+                        ])
+                ))
         )
         // >LOG
         // print the response
@@ -6933,8 +7006,30 @@ final class SearchClientSnippet {
 
     /// Snippet for the searchSingleIndex method.
     ///
-    /// with algolia user id
+    /// set_disable_neural_search
     func snippetForSearchSingleIndex135() async throws {
+        // >SEPARATOR searchSingleIndex set_disable_neural_search
+        // Initialize the client
+        let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response: SearchResponse<Hit> = try await client.searchSingleIndex(
+            indexName: "<YOUR_INDEX_NAME>",
+            searchParams: SearchSearchParams.searchSearchParamsObject(SearchSearchParamsObject(
+                query: "query",
+                disableNeuralSearch: true
+            ))
+        )
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the searchSingleIndex method.
+    ///
+    /// with algolia user id
+    func snippetForSearchSingleIndex136() async throws {
         // >SEPARATOR searchSingleIndex with algolia user id
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -6956,7 +7051,7 @@ final class SearchClientSnippet {
     /// Snippet for the searchSingleIndex method.
     ///
     /// mcm with algolia user id
-    func snippetForSearchSingleIndex136() async throws {
+    func snippetForSearchSingleIndex137() async throws {
         // >SEPARATOR searchSingleIndex mcm with algolia user id
         // Initialize the client
         let client = try SearchClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -7127,8 +7222,10 @@ final class SearchClientSnippet {
         // Call the API
         let response = try await client.setSettings(
             indexName: "<YOUR_INDEX_NAME>",
-            indexSettings: IndexSettings(typoTolerance: SearchTypoTolerance
-                .searchTypoToleranceEnum(SearchTypoToleranceEnum.min)),
+            indexSettings: IndexSettings(
+                typoTolerance: SearchTypoTolerance
+                    .searchTypoToleranceEnum(SearchTypoToleranceEnum.min)
+            ),
             forwardToReplicas: true
         )
         // >LOG
@@ -7168,8 +7265,10 @@ final class SearchClientSnippet {
         // Call the API
         let response = try await client.setSettings(
             indexName: "<YOUR_INDEX_NAME>",
-            indexSettings: IndexSettings(ignorePlurals: SearchIgnorePlurals
-                .arrayOfSearchSupportedLanguage([SearchSupportedLanguage.fr])),
+            indexSettings: IndexSettings(
+                ignorePlurals: SearchIgnorePlurals
+                    .arrayOfSearchSupportedLanguage([SearchSupportedLanguage.fr])
+            ),
             forwardToReplicas: true
         )
         // >LOG
@@ -7209,8 +7308,10 @@ final class SearchClientSnippet {
         // Call the API
         let response = try await client.setSettings(
             indexName: "<YOUR_INDEX_NAME>",
-            indexSettings: IndexSettings(removeStopWords: SearchRemoveStopWords
-                .arrayOfSearchSupportedLanguage([SearchSupportedLanguage.fr])),
+            indexSettings: IndexSettings(
+                removeStopWords: SearchRemoveStopWords
+                    .arrayOfSearchSupportedLanguage([SearchSupportedLanguage.fr])
+            ),
             forwardToReplicas: true
         )
         // >LOG
@@ -9707,8 +9808,10 @@ final class SearchClientSnippet {
         // Call the API
         let response = try await client.setSettings(
             indexName: "<YOUR_INDEX_NAME>",
-            indexSettings: IndexSettings(typoTolerance: SearchTypoTolerance
-                .searchTypoToleranceEnum(SearchTypoToleranceEnum.min))
+            indexSettings: IndexSettings(
+                typoTolerance: SearchTypoTolerance
+                    .searchTypoToleranceEnum(SearchTypoToleranceEnum.min)
+            )
         )
         // >LOG
         // print the response

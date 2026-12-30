@@ -14,7 +14,7 @@ public class ProviderAuthenticationPatch {
   private String name;
 
   @JsonProperty("input")
-  private ProviderInputNullable input;
+  private ProviderInput input;
 
   public ProviderAuthenticationPatch setName(String name) {
     this.name = name;
@@ -27,14 +27,14 @@ public class ProviderAuthenticationPatch {
     return name;
   }
 
-  public ProviderAuthenticationPatch setInput(ProviderInputNullable input) {
+  public ProviderAuthenticationPatch setInput(ProviderInput input) {
     this.input = input;
     return this;
   }
 
   /** Get input */
   @javax.annotation.Nullable
-  public ProviderInputNullable getInput() {
+  public ProviderInput getInput() {
     return input;
   }
 

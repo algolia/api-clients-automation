@@ -180,7 +180,7 @@ paths:
         - agent-studio
       operationId: listAgents
       x-acl:
-        - settings
+        - editSettings
       summary: List Agents
       description: List all agents with pagination and filtering.
       parameters:
@@ -260,7 +260,7 @@ paths:
         - agent-studio
       operationId: getAgent
       x-acl:
-        - settings
+        - editSettings
       summary: Get Agent
       description: Retrieve details of the specified agent.
       parameters:
@@ -350,7 +350,7 @@ paths:
         - agent-studio
       operationId: listAgentAllowedDomains
       x-acl:
-        - settings
+        - editSettings
       summary: List Allowed Domains
       description: List all allowed domain patterns for this agent.
       parameters:
@@ -484,7 +484,7 @@ paths:
         - agent-studio
       operationId: getAllowedDomain
       x-acl:
-        - settings
+        - editSettings
       summary: Get Allowed Domain
       description: Get a single allowed domain by id.
       parameters:
@@ -682,6 +682,24 @@ paths:
               - type: 'null'
             title: x-Algolia-Secure-User-Token
           description: The X-Algolia-Secure-User-Token.
+        - name: ephemeral
+          in: query
+          required: false
+          schema:
+            oneOf:
+              - type: boolean
+              - type: 'null'
+            description: >-
+              Set to true to not retain the conversation: it is processed and
+              analyzed like any other, but removed by the next cleanup run
+              instead of being kept in the history. Overrides the agent's
+              ephemeralConversations setting; omit to use it.
+            title: ephemeral
+          description: >-
+            Set to true to not retain the conversation: it is processed and
+            analyzed like any other, but removed by the next cleanup run instead
+            of being kept in the history. Overrides the agent's
+            ephemeralConversations setting; omit to use it.
       requestBody:
         required: true
         content:
@@ -838,6 +856,20 @@ paths:
               - type: 'null'
             title: x-Algolia-Secure-User-Token
           description: The X-Algolia-Secure-User-Token.
+        - name: ephemeral
+          in: query
+          required: false
+          schema:
+            oneOf:
+              - type: boolean
+              - type: 'null'
+            description: >-
+              Filter by ephemeral (not retained) conversations; omit to include
+              both.
+            title: ephemeral
+          description: >-
+            Filter by ephemeral (not retained) conversations; omit to include
+            both.
       responses:
         '200':
           description: Successful Response.
@@ -889,6 +921,20 @@ paths:
               YYYY-MM-DD).
             title: enddate
           description: 'Filter conversations created before this date (format: YYYY-MM-DD).'
+        - name: ephemeral
+          in: query
+          required: false
+          schema:
+            oneOf:
+              - type: boolean
+              - type: 'null'
+            description: >-
+              Filter by ephemeral (not retained) conversations; omit to include
+              both.
+            title: ephemeral
+          description: >-
+            Filter by ephemeral (not retained) conversations; omit to include
+            both.
       responses:
         '204':
           description: Successful Response.
@@ -912,8 +958,7 @@ paths:
           in: path
           required: true
           schema:
-            type: string
-            title: agentId
+            $ref: '#/components/schemas/AgentIdUnion'
           description: The agentId.
         - name: startDate
           in: query
@@ -937,6 +982,29 @@ paths:
               YYYY-MM-DD).
             title: enddate
           description: 'Filter conversations created before this date (format: YYYY-MM-DD).'
+        - name: ephemeral
+          in: query
+          required: false
+          schema:
+            oneOf:
+              - type: boolean
+              - type: 'null'
+            description: >-
+              Filter by ephemeral (not retained) conversations; omit to include
+              both.
+            title: ephemeral
+          description: >-
+            Filter by ephemeral (not retained) conversations; omit to include
+            both.
+        - name: X-Algolia-Secure-User-Token
+          in: header
+          required: false
+          schema:
+            oneOf:
+              - type: string
+              - type: 'null'
+            title: x-Algolia-Secure-User-Token
+          description: The X-Algolia-Secure-User-Token.
       responses:
         '200':
           description: Successful Response.
@@ -1245,6 +1313,28 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+  /1/configuration/conversation-usage:
+    get:
+      tags:
+        - agent-studio
+      operationId: listConversationUsage
+      x-acl:
+        - logs
+      summary: Get Conversation Usage
+      description: Live conversations counted against the per-application limit.
+      responses:
+        '200':
+          description: Successful Response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConversationUsageResponse'
+        '422':
+          description: Validation Error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
   /1/feedback:
     post:
       tags:
@@ -1306,7 +1396,7 @@ paths:
         - agent-studio
       operationId: listProviders
       x-acl:
-        - settings
+        - editSettings
       summary: List Providers
       description: List Providers.
       parameters:
@@ -1403,7 +1493,7 @@ paths:
         - agent-studio
       operationId: getProvider
       x-acl:
-        - settings
+        - editSettings
       summary: Get Provider
       description: Get Provider.
       parameters:
@@ -1493,7 +1583,7 @@ paths:
         - agent-studio
       operationId: listProviderModels
       x-acl:
-        - settings
+        - editSettings
       summary: Get Provider Models By Id
       description: Get available models for a specific provider.
       parameters:
@@ -2010,6 +2100,34 @@ components:
       enum:
         - draft
         - published
+    AlgoliaCompareProductsToolConfig:
+      description: Configuration for the algolia_compare_products tool.
+      properties:
+        name:
+          const: algolia_compare_products
+          default: algolia_compare_products
+          title: name
+          type: string
+        type:
+          const: algolia_compare_products
+          default: algolia_compare_products
+          title: type
+          type: string
+        description:
+          oneOf:
+            - maxLength: 200
+              minLength: 1
+              type: string
+            - type: 'null'
+          default: null
+          description: >-
+            What the tool does, as the agent reads it. Leave unset to use the
+            default description.
+          title: description
+      title: algoliaCompareProductsToolConfig
+      type: object
+      required:
+        - type
     AlgoliaRecommendToolIndexConfig:
       properties:
         index:
@@ -2838,6 +2956,14 @@ components:
           title: default
       title: facetsParam
       type: object
+    FiltersParam:
+      properties:
+        merge:
+          default: false
+          title: merge
+          type: boolean
+      title: filtersParam
+      type: object
     IndexSearchParameters:
       description: >-
         Structured search parameters configuration for an Algolia index.
@@ -2875,6 +3001,10 @@ components:
             - type: 'null'
           default: null
           title: custom
+        filters:
+          oneOf:
+            - $ref: '#/components/schemas/FiltersParam'
+            - type: 'null'
       title: indexSearchParameters
       type: object
     AlgoliaSearchToolIndexConfig:
@@ -2885,7 +3015,7 @@ components:
           title: index
           type: string
         description:
-          maxLength: 3000
+          maxLength: 10000
           minLength: 1
           title: description
           type: string
@@ -3089,11 +3219,13 @@ components:
         - $ref: '#/components/schemas/ClientSideToolConfig'
         - $ref: '#/components/schemas/AlgoliaSearchToolConfig'
         - $ref: '#/components/schemas/AlgoliaRecommendToolConfig'
+        - $ref: '#/components/schemas/AlgoliaCompareProductsToolConfig'
         - $ref: '#/components/schemas/McpServerToolConfig'
         - $ref: '#/components/schemas/UnknownToolConfig'
       discriminator:
         propertyName: type
         mapping:
+          algolia_compare_products: '#/components/schemas/AlgoliaCompareProductsToolConfig'
           algolia_recommend: '#/components/schemas/AlgoliaRecommendToolConfig'
           algolia_search_index: '#/components/schemas/AlgoliaSearchToolConfig'
           client_side: '#/components/schemas/ClientSideToolConfig'
@@ -3224,6 +3356,11 @@ components:
         type:
           type: string
           title: errorType
+        input:
+          title: input
+        ctx:
+          type: object
+          title: context
       type: object
       required:
         - loc
@@ -3244,11 +3381,13 @@ components:
         - $ref: '#/components/schemas/ClientSideToolConfig'
         - $ref: '#/components/schemas/AlgoliaSearchToolConfig'
         - $ref: '#/components/schemas/AlgoliaRecommendToolConfig'
+        - $ref: '#/components/schemas/AlgoliaCompareProductsToolConfig'
         - $ref: '#/components/schemas/McpServerToolConfig'
         - $ref: '#/components/schemas/UnknownToolConfig'
       discriminator:
         propertyName: type
         mapping:
+          algolia_compare_products: '#/components/schemas/AlgoliaCompareProductsToolConfig'
           algolia_recommend: '#/components/schemas/AlgoliaRecommendToolConfig'
           algolia_search_index: '#/components/schemas/AlgoliaSearchToolConfig'
           client_side: '#/components/schemas/ClientSideToolConfig'
@@ -3581,10 +3720,12 @@ components:
         - $ref: '#/components/schemas/AlgoliaRecommendToolConfig'
         - $ref: '#/components/schemas/AlgoliaGroupedResultsToolConfig'
         - $ref: '#/components/schemas/AlgoliaGroupedResultsCompatToolConfig'
+        - $ref: '#/components/schemas/AlgoliaCompareProductsToolConfig'
         - $ref: '#/components/schemas/McpServerToolConfig'
         - $ref: '#/components/schemas/UnknownToolConfig'
       discriminator:
         mapping:
+          algolia_compare_products: '#/components/schemas/AlgoliaCompareProductsToolConfig'
           algolia_display_results: '#/components/schemas/AlgoliaGroupedResultsCompatToolConfig'
           algolia_grouped_results: '#/components/schemas/AlgoliaGroupedResultsToolConfig'
           algolia_recommend: '#/components/schemas/AlgoliaRecommendToolConfig'
@@ -4843,6 +4984,10 @@ components:
           oneOf:
             - $ref: '#/components/schemas/ImpactAnalytics'
             - type: 'null'
+        isEphemeral:
+          type: boolean
+          title: isephemeral
+          default: false
       type: object
       required:
         - id
@@ -5158,6 +5303,24 @@ components:
         told apart from a
 
         short reply using conversation data alone.
+    PromptShortcutResponse:
+      properties:
+        id:
+          type: string
+          title: id
+        promptText:
+          type: string
+          title: prompttext
+        filledPrompt:
+          type: string
+          title: filledprompt
+      type: object
+      required:
+        - id
+        - promptText
+        - filledPrompt
+      title: promptShortcutResponse
+      description: A generic prompt shortcut as a user message ran it.
     MessageResponse:
       properties:
         id:
@@ -5232,6 +5395,16 @@ components:
         guardrail:
           oneOf:
             - $ref: '#/components/schemas/GuardrailOutcome'
+            - type: 'null'
+        metadata:
+          oneOf:
+            - additionalProperties: true
+              type: object
+            - type: 'null'
+          title: metadata
+        promptShortcut:
+          oneOf:
+            - $ref: '#/components/schemas/PromptShortcutResponse'
             - type: 'null'
       type: object
       required:
@@ -5311,6 +5484,10 @@ components:
           type: boolean
           title: analyticsdegraded
           default: false
+        isEphemeral:
+          type: boolean
+          title: isephemeral
+          default: false
       type: object
       required:
         - id
@@ -5362,6 +5539,16 @@ components:
           additionalProperties: true
           type: object
           title: output
+        probabilities:
+          oneOf:
+            - additionalProperties: true
+              type: object
+            - type: 'null'
+          title: probabilities
+          description: >-
+            Only for a decision task: the probability behind each output field.
+            A number for a boolean field, and one number per option for a choice
+            field.
       type: object
       required:
         - output
@@ -5389,6 +5576,23 @@ components:
           default: 90
       type: object
       title: applicationConfigPatch
+    ConversationUsageResponse:
+      properties:
+        liveConversations:
+          type: integer
+          title: liveconversations
+        limit:
+          type: integer
+          title: limit
+        atLimit:
+          type: boolean
+          title: atlimit
+      type: object
+      required:
+        - liveConversations
+        - limit
+        - atLimit
+      title: conversationUsageResponse
     VoteEnum:
       type: integer
       enum:
@@ -5476,6 +5680,11 @@ components:
         - apiKey
       title: openAIProviderInput
       description: OpenAI-specific provider input.
+    ApiModeEnum:
+      type: string
+      enum:
+        - dated
+        - v1
     AzureOpenAIProviderInput:
       properties:
         apiKey:
@@ -5491,6 +5700,8 @@ components:
           minLength: 1
           title: azuredeployment
           description: Azure model deployment name.
+        apiMode:
+          $ref: '#/components/schemas/ApiModeEnum'
         apiVersion:
           oneOf:
             - type: string
@@ -5550,6 +5761,15 @@ components:
               minLength: 1
             - type: 'null'
           title: baseurl
+        workspaceId:
+          oneOf:
+            - type: string
+            - type: 'null'
+          title: workspaceid
+          description: >-
+            Required for API keys not scoped to a single workspace
+            (sk-ant-usr-...). Sent as the anthropic-workspace-id header on every
+            request.
       type: object
       required:
         - apiKey
@@ -5580,17 +5800,96 @@ components:
 
         completion time). An unusable base_url fails when you create the
         provider, not at completion.
-    ManagedProviderResponseInput:
+    MistralProviderInput:
       properties:
-        defaultModel:
+        apiKey:
+          type: string
+          title: apikey
+        baseUrl:
+          oneOf:
+            - type: string
+              maxLength: 2083
+              minLength: 1
+            - type: 'null'
+          title: baseurl
+      type: object
+      required:
+        - apiKey
+      title: mistralProviderInput
+      description: >-
+        Mistral-specific provider input.
+
+
+        api_key only, with an optional base_url override (defaults to
+        https://api.mistral.ai/v1), e.g.
+
+        the EU or US regional endpoint
+        (https://docs.mistral.ai/inference/regional-inference.md).
+    GoogleServiceAccountKey:
+      properties:
+        type:
+          type: string
+          const: service_account
+          title: type
+        projectId:
+          type: string
+          title: projectid
+        privateKey:
+          type: string
+          title: privatekey
+        clientEmail:
+          type: string
+          title: clientemail
+        tokenUri:
+          type: string
+          title: tokenuri
+      additionalProperties: true
+      type: object
+      required:
+        - type
+        - projectId
+        - privateKey
+        - clientEmail
+        - tokenUri
+      title: googleServiceAccountKey
+      description: A GCP service-account JSON key file.
+    VertexAIProviderInput:
+      properties:
+        apiKey:
           oneOf:
             - type: string
             - type: 'null'
+          title: apikey
+        project:
+          oneOf:
+            - type: string
+            - type: 'null'
+          title: project
+        location:
+          oneOf:
+            - type: string
+            - type: 'null'
+          title: location
+        serviceAccountKey:
+          oneOf:
+            - $ref: '#/components/schemas/GoogleServiceAccountKey'
+            - type: 'null'
+      type: object
+      title: vertexAIProviderInput
+      description: >-
+        Vertex AI provider input: an API key (Express Mode) or GCP
+        service-account credentials.
+    ManagedProviderResponseInput:
+      properties:
+        defaultModel:
+          type: string
           title: defaultmodel
       type: object
+      required:
+        - defaultModel
       title: managedProviderResponseInput
       description: Response input for the Algolia-hosted provider. Limited by design.
-    InputUnion:
+    InputUnionProviderAuthenticationResponse:
       oneOf:
         - $ref: '#/components/schemas/OpenAIProviderInput'
         - $ref: '#/components/schemas/AzureOpenAIProviderInput'
@@ -5598,6 +5897,8 @@ components:
         - $ref: '#/components/schemas/BaseProviderInput'
         - $ref: '#/components/schemas/AnthropicProviderInput'
         - $ref: '#/components/schemas/XAIProviderInput'
+        - $ref: '#/components/schemas/MistralProviderInput'
+        - $ref: '#/components/schemas/VertexAIProviderInput'
         - $ref: '#/components/schemas/ManagedProviderResponseInput'
     ProviderAuthenticationResponse:
       properties:
@@ -5611,7 +5912,7 @@ components:
           type: string
           title: providername
         input:
-          $ref: '#/components/schemas/InputUnion'
+          $ref: '#/components/schemas/InputUnionProviderAuthenticationResponse'
         createdAt:
           type: string
           title: createdat
@@ -5623,10 +5924,6 @@ components:
             - type: string
             - type: 'null'
           title: lastusedat
-        isAlgoliaManaged:
-          type: boolean
-          title: isalgoliamanaged
-          default: false
       type: object
       required:
         - id
@@ -5656,19 +5953,60 @@ components:
         - openai
         - azure_openai
         - google_genai
+        - google_vertexai
         - deepseek
         - openai_compatible
+        - algolia_managed_llm
         - xai
         - anthropic
+        - mistralai
       title: providerName
-    ProviderInput:
+    AzureOpenAIProviderCreateInput:
+      properties:
+        apiKey:
+          type: string
+          title: apikey
+        azureEndpoint:
+          type: string
+          maxLength: 2083
+          minLength: 1
+          title: azureendpoint
+        azureDeployment:
+          type: string
+          minLength: 1
+          title: azuredeployment
+          description: Azure model deployment name.
+        apiMode:
+          $ref: '#/components/schemas/ApiModeEnum'
+        apiVersion:
+          type: string
+          title: apiversion
+          default: 2024-12-01-preview
+      type: object
+      required:
+        - apiKey
+        - azureEndpoint
+        - azureDeployment
+      title: azureOpenAIProviderCreateInput
+      description: New Azure providers default to v1; saved inputs keep the dated fallback.
+    AlgoliaManagedLLMCreateInput:
+      properties: {}
+      additionalProperties: false
+      type: object
+      title: algoliaManagedLLMCreateInput
+      description: Empty request settings for provisioning the server-managed provider.
+    InputUnion:
       oneOf:
+        - $ref: '#/components/schemas/AzureOpenAIProviderCreateInput'
         - $ref: '#/components/schemas/OpenAIProviderInput'
         - $ref: '#/components/schemas/AzureOpenAIProviderInput'
         - $ref: '#/components/schemas/OpenAICompatibleProviderInput'
         - $ref: '#/components/schemas/BaseProviderInput'
         - $ref: '#/components/schemas/AnthropicProviderInput'
         - $ref: '#/components/schemas/XAIProviderInput'
+        - $ref: '#/components/schemas/MistralProviderInput'
+        - $ref: '#/components/schemas/VertexAIProviderInput'
+        - $ref: '#/components/schemas/AlgoliaManagedLLMCreateInput'
     ProviderAuthenticationCreate:
       properties:
         name:
@@ -5679,7 +6017,7 @@ components:
         providerName:
           $ref: '#/components/schemas/ProviderName'
         input:
-          $ref: '#/components/schemas/ProviderInput'
+          $ref: '#/components/schemas/InputUnion'
       additionalProperties: false
       type: object
       required:
@@ -5687,7 +6025,7 @@ components:
         - providerName
         - input
       title: providerAuthenticationCreate
-    ProviderInputNullable:
+    ProviderInput:
       oneOf:
         - $ref: '#/components/schemas/OpenAIProviderInput'
         - $ref: '#/components/schemas/AzureOpenAIProviderInput'
@@ -5695,18 +6033,17 @@ components:
         - $ref: '#/components/schemas/BaseProviderInput'
         - $ref: '#/components/schemas/AnthropicProviderInput'
         - $ref: '#/components/schemas/XAIProviderInput'
-        - type: 'null'
+        - $ref: '#/components/schemas/MistralProviderInput'
+        - $ref: '#/components/schemas/VertexAIProviderInput'
     ProviderAuthenticationPatch:
       properties:
         name:
-          oneOf:
-            - type: string
-              maxLength: 128
-              minLength: 1
-            - type: 'null'
+          type: string
+          maxLength: 128
+          minLength: 1
           title: name
         input:
-          $ref: '#/components/schemas/ProviderInputNullable'
+          $ref: '#/components/schemas/ProviderInput'
       additionalProperties: false
       type: object
       title: providerPatch

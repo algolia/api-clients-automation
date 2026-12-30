@@ -96,6 +96,8 @@ class ConsequenceParams extends AbstractModel implements ModelInterface, \ArrayA
         'query' => '\Algolia\AlgoliaSearch\Model\Search\ConsequenceQuery',
         'automaticFacetFilters' => '\Algolia\AlgoliaSearch\Model\Search\AutomaticFacetFilters',
         'automaticOptionalFacetFilters' => '\Algolia\AlgoliaSearch\Model\Search\AutomaticFacetFilters',
+        'allowReRankingOnPersonalization' => 'bool',
+        'disableNeuralSearch' => 'bool',
     ];
 
     /**
@@ -180,6 +182,8 @@ class ConsequenceParams extends AbstractModel implements ModelInterface, \ArrayA
         'query' => null,
         'automaticFacetFilters' => null,
         'automaticOptionalFacetFilters' => null,
+        'allowReRankingOnPersonalization' => null,
+        'disableNeuralSearch' => null,
     ];
 
     /**
@@ -265,6 +269,8 @@ class ConsequenceParams extends AbstractModel implements ModelInterface, \ArrayA
         'query' => 'query',
         'automaticFacetFilters' => 'automaticFacetFilters',
         'automaticOptionalFacetFilters' => 'automaticOptionalFacetFilters',
+        'allowReRankingOnPersonalization' => 'allowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'disableNeuralSearch',
     ];
 
     /**
@@ -349,6 +355,8 @@ class ConsequenceParams extends AbstractModel implements ModelInterface, \ArrayA
         'query' => 'setQuery',
         'automaticFacetFilters' => 'setAutomaticFacetFilters',
         'automaticOptionalFacetFilters' => 'setAutomaticOptionalFacetFilters',
+        'allowReRankingOnPersonalization' => 'setAllowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'setDisableNeuralSearch',
     ];
 
     /**
@@ -433,6 +441,8 @@ class ConsequenceParams extends AbstractModel implements ModelInterface, \ArrayA
         'query' => 'getQuery',
         'automaticFacetFilters' => 'getAutomaticFacetFilters',
         'automaticOptionalFacetFilters' => 'getAutomaticOptionalFacetFilters',
+        'allowReRankingOnPersonalization' => 'getAllowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'getDisableNeuralSearch',
     ];
 
     /**
@@ -676,6 +686,12 @@ class ConsequenceParams extends AbstractModel implements ModelInterface, \ArrayA
         }
         if (isset($data['automaticOptionalFacetFilters'])) {
             $this->container['automaticOptionalFacetFilters'] = $data['automaticOptionalFacetFilters'];
+        }
+        if (isset($data['allowReRankingOnPersonalization'])) {
+            $this->container['allowReRankingOnPersonalization'] = $data['allowReRankingOnPersonalization'];
+        }
+        if (isset($data['disableNeuralSearch'])) {
+            $this->container['disableNeuralSearch'] = $data['disableNeuralSearch'];
         }
     }
 
@@ -2571,6 +2587,54 @@ class ConsequenceParams extends AbstractModel implements ModelInterface, \ArrayA
     public function setAutomaticOptionalFacetFilters($automaticOptionalFacetFilters)
     {
         $this->container['automaticOptionalFacetFilters'] = $automaticOptionalFacetFilters;
+
+        return $this;
+    }
+
+    /**
+     * Gets allowReRankingOnPersonalization.
+     *
+     * @return null|bool
+     */
+    public function getAllowReRankingOnPersonalization()
+    {
+        return $this->container['allowReRankingOnPersonalization'] ?? null;
+    }
+
+    /**
+     * Sets allowReRankingOnPersonalization.
+     *
+     * @param null|bool $allowReRankingOnPersonalization Whether [Dynamic Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking) runs concurrently with Personalization.  Dynamic Re-Ranking isn't applied when `distinct` > 1, even if `allowReRankingOnPersonalization` is `true`.
+     *
+     * @return self
+     */
+    public function setAllowReRankingOnPersonalization($allowReRankingOnPersonalization)
+    {
+        $this->container['allowReRankingOnPersonalization'] = $allowReRankingOnPersonalization;
+
+        return $this;
+    }
+
+    /**
+     * Gets disableNeuralSearch.
+     *
+     * @return null|bool
+     */
+    public function getDisableNeuralSearch()
+    {
+        return $this->container['disableNeuralSearch'] ?? null;
+    }
+
+    /**
+     * Sets disableNeuralSearch.
+     *
+     * @param null|bool $disableNeuralSearch whether to disable NeuralSearch for this search
+     *
+     * @return self
+     */
+    public function setDisableNeuralSearch($disableNeuralSearch)
+    {
+        $this->container['disableNeuralSearch'] = $disableNeuralSearch;
 
         return $this;
     }

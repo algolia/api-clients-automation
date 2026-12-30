@@ -559,6 +559,16 @@ paths:
         - Consequence `automaticFacetFilters` doesn't require a facet value
         placeholder (it tries to match the data source item's attributes
         instead).
+
+
+        Trending Items requests have no source item, so rules for the
+        `trending-items` model differ:
+
+        - Condition `filters` and consequence `automaticFacetFilters` are
+        unavailable.
+
+        - Condition `requestScope` applies the rule to requests without a facet,
+        or to requests for a specific facet.
       parameters:
         - $ref: '#/components/parameters/IndexName'
         - $ref: '#/components/parameters/Models'
@@ -1372,14 +1382,22 @@ components:
             Attribute names are case-sensitive.
 
 
+            Without a modifier, an attribute works for both filtering and
+            faceting.
+
+
             **Modifiers**
 
 
             - `filterOnly("ATTRIBUTE")`.
-              Allows the attribute to be used as a filter but doesn't evaluate the facet values.
+              Allows filtering only: facet values and counts aren't returned.
+              Use it for attributes you don't display, such as a user ID.
+              It also reduces the index size.
+              Can't be combined with `searchable`.
 
             - `searchable("ATTRIBUTE")`.
               Allows searching for facet values.
+              Can't be combined with `filterOnly`.
 
             - `afterDistinct("ATTRIBUTE")`.
               Evaluates the facet count _after_ deduplication with `distinct`.
@@ -3084,6 +3102,91 @@ components:
       allOf:
         - $ref: '#/components/schemas/baseRecommendRequest'
         - $ref: '#/components/schemas/lookingSimilar'
+    threshold:
+      type: number
+      format: double
+      minimum: 0
+      maximum: 100
+      description: Minimum score a recommendation must have to be included in the response.
+    maxRecommendations:
+      type: integer
+      minimum: 1
+      maximum: 30
+      default: 30
+      description: >
+        Maximum number of recommendations to retrieve.
+
+        By default, all recommendations are returned and no fallback request is
+        made.
+
+        Depending on the available recommendations and the other request
+        parameters,
+
+        the actual number of recommendations may be lower than this value.
+    recommendedForYouModel:
+      type: string
+      description: >
+        Recommended for you model.
+
+
+        This model recommends items based on the personalization profile of the
+        user with the ID `userToken`.
+
+        Users without a profile get no recommendations.
+      enum:
+        - recommended-for-you
+    recommendedForYouQueryParameters:
+      title: Recommended for you query parameters
+      description: Parameters for filtering the recommendations.
+      type: object
+      additionalProperties: false
+      properties:
+        userToken:
+          $ref: '#/components/schemas/userToken'
+        filters:
+          $ref: '#/components/schemas/filters'
+        facetFilters:
+          $ref: '#/components/schemas/facetFilters'
+        numericFilters:
+          $ref: '#/components/schemas/numericFilters'
+        tagFilters:
+          $ref: '#/components/schemas/tagFilters'
+        attributesToRetrieve:
+          $ref: '#/components/schemas/attributesToRetrieve'
+        analytics:
+          $ref: '#/components/schemas/analytics'
+        clickAnalytics:
+          $ref: '#/components/schemas/clickAnalytics'
+        analyticsTags:
+          $ref: '#/components/schemas/analyticsTags'
+        enableRules:
+          $ref: '#/components/schemas/enableRules'
+        ruleContexts:
+          $ref: '#/components/schemas/ruleContexts'
+        getRankingInfo:
+          $ref: '#/components/schemas/getRankingInfo'
+      required:
+        - userToken
+    recommendedForYouQuery:
+      title: Recommended for you
+      type: object
+      additionalProperties: false
+      properties:
+        indexName:
+          $ref: '#/components/schemas/indexName'
+        threshold:
+          $ref: '#/components/schemas/threshold'
+        maxRecommendations:
+          $ref: '#/components/schemas/maxRecommendations'
+        model:
+          $ref: '#/components/schemas/recommendedForYouModel'
+        queryParameters:
+          $ref: '#/components/schemas/recommendedForYouQueryParameters'
+      required:
+        - indexName
+        - threshold
+        - model
+        - queryParameters
     recommendationsRequest:
       oneOf:
         - $ref: '#/components/schemas/boughtTogetherQuery'
@@ -3091,6 +3194,7 @@ components:
         - $ref: '#/components/schemas/trendingItemsQuery'
         - $ref: '#/components/schemas/trendingFacetsQuery'
         - $ref: '#/components/schemas/lookingSimilarQuery'
+        - $ref: '#/components/schemas/recommendedForYouQuery'
     processingTimeMS:
       type: integer
       description: Time the server took to process the request, in milliseconds.
@@ -3612,8 +3716,8 @@ components:
       enum:
         - related-products
         - bought-together
-        - trending-facets
         - trending-items
+        - looking-similar
     updatedAt:
       type: string
       example: '2023-07-04T12:49:15Z'
@@ -3634,6 +3738,58 @@ components:
 
         A rule context must only contain alphanumeric characters.
       example: mobile
+    GlobalRequestScope:
+      type: object
+      title: Global request scope
+      description: >-
+        Apply the rule only to Trending Items requests without `facetName` and
+        `facetValue`.
+      additionalProperties: false
+      properties:
+        global:
+          type: boolean
+          description: >-
+            Whether the rule applies to requests without a facet. Must be
+            `true`.
+      required:
+        - global
+      x-discriminator-fields:
+        - global
+    FacetRequestScope:
+      type: object
+      title: Facet request scope
+      description: >-
+        Apply the rule only to Trending Items requests with the same `facetName`
+        and `facetValue`.
+      additionalProperties: false
+      properties:
+        facetName:
+          type: string
+          description: Facet attribute of the Trending Items request.
+          minLength: 1
+          maxLength: 1000
+          example: brand
+        facetValue:
+          type: string
+          description: Facet value of the Trending Items request.
+          minLength: 1
+          maxLength: 1000
+          example: acme
+      required:
+        - facetName
+        - facetValue
+      x-discriminator-fields:
+        - facetName
+        - facetValue
+    RequestScope:
+      description: |
+        Facet that a Trending Items request must target for the rule to apply.
+
+        Only available for the `trending-items` model.
+        Rules without `requestScope` apply to all Trending Items requests.
+      oneOf:
+        - $ref: '#/components/schemas/GlobalRequestScope'
+        - $ref: '#/components/schemas/FacetRequestScope'
     Condition:
       type: object
       description: |
@@ -3644,6 +3800,8 @@ components:
           $ref: '#/components/schemas/filters'
         context:
           $ref: '#/components/schemas/context'
+        requestScope:
+          $ref: '#/components/schemas/RequestScope'
     HideConsequenceObject:
       type: object
       description: Object ID of the recommendation you want to exclude.

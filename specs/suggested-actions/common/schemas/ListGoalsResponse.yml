@@ -1,0 +1,8 @@
+type: object
+additionalProperties: false
+properties:
+  goals:
+    type: array
+    description: Default goals first, then user goals from oldest to newest.
+    items:
+      $ref: './Goal.yml'

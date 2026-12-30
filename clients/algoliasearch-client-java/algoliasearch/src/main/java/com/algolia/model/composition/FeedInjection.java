@@ -8,7 +8,8 @@ import com.fasterxml.jackson.databind.annotation.*;
 import java.util.Objects;
 
 /** Feed formatted as an injection. */
-public class FeedInjection {
+@JsonDeserialize(as = FeedInjection.class)
+public class FeedInjection implements InnerFeedID {
 
   @JsonProperty("injection")
   private Injection injection;

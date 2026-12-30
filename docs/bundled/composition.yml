@@ -3285,19 +3285,21 @@ paths:
                     name: "my external provider composition",
                     behavior: CompositionBehavior
                         .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                            main: InjectionMain(source: InjectionMainSource
-                                .injectionMainExternalProviderSource(
-                                    InjectionMainExternalProviderSource(externalProvider: InjectionMainExternalProvider(
-                                        index: "products",
-                                        configurationID: "my-rmn-connection",
-                                        configurationParams: [
-                                            "campaign_id": AnyCodable("summer-sale"),
-                                            "customer_id": AnyCodable("customer-default"),
-                                        ],
-                                        ordering: ExternalProviderOrdering.providerDefined,
-                                        params: MainInjectionQueryParameters(filters: "instock:true")
-                                    ))
-                                )),
+                            main: InjectionMain(
+                                source: InjectionMainSource
+                                    .injectionMainExternalProviderSource(
+                                        InjectionMainExternalProviderSource(externalProvider: InjectionMainExternalProvider(
+                                            index: "products",
+                                            configurationID: "my-rmn-connection",
+                                            configurationParams: [
+                                                "campaign_id": AnyCodable("summer-sale"),
+                                                "customer_id": AnyCodable("customer-default"),
+                                            ],
+                                            ordering: ExternalProviderOrdering.providerDefined,
+                                            params: MainInjectionQueryParameters(filters: "instock:true")
+                                        ))
+                                    )
+                            ),
                             injectedItems: [InjectionInjectedItem(
                                 key: "sponsored",
                                 source: InjectedItemSource
@@ -4478,10 +4480,12 @@ paths:
                         name: "my composition",
                         behavior: CompositionBehavior
                             .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                                main: InjectionMain(source: InjectionMainSource
-                                    .injectionMainSearchSource(
-                                        InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
-                                    )),
+                                main: InjectionMain(
+                                    source: InjectionMainSource
+                                        .injectionMainSearchSource(
+                                            InjectionMainSearchSource(search: InjectionMainSearch(index: "foo"))
+                                        )
+                                ),
                                 injectedItems: [InjectionInjectedItem(
                                     key: "my-unique-injected-item-key",
                                     source: InjectedItemSource
@@ -5075,7 +5079,7 @@ paths:
 
             response = client.update_sorting_strategy_composition(
               "my-compo",
-              {:"Price-asc" => "products-low-to-high", :"Price-desc" => "products-high-to-low"}
+              {'Price-asc': "products-low-to-high", 'Price-desc': "products-high-to-low"}
             )
 
 
@@ -6037,27 +6041,33 @@ paths:
                 compositionRule: CompositionRule(
                     objectID: "rule-with-external-provider-source",
                     conditions: [CompositionCondition(pattern: "harry", anchoring: CompositionAnchoring.contains)],
-                    consequence: CompositionRuleConsequence(behavior: CompositionBehavior
-                        .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                            main: InjectionMain(source: InjectionMainSource
-                                .injectionMainSearchSource(
-                                    InjectionMainSearchSource(search: InjectionMainSearch(index: "my-index"))
-                                )),
-                            injectedItems: [InjectionInjectedItem(
-                                key: "my-unique-external-provider-group-from-rule-key",
-                                source: InjectedItemSource
-                                    .injectedItemExternalProviderSource(
-                                        InjectedItemExternalProviderSource(externalProvider: InjectedItemExternalProvider(
-                                            index: "my-index",
-                                            configurationID: "my-rmn-connection",
-                                            configurationParams: ["campaign_id": AnyCodable("summer-sale")],
-                                            ordering: ExternalProviderOrdering.providerDefined
-                                        ))
-                                    ),
-                                position: 0,
-                                length: 3
-                            )]
-                        ))))
+                    consequence: CompositionRuleConsequence(
+                        behavior: CompositionBehavior
+                            .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
+                                main: InjectionMain(
+                                    source: InjectionMainSource
+                                        .injectionMainSearchSource(
+                                            InjectionMainSearchSource(search: InjectionMainSearch(index: "my-index"))
+                                        )
+                                ),
+                                injectedItems: [InjectionInjectedItem(
+                                    key: "my-unique-external-provider-group-from-rule-key",
+                                    source: InjectedItemSource
+                                        .injectedItemExternalProviderSource(
+                                            InjectedItemExternalProviderSource(
+                                                externalProvider: InjectedItemExternalProvider(
+                                                    index: "my-index",
+                                                    configurationID: "my-rmn-connection",
+                                                    configurationParams: ["campaign_id": AnyCodable("summer-sale")],
+                                                    ordering: ExternalProviderOrdering.providerDefined
+                                                )
+                                            )
+                                        ),
+                                    position: 0,
+                                    length: 3
+                                )]
+                            )))
+                    )
                 )
             )
 
@@ -7384,23 +7394,27 @@ paths:
                             CompositionCondition(pattern: "harry", anchoring: CompositionAnchoring.contains),
                             CompositionCondition(sortBy: "price-low-to-high"),
                         ],
-                        consequence: CompositionRuleConsequence(behavior: CompositionBehavior
-                            .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
-                                main: InjectionMain(source: InjectionMainSource
-                                    .injectionMainSearchSource(
-                                        InjectionMainSearchSource(search: InjectionMainSearch(index: "my-index"))
-                                    )),
-                                injectedItems: [InjectionInjectedItem(
-                                    key: "my-unique-injected-item-key",
-                                    source: InjectedItemSource
-                                        .injectedItemSearchSource(
-                                            InjectedItemSearchSource(search: InjectedItemSearch(index: "my-index"))
-                                        ),
-                                    position: 0,
-                                    length: 3
-                                )],
-                                deduplication: Deduplication(positioning: DedupPositioning.highestInjected)
-                            )))),
+                        consequence: CompositionRuleConsequence(
+                            behavior: CompositionBehavior
+                                .compositionInjectionBehavior(CompositionInjectionBehavior(injection: Injection(
+                                    main: InjectionMain(
+                                        source: InjectionMainSource
+                                            .injectionMainSearchSource(
+                                                InjectionMainSearchSource(search: InjectionMainSearch(index: "my-index"))
+                                            )
+                                    ),
+                                    injectedItems: [InjectionInjectedItem(
+                                        key: "my-unique-injected-item-key",
+                                        source: InjectedItemSource
+                                            .injectedItemSearchSource(
+                                                InjectedItemSearchSource(search: InjectedItemSearch(index: "my-index"))
+                                            ),
+                                        position: 0,
+                                        length: 3
+                                    )],
+                                    deduplication: Deduplication(positioning: DedupPositioning.highestInjected)
+                                )))
+                        ),
                         description: "my description",
                         enabled: true
                     ))
@@ -9382,14 +9396,26 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/compositionRunAppliedRules'
+        nbInnerQueries:
+          type: integer
+          description: >
+            Number of inner queries from the composition run that contributed to
+            billing.
+
+            It is not the direct amount of search requests billed but is used to
+            calculate that value.
       example:
         objectID: comp1765458818347
         appliedRules:
           - objectID: cr-1765458959657
+        nbInnerQueries: 2
       required:
         - objectID
     compositionsSearchResponse:
       type: object
+      description: >-
+        Information about the compositions processed by the run request. Only
+        present when `getRankingInfo` is `true`.
       additionalProperties: true
       properties:
         run:
@@ -10147,7 +10173,7 @@ components:
         augmented with additional attributes, such as, for highlighting.
       items:
         $ref: '#/components/schemas/hit'
-    SingleResultSet_hitsPerPage:
+    SingleSearchResponse_hitsPerPage:
       type: integer
       description: Number of hits returned per page.
       example: 20
@@ -10159,15 +10185,15 @@ components:
       type: integer
       description: Number of pages of results.
       example: 1
-    SingleResultSet_page:
+    SingleSearchResponse_page:
       type: integer
       description: The current page of the results.
       example: 0
-    SingleResultSet_params:
+    SingleSearchResponse_params:
       type: string
       description: URL-encoded string of all search parameters.
       example: query=a&hitsPerPage=20
-    SingleResultSet_query:
+    SingleSearchResponse_query:
       type: string
       description: The search query string.
       example: shoes
@@ -10178,17 +10204,17 @@ components:
         hits:
           $ref: '#/components/schemas/hits'
         hitsPerPage:
-          $ref: '#/components/schemas/SingleResultSet_hitsPerPage'
+          $ref: '#/components/schemas/SingleSearchResponse_hitsPerPage'
         nbHits:
           $ref: '#/components/schemas/nbHits'
         nbPages:
           $ref: '#/components/schemas/nbPages'
         page:
-          $ref: '#/components/schemas/SingleResultSet_page'
+          $ref: '#/components/schemas/SingleSearchResponse_page'
         params:
-          $ref: '#/components/schemas/SingleResultSet_params'
+          $ref: '#/components/schemas/SingleSearchResponse_params'
         query:
-          $ref: '#/components/schemas/SingleResultSet_query'
+          $ref: '#/components/schemas/SingleSearchResponse_query'
     feedID:
       type: string
       description: The ID of the feed.
@@ -10242,6 +10268,44 @@ components:
         - $ref: '#/components/schemas/baseSearchResponse'
         - $ref: '#/components/schemas/SearchFields'
         - $ref: '#/components/schemas/resultsCompositionsResponse'
+    passthroughResult:
+      type: object
+      additionalProperties: false
+      description: >-
+        Result from a passthrough behavior, returned exactly under the `payload`
+        field.
+      x-discriminator-fields:
+        - payload
+      properties:
+        payload:
+          description: >
+            Unmodified JSON response body returned by the external provider.
+
+
+            The value can be any valid JSON, including an object, an array, a
+            scalar, or `null`.
+          example:
+            banners:
+              - banner-id: boots-123
+                name: Waterproof winter boots
+        feedID:
+          $ref: '#/components/schemas/feedID'
+      required:
+        - payload
+      example:
+        feedID: banner-feed
+        payload:
+          banners:
+            - banner-id: boots-123
+              name: Waterproof winter boots
+    feedResult:
+      type: object
+      description: >-
+        Search result set from an injection feed or unmodified JSON payload from
+        a passthrough feed.
+      oneOf:
+        - $ref: '#/components/schemas/searchResultsItem'
+        - $ref: '#/components/schemas/passthroughResult'
     processingError:
       type: object
       additionalProperties: false
@@ -10257,9 +10321,9 @@ components:
       properties:
         results:
           type: array
-          description: Search results.
+          description: Search result sets or provider payloads, in feed order.
           items:
-            $ref: '#/components/schemas/searchResultsItem'
+            $ref: '#/components/schemas/feedResult'
         errors:
           type: array
           description: >-
@@ -11322,6 +11386,35 @@ components:
           $ref: '#/components/schemas/injectionMainRecommend'
       required:
         - recommend
+    baseExternalProviderIndex:
+      type: object
+      additionalProperties: false
+      properties:
+        index:
+          type: string
+          description: Algolia index used to fetch the records.
+          example: Products
+      required:
+        - index
+    baseExternalProviderConfiguration:
+      type: object
+      additionalProperties: false
+      properties:
+        configurationID:
+          type: string
+          description: Identifier of the external provider configuration.
+          example: my-rmn-connection
+        configurationParams:
+          type: object
+          additionalProperties: true
+          description: >-
+            Default values for the configuration placeholders that are not
+            reserved Composition placeholders.
+          example:
+            campaign_id: winter-sale
+            customer_id: user123
+      required:
+        - configurationID
     externalProviderOrdering:
       type: string
       description: >
@@ -11333,9 +11426,14 @@ components:
         - algoliaDefined
         - providerDefined
       default: providerDefined
-    baseExternalProviderSource:
+    baseExternalProviderOrdering:
       type: object
       additionalProperties: false
+      properties:
+        ordering:
+          $ref: '#/components/schemas/externalProviderOrdering'
+    baseExternalProviderSource:
+      type: object
       properties:
         configurationID:
           type: string
@@ -11359,6 +11457,7 @@ components:
       required:
         - index
         - configurationID
+      additionalProperties: false
     injectionMainExternalProvider:
       type: object
       properties:
@@ -11686,10 +11785,105 @@ components:
           $ref: '#/components/schemas/injection'
       required:
         - injection
-    Behaviour_feedID:
+    passthroughExternalProvider:
+      type: object
+      properties:
+        configurationID:
+          type: string
+          description: Identifier of the external provider configuration.
+          example: my-rmn-connection
+        configurationParams:
+          type: object
+          additionalProperties: true
+          description: >-
+            Default values for the configuration placeholders that are not
+            reserved Composition placeholders.
+          example:
+            campaign_id: winter-sale
+            customer_id: user123
+        params:
+          $ref: '#/components/schemas/mainInjectionQueryParameters'
+      required:
+        - configurationID
+      additionalProperties: false
+      description: >
+        Configuration of the external provider used by this behavior.
+
+
+        Set `configurationID` to the ID of an existing external provider
+        configuration, which defines how to send the request to the provider.
+
+
+        Use `configurationParams` to supply values for the provider
+        configuration's default placeholders.
+    passthroughExternalProviderSource:
+      type: object
+      additionalProperties: false
+      description: External provider source for a passthrough behavior.
+      x-discriminator-fields:
+        - externalProvider
+      properties:
+        externalProvider:
+          $ref: '#/components/schemas/passthroughExternalProvider'
+      required:
+        - externalProvider
+      example:
+        externalProvider:
+          configurationID: my-banner-provider-id
+    passthroughSource:
+      type: object
+      description: The source used to retrieve the passthrough payload.
+      oneOf:
+        - $ref: '#/components/schemas/passthroughExternalProviderSource'
+    passthrough:
+      type: object
+      additionalProperties: false
+      description: >
+        Behavior that returns an external provider's JSON response without any
+        transformation.
+
+
+        Use this behavior to include external content, such as product banners,
+        in a Composition response. The provider's JSON response body is returned
+        unchanged in `payload`.
+      properties:
+        source:
+          $ref: '#/components/schemas/passthroughSource'
+      required:
+        - source
+      example:
+        source:
+          externalProvider:
+            configurationID: my-banner-provider-id
+            configurationParams:
+              campaign_id: winter-sale
+            params:
+              hitsPerPage: 5
+    feedPassthrough:
+      type: object
+      description: >
+        Passthrough feed in a multifeed Composition.
+
+
+        Configure this feed under a key such as `banner-feed` in the multifeed
+        `feeds` object. The result includes this key as `feedID` alongside the
+        provider's `payload`.
+      additionalProperties: false
+      properties:
+        passthrough:
+          $ref: '#/components/schemas/passthrough'
+      required:
+        - passthrough
+      example:
+        passthrough:
+          source:
+            externalProvider:
+              configurationID: my-third-party-system-id
+    innerFeedID:
       type: object
       oneOf:
         - $ref: '#/components/schemas/feedInjection'
+        - $ref: '#/components/schemas/feedPassthrough'
     multifeed:
       title: multifeed
       type: object
@@ -11697,11 +11891,9 @@ components:
       properties:
         feeds:
           type: object
-          description: >-
-            A key-value store of Feed ID to Feed. Currently, the only supported
-            Feed type is an Injection.
+          description: A mapping of feed IDs to injection or passthrough feeds.
           additionalProperties:
-            $ref: '#/components/schemas/Behaviour_feedID'
+            $ref: '#/components/schemas/innerFeedID'
         feedsOrder:
           type: array
           description: >-
@@ -11737,9 +11929,15 @@ components:
                 source:
                   search:
                     index: articles
+          banner-feed:
+            passthrough:
+              source:
+                externalProvider:
+                  configurationID: my-banner-provider-id
         feedsOrder:
           - products-feed
           - articles-feed
+          - banner-feed
     compositionMultifeedBehavior:
       type: object
       additionalProperties: false
@@ -11749,15 +11947,38 @@ components:
           $ref: '#/components/schemas/multifeed'
       required:
         - multifeed
-    compositionBehavior:
+    compositionPassthroughBehavior:
       type: object
       additionalProperties: false
+      description: >
+        Standalone Composition behavior that returns an external provider's JSON
+        response.
+
+
+        Use this behavior when the Composition only needs to return provider
+        content. To combine provider content with other feeds, configure a
+        passthrough feed in a multifeed behavior instead.
+      x-discriminator-fields:
+        - passthrough
+      properties:
+        passthrough:
+          $ref: '#/components/schemas/passthrough'
+      required:
+        - passthrough
+      example:
+        passthrough:
+          source:
+            externalProvider:
+              configurationID: my-banner-provider-id
+    compositionBehavior:
+      type: object
       description: >-
-        An object containing either an `injection` or `multifeed` behavior
-        schema, but not both.
+        An object containing exactly one `injection`, `multifeed`, or
+        `passthrough` behavior schema.
       oneOf:
         - $ref: '#/components/schemas/compositionInjectionBehavior'
         - $ref: '#/components/schemas/compositionMultifeedBehavior'
+        - $ref: '#/components/schemas/compositionPassthroughBehavior'
     sortingStrategy:
       type: object
       description: >
@@ -11784,6 +12005,24 @@ components:
       example:
         Price (asc): products-low-to-high
         Price (desc): products-high-to-low
+    nbInnerQueries:
+      type: integer
+      description: >
+        Number of inner queries required to build the final result for the
+        composition. The actual value at run time may differ 
+
+        after rules are applied and other parameters are taken into account.
+      example: 2
+    compositionMetadata:
+      type: object
+      readOnly: true
+      description: >-
+        Read-only information computed from the composition definition. Returned
+        when retrieving or listing compositions, and ignored in write requests.
+      additionalProperties: false
+      properties:
+        nbInnerQueries:
+          $ref: '#/components/schemas/nbInnerQueries'
     composition:
       type: object
       additionalProperties: false
@@ -11796,6 +12035,8 @@ components:
           example: my lovely crafted composition
         objectID:
           $ref: '#/components/schemas/compositionObjectID'
+        _metadata:
+          $ref: '#/components/schemas/compositionMetadata'
         description:
           type: string
           description: Composition description.

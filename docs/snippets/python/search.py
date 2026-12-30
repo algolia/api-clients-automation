@@ -2927,7 +2927,7 @@ def snippet_for_replace_all_objects_with_transformation():
 
     call replaceAllObjectsWithTransformation without error
     """
-    # >SEPARATOR replaceAllObjectsWithTransformation default
+    # >SEPARATOR replaceAllObjectsWithTransformation call replaceAllObjectsWithTransformation without error
     # Initialize the client
     # In an asynchronous context, you can use SearchClient instead, which exposes the exact same methods.
     client = SearchClientSync("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
@@ -2978,6 +2978,39 @@ def snippet_for_replace_all_objects_with_transformation():
             },
         ],
         batch_size=3,
+    )
+
+    # >LOG
+    # print the response
+    print(response)
+    # SEPARATOR<
+
+
+def snippet_for_replace_all_objects_with_transformation1():
+    """
+    Snippet for the replaceAllObjectsWithTransformation method.
+
+    replaceAllObjectsWithTransformation should not move the tmp index when ingestion fails
+    """
+    # >SEPARATOR replaceAllObjectsWithTransformation replaceAllObjectsWithTransformation should not move the tmp index when ingestion fails
+    # Initialize the client
+    # In an asynchronous context, you can use SearchClient instead, which exposes the exact same methods.
+    client = SearchClientSync("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+    # Call the API
+    response = client.replace_all_objects_with_transformation(
+        index_name="<YOUR_INDEX_NAME>",
+        objects=[
+            {
+                "objectID": "1",
+                "name": "Adam",
+            },
+            {
+                "objectID": "2",
+                "name": "Benoit",
+            },
+        ],
+        batch_size=2,
     )
 
     # >LOG
@@ -3989,6 +4022,43 @@ def snippet_for_save_rule12():
     """
     Snippet for the saveRule method.
 
+    disable neural search in consequence params
+    """
+    # >SEPARATOR saveRule disable neural search in consequence params
+    # Initialize the client
+    # In an asynchronous context, you can use SearchClient instead, which exposes the exact same methods.
+    client = SearchClientSync("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+    # Call the API
+    response = client.save_rule(
+        index_name="<YOUR_INDEX_NAME>",
+        object_id="neural-rule",
+        rule={
+            "objectID": "neural-rule",
+            "conditions": [
+                {
+                    "pattern": "neural",
+                    "anchoring": "startsWith",
+                },
+            ],
+            "consequence": {
+                "params": {
+                    "disableNeuralSearch": True,
+                },
+            },
+        },
+    )
+
+    # >LOG
+    # print the response
+    print(response)
+    # SEPARATOR<
+
+
+def snippet_for_save_rule13():
+    """
+    Snippet for the saveRule method.
+
     query match
     """
     # >SEPARATOR saveRule query match
@@ -4034,7 +4104,7 @@ def snippet_for_save_rule12():
     # SEPARATOR<
 
 
-def snippet_for_save_rule13():
+def snippet_for_save_rule14():
     """
     Snippet for the saveRule method.
 
@@ -4074,7 +4144,7 @@ def snippet_for_save_rule13():
     # SEPARATOR<
 
 
-def snippet_for_save_rule14():
+def snippet_for_save_rule15():
     """
     Snippet for the saveRule method.
 
@@ -4113,7 +4183,7 @@ def snippet_for_save_rule14():
     # SEPARATOR<
 
 
-def snippet_for_save_rule15():
+def snippet_for_save_rule16():
     """
     Snippet for the saveRule method.
 
@@ -4155,7 +4225,7 @@ def snippet_for_save_rule15():
     # SEPARATOR<
 
 
-def snippet_for_save_rule16():
+def snippet_for_save_rule17():
     """
     Snippet for the saveRule method.
 
@@ -4197,7 +4267,7 @@ def snippet_for_save_rule16():
     # SEPARATOR<
 
 
-def snippet_for_save_rule17():
+def snippet_for_save_rule18():
     """
     Snippet for the saveRule method.
 
@@ -4242,7 +4312,7 @@ def snippet_for_save_rule17():
     # SEPARATOR<
 
 
-def snippet_for_save_rule18():
+def snippet_for_save_rule19():
     """
     Snippet for the saveRule method.
 
@@ -4287,7 +4357,7 @@ def snippet_for_save_rule18():
     # SEPARATOR<
 
 
-def snippet_for_save_rule19():
+def snippet_for_save_rule20():
     """
     Snippet for the saveRule method.
 
@@ -4326,7 +4396,7 @@ def snippet_for_save_rule19():
     # SEPARATOR<
 
 
-def snippet_for_save_rule20():
+def snippet_for_save_rule21():
     """
     Snippet for the saveRule method.
 
@@ -4362,7 +4432,7 @@ def snippet_for_save_rule20():
     # SEPARATOR<
 
 
-def snippet_for_save_rule21():
+def snippet_for_save_rule22():
     """
     Snippet for the saveRule method.
 
@@ -4399,7 +4469,7 @@ def snippet_for_save_rule21():
     # SEPARATOR<
 
 
-def snippet_for_save_rule22():
+def snippet_for_save_rule23():
     """
     Snippet for the saveRule method.
 
@@ -9422,6 +9492,32 @@ def snippet_for_search_single_index135():
     """
     Snippet for the searchSingleIndex method.
 
+    set_disable_neural_search
+    """
+    # >SEPARATOR searchSingleIndex set_disable_neural_search
+    # Initialize the client
+    # In an asynchronous context, you can use SearchClient instead, which exposes the exact same methods.
+    client = SearchClientSync("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+    # Call the API
+    response = client.search_single_index(
+        index_name="<YOUR_INDEX_NAME>",
+        search_params={
+            "query": "query",
+            "disableNeuralSearch": True,
+        },
+    )
+
+    # >LOG
+    # print the response
+    print(response)
+    # SEPARATOR<
+
+
+def snippet_for_search_single_index136():
+    """
+    Snippet for the searchSingleIndex method.
+
     with algolia user id
     """
     # >SEPARATOR searchSingleIndex with algolia user id
@@ -9446,7 +9542,7 @@ def snippet_for_search_single_index135():
     # SEPARATOR<
 
 
-def snippet_for_search_single_index136():
+def snippet_for_search_single_index137():
     """
     Snippet for the searchSingleIndex method.
 

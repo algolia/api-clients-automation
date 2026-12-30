@@ -12,7 +12,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /** SearchResultsItem */
-public class SearchResultsItem<T> {
+@JsonDeserialize(as = SearchResultsItem.class)
+public class SearchResultsItem<T> implements FeedResult<T> {
 
   @JsonProperty("abTestID")
   private Integer abTestID;

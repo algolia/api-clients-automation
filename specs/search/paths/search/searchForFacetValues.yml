@@ -38,6 +38,8 @@ post:
               $ref: '../../common/schemas/SearchQuery.yml#/facetQuery'
             maxFacetHits:
               $ref: '../../../common/schemas/IndexSettings.yml#/maxFacetHits'
+        example:
+          facetQuery: stephen
   responses:
     '200':
       description: OK

@@ -41,6 +41,10 @@ module Algolia
 
       attr_accessor :guardrail
 
+      attr_accessor :metadata
+
+      attr_accessor :prompt_shortcut
+
       # Attribute mapping from ruby-style variable name to JSON key.
       def self.attribute_map
         {
@@ -59,7 +63,9 @@ module Algolia
           :is_cache_hit => :isCacheHit,
           :turn_context => :turnContext,
           :events => :events,
-          :guardrail => :guardrail
+          :guardrail => :guardrail,
+          :metadata => :metadata,
+          :prompt_shortcut => :promptShortcut
         }
       end
 
@@ -81,7 +87,9 @@ module Algolia
           :is_cache_hit => :"Boolean",
           :turn_context => :"Hash<String, Object>",
           :events => :"Array<MessageEvent>",
-          :guardrail => :"GuardrailOutcome"
+          :guardrail => :"GuardrailOutcome",
+          :metadata => :"Hash<String, Object>",
+          :prompt_shortcut => :"PromptShortcutResponse"
         }
       end
 
@@ -97,7 +105,9 @@ module Algolia
             :output_token_details,
             :is_cache_hit,
             :turn_context,
-            :guardrail
+            :guardrail,
+            :metadata,
+            :prompt_shortcut
           ]
         )
       end
@@ -210,6 +220,16 @@ module Algolia
         if attributes.key?(:guardrail)
           self.guardrail = attributes[:guardrail]
         end
+
+        if attributes.key?(:metadata)
+          if (value = attributes[:metadata]).is_a?(Hash)
+            self.metadata = value
+          end
+        end
+
+        if attributes.key?(:prompt_shortcut)
+          self.prompt_shortcut = attributes[:prompt_shortcut]
+        end
       end
 
       # Checks equality by comparing each attribute.
@@ -232,7 +252,9 @@ module Algolia
           is_cache_hit == other.is_cache_hit &&
           turn_context == other.turn_context &&
           events == other.events &&
-          guardrail == other.guardrail
+          guardrail == other.guardrail &&
+          metadata == other.metadata &&
+          prompt_shortcut == other.prompt_shortcut
       end
 
       # @see the `==` method
@@ -260,7 +282,9 @@ module Algolia
           is_cache_hit,
           turn_context,
           events,
-          guardrail
+          guardrail,
+          metadata,
+          prompt_shortcut
         ].hash
       end
 

@@ -1,0 +1,48 @@
+type: object
+additionalProperties: false
+required:
+  - appId
+  - index
+  - originalGoal
+  - refinedGoal
+  - createdBy
+properties:
+  appId:
+    type: string
+    minLength: 1
+    pattern: ^[a-zA-Z0-9_-]+$
+    description: Algolia application ID of the goal.
+  index:
+    type: string
+    minLength: 1
+    description: Name of the index of the goal.
+  originalGoal:
+    type: string
+    minLength: 1
+    maxLength: 1000
+    description: The user's input, as written.
+  refinedGoal:
+    type: string
+    minLength: 1
+    maxLength: 1000
+    description: The goal after AI refinement.
+  metric:
+    type: string
+    minLength: 1
+    maxLength: 200
+    description: Metric the goal targets.
+  target:
+    type: string
+    minLength: 1
+    maxLength: 200
+    description: Target value of the metric.
+  timeframe:
+    type: string
+    minLength: 1
+    maxLength: 200
+    description: Timeframe to reach the target in.
+  createdBy:
+    type: string
+    minLength: 1
+    maxLength: 256
+    description: The user's ID or login, for attribution.

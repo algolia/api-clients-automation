@@ -24,6 +24,66 @@ describe('batchRecommendRules', () => {
     expect(req.data).toEqual({});
     expect(req.searchParams).toStrictEqual(undefined);
   });
+
+  test('batch recommend rules for trending items with request scopes', async () => {
+    const req = (await client.batchRecommendRules({
+      indexName: 'indexName',
+      model: 'trending-items',
+      recommendRule: [
+        {
+          objectID: 'global-rule',
+          condition: { requestScope: { global: true } },
+          consequence: { promote: [{ objectID: 'item-1', position: 0 }] },
+        },
+        {
+          objectID: 'facet-rule',
+          condition: { context: 'mobile', requestScope: { facetName: 'brand', facetValue: 'acme' } },
+          consequence: { hide: [{ objectID: 'item-2' }], params: { filters: 'inStock:true' } },
+        },
+      ],
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/indexes/indexName/trending-items/recommend/rules/batch');
+    expect(req.method).toEqual('POST');
+    expect(req.data).toEqual([
+      {
+        objectID: 'global-rule',
+        condition: { requestScope: { global: true } },
+        consequence: { promote: [{ objectID: 'item-1', position: 0 }] },
+      },
+      {
+        objectID: 'facet-rule',
+        condition: { context: 'mobile', requestScope: { facetName: 'brand', facetValue: 'acme' } },
+        consequence: { hide: [{ objectID: 'item-2' }], params: { filters: 'inStock:true' } },
+      },
+    ]);
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+
+  test('batch recommend rules for looking similar', async () => {
+    const req = (await client.batchRecommendRules({
+      indexName: 'indexName',
+      model: 'looking-similar',
+      recommendRule: [
+        {
+          objectID: 'looking-similar-rule',
+          condition: { filters: 'brand:acme' },
+          consequence: { params: { automaticFacetFilters: [{ facet: 'category', negative: false }] } },
+        },
+      ],
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/indexes/indexName/looking-similar/recommend/rules/batch');
+    expect(req.method).toEqual('POST');
+    expect(req.data).toEqual([
+      {
+        objectID: 'looking-similar-rule',
+        condition: { filters: 'brand:acme' },
+        consequence: { params: { automaticFacetFilters: [{ facet: 'category', negative: false }] } },
+      },
+    ]);
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
 });
 
 describe('customDelete', () => {
@@ -295,6 +355,32 @@ describe('getRecommendRule', () => {
     expect(req.data).toEqual(undefined);
     expect(req.searchParams).toStrictEqual(undefined);
   });
+
+  test('get recommend rule for trending items', async () => {
+    const req = (await client.getRecommendRule({
+      indexName: 'indexName',
+      model: 'trending-items',
+      objectID: 'objectID',
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/indexes/indexName/trending-items/recommend/rules/objectID');
+    expect(req.method).toEqual('GET');
+    expect(req.data).toEqual(undefined);
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+
+  test('get recommend rule for looking similar', async () => {
+    const req = (await client.getRecommendRule({
+      indexName: 'indexName',
+      model: 'looking-similar',
+      objectID: 'objectID',
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/indexes/indexName/looking-similar/recommend/rules/objectID');
+    expect(req.method).toEqual('GET');
+    expect(req.data).toEqual(undefined);
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
 });
 
 describe('getRecommendStatus', () => {
@@ -440,6 +526,88 @@ describe('getRecommendations', () => {
     expect(req.searchParams).toStrictEqual(undefined);
   });
 
+  test('get recommendations for recommended-for-you model with minimal parameters', async () => {
+    const req = (await client.getRecommendations({
+      requests: [
+        {
+          indexName: 'indexName',
+          model: 'recommended-for-you',
+          threshold: 0.0,
+          queryParameters: { userToken: 'user-1' },
+        },
+      ],
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/indexes/*/recommendations');
+    expect(req.method).toEqual('POST');
+    expect(req.data).toEqual({
+      requests: [
+        {
+          indexName: 'indexName',
+          model: 'recommended-for-you',
+          threshold: 0.0,
+          queryParameters: { userToken: 'user-1' },
+        },
+      ],
+    });
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+
+  test('get recommendations for recommended-for-you model with all parameters', async () => {
+    const req = (await client.getRecommendations({
+      requests: [
+        {
+          indexName: 'indexName',
+          model: 'recommended-for-you',
+          threshold: 42.1,
+          maxRecommendations: 10,
+          queryParameters: {
+            userToken: 'user-1',
+            filters: 'category:shoes',
+            facetFilters: ['brand:apple'],
+            numericFilters: ['price<100'],
+            tagFilters: ['new'],
+            attributesToRetrieve: ['name', 'price'],
+            analytics: true,
+            clickAnalytics: true,
+            analyticsTags: ['home-page'],
+            enableRules: true,
+            ruleContexts: ['home-page'],
+            getRankingInfo: true,
+          },
+        },
+      ],
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/indexes/*/recommendations');
+    expect(req.method).toEqual('POST');
+    expect(req.data).toEqual({
+      requests: [
+        {
+          indexName: 'indexName',
+          model: 'recommended-for-you',
+          threshold: 42.1,
+          maxRecommendations: 10,
+          queryParameters: {
+            userToken: 'user-1',
+            filters: 'category:shoes',
+            facetFilters: ['brand:apple'],
+            numericFilters: ['price<100'],
+            tagFilters: ['new'],
+            attributesToRetrieve: ['name', 'price'],
+            analytics: true,
+            clickAnalytics: true,
+            analyticsTags: ['home-page'],
+            enableRules: true,
+            ruleContexts: ['home-page'],
+            getRankingInfo: true,
+          },
+        },
+      ],
+    });
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+
   test('get multiple recommendations with minimal parameters', async () => {
     const req = (await client.getRecommendations({
       requests: [
@@ -532,6 +700,30 @@ describe('searchRecommendRules', () => {
     })) as unknown as EchoResponse;
 
     expect(req.path).toEqual('/1/indexes/indexName/related-products/recommend/rules/search');
+    expect(req.method).toEqual('POST');
+    expect(req.data).toEqual({});
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+
+  test('search recommend rules for trending items', async () => {
+    const req = (await client.searchRecommendRules({
+      indexName: 'indexName',
+      model: 'trending-items',
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/indexes/indexName/trending-items/recommend/rules/search');
+    expect(req.method).toEqual('POST');
+    expect(req.data).toEqual({});
+    expect(req.searchParams).toStrictEqual(undefined);
+  });
+
+  test('search recommend rules for looking similar', async () => {
+    const req = (await client.searchRecommendRules({
+      indexName: 'indexName',
+      model: 'looking-similar',
+    })) as unknown as EchoResponse;
+
+    expect(req.path).toEqual('/1/indexes/indexName/looking-similar/recommend/rules/search');
     expect(req.method).toEqual('POST');
     expect(req.data).toEqual({});
     expect(req.searchParams).toStrictEqual(undefined);

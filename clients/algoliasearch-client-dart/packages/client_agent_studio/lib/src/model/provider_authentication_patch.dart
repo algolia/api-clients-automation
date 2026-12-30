@@ -17,7 +17,9 @@ final class ProviderAuthenticationPatch {
   final String? name;
 
   /// One of types:
+  /// - [VertexAIProviderInput]
   /// - [AzureOpenAIProviderInput]
+  /// - [MistralProviderInput]
   /// - [AnthropicProviderInput]
   /// - [BaseProviderInput]
   /// - [OpenAIProviderInput]
@@ -34,8 +36,7 @@ final class ProviderAuthenticationPatch {
           other.input == input;
 
   @override
-  int get hashCode =>
-      (name == null ? 0 : name.hashCode) + (input == null ? 0 : input.hashCode);
+  int get hashCode => 0 + name.hashCode + input.hashCode;
 
   factory ProviderAuthenticationPatch.fromJson(Map<String, dynamic> json) =>
       _$ProviderAuthenticationPatchFromJson(json);

@@ -49,6 +49,7 @@ final class AgentConfigCreate {
   /// One of types:
   /// - [AlgoliaRecommendToolConfig]
   /// - [AlgoliaSearchToolConfig]
+  /// - [AlgoliaCompareProductsToolConfig]
   /// - [McpServerToolConfig]
   /// - [ClientSideToolConfig]
   /// - [UnknownToolConfig]
@@ -71,6 +72,7 @@ final class AgentConfigCreate {
 
   @override
   int get hashCode =>
+      0 +
       name.hashCode +
       description.hashCode +
       providerId.hashCode +

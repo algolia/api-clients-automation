@@ -24,6 +24,7 @@
   },
   {
     "testName": "search with searchParams",
+    "isCodeSample": true,
     "parameters": {
       "indexName": "indexName",
       "searchParams": {
@@ -2847,6 +2848,24 @@
       "body": {
         "query": "query",
         "enableReRanking": false
+      }
+    }
+  },
+  {
+    "testName": "set_disable_neural_search",
+    "parameters": {
+      "indexName": "indexName",
+      "searchParams": {
+        "query": "query",
+        "disableNeuralSearch": true
+      }
+    },
+    "request": {
+      "path": "/1/indexes/indexName/query",
+      "method": "POST",
+      "body": {
+        "query": "query",
+        "disableNeuralSearch": true
       }
     }
   },

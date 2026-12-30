@@ -359,6 +359,19 @@ paths:
                   $ref: '#/components/schemas/searchStrategy'
               required:
                 - requests
+            example:
+              requests:
+                - indexName: theIndexName
+                  type: facet
+                  facet: theFacet
+                  facetQuery: theFacetQuery
+                  query: theQuery
+                  maxFacetHits: 50
+                - indexName: theIndexName
+                  query: myQuery
+                  hitsPerPage: 50
+                  type: default
+              strategy: stopIfEnoughMatches
       responses:
         '200':
           description: OK
@@ -2358,6 +2371,37 @@ components:
           oneOf:
             - $ref: '#/components/schemas/reRankingApplyFilter'
             - type: 'null'
+    allowReRankingOnPersonalization:
+      type: boolean
+      description: >
+        Whether [Dynamic
+        Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking)
+        runs concurrently with Personalization.
+
+
+        Dynamic Re-Ranking isn't applied when `distinct` > 1, even if
+        `allowReRankingOnPersonalization` is `true`.
+      default: false
+      x-categories:
+        - Personalization
+    searchParamsAllowReRanking:
+      type: object
+      additionalProperties: false
+      properties:
+        allowReRankingOnPersonalization:
+          $ref: '#/components/schemas/allowReRankingOnPersonalization'
+    disableNeuralSearch:
+      type: boolean
+      description: Whether to disable NeuralSearch for this search.
+      default: false
+      x-categories:
+        - Query strategy
+    searchParamsDisableNeuralSearch:
+      type: object
+      additionalProperties: false
+      properties:
+        disableNeuralSearch:
+          $ref: '#/components/schemas/disableNeuralSearch'
     searchParamsObject:
       title: Search parameters as object
       description: >-
@@ -2366,6 +2410,8 @@ components:
       allOf:
         - $ref: '#/components/schemas/baseSearchParams'
         - $ref: '#/components/schemas/indexSettingsAsSearchParams'
+        - $ref: '#/components/schemas/searchParamsAllowReRanking'
+        - $ref: '#/components/schemas/searchParamsDisableNeuralSearch'
     searchParams:
       oneOf:
         - $ref: '#/components/schemas/searchParamsString'
@@ -3254,14 +3300,22 @@ components:
             Attribute names are case-sensitive.
 
 
+            Without a modifier, an attribute works for both filtering and
+            faceting.
+
+
             **Modifiers**
 
 
             - `filterOnly("ATTRIBUTE")`.
-              Allows the attribute to be used as a filter but doesn't evaluate the facet values.
+              Allows filtering only: facet values and counts aren't returned.
+              Use it for attributes you don't display, such as a user ID.
+              It also reduces the index size.
+              Can't be combined with `searchable`.
 
             - `searchable("ATTRIBUTE")`.
               Allows searching for facet values.
+              Can't be combined with `filterOnly`.
 
             - `afterDistinct("ATTRIBUTE")`.
               Evaluates the facet count _after_ deduplication with `distinct`.
@@ -4005,6 +4059,8 @@ components:
         - $ref: '#/components/schemas/baseSearchParamsWithoutQuery'
         - $ref: '#/components/schemas/indexSettingsAsSearchParams'
         - $ref: '#/components/schemas/params'
+        - $ref: '#/components/schemas/searchParamsAllowReRanking'
+        - $ref: '#/components/schemas/searchParamsDisableNeuralSearch'
     baseRecommendSearchParams:
       type: object
       additionalProperties: false
@@ -4387,6 +4443,91 @@ components:
       allOf:
         - $ref: '#/components/schemas/baseRecommendRequest'
         - $ref: '#/components/schemas/lookingSimilar'
+    threshold:
+      type: number
+      format: double
+      minimum: 0
+      maximum: 100
+      description: Minimum score a recommendation must have to be included in the response.
+    maxRecommendations:
+      type: integer
+      minimum: 1
+      maximum: 30
+      default: 30
+      description: >
+        Maximum number of recommendations to retrieve.
+
+        By default, all recommendations are returned and no fallback request is
+        made.
+
+        Depending on the available recommendations and the other request
+        parameters,
+
+        the actual number of recommendations may be lower than this value.
+    recommendedForYouModel:
+      type: string
+      description: >
+        Recommended for you model.
+
+
+        This model recommends items based on the personalization profile of the
+        user with the ID `userToken`.
+
+        Users without a profile get no recommendations.
+      enum:
+        - recommended-for-you
+    recommendedForYouQueryParameters:
+      title: Recommended for you query parameters
+      description: Parameters for filtering the recommendations.
+      type: object
+      additionalProperties: false
+      properties:
+        userToken:
+          $ref: '#/components/schemas/userToken'
+        filters:
+          $ref: '#/components/schemas/filters'
+        facetFilters:
+          $ref: '#/components/schemas/facetFilters'
+        numericFilters:
+          $ref: '#/components/schemas/numericFilters'
+        tagFilters:
+          $ref: '#/components/schemas/tagFilters'
+        attributesToRetrieve:
+          $ref: '#/components/schemas/attributesToRetrieve'
+        analytics:
+          $ref: '#/components/schemas/analytics'
+        clickAnalytics:
+          $ref: '#/components/schemas/clickAnalytics'
+        analyticsTags:
+          $ref: '#/components/schemas/analyticsTags'
+        enableRules:
+          $ref: '#/components/schemas/enableRules'
+        ruleContexts:
+          $ref: '#/components/schemas/ruleContexts'
+        getRankingInfo:
+          $ref: '#/components/schemas/getRankingInfo'
+      required:
+        - userToken
+    recommendedForYouQuery:
+      title: Recommended for you
+      type: object
+      additionalProperties: false
+      properties:
+        indexName:
+          $ref: '#/components/schemas/indexName'
+        threshold:
+          $ref: '#/components/schemas/threshold'
+        maxRecommendations:
+          $ref: '#/components/schemas/maxRecommendations'
+        model:
+          $ref: '#/components/schemas/recommendedForYouModel'
+        queryParameters:
+          $ref: '#/components/schemas/recommendedForYouQueryParameters'
+      required:
+        - indexName
+        - threshold
+        - model
+        - queryParameters
     recommendationsRequest:
       oneOf:
         - $ref: '#/components/schemas/boughtTogetherQuery'
@@ -4394,6 +4535,7 @@ components:
         - $ref: '#/components/schemas/trendingItemsQuery'
         - $ref: '#/components/schemas/trendingFacetsQuery'
         - $ref: '#/components/schemas/lookingSimilarQuery'
+        - $ref: '#/components/schemas/recommendedForYouQuery'
     recommendScore:
       type: number
       format: double

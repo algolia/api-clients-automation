@@ -22,12 +22,16 @@ final class ProviderAuthenticationCreate {
   final ProviderName providerName;
 
   /// One of types:
+  /// - [VertexAIProviderInput]
   /// - [AzureOpenAIProviderInput]
+  /// - [MistralProviderInput]
   /// - [AnthropicProviderInput]
   /// - [BaseProviderInput]
   /// - [OpenAIProviderInput]
   /// - [OpenAICompatibleProviderInput]
+  /// - [AzureOpenAIProviderCreateInput]
   /// - [XAIProviderInput]
+  /// - [AlgoliaManagedLLMCreateInput]
   @JsonKey(name: r'input')
   final dynamic input;
 
@@ -40,7 +44,8 @@ final class ProviderAuthenticationCreate {
           other.input == input;
 
   @override
-  int get hashCode => name.hashCode + providerName.hashCode + input.hashCode;
+  int get hashCode =>
+      0 + name.hashCode + providerName.hashCode + input.hashCode;
 
   factory ProviderAuthenticationCreate.fromJson(Map<String, dynamic> json) =>
       _$ProviderAuthenticationCreateFromJson(json);

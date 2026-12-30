@@ -1,0 +1,50 @@
+[
+  {
+    "testName": "createGoal with required parameters",
+    "parameters": {
+      "appId": "MY_APP_ID",
+      "index": "products",
+      "originalGoal": "Sell more shoes",
+      "refinedGoal": "Increase the conversion rate of shoes",
+      "createdBy": "42"
+    },
+    "request": {
+      "path": "/2/goals",
+      "method": "POST",
+      "body": {
+        "appId": "MY_APP_ID",
+        "index": "products",
+        "originalGoal": "Sell more shoes",
+        "refinedGoal": "Increase the conversion rate of shoes",
+        "createdBy": "42"
+      }
+    }
+  },
+  {
+    "testName": "createGoal with all parameters",
+    "parameters": {
+      "appId": "MY_APP_ID",
+      "index": "products",
+      "originalGoal": "Sell more shoes",
+      "refinedGoal": "Increase the conversion rate of shoes",
+      "createdBy": "42",
+      "metric": "conversion rate",
+      "target": "5%",
+      "timeframe": "3 months"
+    },
+    "request": {
+      "path": "/2/goals",
+      "method": "POST",
+      "body": {
+        "appId": "MY_APP_ID",
+        "index": "products",
+        "originalGoal": "Sell more shoes",
+        "refinedGoal": "Increase the conversion rate of shoes",
+        "createdBy": "42",
+        "metric": "conversion rate",
+        "target": "5%",
+        "timeframe": "3 months"
+      }
+    }
+  }
+]

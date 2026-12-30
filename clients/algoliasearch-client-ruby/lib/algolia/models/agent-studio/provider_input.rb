@@ -9,14 +9,16 @@ module Algolia
   module AgentStudio
     module ProviderInput
       class << self
-      # List of class defined in oneOf (OpenAPI v3)
+        # List of class defined in oneOf (OpenAPI v3)
         def openapi_one_of
           [
             :"AnthropicProviderInput",
             :"AzureOpenAIProviderInput",
             :"BaseProviderInput",
+            :"MistralProviderInput",
             :"OpenAICompatibleProviderInput",
             :"OpenAIProviderInput",
+            :"VertexAIProviderInput",
             :"XAIProviderInput"
           ]
         end

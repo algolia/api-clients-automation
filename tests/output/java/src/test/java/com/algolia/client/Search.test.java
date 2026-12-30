@@ -246,17 +246,16 @@ class SearchClientClientTests {
     assertDoesNotThrow(() ->
       JSONAssert.assertEquals(
         "{\"message\":\"ok compression test server response\",\"body\":{\"message\":\"Lorem" +
-          " ipsum dolor sit amet, consectetur adipiscing elit. Duis maximus porttitor" +
-          " leo vel porta. Sed tincidunt dolor elementum, blandit enim a, aliquet diam." +
-          " Donec sit amet risus eget eros sollicitudin sagittis at et enim. Donec" +
-          " mattis tortor at placerat pharetra. In lorem tellus, dapibus sit amet dui" +
-          " tincidunt, tincidunt ullamcorper lacus. Vivamus accumsan enim diam, a" +
-          " tempus est ornare quis. Interdum et malesuada fames ac ante ipsum primis in" +
-          " faucibus. Interdum et malesuada fames ac ante ipsum primis in faucibus. Nam" +
-          " nunc ligula, vulputate eget ligula vitae, vestibulum sollicitudin dolor." +
-          " Sed non suscipit ante. Cras consectetur, tellus ac aliquam varius, nibh" +
-          " neque vestibulum neque, eget faucibus lectus nibh sed metus. Mauris" +
-          " pharetra blandit sapien.\"}}",
+          " ipsum dolor sit amet, consectetur adipiscing elit. Duis maximus porttitor leo" +
+          " vel porta. Sed tincidunt dolor elementum, blandit enim a, aliquet diam. Donec" +
+          " sit amet risus eget eros sollicitudin sagittis at et enim. Donec mattis tortor" +
+          " at placerat pharetra. In lorem tellus, dapibus sit amet dui tincidunt," +
+          " tincidunt ullamcorper lacus. Vivamus accumsan enim diam, a tempus est ornare" +
+          " quis. Interdum et malesuada fames ac ante ipsum primis in faucibus. Interdum et" +
+          " malesuada fames ac ante ipsum primis in faucibus. Nam nunc ligula, vulputate" +
+          " eget ligula vitae, vestibulum sollicitudin dolor. Sed non suscipit ante. Cras" +
+          " consectetur, tellus ac aliquam varius, nibh neque vestibulum neque, eget" +
+          " faucibus lectus nibh sed metus. Mauris pharetra blandit sapien.\"}}",
         json.writeValueAsString(res),
         JSONCompareMode.STRICT
       )
@@ -286,8 +285,8 @@ class SearchClientClientTests {
 
     assertDoesNotThrow(() ->
       JSONAssert.assertEquals(
-        "{\"message\":\"ok decompression test server response\",\"data\":\"Lorem ipsum" +
-          " dolor sit amet, consectetur adipiscing elit.\"}",
+        "{\"message\":\"ok decompression test server response\",\"data\":\"Lorem ipsum dolor" +
+          " sit amet, consectetur adipiscing elit.\"}",
         json.writeValueAsString(res),
         JSONCompareMode.STRICT
       )
@@ -584,7 +583,7 @@ class SearchClientClientTests {
     client.customPost("1/test");
     EchoResponse result = echo.getLastResponse();
     {
-      String regexp = "^Algolia for Java \\(4.46.0\\).*";
+      String regexp = "^Algolia for Java \\(4.53.0\\).*";
       assertTrue(
         result.headers.get("user-agent").matches(regexp),
         "Expected " + result.headers.get("user-agent") + " to match the following regex: " + regexp
@@ -1413,6 +1412,75 @@ class SearchClientClientTests {
   }
 
   @Test
+  @DisplayName("replaceAllObjectsWithTransformation should not move the tmp index when ingestion fails")
+  void replaceAllObjectsWithTransformationTest1() {
+    ClientOptions ingestionOptions = ClientOptions.builder()
+      .setHosts(
+        Arrays.asList(
+          new Host(
+            "true".equals(System.getenv("CI")) ? "localhost" : "host.docker.internal",
+            EnumSet.of(CallType.READ, CallType.WRITE),
+            "http",
+            6699
+          )
+        )
+      )
+      .build();
+    TransformationOptions transformationOptions = new TransformationOptions("us", ingestionOptions);
+    SearchClient client = SearchClient.withTransformation(
+      "test-app-id",
+      "test-api-key",
+      transformationOptions,
+      withCustomHosts(
+        Arrays.asList(
+          new Host(
+            "true".equals(System.getenv("CI")) ? "localhost" : "host.docker.internal",
+            EnumSet.of(CallType.READ, CallType.WRITE),
+            "http",
+            6699
+          )
+        ),
+        false
+      )
+    );
+
+    {
+      Exception exception = assertThrows(Exception.class, () -> {
+        ReplaceAllObjectsWithTransformationResponse res = client.replaceAllObjectsWithTransformation(
+          "cts_e2e_replace_all_objects_with_transformation_failed_java",
+          Arrays.asList(
+            new HashMap() {
+              {
+                put("objectID", "1");
+                put("name", "Adam");
+              }
+            },
+            new HashMap() {
+              {
+                put("objectID", "2");
+                put("name", "Benoit");
+              }
+            }
+          ),
+          2
+        );
+      });
+      assertTrue(
+        exception
+          .getMessage()
+          .matches(
+            "ingestion push to index" +
+              " cts_e2e_replace_all_objects_with_transformation_failed_java_tmp_[0-9]+" +
+              " did not succeed: event 113b2068-6337-4c85-b5c2-e7b213d82921 of run" +
+              " b1b7a982-524c-40d2-bb7f-48aab075abda_java has status failed: unretryable" +
+              " error from the destination"
+          ),
+        exception.getMessage()
+      );
+    }
+  }
+
+  @Test
   @DisplayName("the Request-ID stays stable across retries")
   void requestIdTest0() {
     SearchClient client = new SearchClient(
@@ -2212,8 +2280,7 @@ class SearchClientClientTests {
 
       assertDoesNotThrow(() ->
         JSONAssert.assertEquals(
-          "{\"value\":\"api-key-update-operation-test-java\",\"description\":\"my" +
-            " updated api" +
+          "{\"value\":\"api-key-update-operation-test-java\",\"description\":\"my updated api" +
             " key\",\"acl\":[\"search\",\"addObject\",\"deleteObject\"],\"indexes\":[\"Movies\",\"Books\"],\"referers\":[\"*google.com\",\"*algolia.com\"],\"validity\":305,\"maxQueriesPerIPPerHour\":95,\"maxHitsPerQuery\":20,\"createdAt\":1720094400}",
           json.writeValueAsString(res),
           JSONCompareMode.STRICT

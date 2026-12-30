@@ -9,16 +9,19 @@ module Algolia
   module AgentStudio
     module InputUnion
       class << self
-      # List of class defined in oneOf (OpenAPI v3)
+        # List of class defined in oneOf (OpenAPI v3)
         def openapi_one_of
           [
             :"AnthropicProviderInput",
+            :"AzureOpenAIProviderCreateInput",
             :"AzureOpenAIProviderInput",
             :"BaseProviderInput",
-            :"ManagedProviderResponseInput",
+            :"MistralProviderInput",
             :"OpenAICompatibleProviderInput",
             :"OpenAIProviderInput",
-            :"XAIProviderInput"
+            :"VertexAIProviderInput",
+            :"XAIProviderInput",
+            :"AlgoliaManagedLLMCreateInput"
           ]
         end
 

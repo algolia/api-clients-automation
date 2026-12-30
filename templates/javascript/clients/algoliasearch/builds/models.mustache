@@ -144,6 +144,12 @@ export * from '{{{dependencyPackage}}}';
 {{/dependencies}}
 export * from '@algolia/client-search';
 
+{{! esbuild only keeps an `export *` of an external package in the ESM output when it is in the entry file, not in this module, so the runtime values are also exported by name }}
+{{#dependencies}}
+export { {{{dependencyName}}}Client } from '{{{dependencyPackage}}}';
+{{/dependencies}}
+export { isOnDemandTrigger, isScheduleTrigger, isSubscriptionTrigger } from '@algolia/ingestion';
+
 export type Region = {{#dependencies}} {{#dependencyHasRegionalHosts}}{{^-first}}|{{/-first}}{{#lambda.titlecase}}{{{dependencyName}}}Region{{/lambda.titlecase}} {{/dependencyHasRegionalHosts}}{{/dependencies}};
 export type RegionOptions = {{#dependencies}} {{#dependencyHasRegionalHosts}}{{^-first}}|{{/-first}}{{#lambda.titlecase}}{{{dependencyName}}}RegionOptions{{/lambda.titlecase}} {{/dependencyHasRegionalHosts}}{{/dependencies}};
 

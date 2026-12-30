@@ -90,7 +90,7 @@ use GuzzleHttp\Psr7\Query;
  */
 class SearchClient
 {
-    public const VERSION = '4.51.0';
+    public const VERSION = '4.58.0';
 
     /**
      * @var ApiWrapperInterface
@@ -4675,7 +4675,11 @@ class SearchClient
                 'moveOperationResponse' => $moveOperationResponse,
             ];
         } catch (\Throwable $e) {
-            $this->deleteIndex($tmpIndexName, $searchRequestOptions);
+            try {
+                $this->deleteIndex($tmpIndexName, $searchRequestOptions);
+            } catch (\Throwable $deleteException) {
+                // best effort cleanup, the original error is rethrown below
+            }
 
             throw $e;
         }

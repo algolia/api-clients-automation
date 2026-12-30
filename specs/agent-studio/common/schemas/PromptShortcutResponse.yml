@@ -1,0 +1,18 @@
+PromptShortcutResponse:
+  properties:
+    id:
+      type: string
+      title: id
+    promptText:
+      type: string
+      title: prompttext
+    filledPrompt:
+      type: string
+      title: filledprompt
+  type: object
+  required:
+    - id
+    - promptText
+    - filledPrompt
+  title: promptShortcutResponse
+  description: A generic prompt shortcut as a user message ran it.

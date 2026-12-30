@@ -65,6 +65,7 @@ final class SearchParametersOverrides {
   /// - [List<AlgoliaRecommendToolConfig>]
   /// - [List<AlgoliaSearchToolConfig>]
   /// - [List<McpServerToolConfig>]
+  /// - [List<AlgoliaCompareProductsToolConfig>]
   /// - [String]
   @JsonKey(name: r'facetFilters')
   final dynamic facetFilters;
@@ -121,6 +122,7 @@ final class SearchParametersOverrides {
 
   @override
   int get hashCode =>
+      0 +
       filters.hashCode +
       attributesToRetrieve.hashCode +
       restrictSearchableAttributes.hashCode +

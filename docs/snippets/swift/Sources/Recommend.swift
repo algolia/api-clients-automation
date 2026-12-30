@@ -11,7 +11,7 @@ final class RecommendClientSnippet {
     ///
     /// batch recommend rules
     func snippetForBatchRecommendRules() async throws {
-        // >SEPARATOR batchRecommendRules default
+        // >SEPARATOR batchRecommendRules batch recommend rules
         // Initialize the client
         let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
 
@@ -19,6 +19,79 @@ final class RecommendClientSnippet {
         let response = try await client.batchRecommendRules(
             indexName: "<YOUR_INDEX_NAME>",
             model: RecommendModels.relatedProducts
+        )
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the batchRecommendRules method.
+    ///
+    /// batch recommend rules for trending items with request scopes
+    func snippetForBatchRecommendRules1() async throws {
+        // >SEPARATOR batchRecommendRules batch recommend rules for trending items with request scopes
+        // Initialize the client
+        let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client.batchRecommendRules(
+            indexName: "<YOUR_INDEX_NAME>",
+            model: RecommendModels.trendingItems,
+            recommendRule: [
+                RecommendRule(
+                    objectID: "global-rule",
+                    condition: RecommendCondition(
+                        requestScope: RequestScope
+                            .globalRequestScope(GlobalRequestScope(global: true))
+                    ),
+                    consequence: RecommendConsequence(promote: [PromoteConsequenceObject(
+                        objectID: "item-1",
+                        position: 0
+                    )])
+                ),
+                RecommendRule(
+                    objectID: "facet-rule",
+                    condition: RecommendCondition(
+                        context: "mobile",
+                        requestScope: RequestScope.facetRequestScope(FacetRequestScope(
+                            facetName: "brand",
+                            facetValue: "acme"
+                        ))
+                    ),
+                    consequence: RecommendConsequence(
+                        hide: [HideConsequenceObject(objectID: "item-2")],
+                        params: ParamsConsequence(filters: "inStock:true")
+                    )
+                ),
+            ]
+        )
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the batchRecommendRules method.
+    ///
+    /// batch recommend rules for looking similar
+    func snippetForBatchRecommendRules2() async throws {
+        // >SEPARATOR batchRecommendRules batch recommend rules for looking similar
+        // Initialize the client
+        let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client.batchRecommendRules(
+            indexName: "<YOUR_INDEX_NAME>",
+            model: RecommendModels.lookingSimilar,
+            recommendRule: [RecommendRule(
+                objectID: "looking-similar-rule",
+                condition: RecommendCondition(filters: "brand:acme"),
+                consequence: RecommendConsequence(params: ParamsConsequence(automaticFacetFilters: [AutoFacetFilter(
+                    facet: "category",
+                    negative: false
+                )]))
+            )]
         )
         // >LOG
         // print the response
@@ -420,7 +493,7 @@ final class RecommendClientSnippet {
     ///
     /// getRecommendRule
     func snippetForGetRecommendRule() async throws {
-        // >SEPARATOR getRecommendRule default
+        // >SEPARATOR getRecommendRule getRecommendRule
         // Initialize the client
         let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
 
@@ -428,6 +501,46 @@ final class RecommendClientSnippet {
         let response = try await client.getRecommendRule(
             indexName: "<YOUR_INDEX_NAME>",
             model: RecommendModels.relatedProducts,
+            objectID: "objectID"
+        )
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the getRecommendRule method.
+    ///
+    /// get recommend rule for trending items
+    func snippetForGetRecommendRule1() async throws {
+        // >SEPARATOR getRecommendRule get recommend rule for trending items
+        // Initialize the client
+        let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client.getRecommendRule(
+            indexName: "<YOUR_INDEX_NAME>",
+            model: RecommendModels.trendingItems,
+            objectID: "objectID"
+        )
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the getRecommendRule method.
+    ///
+    /// get recommend rule for looking similar
+    func snippetForGetRecommendRule2() async throws {
+        // >SEPARATOR getRecommendRule get recommend rule for looking similar
+        // Initialize the client
+        let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client.getRecommendRule(
+            indexName: "<YOUR_INDEX_NAME>",
+            model: RecommendModels.lookingSimilar,
             objectID: "objectID"
         )
         // >LOG
@@ -466,13 +579,15 @@ final class RecommendClientSnippet {
 
         // Call the API
         let response = try await client
-            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [RecommendationsRequest
+            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                RecommendationsRequest
                     .relatedQuery(RelatedQuery(
                         indexName: "<YOUR_INDEX_NAME>",
                         threshold: 42.1,
                         model: RelatedModel.relatedProducts,
                         objectID: "objectID"
-                    ))]))
+                    )),
+            ]))
         // >LOG
         // print the response
         print(response)
@@ -489,14 +604,16 @@ final class RecommendClientSnippet {
 
         // Call the API
         let response = try await client
-            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [RecommendationsRequest
+            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                RecommendationsRequest
                     .relatedQuery(RelatedQuery(
                         indexName: "<YOUR_INDEX_NAME>",
                         threshold: 20.0,
                         maxRecommendations: 2,
                         model: RelatedModel.relatedProducts,
                         objectID: "Æon Flux"
-                    ))]))
+                    )),
+            ]))
         // >LOG
         // print the response
         print(response)
@@ -513,7 +630,8 @@ final class RecommendClientSnippet {
 
         // Call the API
         let response = try await client
-            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [RecommendationsRequest
+            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                RecommendationsRequest
                     .relatedQuery(RelatedQuery(
                         indexName: "<YOUR_INDEX_NAME>",
                         threshold: 42.1,
@@ -532,7 +650,8 @@ final class RecommendClientSnippet {
                             facetFilters: RecommendFacetFilters
                                 .arrayOfRecommendFacetFilters([RecommendFacetFilters.string("brand:apple")])
                         )
-                    ))]))
+                    )),
+            ]))
         // >LOG
         // print the response
         print(response)
@@ -549,14 +668,16 @@ final class RecommendClientSnippet {
 
         // Call the API
         let response = try await client
-            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [RecommendationsRequest
+            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                RecommendationsRequest
                     .trendingItemsQuery(TrendingItemsQuery(
                         indexName: "<YOUR_INDEX_NAME>",
                         threshold: 42.1,
                         facetName: "facet",
                         facetValue: "value",
                         model: TrendingItemsModel.trendingItems
-                    ))]))
+                    )),
+            ]))
         // >LOG
         // print the response
         print(response)
@@ -573,7 +694,8 @@ final class RecommendClientSnippet {
 
         // Call the API
         let response = try await client
-            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [RecommendationsRequest
+            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                RecommendationsRequest
                     .trendingItemsQuery(TrendingItemsQuery(
                         indexName: "<YOUR_INDEX_NAME>",
                         threshold: 42.1,
@@ -591,7 +713,75 @@ final class RecommendClientSnippet {
                                 .arrayOfRecommendOptionalFilters([RecommendOptionalFilters.string("brand:samsung")]),
                             query: "myQuery"
                         )
-                    ))]))
+                    )),
+            ]))
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the getRecommendations method.
+    ///
+    /// get recommendations for recommended-for-you model with minimal parameters
+    func snippetForGetRecommendations5() async throws {
+        // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with minimal parameters
+        // Initialize the client
+        let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client
+            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                RecommendationsRequest
+                    .recommendedForYouQuery(RecommendedForYouQuery(
+                        indexName: "<YOUR_INDEX_NAME>",
+                        threshold: 0.0,
+                        model: RecommendedForYouModel.recommendedForYou,
+                        queryParameters: RecommendedForYouQueryParameters(userToken: "user-1")
+                    )),
+            ]))
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the getRecommendations method.
+    ///
+    /// get recommendations for recommended-for-you model with all parameters
+    func snippetForGetRecommendations6() async throws {
+        // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with all parameters
+        // Initialize the client
+        let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client
+            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                RecommendationsRequest
+                    .recommendedForYouQuery(RecommendedForYouQuery(
+                        indexName: "<YOUR_INDEX_NAME>",
+                        threshold: 42.1,
+                        maxRecommendations: 10,
+                        model: RecommendedForYouModel.recommendedForYou,
+                        queryParameters: RecommendedForYouQueryParameters(
+                            userToken: "user-1",
+                            filters: "category:shoes",
+                            facetFilters: RecommendFacetFilters
+                                .arrayOfRecommendFacetFilters([RecommendFacetFilters.string("brand:apple")]),
+                            numericFilters: RecommendNumericFilters
+                                .arrayOfRecommendNumericFilters([RecommendNumericFilters.string("price<100")]),
+                            tagFilters: RecommendTagFilters
+                                .arrayOfRecommendTagFilters([RecommendTagFilters.string("new")]),
+                            attributesToRetrieve: ["name", "price"],
+                            analytics: true,
+                            clickAnalytics: true,
+                            analyticsTags: ["home-page"],
+                            enableRules: true,
+                            ruleContexts: ["home-page"],
+                            getRankingInfo: true
+                        )
+                    )),
+            ]))
         // >LOG
         // print the response
         print(response)
@@ -601,7 +791,7 @@ final class RecommendClientSnippet {
     /// Snippet for the getRecommendations method.
     ///
     /// get multiple recommendations with minimal parameters
-    func snippetForGetRecommendations5() async throws {
+    func snippetForGetRecommendations7() async throws {
         // >SEPARATOR getRecommendations get multiple recommendations with minimal parameters
         // Initialize the client
         let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -631,7 +821,7 @@ final class RecommendClientSnippet {
     /// Snippet for the getRecommendations method.
     ///
     /// get multiple recommendations with all parameters
-    func snippetForGetRecommendations6() async throws {
+    func snippetForGetRecommendations8() async throws {
         // >SEPARATOR getRecommendations get multiple recommendations with all parameters
         // Initialize the client
         let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
@@ -683,20 +873,22 @@ final class RecommendClientSnippet {
     /// Snippet for the getRecommendations method.
     ///
     /// get frequently bought together recommendations
-    func snippetForGetRecommendations7() async throws {
+    func snippetForGetRecommendations9() async throws {
         // >SEPARATOR getRecommendations get frequently bought together recommendations
         // Initialize the client
         let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
 
         // Call the API
         let response = try await client
-            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [RecommendationsRequest
+            .getRecommendations(getRecommendationsParams: GetRecommendationsParams(requests: [
+                RecommendationsRequest
                     .boughtTogetherQuery(BoughtTogetherQuery(
                         indexName: "<YOUR_INDEX_NAME>",
                         threshold: 42.7,
                         model: FbtModel.boughtTogether,
                         objectID: "objectID1"
-                    ))]))
+                    )),
+            ]))
         // >LOG
         // print the response
         print(response)
@@ -707,7 +899,7 @@ final class RecommendClientSnippet {
     ///
     /// searchRecommendRules
     func snippetForSearchRecommendRules() async throws {
-        // >SEPARATOR searchRecommendRules default
+        // >SEPARATOR searchRecommendRules searchRecommendRules
         // Initialize the client
         let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
 
@@ -715,6 +907,44 @@ final class RecommendClientSnippet {
         let response = try await client.searchRecommendRules(
             indexName: "<YOUR_INDEX_NAME>",
             model: RecommendModels.relatedProducts
+        )
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the searchRecommendRules method.
+    ///
+    /// search recommend rules for trending items
+    func snippetForSearchRecommendRules1() async throws {
+        // >SEPARATOR searchRecommendRules search recommend rules for trending items
+        // Initialize the client
+        let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client.searchRecommendRules(
+            indexName: "<YOUR_INDEX_NAME>",
+            model: RecommendModels.trendingItems
+        )
+        // >LOG
+        // print the response
+        print(response)
+        // SEPARATOR<
+    }
+
+    /// Snippet for the searchRecommendRules method.
+    ///
+    /// search recommend rules for looking similar
+    func snippetForSearchRecommendRules2() async throws {
+        // >SEPARATOR searchRecommendRules search recommend rules for looking similar
+        // Initialize the client
+        let client = try RecommendClient(appID: "ALGOLIA_APPLICATION_ID", apiKey: "ALGOLIA_API_KEY")
+
+        // Call the API
+        let response = try await client.searchRecommendRules(
+            indexName: "<YOUR_INDEX_NAME>",
+            model: RecommendModels.lookingSimilar
         )
         // >LOG
         // print the response

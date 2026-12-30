@@ -1,3 +1,46 @@
+## [4.58.0](https://github.com/algolia/algoliasearch-client-php/compare/4.57.0...4.58.0)
+
+- [cd3ea5e44b](https://github.com/algolia/api-clients-automation/commit/cd3ea5e44b) feat(specs): support passthrough composition feeds ([#7522](https://github.com/algolia/api-clients-automation/pull/7522)) by [@ben-kalmus](https://github.com/ben-kalmus/)
+
+## [4.57.0](https://github.com/algolia/algoliasearch-client-php/compare/4.56.0...4.57.0)
+
+- [78311699d2](https://github.com/algolia/api-clients-automation/commit/78311699d2) feat(specs): allow rules and getRankingInfo in recommended-for-you ([#7531](https://github.com/algolia/api-clients-automation/pull/7531)) by [@raed667](https://github.com/raed667/)
+
+## [4.56.0](https://github.com/algolia/algoliasearch-client-php/compare/4.55.1...4.56.0)
+
+- [e797814d2f](https://github.com/algolia/api-clients-automation/commit/e797814d2f) feat(specs): add goals operations to the suggested-actions API ([#7473](https://github.com/algolia/api-clients-automation/pull/7473)) by [@kennyh-alg](https://github.com/kennyh-alg/)
+- [048db93a69](https://github.com/algolia/api-clients-automation/commit/048db93a69) fix(specs): clarify attributesForFaceting modifiers ([#7517](https://github.com/algolia/api-clients-automation/pull/7517)) by [@kai687](https://github.com/kai687/)
+- [baf21e0ddb](https://github.com/algolia/api-clients-automation/commit/baf21e0ddb) feat(specs): add nbInnerQueries to Composition Get, List, and Run responses ([#7515](https://github.com/algolia/api-clients-automation/pull/7515)) by [@gavinwade12](https://github.com/gavinwade12/)
+- [f996346969](https://github.com/algolia/api-clients-automation/commit/f996346969) feat(specs): add `excludeContexts` property to rule condition schema ([#7459](https://github.com/algolia/api-clients-automation/pull/7459)) by [@princess-myra](https://github.com/princess-myra/)
+- [79f93a4ba6](https://github.com/algolia/api-clients-automation/commit/79f93a4ba6) feat(specs): add recommended-for-you to getRecommendations ([#7518](https://github.com/algolia/api-clients-automation/pull/7518)) by [@raed667](https://github.com/raed667/)
+- [b17c37cf84](https://github.com/algolia/api-clients-automation/commit/b17c37cf84) fix(specs): sync agent-studio OpenAPI from conversational-ai ([#7468](https://github.com/algolia/api-clients-automation/pull/7468)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+
+## [4.55.1](https://github.com/algolia/algoliasearch-client-php/compare/4.55.0...4.55.1)
+
+- [9b61f611bc](https://github.com/algolia/api-clients-automation/commit/9b61f611bc) fix(specs): sync agent-studio OpenAPI from conversational-ai ([#7132](https://github.com/algolia/api-clients-automation/pull/7132)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+- [4828557271](https://github.com/algolia/api-clients-automation/commit/4828557271) fix(specs): add allowReRankingOnPersonalization to search params ([#7330](https://github.com/algolia/api-clients-automation/pull/7330)) by [@Fluf22](https://github.com/Fluf22/)
+- [d69da33a7e](https://github.com/algolia/api-clients-automation/commit/d69da33a7e) fix(specs): add deprecated pendingTask to getTask response ([#7395](https://github.com/algolia/api-clients-automation/pull/7395)) by [@kai687](https://github.com/kai687/)
+- [90f6d4bce7](https://github.com/algolia/api-clients-automation/commit/90f6d4bce7) fix(clients): never move the tmp index in replaceAllObjectsWithTransformation when ingestion fails ([#7397](https://github.com/algolia/api-clients-automation/pull/7397)) by [@Fluf22](https://github.com/Fluf22/)
+
+## [4.55.0](https://github.com/algolia/algoliasearch-client-php/compare/4.54.0...4.55.0)
+
+- [27351e7432](https://github.com/algolia/api-clients-automation/commit/27351e7432) chore(specs): add description for Composition run response ([#7315](https://github.com/algolia/api-clients-automation/pull/7315)) by [@ClaraMuller](https://github.com/ClaraMuller/)
+- [ebfd070ba0](https://github.com/algolia/api-clients-automation/commit/ebfd070ba0) feat(specs): update Recommend rules to support trending-items [PRED-5025] ([#7188](https://github.com/algolia/api-clients-automation/pull/7188)) by [@raed667](https://github.com/raed667/)
+- [83825b5a8f](https://github.com/algolia/api-clients-automation/commit/83825b5a8f) feat(specs): add category scope parameters to abtesting-v3 metrics filters ([#7148](https://github.com/algolia/api-clients-automation/pull/7148)) by [@cdhawke](https://github.com/cdhawke/)
+
+## [4.54.0](https://github.com/algolia/algoliasearch-client-php/compare/4.53.0...4.54.0)
+
+- [2d8e1605b3](https://github.com/algolia/api-clients-automation/commit/2d8e1605b3) feat(specs): expose abtesting-v3 user populations and no-results rate ([#7305](https://github.com/algolia/api-clients-automation/pull/7305)) by [@stevenMevans](https://github.com/stevenMevans/)
+
+## [4.53.0](https://github.com/algolia/algoliasearch-client-php/compare/4.52.0...4.53.0)
+
+- [e6933da012](https://github.com/algolia/api-clients-automation/commit/e6933da012) fix(specs): clarify maxHitsPerQuery is a per-page limit ([#7210](https://github.com/algolia/api-clients-automation/pull/7210)) by [@kai687](https://github.com/kai687/)
+- [0a3cbbb29b](https://github.com/algolia/api-clients-automation/commit/0a3cbbb29b) feat(specs): add per-feed params to Composition run request ([#7199](https://github.com/algolia/api-clients-automation/pull/7199)) by [@ben-kalmus](https://github.com/ben-kalmus/)
+- [8456d9eb14](https://github.com/algolia/api-clients-automation/commit/8456d9eb14) feat(specs): support `algoliaDefined` ordering in external sources ([#7212](https://github.com/algolia/api-clients-automation/pull/7212)) by [@aiordache](https://github.com/aiordache/)
+- [b4fd39cda0](https://github.com/algolia/api-clients-automation/commit/b4fd39cda0) fix(php): make connection failures from timeouts in `CurlHttpClient` and `GuzzleHttpClient` ([#7217](https://github.com/algolia/api-clients-automation/pull/7217)) by [@zigzagdev](https://github.com/zigzagdev/)
+- [575c3ab5c6](https://github.com/algolia/api-clients-automation/commit/575c3ab5c6) fix(ci): move macOS jobs off the retired macos-14 runner label ([#7224](https://github.com/algolia/api-clients-automation/pull/7224)) by [@Fluf22](https://github.com/Fluf22/)
+- [3e85edd42f](https://github.com/algolia/api-clients-automation/commit/3e85edd42f) docs(specs): describe the analytics no click rate per query ([#7225](https://github.com/algolia/api-clients-automation/pull/7225)) by [@leonardogavaudan](https://github.com/leonardogavaudan/)
+
 ## [4.52.0](https://github.com/algolia/algoliasearch-client-php/compare/4.51.0...4.52.0)
 
 - [e6933da012](https://github.com/algolia/api-clients-automation/commit/e6933da012) fix(specs): clarify maxHitsPerQuery is a per-page limit ([#7210](https://github.com/algolia/api-clients-automation/pull/7210)) by [@kai687](https://github.com/kai687/)

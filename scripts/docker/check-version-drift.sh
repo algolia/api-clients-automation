@@ -4,7 +4,8 @@
 # has no `# renovate:` annotation (see scripts/docker/tool-pins.sh), or when the sdkman or tool pins
 # are malformed.
 # With DRIFT_CHECK_TAGS=1 it also fails when a pinned FROM tag diverges from its
-# config/.*-version file. With DRIFT_CHECK_LIVE=1 it resolves every pinned ref against its
+# config/.*-version file, and when the ruby and dotnet versions in the client release workflows
+# diverge from theirs. With DRIFT_CHECK_LIVE=1 it resolves every pinned ref against its
 # registry: a tag that does not exist fails, a digest that no longer matches the tag only warns,
 # because upstream rebuilds under an unchanged tag and the renovate pinDigests rule is what
 # refreshes the pin, not the PR that happens to be open; it also hashes the sdkman archives and the
@@ -385,7 +386,33 @@ check Dockerfile.base golang .go-version
 check Dockerfile.base python .python-version
 check Dockerfile.base php .php-version
 check Dockerfile.ruby ruby .ruby-version
-check Dockerfile.swift swift .swift-version
+check Dockerfile.swift swift .swift-ci-version
+
+# hand-written copies of a config/.*-version value in the client release workflows; renovate bumps
+# them in the same branch as the config file (same docker lookup), so they only need the tag check
+check_release_copy() {
+  local file=$1 regex=$2 config=$3 copy expected
+  [[ "$check_tags" == "1" ]] || return 0
+  copy=$(extract_ver "$file" "$regex")
+  expected=$(cat "config/$config")
+  if [[ -z "$copy" ]]; then
+    echo "$file: no pinned version found"
+    fail=1
+  elif [[ "$copy" != "$expected" ]]; then
+    echo "$file: has $copy but config/$config says $expected"
+    echo "  -> on a renovate PR this is a half group: tick its rebase box on the Dependency Dashboard instead of pushing to the branch"
+    fail=1
+  fi
+}
+
+check_release_copy clients/algoliasearch-client-ruby/.github/workflows/release.yml 'ruby-version: ([0-9.]+)' .ruby-version
+check_release_copy clients/algoliasearch-client-swift/.github/workflows/release.yml 'ruby-version: ([0-9.]+)' .ruby-version
+check_release_copy clients/algoliasearch-client-csharp/.github/workflows/release.yml 'dotnet-version: ([0-9.]+)' .csharp-version
+
+# the swift images of the linux swift jobs, each annotated with the config file it follows; a missing digest
+# fails as well, the regex requires it
+check_release_copy .github/workflows/check.yml 'swift:([0-9.]+)-[a-z]+@sha256:[a-f0-9]{64} # config/\.swift-ci-version' .swift-ci-version
+check_release_copy .github/workflows/check.yml 'swift:([0-9.]+)-[a-z]+@sha256:[a-f0-9]{64} # config/\.swift-version' .swift-version
 
 # no config/.*-version file governs these two, renovate owns their versions
 check_digest Dockerfile.base composer

@@ -28,7 +28,7 @@ export function create{{#lambda.titlecase}}{{clientName}}{{/lambda.titlecase}}({
       version: apiClientVersion,
     }),
     baseHeaders: {
-      'content-type': 'text/plain',
+      'content-type': '{{#isAgentStudioClient}}application/json{{/isAgentStudioClient}}{{^isAgentStudioClient}}text/plain{{/isAgentStudioClient}}',
       ...auth.headers(),
       ...options.baseHeaders,
     },

@@ -213,6 +213,12 @@ module Algolia
 
       attr_accessor :re_ranking_apply_filter
 
+      # Whether [Dynamic Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking) runs concurrently with Personalization.  Dynamic Re-Ranking isn't applied when `distinct` > 1, even if `allowReRankingOnPersonalization` is `true`.
+      attr_accessor :allow_re_ranking_on_personalization
+
+      # Whether to disable NeuralSearch for this search.
+      attr_accessor :disable_neural_search
+
       # Facet name.
       attr_accessor :facet
 
@@ -305,6 +311,8 @@ module Algolia
           :rendering_content => :renderingContent,
           :enable_re_ranking => :enableReRanking,
           :re_ranking_apply_filter => :reRankingApplyFilter,
+          :allow_re_ranking_on_personalization => :allowReRankingOnPersonalization,
+          :disable_neural_search => :disableNeuralSearch,
           :facet => :facet,
           :index_name => :indexName,
           :facet_query => :facetQuery,
@@ -399,6 +407,8 @@ module Algolia
           :rendering_content => :"RenderingContent",
           :enable_re_ranking => :"Boolean",
           :re_ranking_apply_filter => :"ReRankingApplyFilter",
+          :allow_re_ranking_on_personalization => :"Boolean",
+          :disable_neural_search => :"Boolean",
           :facet => :"String",
           :index_name => :"String",
           :facet_query => :"String",
@@ -781,6 +791,14 @@ module Algolia
           self.re_ranking_apply_filter = attributes[:re_ranking_apply_filter]
         end
 
+        if attributes.key?(:allow_re_ranking_on_personalization)
+          self.allow_re_ranking_on_personalization = attributes[:allow_re_ranking_on_personalization]
+        end
+
+        if attributes.key?(:disable_neural_search)
+          self.disable_neural_search = attributes[:disable_neural_search]
+        end
+
         if attributes.key?(:facet)
           self.facet = attributes[:facet]
         else
@@ -888,6 +906,8 @@ module Algolia
           rendering_content == other.rendering_content &&
           enable_re_ranking == other.enable_re_ranking &&
           re_ranking_apply_filter == other.re_ranking_apply_filter &&
+          allow_re_ranking_on_personalization == other.allow_re_ranking_on_personalization &&
+          disable_neural_search == other.disable_neural_search &&
           facet == other.facet &&
           index_name == other.index_name &&
           facet_query == other.facet_query &&
@@ -980,6 +1000,8 @@ module Algolia
           rendering_content,
           enable_re_ranking,
           re_ranking_apply_filter,
+          allow_re_ranking_on_personalization,
+          disable_neural_search,
           facet,
           index_name,
           facet_query,

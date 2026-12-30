@@ -33,10 +33,14 @@ import org.json4s._
   *
   * @param objectID
   *   The objectID of the composition which generated this result set.
+  * @param nbInnerQueries
+  *   Number of inner queries from the composition run that contributed to billing. It is not the direct amount of
+  *   search requests billed but is used to calculate that value.
   */
 case class CompositionRunSearchResponse(
     objectID: String,
     appliedRules: Option[Seq[CompositionRunAppliedRules]] = scala.None,
+    nbInnerQueries: Option[Int] = scala.None,
     additionalProperties: Option[List[JField]] = None
 )
 
@@ -52,7 +56,7 @@ class CompositionRunSearchResponseSerializer extends Serializer[CompositionRunSe
           val mf = manifest[CompositionRunSearchResponse]
           val obj = Extraction.extract[CompositionRunSearchResponse](jobject)(formats, mf)
 
-          val fields = Set("objectID", "appliedRules")
+          val fields = Set("objectID", "appliedRules", "nbInnerQueries")
           val extraProperties = jobject removeField {
             case (name, _) if fields.contains(name) => true
             case _                                  => false

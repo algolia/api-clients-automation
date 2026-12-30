@@ -95,6 +95,8 @@ final class SearchForFacets {
     this.renderingContent,
     this.enableReRanking,
     this.reRankingApplyFilter,
+    this.allowReRankingOnPersonalization,
+    this.disableNeuralSearch,
     required this.facet,
     required this.indexName,
     this.facetQuery,
@@ -438,6 +440,14 @@ final class SearchForFacets {
   @JsonKey(name: r'reRankingApplyFilter')
   final dynamic reRankingApplyFilter;
 
+  /// Whether [Dynamic Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking) runs concurrently with Personalization.  Dynamic Re-Ranking isn't applied when `distinct` > 1, even if `allowReRankingOnPersonalization` is `true`.
+  @JsonKey(name: r'allowReRankingOnPersonalization')
+  final bool? allowReRankingOnPersonalization;
+
+  /// Whether to disable NeuralSearch for this search.
+  @JsonKey(name: r'disableNeuralSearch')
+  final bool? disableNeuralSearch;
+
   /// Facet name.
   @JsonKey(name: r'facet')
   final String facet;
@@ -540,6 +550,9 @@ final class SearchForFacets {
           other.renderingContent == renderingContent &&
           other.enableReRanking == enableReRanking &&
           other.reRankingApplyFilter == reRankingApplyFilter &&
+          other.allowReRankingOnPersonalization ==
+              allowReRankingOnPersonalization &&
+          other.disableNeuralSearch == disableNeuralSearch &&
           other.facet == facet &&
           other.indexName == indexName &&
           other.facetQuery == facetQuery &&
@@ -548,6 +561,7 @@ final class SearchForFacets {
 
   @override
   int get hashCode =>
+      0 +
       params.hashCode +
       query.hashCode +
       similarQuery.hashCode +
@@ -623,6 +637,8 @@ final class SearchForFacets {
       renderingContent.hashCode +
       enableReRanking.hashCode +
       (reRankingApplyFilter == null ? 0 : reRankingApplyFilter.hashCode) +
+      allowReRankingOnPersonalization.hashCode +
+      disableNeuralSearch.hashCode +
       facet.hashCode +
       indexName.hashCode +
       facetQuery.hashCode +

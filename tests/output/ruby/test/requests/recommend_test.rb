@@ -23,6 +23,77 @@ class TestRecommendClient < Test::Unit::TestCase
     assert_equal(JSON.parse("{}"), JSON.parse(req.body))
   end
 
+  # batch recommend rules for trending items with request scopes
+  def test_batch_recommend_rules1
+    req = @client.batch_recommend_rules_with_http_info(
+      "indexName",
+      "trending-items",
+      [
+        Algolia::Recommend::RecommendRule.new(
+          algolia_object_id: "global-rule",
+          condition: Algolia::Recommend::Condition.new(
+            request_scope: Algolia::Recommend::GlobalRequestScope.new(global: true)
+          ),
+          consequence: Algolia::Recommend::Consequence.new(
+            promote: [Algolia::Recommend::PromoteConsequenceObject.new(algolia_object_id: "item-1", position: 0)]
+          )
+        ),
+        Algolia::Recommend::RecommendRule.new(
+          algolia_object_id: "facet-rule",
+          condition: Algolia::Recommend::Condition.new(
+            context: "mobile",
+            request_scope: Algolia::Recommend::FacetRequestScope.new(facet_name: "brand", facet_value: "acme")
+          ),
+          consequence: Algolia::Recommend::Consequence.new(
+            hide: [Algolia::Recommend::HideConsequenceObject.new(algolia_object_id: "item-2")],
+            params: Algolia::Recommend::ParamsConsequence.new(filters: "inStock:true")
+          )
+        )
+      ]
+    )
+
+    assert_equal(:post, req.method)
+    assert_equal("/1/indexes/indexName/trending-items/recommend/rules/batch", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(
+      JSON.parse(
+        "[{\"objectID\":\"global-rule\",\"condition\":{\"requestScope\":{\"global\":true}},\"consequence\":{\"promote\":[{\"objectID\":\"item-1\",\"position\":0}]}},{\"objectID\":\"facet-rule\",\"condition\":{\"context\":\"mobile\",\"requestScope\":{\"facetName\":\"brand\",\"facetValue\":\"acme\"}},\"consequence\":{\"hide\":[{\"objectID\":\"item-2\"}],\"params\":{\"filters\":\"inStock:true\"}}}]"
+      ),
+      JSON.parse(req.body)
+    )
+  end
+
+  # batch recommend rules for looking similar
+  def test_batch_recommend_rules2
+    req = @client.batch_recommend_rules_with_http_info(
+      "indexName",
+      "looking-similar",
+      [
+        Algolia::Recommend::RecommendRule.new(
+          algolia_object_id: "looking-similar-rule",
+          condition: Algolia::Recommend::Condition.new(filters: "brand:acme"),
+          consequence: Algolia::Recommend::Consequence.new(
+            params: Algolia::Recommend::ParamsConsequence.new(
+              automatic_facet_filters: [Algolia::Recommend::AutoFacetFilter.new(facet: "category", negative: false)]
+            )
+          )
+        )
+      ]
+    )
+
+    assert_equal(:post, req.method)
+    assert_equal("/1/indexes/indexName/looking-similar/recommend/rules/batch", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(
+      JSON.parse(
+        "[{\"objectID\":\"looking-similar-rule\",\"condition\":{\"filters\":\"brand:acme\"},\"consequence\":{\"params\":{\"automaticFacetFilters\":[{\"facet\":\"category\",\"negative\":false}]}}}]"
+      ),
+      JSON.parse(req.body)
+    )
+  end
+
   # allow del method for a custom path with minimal parameters
   def test_custom_delete
     req = @client.custom_delete_with_http_info("test/minimal")
@@ -41,7 +112,7 @@ class TestRecommendClient < Test::Unit::TestCase
 
     assert_equal(:delete, req.method)
     assert_equal("/test/all", req.path)
-    assert_equal({:"query" => "parameters"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
 
     assert(req.body.nil?, "body is not nil")
@@ -65,7 +136,7 @@ class TestRecommendClient < Test::Unit::TestCase
 
     assert_equal(:get, req.method)
     assert_equal("/test/all", req.path)
-    assert_equal({:"query" => "parameters%20with%20space"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters%20with%20space"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
 
     assert(req.body.nil?, "body is not nil")
@@ -88,11 +159,11 @@ class TestRecommendClient < Test::Unit::TestCase
     assert_equal(:get, req.method)
     assert_equal("/test/all", req.path)
     assert_equal(
-      {:"query" => "parameters%20with%20space", :"and%20an%20array" => "array%2Cwith%20spaces"}.to_a,
+      {"query": "parameters%20with%20space", "and%20an%20array": "array%2Cwith%20spaces"}.to_a,
       req.query_params.to_a
     )
     assert(
-      ({:"x-header-1" => "spaces are left alone"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
+      ({"x-header-1": "spaces are left alone"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
       req.headers.to_s
     )
 
@@ -116,7 +187,7 @@ class TestRecommendClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/all", req.path)
-    assert_equal({:"query" => "parameters"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"body\":\"parameters\"}"), JSON.parse(req.body))
   end
@@ -132,7 +203,7 @@ class TestRecommendClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "myQueryParameter"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "myQueryParameter"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
   end
@@ -148,7 +219,7 @@ class TestRecommendClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "parameters", :"query2" => "myQueryParameter"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters", "query2": "myQueryParameter"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
   end
@@ -164,9 +235,9 @@ class TestRecommendClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "parameters"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters"}.to_a, req.query_params.to_a)
     assert(
-      ({:"x-algolia-api-key" => "ALGOLIA_API_KEY"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
+      ({"x-algolia-api-key": "ALGOLIA_API_KEY"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
       req.headers.to_s
     )
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
@@ -183,9 +254,9 @@ class TestRecommendClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "parameters"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters"}.to_a, req.query_params.to_a)
     assert(
-      ({:"x-algolia-api-key" => "ALGOLIA_API_KEY"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
+      ({"x-algolia-api-key": "ALGOLIA_API_KEY"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
       req.headers.to_s
     )
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
@@ -202,7 +273,7 @@ class TestRecommendClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "parameters", :"isItWorking" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters", "isItWorking": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
   end
@@ -218,7 +289,7 @@ class TestRecommendClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "parameters", :"myParam" => "2"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters", "myParam": "2"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
   end
@@ -234,7 +305,7 @@ class TestRecommendClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "parameters", :"myParam" => "b%20and%20c%2Cd"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters", "myParam": "b%20and%20c%2Cd"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
   end
@@ -250,7 +321,7 @@ class TestRecommendClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "parameters", :"myParam" => "true%2Ctrue%2Cfalse"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters", "myParam": "true%2Ctrue%2Cfalse"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
   end
@@ -266,7 +337,7 @@ class TestRecommendClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "parameters", :"myParam" => "1%2C2"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters", "myParam": "1%2C2"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
   end
@@ -288,7 +359,7 @@ class TestRecommendClient < Test::Unit::TestCase
 
     assert_equal(:put, req.method)
     assert_equal("/test/all", req.path)
-    assert_equal({:"query" => "parameters"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"body\":\"parameters\"}"), JSON.parse(req.body))
   end
@@ -311,6 +382,30 @@ class TestRecommendClient < Test::Unit::TestCase
 
     assert_equal(:get, req.method)
     assert_equal("/1/indexes/indexName/related-products/recommend/rules/objectID", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+
+    assert(req.body.nil?, "body is not nil")
+  end
+
+  # get recommend rule for trending items
+  def test_get_recommend_rule1
+    req = @client.get_recommend_rule_with_http_info("indexName", "trending-items", "objectID")
+
+    assert_equal(:get, req.method)
+    assert_equal("/1/indexes/indexName/trending-items/recommend/rules/objectID", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+
+    assert(req.body.nil?, "body is not nil")
+  end
+
+  # get recommend rule for looking similar
+  def test_get_recommend_rule2
+    req = @client.get_recommend_rule_with_http_info("indexName", "looking-similar", "objectID")
+
+    assert_equal(:get, req.method)
+    assert_equal("/1/indexes/indexName/looking-similar/recommend/rules/objectID", req.path)
     assert_equal({}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
 
@@ -378,7 +473,7 @@ class TestRecommendClient < Test::Unit::TestCase
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(
       JSON.parse(
-        "{\"requests\":[{\"indexName\":\"cts_e2e_browse\",\"objectID\":\"\u00C6on Flux\",\"model\":\"related-products\",\"threshold\":20.0,\"maxRecommendations\":2}]}"
+        "{\"requests\":[{\"indexName\":\"cts_e2e_browse\",\"objectID\":\"Æon Flux\",\"model\":\"related-products\",\"threshold\":20.0,\"maxRecommendations\":2}]}"
       ),
       JSON.parse(req.body)
     )
@@ -486,8 +581,76 @@ class TestRecommendClient < Test::Unit::TestCase
     )
   end
 
-  # get multiple recommendations with minimal parameters
+  # get recommendations for recommended-for-you model with minimal parameters
   def test_get_recommendations5
+    req = @client.get_recommendations_with_http_info(
+      Algolia::Recommend::GetRecommendationsParams.new(
+        requests: [
+          Algolia::Recommend::RecommendedForYouQuery.new(
+            index_name: "indexName",
+            model: "recommended-for-you",
+            threshold: 0.0,
+            query_parameters: Algolia::Recommend::RecommendedForYouQueryParameters.new(user_token: "user-1")
+          )
+        ]
+      )
+    )
+
+    assert_equal(:post, req.method)
+    assert_equal("/1/indexes/*/recommendations", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(
+      JSON.parse(
+        "{\"requests\":[{\"indexName\":\"indexName\",\"model\":\"recommended-for-you\",\"threshold\":0.0,\"queryParameters\":{\"userToken\":\"user-1\"}}]}"
+      ),
+      JSON.parse(req.body)
+    )
+  end
+
+  # get recommendations for recommended-for-you model with all parameters
+  def test_get_recommendations6
+    req = @client.get_recommendations_with_http_info(
+      Algolia::Recommend::GetRecommendationsParams.new(
+        requests: [
+          Algolia::Recommend::RecommendedForYouQuery.new(
+            index_name: "indexName",
+            model: "recommended-for-you",
+            threshold: 42.1,
+            max_recommendations: 10,
+            query_parameters: Algolia::Recommend::RecommendedForYouQueryParameters.new(
+              user_token: "user-1",
+              filters: "category:shoes",
+              facet_filters: ["brand:apple"],
+              numeric_filters: ["price<100"],
+              tag_filters: ["new"],
+              attributes_to_retrieve: ["name", "price"],
+              analytics: true,
+              click_analytics: true,
+              analytics_tags: ["home-page"],
+              enable_rules: true,
+              rule_contexts: ["home-page"],
+              get_ranking_info: true
+            )
+          )
+        ]
+      )
+    )
+
+    assert_equal(:post, req.method)
+    assert_equal("/1/indexes/*/recommendations", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(
+      JSON.parse(
+        "{\"requests\":[{\"indexName\":\"indexName\",\"model\":\"recommended-for-you\",\"threshold\":42.1,\"maxRecommendations\":10,\"queryParameters\":{\"userToken\":\"user-1\",\"filters\":\"category:shoes\",\"facetFilters\":[\"brand:apple\"],\"numericFilters\":[\"price<100\"],\"tagFilters\":[\"new\"],\"attributesToRetrieve\":[\"name\",\"price\"],\"analytics\":true,\"clickAnalytics\":true,\"analyticsTags\":[\"home-page\"],\"enableRules\":true,\"ruleContexts\":[\"home-page\"],\"getRankingInfo\":true}}]}"
+      ),
+      JSON.parse(req.body)
+    )
+  end
+
+  # get multiple recommendations with minimal parameters
+  def test_get_recommendations7
     req = @client.get_recommendations_with_http_info(
       Algolia::Recommend::GetRecommendationsParams.new(
         requests: [
@@ -520,7 +683,7 @@ class TestRecommendClient < Test::Unit::TestCase
   end
 
   # get multiple recommendations with all parameters
-  def test_get_recommendations6
+  def test_get_recommendations8
     req = @client.get_recommendations_with_http_info(
       Algolia::Recommend::GetRecommendationsParams.new(
         requests: [
@@ -571,7 +734,7 @@ class TestRecommendClient < Test::Unit::TestCase
   end
 
   # get frequently bought together recommendations
-  def test_get_recommendations7
+  def test_get_recommendations9
     req = @client.get_recommendations_with_http_info(
       Algolia::Recommend::GetRecommendationsParams.new(
         requests: [
@@ -603,6 +766,28 @@ class TestRecommendClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/1/indexes/indexName/related-products/recommend/rules/search", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(JSON.parse("{}"), JSON.parse(req.body))
+  end
+
+  # search recommend rules for trending items
+  def test_search_recommend_rules1
+    req = @client.search_recommend_rules_with_http_info("indexName", "trending-items")
+
+    assert_equal(:post, req.method)
+    assert_equal("/1/indexes/indexName/trending-items/recommend/rules/search", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(JSON.parse("{}"), JSON.parse(req.body))
+  end
+
+  # search recommend rules for looking similar
+  def test_search_recommend_rules2
+    req = @client.search_recommend_rules_with_http_info("indexName", "looking-similar")
+
+    assert_equal(:post, req.method)
+    assert_equal("/1/indexes/indexName/looking-similar/recommend/rules/search", req.path)
     assert_equal({}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{}"), JSON.parse(req.body))

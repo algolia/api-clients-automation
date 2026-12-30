@@ -99,10 +99,7 @@ class TestSearchClient < Test::Unit::TestCase
     assert_equal(:post, req.method)
     assert_equal("/1/clusters/mapping", req.path)
     assert_equal({}.to_a, req.query_params.to_a)
-    assert(
-      ({:"x-algolia-user-id" => "user42"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
-      req.headers.to_s
-    )
+    assert(({"x-algolia-user-id": "user42"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"cluster\":\"d4242-eu\"}"), JSON.parse(req.body))
   end
 
@@ -117,7 +114,7 @@ class TestSearchClient < Test::Unit::TestCase
     assert_equal("/1/clusters/mapping", req.path)
     assert_equal({}.to_a, req.query_params.to_a)
     assert(
-      ({:"x-algolia-user-id" => "user id with spaces"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
+      ({"x-algolia-user-id": "user id with spaces"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
       req.headers.to_s
     )
     assert_equal(JSON.parse("{\"cluster\":\"cluster with spaces\"}"), JSON.parse(req.body))
@@ -271,10 +268,7 @@ class TestSearchClient < Test::Unit::TestCase
     assert_equal(:post, req.method)
     assert_equal("/1/clusters/mapping/batch", req.path)
     assert_equal({}.to_a, req.query_params.to_a)
-    assert(
-      ({:"x-algolia-user-id" => "userID"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
-      req.headers.to_s
-    )
+    assert(({"x-algolia-user-id": "userID"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"cluster\":\"theCluster\",\"users\":[\"user1\",\"user2\"]}"), JSON.parse(req.body))
   end
 
@@ -469,7 +463,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:delete, req.method)
     assert_equal("/test/all", req.path)
-    assert_equal({:"query" => "parameters"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
 
     assert(req.body.nil?, "body is not nil")
@@ -493,7 +487,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:get, req.method)
     assert_equal("/test/all", req.path)
-    assert_equal({:"query" => "parameters%20with%20space"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters%20with%20space"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
 
     assert(req.body.nil?, "body is not nil")
@@ -516,11 +510,11 @@ class TestSearchClient < Test::Unit::TestCase
     assert_equal(:get, req.method)
     assert_equal("/test/all", req.path)
     assert_equal(
-      {:"query" => "parameters%20with%20space", :"and%20an%20array" => "array%2Cwith%20spaces"}.to_a,
+      {"query": "parameters%20with%20space", "and%20an%20array": "array%2Cwith%20spaces"}.to_a,
       req.query_params.to_a
     )
     assert(
-      ({:"x-header-1" => "spaces are left alone"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
+      ({"x-header-1": "spaces are left alone"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
       req.headers.to_s
     )
 
@@ -544,7 +538,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/all", req.path)
-    assert_equal({:"query" => "parameters"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"body\":\"parameters\"}"), JSON.parse(req.body))
   end
@@ -560,7 +554,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "myQueryParameter"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "myQueryParameter"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
   end
@@ -576,7 +570,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "parameters", :"query2" => "myQueryParameter"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters", "query2": "myQueryParameter"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
   end
@@ -592,9 +586,9 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "parameters"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters"}.to_a, req.query_params.to_a)
     assert(
-      ({:"x-algolia-api-key" => "ALGOLIA_API_KEY"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
+      ({"x-algolia-api-key": "ALGOLIA_API_KEY"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
       req.headers.to_s
     )
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
@@ -611,9 +605,9 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "parameters"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters"}.to_a, req.query_params.to_a)
     assert(
-      ({:"x-algolia-api-key" => "ALGOLIA_API_KEY"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
+      ({"x-algolia-api-key": "ALGOLIA_API_KEY"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
       req.headers.to_s
     )
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
@@ -630,7 +624,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "parameters", :"isItWorking" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters", "isItWorking": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
   end
@@ -646,7 +640,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "parameters", :"myParam" => "2"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters", "myParam": "2"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
   end
@@ -662,7 +656,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "parameters", :"myParam" => "b%20and%20c%2Cd"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters", "myParam": "b%20and%20c%2Cd"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
   end
@@ -678,7 +672,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "parameters", :"myParam" => "true%2Ctrue%2Cfalse"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters", "myParam": "true%2Ctrue%2Cfalse"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
   end
@@ -694,7 +688,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/test/requestOptions", req.path)
-    assert_equal({:"query" => "parameters", :"myParam" => "1%2C2"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters", "myParam": "1%2C2"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"facet\":\"filters\"}"), JSON.parse(req.body))
   end
@@ -716,7 +710,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:put, req.method)
     assert_equal("/test/all", req.path)
-    assert_equal({:"query" => "parameters"}.to_a, req.query_params.to_a)
+    assert_equal({"query": "parameters"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"body\":\"parameters\"}"), JSON.parse(req.body))
   end
@@ -886,7 +880,7 @@ class TestSearchClient < Test::Unit::TestCase
     assert_equal(:get, req.method)
     assert_equal("/1/logs", req.path)
     assert_equal(
-      {:"offset" => "5", :"length" => "10", :"indexName" => "theIndexName", :"type" => "all"}.to_a,
+      {"offset": "5", "length": "10", "indexName": "theIndexName", "type": "all"}.to_a,
       req.query_params.to_a
     )
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
@@ -900,7 +894,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:get, req.method)
     assert_equal("/1/indexes/theIndexName/uniqueID", req.path)
-    assert_equal({:"attributesToRetrieve" => "attr1%2Cattr2"}.to_a, req.query_params.to_a)
+    assert_equal({"attributesToRetrieve": "attr1%2Cattr2"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
 
     assert(req.body.nil?, "body is not nil")
@@ -1003,7 +997,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:get, req.method)
     assert_equal("/1/indexes/cts_e2e_settings/settings", req.path)
-    assert_equal({:"getVersion" => "2"}.to_a, req.query_params.to_a)
+    assert_equal({"getVersion": "2"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
 
     assert(req.body.nil?, "body is not nil")
@@ -1099,7 +1093,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:get, req.method)
     assert_equal("/1/clusters/mapping/pending", req.path)
-    assert_equal({:"getClusters" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"getClusters": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
 
     assert(req.body.nil?, "body is not nil")
@@ -1147,7 +1141,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:get, req.method)
     assert_equal("/1/indexes", req.path)
-    assert_equal({:"page" => "8", :"hitsPerPage" => "3"}.to_a, req.query_params.to_a)
+    assert_equal({"page": "8", "hitsPerPage": "3"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
 
     assert(req.body.nil?, "body is not nil")
@@ -1171,7 +1165,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:get, req.method)
     assert_equal("/1/clusters/mapping", req.path)
-    assert_equal({:"page" => "8", :"hitsPerPage" => "100"}.to_a, req.query_params.to_a)
+    assert_equal({"page": "8", "hitsPerPage": "100"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
 
     assert(req.body.nil?, "body is not nil")
@@ -1503,7 +1497,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:put, req.method)
     assert_equal("/1/indexes/indexName/rules/id1", req.path)
-    assert_equal({:"forwardToReplicas" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"forwardToReplicas": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(
       JSON.parse(
@@ -1785,8 +1779,34 @@ class TestSearchClient < Test::Unit::TestCase
     )
   end
 
-  # query match
+  # disable neural search in consequence params
   def test_save_rule12
+    req = @client.save_rule_with_http_info(
+      "indexName",
+      "neural-rule",
+      Algolia::Search::Rule.new(
+        algolia_object_id: "neural-rule",
+        conditions: [Algolia::Search::Condition.new(pattern: "neural", anchoring: "startsWith")],
+        consequence: Algolia::Search::Consequence.new(
+          params: Algolia::Search::ConsequenceParams.new(disable_neural_search: true)
+        )
+      )
+    )
+
+    assert_equal(:put, req.method)
+    assert_equal("/1/indexes/indexName/rules/neural-rule", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(
+      JSON.parse(
+        "{\"objectID\":\"neural-rule\",\"conditions\":[{\"pattern\":\"neural\",\"anchoring\":\"startsWith\"}],\"consequence\":{\"params\":{\"disableNeuralSearch\":true}}}"
+      ),
+      JSON.parse(req.body)
+    )
+  end
+
+  # query match
+  def test_save_rule13
     req = @client.save_rule_with_http_info(
       "indexName",
       "tagged-brand-rule",
@@ -1818,7 +1838,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # dynamic filtering
-  def test_save_rule13
+  def test_save_rule14
     req = @client.save_rule_with_http_info(
       "indexName",
       "color-facets",
@@ -1846,7 +1866,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # hide hits
-  def test_save_rule14
+  def test_save_rule15
     req = @client.save_rule_with_http_info(
       "indexName",
       "hide-12345",
@@ -1872,7 +1892,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # one rule per facet
-  def test_save_rule15
+  def test_save_rule16
     req = @client.save_rule_with_http_info(
       "indexName",
       "red-color",
@@ -1901,7 +1921,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # numerical filters
-  def test_save_rule16
+  def test_save_rule17
     req = @client.save_rule_with_http_info(
       "indexName",
       "cheap",
@@ -1930,7 +1950,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # negative filters
-  def test_save_rule17
+  def test_save_rule18
     req = @client.save_rule_with_http_info(
       "indexName",
       "gluten-free-rule",
@@ -1961,7 +1981,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # positive filters
-  def test_save_rule18
+  def test_save_rule19
     req = @client.save_rule_with_http_info(
       "indexName",
       "diet-rule",
@@ -1992,7 +2012,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # conditionless
-  def test_save_rule19
+  def test_save_rule20
     req = @client.save_rule_with_http_info(
       "indexName",
       "diet-rule",
@@ -2022,7 +2042,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # contextual
-  def test_save_rule20
+  def test_save_rule21
     req = @client.save_rule_with_http_info(
       "indexName",
       "a-rule-id",
@@ -2048,7 +2068,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # saveRule always active rule
-  def test_save_rule21
+  def test_save_rule22
     req = @client.save_rule_with_http_info(
       "indexName",
       "a-rule-id",
@@ -2074,7 +2094,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # one sided validity
-  def test_save_rule22
+  def test_save_rule23
     req = @client.save_rule_with_http_info(
       "indexName",
       "a-rule-id",
@@ -2125,7 +2145,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/1/indexes/%3CYOUR_INDEX_NAME%3E/rules/batch", req.path)
-    assert_equal({:"forwardToReplicas" => "false", :"clearExistingRules" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"forwardToReplicas": "false", "clearExistingRules": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(
       JSON.parse(
@@ -2180,7 +2200,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/1/indexes/%3CYOUR_INDEX_NAME%3E/rules/batch", req.path)
-    assert_equal({:"forwardToReplicas" => "true", :"clearExistingRules" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"forwardToReplicas": "true", "clearExistingRules": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(
       JSON.parse(
@@ -2275,7 +2295,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:put, req.method)
     assert_equal("/1/indexes/indexName/synonyms/id1", req.path)
-    assert_equal({:"forwardToReplicas" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"forwardToReplicas": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(
       JSON.parse("{\"objectID\":\"id1\",\"type\":\"synonym\",\"synonyms\":[\"car\",\"vehicule\",\"auto\"]}"),
@@ -2306,7 +2326,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/1/indexes/%3CYOUR_INDEX_NAME%3E/synonyms/batch", req.path)
-    assert_equal({:"forwardToReplicas" => "true", :"replaceExistingSynonyms" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"forwardToReplicas": "true", "replaceExistingSynonyms": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(
       JSON.parse(
@@ -2953,7 +2973,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:post, req.method)
     assert_equal("/1/indexes/cts_e2e_browse/rules/search", req.path)
-    assert_equal({:"x-algolia-request-id" => "CtsE2eQry11"}.to_a, req.query_params.to_a)
+    assert_equal({"x-algolia-request-id": "CtsE2eQry11"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert(
       req.headers.keys.none? { |k| k.to_s.casecmp?("request-id") },
@@ -4415,7 +4435,7 @@ class TestSearchClient < Test::Unit::TestCase
     assert_equal("/1/indexes/indexName/query", req.path)
     assert_equal({}.to_a, req.query_params.to_a)
     assert(
-      ({:"x-forwarded-for" => "XX.XXX.XXX.XXX"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
+      ({"x-forwarded-for": "XX.XXX.XXX.XXX"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
       req.headers.to_s
     )
     assert_equal(JSON.parse("{\"query\":\"query\",\"aroundLatLngViaIP\":true}"), JSON.parse(req.body))
@@ -4433,7 +4453,7 @@ class TestSearchClient < Test::Unit::TestCase
     assert_equal("/1/indexes/indexName/query", req.path)
     assert_equal({}.to_a, req.query_params.to_a)
     assert(
-      ({:"x-forwarded-for" => "XX.XXX.XXX.XXX"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
+      ({"x-forwarded-for": "XX.XXX.XXX.XXX"}.transform_keys(&:to_s).to_a - req.headers.to_a).empty?,
       req.headers.to_s
     )
     assert_equal(JSON.parse("{}"), JSON.parse(req.body))
@@ -5138,8 +5158,22 @@ class TestSearchClient < Test::Unit::TestCase
     assert_equal(JSON.parse("{\"query\":\"query\",\"enableReRanking\":false}"), JSON.parse(req.body))
   end
 
-  # with algolia user id
+  # set_disable_neural_search
   def test_search_single_index135
+    req = @client.search_single_index_with_http_info(
+      "indexName",
+      Algolia::Search::SearchParamsObject.new(query: "query", disable_neural_search: true)
+    )
+
+    assert_equal(:post, req.method)
+    assert_equal("/1/indexes/indexName/query", req.path)
+    assert_equal({}.to_a, req.query_params.to_a)
+    assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
+    assert_equal(JSON.parse("{\"query\":\"query\",\"disableNeuralSearch\":true}"), JSON.parse(req.body))
+  end
+
+  # with algolia user id
+  def test_search_single_index136
     req = @client.search_single_index_with_http_info(
       "indexName",
       Algolia::Search::SearchParamsObject.new(query: "query"),
@@ -5154,7 +5188,7 @@ class TestSearchClient < Test::Unit::TestCase
   end
 
   # mcm with algolia user id
-  def test_search_single_index136
+  def test_search_single_index137
     req = @client.search_single_index_with_http_info(
       "playlists",
       Algolia::Search::SearchParamsObject.new(query: "peace"),
@@ -5245,7 +5279,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:put, req.method)
     assert_equal("/1/indexes/cts_e2e_settings/settings", req.path)
-    assert_equal({:"forwardToReplicas" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"forwardToReplicas": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"paginationLimitedTo\":10,\"typoTolerance\":\"false\"}"), JSON.parse(req.body))
   end
@@ -5260,7 +5294,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:put, req.method)
     assert_equal("/1/indexes/theIndexName/settings", req.path)
-    assert_equal({:"forwardToReplicas" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"forwardToReplicas": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"typoTolerance\":true}"), JSON.parse(req.body))
   end
@@ -5275,7 +5309,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:put, req.method)
     assert_equal("/1/indexes/theIndexName/settings", req.path)
-    assert_equal({:"forwardToReplicas" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"forwardToReplicas": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"typoTolerance\":\"min\"}"), JSON.parse(req.body))
   end
@@ -5290,7 +5324,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:put, req.method)
     assert_equal("/1/indexes/theIndexName/settings", req.path)
-    assert_equal({:"forwardToReplicas" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"forwardToReplicas": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"ignorePlurals\":true}"), JSON.parse(req.body))
   end
@@ -5305,7 +5339,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:put, req.method)
     assert_equal("/1/indexes/theIndexName/settings", req.path)
-    assert_equal({:"forwardToReplicas" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"forwardToReplicas": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"ignorePlurals\":[\"fr\"]}"), JSON.parse(req.body))
   end
@@ -5320,7 +5354,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:put, req.method)
     assert_equal("/1/indexes/theIndexName/settings", req.path)
-    assert_equal({:"forwardToReplicas" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"forwardToReplicas": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"removeStopWords\":true}"), JSON.parse(req.body))
   end
@@ -5335,7 +5369,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:put, req.method)
     assert_equal("/1/indexes/theIndexName/settings", req.path)
-    assert_equal({:"forwardToReplicas" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"forwardToReplicas": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"removeStopWords\":[\"fr\"]}"), JSON.parse(req.body))
   end
@@ -5346,7 +5380,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:put, req.method)
     assert_equal("/1/indexes/theIndexName/settings", req.path)
-    assert_equal({:"forwardToReplicas" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"forwardToReplicas": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"distinct\":true}"), JSON.parse(req.body))
   end
@@ -5357,7 +5391,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:put, req.method)
     assert_equal("/1/indexes/theIndexName/settings", req.path)
-    assert_equal({:"forwardToReplicas" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"forwardToReplicas": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"distinct\":1}"), JSON.parse(req.body))
   end
@@ -5901,7 +5935,7 @@ class TestSearchClient < Test::Unit::TestCase
 
     assert_equal(:put, req.method)
     assert_equal("/1/indexes/theIndexName/settings", req.path)
-    assert_equal({:"forwardToReplicas" => "true"}.to_a, req.query_params.to_a)
+    assert_equal({"forwardToReplicas": "true"}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
     assert_equal(JSON.parse("{\"searchableAttributes\":[\"name\",\"description\"]}"), JSON.parse(req.body))
   end
@@ -6128,7 +6162,7 @@ class TestSearchClient < Test::Unit::TestCase
         sort_facet_values_by: "date",
         typo_tolerance: false,
         unretrievable_attributes: ["foo"],
-        user_data: {:"user" => "data"}
+        user_data: {'user': "data"}
       )
     )
 
@@ -6619,7 +6653,7 @@ class TestSearchClient < Test::Unit::TestCase
     assert_equal("/1/indexes/theIndexName/settings", req.path)
     assert_equal({}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
-    assert_equal(JSON.parse("{\"snippetEllipsisText\":\"\u2026\"}"), JSON.parse(req.body))
+    assert_equal(JSON.parse("{\"snippetEllipsisText\":\"…\"}"), JSON.parse(req.body))
   end
 
   # enable_restrict_highlight_and_snippet_arrays_by_default
@@ -6847,7 +6881,7 @@ class TestSearchClient < Test::Unit::TestCase
     assert_equal("/1/indexes/theIndexName/settings", req.path)
     assert_equal({}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
-    assert_equal(JSON.parse("{\"keepDiacriticsOnCharacters\":\"\u00F8\u00E9\"}"), JSON.parse(req.body))
+    assert_equal(JSON.parse("{\"keepDiacriticsOnCharacters\":\"øé\"}"), JSON.parse(req.body))
   end
 
   # set_custom_normalization
@@ -6861,7 +6895,7 @@ class TestSearchClient < Test::Unit::TestCase
     assert_equal("/1/indexes/theIndexName/settings", req.path)
     assert_equal({}.to_a, req.query_params.to_a)
     assert(({}.to_a - req.headers.to_a).empty?, req.headers.to_s)
-    assert_equal(JSON.parse("{\"customNormalization\":{\"default\":{\"\u00E4\":\"ae\"}}}"), JSON.parse(req.body))
+    assert_equal(JSON.parse("{\"customNormalization\":{\"default\":{\"ä\":\"ae\"}}}"), JSON.parse(req.body))
   end
 
   # set_querylanguage_both
@@ -7174,7 +7208,7 @@ class TestSearchClient < Test::Unit::TestCase
     req = @client.set_settings_with_http_info(
       "theIndexName",
       Algolia::Search::IndexSettings.new(
-        user_data: {:"extraData" => "This is the custom data that you want to store in your index"}
+        user_data: {'extraData': "This is the custom data that you want to store in your index"}
       )
     )
 

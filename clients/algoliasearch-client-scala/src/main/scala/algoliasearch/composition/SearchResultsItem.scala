@@ -27,6 +27,13 @@
   */
 package algoliasearch.composition
 
+import algoliasearch.composition.Exhaustive
+import algoliasearch.composition.FacetStats
+import algoliasearch.composition.Hit
+import algoliasearch.composition.Redirect
+import algoliasearch.composition.RenderingContent
+import algoliasearch.composition.ResultsCompositionInfoResponse
+
 import org.json4s._
 
 /** SearchResultsItem
@@ -134,7 +141,7 @@ case class SearchResultsItem(
     query: Option[String] = scala.None,
     feedID: Option[String] = scala.None,
     compositions: Map[String, ResultsCompositionInfoResponse]
-)
+) extends FeedResultTrait
 
 class SearchResultsItemSerializer extends Serializer[SearchResultsItem] {
 
@@ -163,8 +170,13 @@ class SearchResultsItemSerializer extends Serializer[SearchResultsItem] {
   override def serialize(implicit format: Formats): PartialFunction[Any, JValue] = { case value: SearchResultsItem =>
     val formats = format - this // remove current serializer from formats to avoid stackoverflow
     val baseObj = Extraction.decompose(value)(formats)
-    baseObj transformField {
-      case JField(name, value) if renamedFields.exists(_._2 == name) => (renamedFields.find(_._2 == name).get._1, value)
+    baseObj match {
+      // Only the top-level fields belong to this class: nested objects have their own serializers.
+      case JObject(fields) =>
+        JObject(fields.map { case JField(name, value) =>
+          JField(renamedFields.collectFirst { case (jsonName, `name`) => jsonName }.getOrElse(name), value)
+        })
+      case other => other
     }
   }
 }

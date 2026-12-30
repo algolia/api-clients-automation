@@ -325,6 +325,12 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/searchParams"
+              },
+              "example": {
+                "query": "myQuery",
+                "facetFilters": [
+                  "tags:algolia"
+                ]
               }
             }
           }
@@ -397,6 +403,25 @@
                 "required": [
                   "requests"
                 ]
+              },
+              "example": {
+                "requests": [
+                  {
+                    "indexName": "theIndexName",
+                    "type": "facet",
+                    "facet": "theFacet",
+                    "facetQuery": "theFacetQuery",
+                    "query": "theQuery",
+                    "maxFacetHits": 50
+                  },
+                  {
+                    "indexName": "theIndexName",
+                    "query": "myQuery",
+                    "hitsPerPage": 50,
+                    "type": "default"
+                  }
+                ],
+                "strategy": "stopIfEnoughMatches"
               }
             }
           }
@@ -490,6 +515,9 @@
                     "$ref": "#/components/schemas/maxFacetHits"
                   }
                 }
+              },
+              "example": {
+                "facetQuery": "stephen"
               }
             }
           }
@@ -547,6 +575,12 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/browseParams"
+              },
+              "example": {
+                "query": "myQuery",
+                "facetFilters": [
+                  "tags:algolia"
+                ]
               }
             }
           }
@@ -1384,6 +1418,23 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/indexSettings"
+              },
+              "example": {
+                "searchableAttributes": [
+                  "brand",
+                  "name",
+                  "categories",
+                  "unordered(description)"
+                ],
+                "customRanking": [
+                  "desc(popularity)"
+                ],
+                "attributesForFaceting": [
+                  "searchable(brand)",
+                  "type",
+                  "categories",
+                  "price"
+                ]
               }
             }
           }
@@ -4495,7 +4546,7 @@
         ],
         "operationId": "replaceAllObjectsWithTransformation",
         "summary": "Replace all records in an index",
-        "description": "Replace all records in your index with a new set of records by using the Transformation pipeline in the Push connector (https://www.algolia.com/doc/guides/sending-and-managing-data/send-and-update-your-data/connectors/push).\n\nThis method replaces all records without downtime. It performs these operations:\n  1. Copy settings, synonyms, and rules from your original index to a temporary index.\n  2. Add your new records to the temporary index.\n  3. Replace your original index with the temporary index.\n\nNotes:\n- Use the `safe` parameter to run these (asynchronous) operations in sequence.\n- If there's an error during one of these steps, the temporary index isn't deleted.\n- This operation is rate-limited.\n- This method creates a temporary index, which temporarily doubles your record count.\n- Algolia doesn't count the three days with the highest number of records toward your monthly usage.\n- If you're on a legacy plan (before July 2020), this method counts two operations toward your usage (in addition to the number of records): `copySettings` and `moveIndex`.\n- The API key you use for this operation must have access to the index `YourIndex` and the temporary index `YourIndex_tmp`.\n",
+        "description": "Replace all records in your index with a new set of records by using the Transformation pipeline in the Push connector (https://www.algolia.com/doc/guides/sending-and-managing-data/send-and-update-your-data/connectors/push).\n\nThis method replaces all records without downtime. It performs these operations:\n  1. Copy settings, synonyms, and rules from your original index to a temporary index.\n  2. Add your new records to the temporary index.\n  3. Replace your original index with the temporary index.\n\nNotes:\n- Use the `safe` parameter to run these (asynchronous) operations in sequence.\n- The method waits for every ingestion event of the pushed records to succeed before replacing your original index. If ingestion of any record batch fails (for example, the event status is `failed` or `critical`), the method throws an error, leaves your original index untouched, and tries to delete the temporary index.\n- This operation is rate-limited.\n- This method creates a temporary index, which temporarily doubles your record count.\n- Algolia doesn't count the three days with the highest number of records toward your monthly usage.\n- If you're on a legacy plan (before July 2020), this method counts two operations toward your usage (in addition to the number of records): `copySettings` and `moveIndex`.\n- The API key you use for this operation must have access to the index `YourIndex` and the temporary index `YourIndex_tmp`.\n",
         "parameters": [
           {
             "in": "query",
@@ -4689,7 +4740,7 @@
           {
             "in": "query",
             "name": "waitForTasks",
-            "description": "Whether to wait until every `batch` task has been processed. This may take longer but is more reliable.",
+            "description": "Whether to wait until every `batch` task has been processed. This may take longer but is more reliable. In Java, pass `waitForTasks` together with `batchSize` or `requestOptions`; there's no overload that takes `waitForTasks` on its own.",
             "required": false,
             "schema": {
               "type": "boolean",
@@ -4788,7 +4839,7 @@
           {
             "in": "query",
             "name": "waitForTasks",
-            "description": "Whether to wait until every `batch` task has been processed. This may take longer but is more reliable.",
+            "description": "Whether to wait until every `batch` task has been processed. This may take longer but is more reliable. When `true`, the method throws an error if the ingestion event of any batch doesn't succeed (for example, its status is `failed` or `critical`).",
             "required": false,
             "schema": {
               "type": "boolean",
@@ -4884,7 +4935,7 @@
           {
             "in": "query",
             "name": "waitForTasks",
-            "description": "Whether to wait until every `batch` task has been processed. This may take longer but is more reliable.",
+            "description": "Whether to wait until every `batch` task has been processed. This may take longer but is more reliable. In Java, pass `waitForTasks` together with `batchSize` or `requestOptions`; there's no overload that takes `waitForTasks` on its own.",
             "required": false,
             "schema": {
               "type": "boolean"
@@ -5097,7 +5148,7 @@
           {
             "in": "query",
             "name": "waitForTasks",
-            "description": "Whether to wait until every `batch` task has been processed. This may take longer but is more reliable.",
+            "description": "Whether to wait until every `batch` task has been processed. This may take longer but is more reliable. When `true`, the method throws an error if the ingestion event of any batch doesn't succeed (for example, its status is `failed` or `critical`).",
             "required": false,
             "schema": {
               "type": "boolean",
@@ -6805,6 +6856,40 @@
           }
         }
       },
+      "allowReRankingOnPersonalization": {
+        "type": "boolean",
+        "description": "Whether [Dynamic Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking) runs concurrently with Personalization.\n\nDynamic Re-Ranking isn't applied when `distinct` > 1, even if `allowReRankingOnPersonalization` is `true`.\n",
+        "default": false,
+        "x-categories": [
+          "Personalization"
+        ]
+      },
+      "searchParamsAllowReRanking": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "allowReRankingOnPersonalization": {
+            "$ref": "#/components/schemas/allowReRankingOnPersonalization"
+          }
+        }
+      },
+      "disableNeuralSearch": {
+        "type": "boolean",
+        "description": "Whether to disable NeuralSearch for this search.",
+        "default": false,
+        "x-categories": [
+          "Query strategy"
+        ]
+      },
+      "searchParamsDisableNeuralSearch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "disableNeuralSearch": {
+            "$ref": "#/components/schemas/disableNeuralSearch"
+          }
+        }
+      },
       "searchParamsObject": {
         "title": "Search parameters as object",
         "description": "Each parameter value, including the `query` must not be larger than 512 bytes.",
@@ -6814,6 +6899,12 @@
           },
           {
             "$ref": "#/components/schemas/indexSettingsAsSearchParams"
+          },
+          {
+            "$ref": "#/components/schemas/searchParamsAllowReRanking"
+          },
+          {
+            "$ref": "#/components/schemas/searchParamsDisableNeuralSearch"
           }
         ]
       },
@@ -8053,7 +8144,7 @@
               "afterDistinct(category)",
               "afterDistinct(searchable(publisher))"
             ],
-            "description": "Attributes used for [faceting](https://www.algolia.com/doc/guides/managing-results/refine-results/faceting).\n\nFacets are attributes that let you categorize search results.\nThey can be used for filtering search results.\nBy default, no attribute is used for faceting.\nAttribute names are case-sensitive.\n\n**Modifiers**\n\n- `filterOnly(\"ATTRIBUTE\")`.\n  Allows the attribute to be used as a filter but doesn't evaluate the facet values.\n\n- `searchable(\"ATTRIBUTE\")`.\n  Allows searching for facet values.\n\n- `afterDistinct(\"ATTRIBUTE\")`.\n  Evaluates the facet count _after_ deduplication with `distinct`.\n  This ensures accurate facet counts.\n  You can apply this modifier to searchable facets: `afterDistinct(searchable(ATTRIBUTE))`.\n",
+            "description": "Attributes used for [faceting](https://www.algolia.com/doc/guides/managing-results/refine-results/faceting).\n\nFacets are attributes that let you categorize search results.\nThey can be used for filtering search results.\nBy default, no attribute is used for faceting.\nAttribute names are case-sensitive.\n\nWithout a modifier, an attribute works for both filtering and faceting.\n\n**Modifiers**\n\n- `filterOnly(\"ATTRIBUTE\")`.\n  Allows filtering only: facet values and counts aren't returned.\n  Use it for attributes you don't display, such as a user ID.\n  It also reduces the index size.\n  Can't be combined with `searchable`.\n\n- `searchable(\"ATTRIBUTE\")`.\n  Allows searching for facet values.\n  Can't be combined with `filterOnly`.\n\n- `afterDistinct(\"ATTRIBUTE\")`.\n  Evaluates the facet count _after_ deduplication with `distinct`.\n  This ensures accurate facet counts.\n  You can apply this modifier to searchable facets: `afterDistinct(searchable(ATTRIBUTE))`.\n",
             "default": [],
             "x-categories": [
               "Faceting"
@@ -8626,6 +8717,18 @@
             "type": "string",
             "description": "Filters that trigger the rule.\n\nYou can add filters using the syntax `facet:value` so that the rule is triggered, when the specific filter is selected.\nYou can use `filters` on its own or combine it with the `pattern` parameter.\nYou can't combine multiple filters with `OR` and you can't use numeric filters.\n",
             "example": "genre:comedy"
+          },
+          "excludeContexts": {
+            "type": "array",
+            "maxItems": 25,
+            "description": "Rule contexts that stop the condition from matching.\n\nIf the search's `ruleContexts` include one of these values, the condition doesn't match, even if `context` matches.\nRequires `context`.\n",
+            "items": {
+              "type": "string",
+              "pattern": "[A-Za-z0-9_-]+"
+            },
+            "example": [
+              "womens_sale"
+            ]
           }
         }
       },
@@ -8755,6 +8858,12 @@
           },
           {
             "$ref": "#/components/schemas/params"
+          },
+          {
+            "$ref": "#/components/schemas/searchParamsAllowReRanking"
+          },
+          {
+            "$ref": "#/components/schemas/searchParamsDisableNeuralSearch"
           }
         ]
       },
@@ -9268,6 +9377,12 @@
         "properties": {
           "status": {
             "$ref": "#/components/schemas/taskStatus"
+          },
+          "pendingTask": {
+            "type": "boolean",
+            "deprecated": true,
+            "default": false,
+            "description": "Indicates whether the index has pending tasks. This value is deprecated and always `false`. Don't use it."
           }
         },
         "required": [

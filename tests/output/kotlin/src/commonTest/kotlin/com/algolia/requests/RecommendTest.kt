@@ -42,6 +42,123 @@ class RecommendTest {
     )
   }
 
+  @Test
+  fun `batch recommend rules for trending items with request scopes1`() = runTest {
+    client.runTest(
+      call = {
+        batchRecommendRules(
+          indexName = "indexName",
+          model = RecommendModels.entries.first { it.value == "trending-items" },
+          recommendRule =
+            listOf(
+              RecommendRule(
+                objectID = "global-rule",
+                condition =
+                  Condition(
+                    requestScope =
+                      GlobalRequestScope(
+                        global = true,
+                      ),
+                  ),
+                consequence =
+                  Consequence(
+                    promote =
+                      listOf(
+                        PromoteConsequenceObject(
+                          objectID = "item-1",
+                          position = 0,
+                        ),
+                      ),
+                  ),
+              ),
+              RecommendRule(
+                objectID = "facet-rule",
+                condition =
+                  Condition(
+                    context = "mobile",
+                    requestScope =
+                      FacetRequestScope(
+                        facetName = "brand",
+                        facetValue = "acme",
+                      ),
+                  ),
+                consequence =
+                  Consequence(
+                    hide =
+                      listOf(
+                        HideConsequenceObject(
+                          objectID = "item-2",
+                        ),
+                      ),
+                    params =
+                      ParamsConsequence(
+                        filters = "inStock:true",
+                      ),
+                  ),
+              ),
+            ),
+        )
+      },
+      intercept = {
+        assertEquals(
+          "/1/indexes/indexName/trending-items/recommend/rules/batch".toPathSegments(),
+          it.url.pathSegments,
+        )
+        assertEquals(HttpMethod.parse("POST"), it.method)
+        assertJsonBody(
+          """[{"objectID":"global-rule","condition":{"requestScope":{"global":true}},"consequence":{"promote":[{"objectID":"item-1","position":0}]}},{"objectID":"facet-rule","condition":{"context":"mobile","requestScope":{"facetName":"brand","facetValue":"acme"}},"consequence":{"hide":[{"objectID":"item-2"}],"params":{"filters":"inStock:true"}}}]""",
+          it.body,
+        )
+      },
+    )
+  }
+
+  @Test
+  fun `batch recommend rules for looking similar2`() = runTest {
+    client.runTest(
+      call = {
+        batchRecommendRules(
+          indexName = "indexName",
+          model = RecommendModels.entries.first { it.value == "looking-similar" },
+          recommendRule =
+            listOf(
+              RecommendRule(
+                objectID = "looking-similar-rule",
+                condition =
+                  Condition(
+                    filters = "brand:acme",
+                  ),
+                consequence =
+                  Consequence(
+                    params =
+                      ParamsConsequence(
+                        automaticFacetFilters =
+                          listOf(
+                            AutoFacetFilter(
+                              facet = "category",
+                              negative = false,
+                            ),
+                          ),
+                      ),
+                  ),
+              ),
+            ),
+        )
+      },
+      intercept = {
+        assertEquals(
+          "/1/indexes/indexName/looking-similar/recommend/rules/batch".toPathSegments(),
+          it.url.pathSegments,
+        )
+        assertEquals(HttpMethod.parse("POST"), it.method)
+        assertJsonBody(
+          """[{"objectID":"looking-similar-rule","condition":{"filters":"brand:acme"},"consequence":{"params":{"automaticFacetFilters":[{"facet":"category","negative":false}]}}}]""",
+          it.body,
+        )
+      },
+    )
+  }
+
   // customDelete
 
   @Test
@@ -582,6 +699,48 @@ class RecommendTest {
     )
   }
 
+  @Test
+  fun `get recommend rule for trending items1`() = runTest {
+    client.runTest(
+      call = {
+        getRecommendRule(
+          indexName = "indexName",
+          model = RecommendModels.entries.first { it.value == "trending-items" },
+          objectID = "objectID",
+        )
+      },
+      intercept = {
+        assertEquals(
+          "/1/indexes/indexName/trending-items/recommend/rules/objectID".toPathSegments(),
+          it.url.pathSegments,
+        )
+        assertEquals(HttpMethod.parse("GET"), it.method)
+        assertNoBody(it.body)
+      },
+    )
+  }
+
+  @Test
+  fun `get recommend rule for looking similar2`() = runTest {
+    client.runTest(
+      call = {
+        getRecommendRule(
+          indexName = "indexName",
+          model = RecommendModels.entries.first { it.value == "looking-similar" },
+          objectID = "objectID",
+        )
+      },
+      intercept = {
+        assertEquals(
+          "/1/indexes/indexName/looking-similar/recommend/rules/objectID".toPathSegments(),
+          it.url.pathSegments,
+        )
+        assertEquals(HttpMethod.parse("GET"), it.method)
+        assertNoBody(it.body)
+      },
+    )
+  }
+
   // getRecommendStatus
 
   @Test
@@ -788,7 +947,87 @@ class RecommendTest {
   }
 
   @Test
-  fun `get multiple recommendations with minimal parameters5`() = runTest {
+  fun `get recommendations for recommended-for-you model with minimal parameters5`() = runTest {
+    client.runTest(
+      call = {
+        getRecommendations(
+          getRecommendationsParams =
+            GetRecommendationsParams(
+              requests =
+                listOf(
+                  RecommendedForYouQuery(
+                    indexName = "indexName",
+                    model =
+                      RecommendedForYouModel.entries.first { it.value == "recommended-for-you" },
+                    threshold = 0.0,
+                    queryParameters =
+                      RecommendedForYouQueryParameters(
+                        userToken = "user-1",
+                      ),
+                  ),
+                ),
+            ),
+        )
+      },
+      intercept = {
+        assertEquals("/1/indexes/*/recommendations".toPathSegments(), it.url.pathSegments)
+        assertEquals(HttpMethod.parse("POST"), it.method)
+        assertJsonBody(
+          """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":0.0,"queryParameters":{"userToken":"user-1"}}]}""",
+          it.body,
+        )
+      },
+    )
+  }
+
+  @Test
+  fun `get recommendations for recommended-for-you model with all parameters6`() = runTest {
+    client.runTest(
+      call = {
+        getRecommendations(
+          getRecommendationsParams =
+            GetRecommendationsParams(
+              requests =
+                listOf(
+                  RecommendedForYouQuery(
+                    indexName = "indexName",
+                    model =
+                      RecommendedForYouModel.entries.first { it.value == "recommended-for-you" },
+                    threshold = 42.1,
+                    maxRecommendations = 10,
+                    queryParameters =
+                      RecommendedForYouQueryParameters(
+                        userToken = "user-1",
+                        filters = "category:shoes",
+                        facetFilters = FacetFilters.of(listOf(FacetFilters.of("brand:apple"))),
+                        numericFilters = NumericFilters.of(listOf(NumericFilters.of("price<100"))),
+                        tagFilters = TagFilters.of(listOf(TagFilters.of("new"))),
+                        attributesToRetrieve = listOf("name", "price"),
+                        analytics = true,
+                        clickAnalytics = true,
+                        analyticsTags = listOf("home-page"),
+                        enableRules = true,
+                        ruleContexts = listOf("home-page"),
+                        getRankingInfo = true,
+                      ),
+                  ),
+                ),
+            ),
+        )
+      },
+      intercept = {
+        assertEquals("/1/indexes/*/recommendations".toPathSegments(), it.url.pathSegments)
+        assertEquals(HttpMethod.parse("POST"), it.method)
+        assertJsonBody(
+          """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"],"enableRules":true,"ruleContexts":["home-page"],"getRankingInfo":true}}]}""",
+          it.body,
+        )
+      },
+    )
+  }
+
+  @Test
+  fun `get multiple recommendations with minimal parameters7`() = runTest {
     client.runTest(
       call = {
         getRecommendations(
@@ -824,7 +1063,7 @@ class RecommendTest {
   }
 
   @Test
-  fun `get multiple recommendations with all parameters6`() = runTest {
+  fun `get multiple recommendations with all parameters8`() = runTest {
     client.runTest(
       call = {
         getRecommendations(
@@ -886,7 +1125,7 @@ class RecommendTest {
   }
 
   @Test
-  fun `get frequently bought together recommendations7`() = runTest {
+  fun `get frequently bought together recommendations9`() = runTest {
     client.runTest(
       call = {
         getRecommendations(
@@ -929,6 +1168,46 @@ class RecommendTest {
       intercept = {
         assertEquals(
           "/1/indexes/indexName/related-products/recommend/rules/search".toPathSegments(),
+          it.url.pathSegments,
+        )
+        assertEquals(HttpMethod.parse("POST"), it.method)
+        assertJsonBody("""{}""", it.body)
+      },
+    )
+  }
+
+  @Test
+  fun `search recommend rules for trending items1`() = runTest {
+    client.runTest(
+      call = {
+        searchRecommendRules(
+          indexName = "indexName",
+          model = RecommendModels.entries.first { it.value == "trending-items" },
+        )
+      },
+      intercept = {
+        assertEquals(
+          "/1/indexes/indexName/trending-items/recommend/rules/search".toPathSegments(),
+          it.url.pathSegments,
+        )
+        assertEquals(HttpMethod.parse("POST"), it.method)
+        assertJsonBody("""{}""", it.body)
+      },
+    )
+  }
+
+  @Test
+  fun `search recommend rules for looking similar2`() = runTest {
+    client.runTest(
+      call = {
+        searchRecommendRules(
+          indexName = "indexName",
+          model = RecommendModels.entries.first { it.value == "looking-similar" },
+        )
+      },
+      intercept = {
+        assertEquals(
+          "/1/indexes/indexName/looking-similar/recommend/rules/search".toPathSegments(),
           it.url.pathSegments,
         )
         assertEquals(HttpMethod.parse("POST"), it.method)

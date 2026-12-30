@@ -40,6 +40,10 @@ export type ClientMatrix = {
      */
     version?: string;
     /**
+     * The runner of the job, `ubuntu-24.04` when unset.
+     */
+    runner?: string;
+    /**
      * Whether the current matrix version is the main version, this allows us to skip CI steps that should run only once (e.g. Store artifact).
      */
     isMainVersion: boolean;

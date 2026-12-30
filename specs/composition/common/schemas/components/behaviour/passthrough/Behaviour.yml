@@ -1,0 +1,20 @@
+passthrough:
+  type: object
+  additionalProperties: false
+  description: |
+    Behavior that returns an external provider's JSON response without any transformation.
+
+    Use this behavior to include external content, such as product banners, in a Composition response. The provider's JSON response body is returned unchanged in `payload`.
+  properties:
+    source:
+      $ref: './Source.yml#/passthroughSource'
+  required:
+    - source
+  example:
+    source:
+      externalProvider:
+        configurationID: my-banner-provider-id
+        configurationParams:
+          campaign_id: winter-sale
+        params:
+          hitsPerPage: 5

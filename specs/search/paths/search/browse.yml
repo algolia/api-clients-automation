@@ -39,6 +39,10 @@ post:
       application/json:
         schema:
           $ref: '../../common/schemas/BrowseParams.yml#/browseParams'
+        example:
+          query: myQuery
+          facetFilters:
+            - tags:algolia
   responses:
     '200':
       description: OK

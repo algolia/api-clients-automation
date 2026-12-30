@@ -69,7 +69,7 @@ class SearchClientRequestsTests {
     assertEquals("POST", req.method);
     assertDoesNotThrow(() ->
       JSONAssert.assertEquals(
-        "{\"acl\":[\"search\",\"addObject\",\"nluReadProject\"],\"description\":\"my new" + " api key\"}",
+        "{\"acl\":[\"search\",\"addObject\",\"nluReadProject\"],\"description\":\"my new api" + " key\"}",
         req.body,
         JSONCompareMode.STRICT
       )
@@ -2535,8 +2535,33 @@ class SearchClientRequestsTests {
   }
 
   @Test
-  @DisplayName("query match")
+  @DisplayName("disable neural search in consequence params")
   void saveRuleTest12() {
+    assertDoesNotThrow(() -> {
+      client.saveRule(
+        "indexName",
+        "neural-rule",
+        new Rule()
+          .setObjectID("neural-rule")
+          .setConditions(Arrays.asList(new Condition().setPattern("neural").setAnchoring(Anchoring.STARTS_WITH)))
+          .setConsequence(new Consequence().setParams(new ConsequenceParams().setDisableNeuralSearch(true)))
+      );
+    });
+    EchoResponse req = echo.getLastResponse();
+    assertEquals("/1/indexes/indexName/rules/neural-rule", req.path);
+    assertEquals("PUT", req.method);
+    assertDoesNotThrow(() ->
+      JSONAssert.assertEquals(
+        "{\"objectID\":\"neural-rule\",\"conditions\":[{\"pattern\":\"neural\",\"anchoring\":\"startsWith\"}],\"consequence\":{\"params\":{\"disableNeuralSearch\":true}}}",
+        req.body,
+        JSONCompareMode.STRICT
+      )
+    );
+  }
+
+  @Test
+  @DisplayName("query match")
+  void saveRuleTest13() {
     assertDoesNotThrow(() -> {
       client.saveRule(
         "indexName",
@@ -2574,7 +2599,7 @@ class SearchClientRequestsTests {
 
   @Test
   @DisplayName("dynamic filtering")
-  void saveRuleTest13() {
+  void saveRuleTest14() {
     assertDoesNotThrow(() -> {
       client.saveRule(
         "indexName",
@@ -2605,7 +2630,7 @@ class SearchClientRequestsTests {
 
   @Test
   @DisplayName("hide hits")
-  void saveRuleTest14() {
+  void saveRuleTest15() {
     assertDoesNotThrow(() -> {
       client.saveRule(
         "indexName",
@@ -2630,7 +2655,7 @@ class SearchClientRequestsTests {
 
   @Test
   @DisplayName("one rule per facet")
-  void saveRuleTest15() {
+  void saveRuleTest16() {
     assertDoesNotThrow(() -> {
       client.saveRule(
         "indexName",
@@ -2659,7 +2684,7 @@ class SearchClientRequestsTests {
 
   @Test
   @DisplayName("numerical filters")
-  void saveRuleTest16() {
+  void saveRuleTest17() {
     assertDoesNotThrow(() -> {
       client.saveRule(
         "indexName",
@@ -2689,7 +2714,7 @@ class SearchClientRequestsTests {
 
   @Test
   @DisplayName("negative filters")
-  void saveRuleTest17() {
+  void saveRuleTest18() {
     assertDoesNotThrow(() -> {
       client.saveRule(
         "indexName",
@@ -2723,7 +2748,7 @@ class SearchClientRequestsTests {
 
   @Test
   @DisplayName("positive filters")
-  void saveRuleTest18() {
+  void saveRuleTest19() {
     assertDoesNotThrow(() -> {
       client.saveRule(
         "indexName",
@@ -2755,7 +2780,7 @@ class SearchClientRequestsTests {
 
   @Test
   @DisplayName("conditionless")
-  void saveRuleTest19() {
+  void saveRuleTest20() {
     assertDoesNotThrow(() -> {
       client.saveRule(
         "indexName",
@@ -2776,8 +2801,8 @@ class SearchClientRequestsTests {
     assertEquals("PUT", req.method);
     assertDoesNotThrow(() ->
       JSONAssert.assertEquals(
-        "{\"objectID\":\"diet-rule\",\"consequence\":{\"params\":{\"filters\":\"'low-carb'" +
-          " OR 'low-fat'\",\"query\":{\"edits\":[{\"type\":\"remove\",\"delete\":\"diet\"}]}}}}",
+        "{\"objectID\":\"diet-rule\",\"consequence\":{\"params\":{\"filters\":\"'low-carb' OR" +
+          " 'low-fat'\",\"query\":{\"edits\":[{\"type\":\"remove\",\"delete\":\"diet\"}]}}}}",
         req.body,
         JSONCompareMode.STRICT
       )
@@ -2786,7 +2811,7 @@ class SearchClientRequestsTests {
 
   @Test
   @DisplayName("contextual")
-  void saveRuleTest20() {
+  void saveRuleTest21() {
     assertDoesNotThrow(() -> {
       client.saveRule(
         "indexName",
@@ -2812,7 +2837,7 @@ class SearchClientRequestsTests {
 
   @Test
   @DisplayName("saveRule always active rule")
-  void saveRuleTest21() {
+  void saveRuleTest22() {
     assertDoesNotThrow(() -> {
       client.saveRule(
         "indexName",
@@ -2837,7 +2862,7 @@ class SearchClientRequestsTests {
 
   @Test
   @DisplayName("one sided validity")
-  void saveRuleTest22() {
+  void saveRuleTest23() {
     assertDoesNotThrow(() -> {
       client.saveRule(
         "indexName",
@@ -4241,7 +4266,7 @@ class SearchClientRequestsTests {
     assertEquals("POST", req.method);
     assertDoesNotThrow(() ->
       JSONAssert.assertEquals(
-        "{\"facetFilters\":[\"publisher:Penguin\",[\"author:Stephen" + " King\",\"genre:Horror\"]]}",
+        "{\"facetFilters\":[\"publisher:Penguin\",[\"author:Stephen King\",\"genre:Horror\"]]}",
         req.body,
         JSONCompareMode.STRICT
       )
@@ -4857,8 +4882,8 @@ class SearchClientRequestsTests {
     assertEquals("POST", req.method);
     assertDoesNotThrow(() ->
       JSONAssert.assertEquals(
-        "{\"query\":\"\",\"similarQuery\":\"Comedy Drama Crime McDormand Macy Buscemi" +
-          " Stormare Presnell Coen\",\"filters\":\"year:1991 TO 2001\"}",
+        "{\"query\":\"\",\"similarQuery\":\"Comedy Drama Crime McDormand Macy Buscemi Stormare" +
+          " Presnell Coen\",\"filters\":\"year:1991 TO 2001\"}",
         req.body,
         JSONCompareMode.STRICT
       )
@@ -4948,8 +4973,8 @@ class SearchClientRequestsTests {
         new SearchParamsObject()
           .setQuery("query")
           .setFilters(
-            "available = 1 AND (category:Book OR NOT category:Ebook) AND _tags:published" +
-              " AND publication_date:1441745506 TO 1441755506 AND inStock > 0 AND" +
+            "available = 1 AND (category:Book OR NOT category:Ebook) AND _tags:published AND" +
+              " publication_date:1441745506 TO 1441755506 AND inStock > 0 AND" +
               " author:\"John Doe\""
           ),
         Hit.class
@@ -5090,7 +5115,7 @@ class SearchClientRequestsTests {
     assertEquals("POST", req.method);
     assertDoesNotThrow(() ->
       JSONAssert.assertEquals(
-        "{\"query\":\"query\",\"optionalFilters\":[\"category:Book\",\"author:-John" + " Doe\"]}",
+        "{\"query\":\"query\",\"optionalFilters\":[\"category:Book\",\"author:-John Doe\"]}",
         req.body,
         JSONCompareMode.STRICT
       )
@@ -6271,8 +6296,22 @@ class SearchClientRequestsTests {
   }
 
   @Test
-  @DisplayName("with algolia user id")
+  @DisplayName("set_disable_neural_search")
   void searchSingleIndexTest135() {
+    assertDoesNotThrow(() -> {
+      client.searchSingleIndex("indexName", new SearchParamsObject().setQuery("query").setDisableNeuralSearch(true), Hit.class);
+    });
+    EchoResponse req = echo.getLastResponse();
+    assertEquals("/1/indexes/indexName/query", req.path);
+    assertEquals("POST", req.method);
+    assertDoesNotThrow(() ->
+      JSONAssert.assertEquals("{\"query\":\"query\",\"disableNeuralSearch\":true}", req.body, JSONCompareMode.STRICT)
+    );
+  }
+
+  @Test
+  @DisplayName("with algolia user id")
+  void searchSingleIndexTest136() {
     assertDoesNotThrow(() -> {
       client.searchSingleIndex(
         "indexName",
@@ -6289,7 +6328,7 @@ class SearchClientRequestsTests {
 
   @Test
   @DisplayName("mcm with algolia user id")
-  void searchSingleIndexTest136() {
+  void searchSingleIndexTest137() {
     assertDoesNotThrow(() -> {
       client.searchSingleIndex(
         "playlists",
@@ -8518,7 +8557,7 @@ class SearchClientRequestsTests {
     assertEquals("PUT", req.method);
     assertDoesNotThrow(() ->
       JSONAssert.assertEquals(
-        "{\"userData\":{\"extraData\":\"This is the custom data that you want to store in" + " your index\"}}",
+        "{\"userData\":{\"extraData\":\"This is the custom data that you want to store in your" + " index\"}}",
         req.body,
         JSONCompareMode.STRICT
       )

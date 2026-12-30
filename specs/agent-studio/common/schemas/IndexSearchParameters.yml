@@ -32,5 +32,9 @@ IndexSearchParameters:
         - type: 'null'
       default: null
       title: custom
+    filters:
+      oneOf:
+        - $ref: 'FiltersParam.yml#/FiltersParam'
+        - type: 'null'
   title: indexSearchParameters
   type: object

@@ -417,6 +417,10 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/searchParams'
+            example:
+              query: myQuery
+              facetFilters:
+                - tags:algolia
       responses:
         '200':
           description: OK
@@ -482,6 +486,19 @@ paths:
                   $ref: '#/components/schemas/searchStrategy'
               required:
                 - requests
+            example:
+              requests:
+                - indexName: theIndexName
+                  type: facet
+                  facet: theFacet
+                  facetQuery: theFacetQuery
+                  query: theQuery
+                  maxFacetHits: 50
+                - indexName: theIndexName
+                  query: myQuery
+                  hitsPerPage: 50
+                  type: default
+              strategy: stopIfEnoughMatches
       responses:
         '200':
           description: OK
@@ -554,6 +571,8 @@ paths:
                   $ref: '#/components/schemas/facetQuery'
                 maxFacetHits:
                   $ref: '#/components/schemas/maxFacetHits'
+            example:
+              facetQuery: stephen
       responses:
         '200':
           description: OK
@@ -636,6 +655,10 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/browseParams'
+            example:
+              query: myQuery
+              facetFilters:
+                - tags:algolia
       responses:
         '200':
           description: OK
@@ -1390,6 +1413,19 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/indexSettings'
+            example:
+              searchableAttributes:
+                - brand
+                - name
+                - categories
+                - unordered(description)
+              customRanking:
+                - desc(popularity)
+              attributesForFaceting:
+                - searchable(brand)
+                - type
+                - categories
+                - price
       responses:
         '200':
           $ref: '#/components/responses/UpdatedAt'
@@ -3822,8 +3858,11 @@ paths:
         - Use the `safe` parameter to run these (asynchronous) operations in
         sequence.
 
-        - If there's an error during one of these steps, the temporary index
-        isn't deleted.
+        - The method waits for every ingestion event of the pushed records to
+        succeed before replacing your original index. If ingestion of any record
+        batch fails (for example, the event status is `failed` or `critical`),
+        the method throws an error, leaves your original index untouched, and
+        tries to delete the temporary index.
 
         - This operation is rate-limited.
 
@@ -3987,7 +4026,9 @@ paths:
           name: waitForTasks
           description: >-
             Whether to wait until every `batch` task has been processed. This
-            may take longer but is more reliable.
+            may take longer but is more reliable. In Java, pass `waitForTasks`
+            together with `batchSize` or `requestOptions`; there's no overload
+            that takes `waitForTasks` on its own.
           required: false
           schema:
             type: boolean
@@ -4070,7 +4111,9 @@ paths:
           name: waitForTasks
           description: >-
             Whether to wait until every `batch` task has been processed. This
-            may take longer but is more reliable.
+            may take longer but is more reliable. When `true`, the method throws
+            an error if the ingestion event of any batch doesn't succeed (for
+            example, its status is `failed` or `critical`).
           required: false
           schema:
             type: boolean
@@ -4144,7 +4187,9 @@ paths:
           name: waitForTasks
           description: >-
             Whether to wait until every `batch` task has been processed. This
-            may take longer but is more reliable.
+            may take longer but is more reliable. In Java, pass `waitForTasks`
+            together with `batchSize` or `requestOptions`; there's no overload
+            that takes `waitForTasks` on its own.
           required: false
           schema:
             type: boolean
@@ -4319,7 +4364,9 @@ paths:
           name: waitForTasks
           description: >-
             Whether to wait until every `batch` task has been processed. This
-            may take longer but is more reliable.
+            may take longer but is more reliable. When `true`, the method throws
+            an error if the ingestion event of any batch doesn't succeed (for
+            example, its status is `failed` or `critical`).
           required: false
           schema:
             type: boolean
@@ -6320,6 +6367,37 @@ components:
           oneOf:
             - $ref: '#/components/schemas/reRankingApplyFilter'
             - type: 'null'
+    allowReRankingOnPersonalization:
+      type: boolean
+      description: >
+        Whether [Dynamic
+        Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking)
+        runs concurrently with Personalization.
+
+
+        Dynamic Re-Ranking isn't applied when `distinct` > 1, even if
+        `allowReRankingOnPersonalization` is `true`.
+      default: false
+      x-categories:
+        - Personalization
+    searchParamsAllowReRanking:
+      type: object
+      additionalProperties: false
+      properties:
+        allowReRankingOnPersonalization:
+          $ref: '#/components/schemas/allowReRankingOnPersonalization'
+    disableNeuralSearch:
+      type: boolean
+      description: Whether to disable NeuralSearch for this search.
+      default: false
+      x-categories:
+        - Query strategy
+    searchParamsDisableNeuralSearch:
+      type: object
+      additionalProperties: false
+      properties:
+        disableNeuralSearch:
+          $ref: '#/components/schemas/disableNeuralSearch'
     searchParamsObject:
       title: Search parameters as object
       description: >-
@@ -6328,6 +6406,8 @@ components:
       allOf:
         - $ref: '#/components/schemas/baseSearchParams'
         - $ref: '#/components/schemas/indexSettingsAsSearchParams'
+        - $ref: '#/components/schemas/searchParamsAllowReRanking'
+        - $ref: '#/components/schemas/searchParamsDisableNeuralSearch'
     searchParams:
       oneOf:
         - $ref: '#/components/schemas/searchParamsString'
@@ -7369,14 +7449,22 @@ components:
             Attribute names are case-sensitive.
 
 
+            Without a modifier, an attribute works for both filtering and
+            faceting.
+
+
             **Modifiers**
 
 
             - `filterOnly("ATTRIBUTE")`.
-              Allows the attribute to be used as a filter but doesn't evaluate the facet values.
+              Allows filtering only: facet values and counts aren't returned.
+              Use it for attributes you don't display, such as a user ID.
+              It also reduces the index size.
+              Can't be combined with `searchable`.
 
             - `searchable("ATTRIBUTE")`.
               Allows searching for facet values.
+              Can't be combined with `filterOnly`.
 
             - `afterDistinct("ATTRIBUTE")`.
               Evaluates the facet count _after_ deduplication with `distinct`.
@@ -8177,6 +8265,22 @@ components:
             You can't combine multiple filters with `OR` and you can't use
             numeric filters.
           example: genre:comedy
+        excludeContexts:
+          type: array
+          maxItems: 25
+          description: >
+            Rule contexts that stop the condition from matching.
+
+
+            If the search's `ruleContexts` include one of these values, the
+            condition doesn't match, even if `context` matches.
+
+            Requires `context`.
+          items:
+            type: string
+            pattern: '[A-Za-z0-9_-]+'
+          example:
+            - womens_sale
     editType:
       description: Type of edit.
       type: string
@@ -8297,6 +8401,8 @@ components:
         - $ref: '#/components/schemas/baseSearchParamsWithoutQuery'
         - $ref: '#/components/schemas/indexSettingsAsSearchParams'
         - $ref: '#/components/schemas/params'
+        - $ref: '#/components/schemas/searchParamsAllowReRanking'
+        - $ref: '#/components/schemas/searchParamsDisableNeuralSearch'
     promotePosition:
       type: integer
       description: >-
@@ -8788,6 +8894,13 @@ components:
       properties:
         status:
           $ref: '#/components/schemas/taskStatus'
+        pendingTask:
+          type: boolean
+          deprecated: true
+          default: false
+          description: >-
+            Indicates whether the index has pending tasks. This value is
+            deprecated and always `false`. Don't use it.
       required:
         - status
     operationType:

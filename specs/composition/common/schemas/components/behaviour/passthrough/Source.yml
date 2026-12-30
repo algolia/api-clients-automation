@@ -1,0 +1,37 @@
+passthroughSource:
+  type: object
+  description: The source used to retrieve the passthrough payload.
+  oneOf:
+    - $ref: '#/passthroughExternalProviderSource'
+
+passthroughExternalProviderSource:
+  type: object
+  additionalProperties: false
+  description: External provider source for a passthrough behavior.
+  x-discriminator-fields:
+    - externalProvider
+  properties:
+    externalProvider:
+      $ref: '#/passthroughExternalProvider'
+  required:
+    - externalProvider
+  example:
+    externalProvider:
+      configurationID: my-banner-provider-id
+
+passthroughExternalProvider:
+  type: object
+  additionalProperties: false
+  description: |
+    Configuration of the external provider used by this behavior.
+
+    Set `configurationID` to the ID of an existing external provider configuration, which defines how to send the request to the provider.
+
+    Use `configurationParams` to supply values for the provider configuration's default placeholders.
+  allOf:
+    - $ref: '../../source/ExternalProvider.yml#/baseExternalProviderConfiguration'
+    - type: object
+      additionalProperties: false
+      properties:
+        params:
+          $ref: '../injection/SearchQueryParams.yml#/mainInjectionQueryParameters'

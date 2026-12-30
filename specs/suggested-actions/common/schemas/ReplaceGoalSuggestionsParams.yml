@@ -1,0 +1,10 @@
+type: object
+additionalProperties: false
+properties:
+  suggestionIds:
+    type: array
+    description: Unique IDs of the suggestions to link to the goal. Leave empty to unlink all of them.
+    maxItems: 20
+    items:
+      type: string
+      format: uuid

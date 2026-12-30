@@ -17,6 +17,8 @@ Condition _$ConditionFromJson(Map<String, dynamic> json) => $checkedCreate(
           alternatives: $checkedConvert('alternatives', (v) => v as bool?),
           context: $checkedConvert('context', (v) => v as String?),
           filters: $checkedConvert('filters', (v) => v as String?),
+          excludeContexts: $checkedConvert('excludeContexts',
+              (v) => (v as List<dynamic>?)?.map((e) => e as String).toList()),
         );
         return val;
       },
@@ -36,6 +38,7 @@ Map<String, dynamic> _$ConditionToJson(Condition instance) {
   writeNotNull('alternatives', instance.alternatives);
   writeNotNull('context', instance.context);
   writeNotNull('filters', instance.filters);
+  writeNotNull('excludeContexts', instance.excludeContexts);
   return val;
 }
 

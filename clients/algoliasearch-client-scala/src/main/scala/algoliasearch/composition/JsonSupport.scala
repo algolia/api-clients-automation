@@ -57,10 +57,12 @@ object JsonSupport {
     CompositionBehaviorSerializer :+
     DistinctSerializer :+
     FacetFiltersSerializer :+
+    FeedResultSerializer :+
     HighlightResultSerializer :+
     IgnorePluralsSerializer :+
     InjectedItemSourceSerializer :+
     InjectionMainSourceSerializer :+
+    InnerFeedIDSerializer :+
     InsideBoundingBoxSerializer :+
     NumericFiltersSerializer :+
     OptionalFiltersSerializer :+
@@ -72,6 +74,7 @@ object JsonSupport {
 
   private def classMapSerializers: Seq[Serializer[?]] = Seq[Serializer[?]]() :+
     new BaseSearchResponseSerializer() :+
+    new CompositionSerializer() :+
     new CompositionRunSearchResponseSerializer() :+
     new CompositionsSearchResponseSerializer() :+
     new ErrorBaseSerializer() :+

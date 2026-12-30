@@ -1,0 +1,49 @@
+type: object
+description: A goal for an index, with the suggestions that help to reach it.
+additionalProperties: false
+properties:
+  id:
+    type: string
+    format: uuid
+    description: Unique identifier of the goal.
+  appId:
+    type: string
+    description: Algolia application ID of the goal.
+  index:
+    type: string
+    description: Name of the index of the goal.
+  kind:
+    $ref: './GoalKind.yml'
+  status:
+    $ref: './GoalStatus.yml'
+  originalGoal:
+    type: string
+    description: The user's input, as written.
+  refinedGoal:
+    type: string
+    description: The goal after AI refinement.
+  metric:
+    type: string
+    description: Metric the goal targets.
+  target:
+    type: string
+    description: Target value of the metric.
+  timeframe:
+    type: string
+    description: Timeframe to reach the target in.
+  createdBy:
+    type: string
+    description: |
+      Who created the goal, for attribution only: any user with write access manages it.
+      Not set for a default goal.
+  createdAt:
+    $ref: './Timestamp.yml'
+  updatedAt:
+    $ref: './Timestamp.yml'
+  deletedAt:
+    $ref: './Timestamp.yml'
+  suggestionsGeneratedAt:
+    description: When the suggestions of the goal were last generated.
+    $ref: './Timestamp.yml'
+  suggestionsGenerationStatus:
+    $ref: './GenerationStatus.yml'

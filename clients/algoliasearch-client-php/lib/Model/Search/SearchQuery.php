@@ -95,6 +95,8 @@ class SearchQuery extends AbstractModel implements ModelInterface, \ArrayAccess,
         'renderingContent' => '\Algolia\AlgoliaSearch\Model\Search\RenderingContent',
         'enableReRanking' => 'bool',
         'reRankingApplyFilter' => '\Algolia\AlgoliaSearch\Model\Search\ReRankingApplyFilter',
+        'allowReRankingOnPersonalization' => 'bool',
+        'disableNeuralSearch' => 'bool',
         'indexName' => 'string',
         'type' => '\Algolia\AlgoliaSearch\Model\Search\SearchTypeFacet',
         'extensions' => '\Algolia\AlgoliaSearch\Model\Search\SearchExtensions',
@@ -184,6 +186,8 @@ class SearchQuery extends AbstractModel implements ModelInterface, \ArrayAccess,
         'renderingContent' => null,
         'enableReRanking' => null,
         'reRankingApplyFilter' => null,
+        'allowReRankingOnPersonalization' => null,
+        'disableNeuralSearch' => null,
         'indexName' => null,
         'type' => null,
         'extensions' => null,
@@ -274,6 +278,8 @@ class SearchQuery extends AbstractModel implements ModelInterface, \ArrayAccess,
         'renderingContent' => 'renderingContent',
         'enableReRanking' => 'enableReRanking',
         'reRankingApplyFilter' => 'reRankingApplyFilter',
+        'allowReRankingOnPersonalization' => 'allowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'disableNeuralSearch',
         'indexName' => 'indexName',
         'type' => 'type',
         'extensions' => 'extensions',
@@ -363,6 +369,8 @@ class SearchQuery extends AbstractModel implements ModelInterface, \ArrayAccess,
         'renderingContent' => 'setRenderingContent',
         'enableReRanking' => 'setEnableReRanking',
         'reRankingApplyFilter' => 'setReRankingApplyFilter',
+        'allowReRankingOnPersonalization' => 'setAllowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'setDisableNeuralSearch',
         'indexName' => 'setIndexName',
         'type' => 'setType',
         'extensions' => 'setExtensions',
@@ -452,6 +460,8 @@ class SearchQuery extends AbstractModel implements ModelInterface, \ArrayAccess,
         'renderingContent' => 'getRenderingContent',
         'enableReRanking' => 'getEnableReRanking',
         'reRankingApplyFilter' => 'getReRankingApplyFilter',
+        'allowReRankingOnPersonalization' => 'getAllowReRankingOnPersonalization',
+        'disableNeuralSearch' => 'getDisableNeuralSearch',
         'indexName' => 'getIndexName',
         'type' => 'getType',
         'extensions' => 'getExtensions',
@@ -698,6 +708,12 @@ class SearchQuery extends AbstractModel implements ModelInterface, \ArrayAccess,
         }
         if (isset($data['reRankingApplyFilter'])) {
             $this->container['reRankingApplyFilter'] = $data['reRankingApplyFilter'];
+        }
+        if (isset($data['allowReRankingOnPersonalization'])) {
+            $this->container['allowReRankingOnPersonalization'] = $data['allowReRankingOnPersonalization'];
+        }
+        if (isset($data['disableNeuralSearch'])) {
+            $this->container['disableNeuralSearch'] = $data['disableNeuralSearch'];
         }
         if (isset($data['indexName'])) {
             $this->container['indexName'] = $data['indexName'];
@@ -2599,6 +2615,54 @@ class SearchQuery extends AbstractModel implements ModelInterface, \ArrayAccess,
     public function setReRankingApplyFilter($reRankingApplyFilter)
     {
         $this->container['reRankingApplyFilter'] = $reRankingApplyFilter;
+
+        return $this;
+    }
+
+    /**
+     * Gets allowReRankingOnPersonalization.
+     *
+     * @return null|bool
+     */
+    public function getAllowReRankingOnPersonalization()
+    {
+        return $this->container['allowReRankingOnPersonalization'] ?? null;
+    }
+
+    /**
+     * Sets allowReRankingOnPersonalization.
+     *
+     * @param null|bool $allowReRankingOnPersonalization Whether [Dynamic Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking) runs concurrently with Personalization.  Dynamic Re-Ranking isn't applied when `distinct` > 1, even if `allowReRankingOnPersonalization` is `true`.
+     *
+     * @return self
+     */
+    public function setAllowReRankingOnPersonalization($allowReRankingOnPersonalization)
+    {
+        $this->container['allowReRankingOnPersonalization'] = $allowReRankingOnPersonalization;
+
+        return $this;
+    }
+
+    /**
+     * Gets disableNeuralSearch.
+     *
+     * @return null|bool
+     */
+    public function getDisableNeuralSearch()
+    {
+        return $this->container['disableNeuralSearch'] ?? null;
+    }
+
+    /**
+     * Sets disableNeuralSearch.
+     *
+     * @param null|bool $disableNeuralSearch whether to disable NeuralSearch for this search
+     *
+     * @return self
+     */
+    public function setDisableNeuralSearch($disableNeuralSearch)
+    {
+        $this->container['disableNeuralSearch'] = $disableNeuralSearch;
 
         return $this;
     }

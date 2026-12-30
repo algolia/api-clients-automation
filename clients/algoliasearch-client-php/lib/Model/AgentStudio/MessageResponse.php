@@ -38,6 +38,8 @@ class MessageResponse extends AbstractModel implements ModelInterface, \ArrayAcc
         'turnContext' => 'array<string,mixed>',
         'events' => '\Algolia\AlgoliaSearch\Model\AgentStudio\MessageEvent[]',
         'guardrail' => '\Algolia\AlgoliaSearch\Model\AgentStudio\GuardrailOutcome',
+        'metadata' => 'array<string,mixed>',
+        'promptShortcut' => '\Algolia\AlgoliaSearch\Model\AgentStudio\PromptShortcutResponse',
     ];
 
     /**
@@ -62,6 +64,8 @@ class MessageResponse extends AbstractModel implements ModelInterface, \ArrayAcc
         'turnContext' => null,
         'events' => null,
         'guardrail' => null,
+        'metadata' => null,
+        'promptShortcut' => null,
     ];
 
     /**
@@ -87,6 +91,8 @@ class MessageResponse extends AbstractModel implements ModelInterface, \ArrayAcc
         'turnContext' => 'turnContext',
         'events' => 'events',
         'guardrail' => 'guardrail',
+        'metadata' => 'metadata',
+        'promptShortcut' => 'promptShortcut',
     ];
 
     /**
@@ -111,6 +117,8 @@ class MessageResponse extends AbstractModel implements ModelInterface, \ArrayAcc
         'turnContext' => 'setTurnContext',
         'events' => 'setEvents',
         'guardrail' => 'setGuardrail',
+        'metadata' => 'setMetadata',
+        'promptShortcut' => 'setPromptShortcut',
     ];
 
     /**
@@ -135,6 +143,8 @@ class MessageResponse extends AbstractModel implements ModelInterface, \ArrayAcc
         'turnContext' => 'getTurnContext',
         'events' => 'getEvents',
         'guardrail' => 'getGuardrail',
+        'metadata' => 'getMetadata',
+        'promptShortcut' => 'getPromptShortcut',
     ];
 
     /**
@@ -198,6 +208,12 @@ class MessageResponse extends AbstractModel implements ModelInterface, \ArrayAcc
         }
         if (isset($data['guardrail'])) {
             $this->container['guardrail'] = $data['guardrail'];
+        }
+        if (isset($data['metadata'])) {
+            $this->container['metadata'] = $data['metadata'];
+        }
+        if (isset($data['promptShortcut'])) {
+            $this->container['promptShortcut'] = $data['promptShortcut'];
         }
     }
 
@@ -674,6 +690,54 @@ class MessageResponse extends AbstractModel implements ModelInterface, \ArrayAcc
     public function setGuardrail($guardrail)
     {
         $this->container['guardrail'] = $guardrail;
+
+        return $this;
+    }
+
+    /**
+     * Gets metadata.
+     *
+     * @return null|array<string,mixed>
+     */
+    public function getMetadata()
+    {
+        return $this->container['metadata'] ?? null;
+    }
+
+    /**
+     * Sets metadata.
+     *
+     * @param null|array<string,mixed> $metadata metadata
+     *
+     * @return self
+     */
+    public function setMetadata($metadata)
+    {
+        $this->container['metadata'] = $metadata;
+
+        return $this;
+    }
+
+    /**
+     * Gets promptShortcut.
+     *
+     * @return null|PromptShortcutResponse
+     */
+    public function getPromptShortcut()
+    {
+        return $this->container['promptShortcut'] ?? null;
+    }
+
+    /**
+     * Sets promptShortcut.
+     *
+     * @param null|PromptShortcutResponse $promptShortcut promptShortcut
+     *
+     * @return self
+     */
+    public function setPromptShortcut($promptShortcut)
+    {
+        $this->container['promptShortcut'] = $promptShortcut;
 
         return $this;
     }

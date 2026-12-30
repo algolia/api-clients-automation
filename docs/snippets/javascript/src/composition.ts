@@ -1132,6 +1132,106 @@ export async function snippetForPutComposition9(): Promise<void> {
   // SEPARATOR<
 }
 
+// Snippet for the putComposition method.
+//
+// puts a passthrough composition
+export async function snippetForPutComposition10(): Promise<void> {
+  // >SEPARATOR putComposition puts a passthrough composition
+  // Initialize the client
+  const client = compositionClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+  // Call the API
+  const response = await client.putComposition({
+    compositionID: 'winter-recommendations',
+    composition: {
+      objectID: 'winter-recommendations',
+      name: 'Winter recommendations',
+      behavior: {
+        passthrough: {
+          source: {
+            externalProvider: {
+              configurationID: 'recommendations-provider',
+              configurationParams: { locale: 'fr-CA', campaign: 'Winter ski sale' },
+              params: { filters: 'inStock:true' },
+            },
+          },
+        },
+      },
+    },
+  });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
+// Snippet for the putComposition method.
+//
+// puts passthrough with only the required provider configuration
+export async function snippetForPutComposition11(): Promise<void> {
+  // >SEPARATOR putComposition puts passthrough with only the required provider configuration
+  // Initialize the client
+  const client = compositionClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+  // Call the API
+  const response = await client.putComposition({
+    compositionID: 'provider-only-passthrough',
+    composition: {
+      objectID: 'provider-only-passthrough',
+      name: 'Provider-only passthrough',
+      behavior: { passthrough: { source: { externalProvider: { configurationID: 'recommendations-provider' } } } },
+    },
+  });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
+// Snippet for the putComposition method.
+//
+// puts mixed injection and passthrough feeds
+export async function snippetForPutComposition12(): Promise<void> {
+  // >SEPARATOR putComposition puts mixed injection and passthrough feeds
+  // Initialize the client
+  const client = compositionClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+  // Call the API
+  const response = await client.putComposition({
+    compositionID: 'winter-storefront',
+    composition: {
+      objectID: 'winter-storefront',
+      name: 'Winter storefront',
+      behavior: {
+        multifeed: {
+          feeds: {
+            products: { injection: { main: { source: { search: { index: 'products' } } } } },
+            recommendations: {
+              passthrough: {
+                source: {
+                  externalProvider: {
+                    configurationID: 'recommendations-provider',
+                    configurationParams: { locale: 'fr-CA', campaign: 'Winter ski sale' },
+                    params: { filters: 'inStock:true' },
+                  },
+                },
+              },
+            },
+          },
+          feedsOrder: ['recommendations', 'products'],
+        },
+      },
+    },
+  });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
 // Snippet for the putCompositionRule method.
 //
 // putCompositionRule
@@ -1335,6 +1435,43 @@ export async function snippetForPutCompositionRule4(): Promise<void> {
                 length: 3,
               },
             ],
+          },
+        },
+      },
+    },
+  });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
+// Snippet for the putCompositionRule method.
+//
+// puts a passthrough rule consequence
+export async function snippetForPutCompositionRule5(): Promise<void> {
+  // >SEPARATOR putCompositionRule puts a passthrough rule consequence
+  // Initialize the client
+  const client = compositionClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+  // Call the API
+  const response = await client.putCompositionRule({
+    compositionID: 'winter-storefront',
+    objectID: 'recommend-winter-boots',
+    compositionRule: {
+      objectID: 'recommend-winter-boots',
+      conditions: [{ anchoring: 'is', pattern: 'Winter boots' }],
+      consequence: {
+        behavior: {
+          passthrough: {
+            source: {
+              externalProvider: {
+                configurationID: 'recommendations-provider',
+                configurationParams: { locale: 'fr-CA', campaign: 'Winter ski sale' },
+                params: { filters: 'inStock:true' },
+              },
+            },
           },
         },
       },
@@ -1818,6 +1955,26 @@ export async function snippetForSearch5(): Promise<void> {
       },
       feedsOrder: ['banner', 'organic'],
     },
+  });
+
+  // >LOG
+  // print the response
+  console.log(response);
+  // SEPARATOR<
+}
+
+// Snippet for the search method.
+//
+// runs with provider overrides and no search parameters
+export async function snippetForSearch6(): Promise<void> {
+  // >SEPARATOR search runs with provider overrides and no search parameters
+  // Initialize the client
+  const client = compositionClient('ALGOLIA_APPLICATION_ID', 'ALGOLIA_API_KEY');
+
+  // Call the API
+  const response = await client.search({
+    compositionID: 'provider-only-run',
+    requestBody: { externalProvider: { configurationParams: { customer_id: 'customer123' } } },
   });
 
   // >LOG

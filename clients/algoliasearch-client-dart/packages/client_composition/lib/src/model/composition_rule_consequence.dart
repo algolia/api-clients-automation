@@ -14,6 +14,7 @@ final class CompositionRuleConsequence {
 
   /// One of types:
   /// - [CompositionInjectionBehavior]
+  /// - [CompositionPassthroughBehavior]
   /// - [CompositionMultifeedBehavior]
   @JsonKey(name: r'behavior')
   final dynamic behavior;
@@ -24,7 +25,7 @@ final class CompositionRuleConsequence {
       other is CompositionRuleConsequence && other.behavior == behavior;
 
   @override
-  int get hashCode => behavior.hashCode;
+  int get hashCode => 0 + behavior.hashCode;
 
   factory CompositionRuleConsequence.fromJson(Map<String, dynamic> json) =>
       _$CompositionRuleConsequenceFromJson(json);

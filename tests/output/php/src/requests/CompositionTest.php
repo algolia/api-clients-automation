@@ -1265,6 +1265,105 @@ class CompositionTest extends TestCase implements HttpClientInterface
         ]);
     }
 
+    #[TestDox('puts a passthrough composition')]
+    public function testPutComposition10(): void
+    {
+        $client = $this->getClient();
+        $client->putComposition(
+            'winter-recommendations',
+            ['objectID' => 'winter-recommendations',
+                'name' => 'Winter recommendations',
+                'behavior' => ['passthrough' => ['source' => ['externalProvider' => ['configurationID' => 'recommendations-provider',
+                    'configurationParams' => ['locale' => 'fr-CA',
+                        'campaign' => 'Winter ski sale',
+                    ],
+                    'params' => ['filters' => 'inStock:true',
+                    ],
+                ],
+                ],
+                ],
+                ],
+            ],
+        );
+
+        $this->assertRequests([
+            [
+                'path' => '/1/compositions/winter-recommendations',
+                'method' => 'PUT',
+                'body' => json_decode('{"objectID":"winter-recommendations","name":"Winter recommendations","behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}}'),
+            ],
+        ]);
+    }
+
+    #[TestDox('puts passthrough with only the required provider configuration')]
+    public function testPutComposition11(): void
+    {
+        $client = $this->getClient();
+        $client->putComposition(
+            'provider-only-passthrough',
+            ['objectID' => 'provider-only-passthrough',
+                'name' => 'Provider-only passthrough',
+                'behavior' => ['passthrough' => ['source' => ['externalProvider' => ['configurationID' => 'recommendations-provider',
+                ],
+                ],
+                ],
+                ],
+            ],
+        );
+
+        $this->assertRequests([
+            [
+                'path' => '/1/compositions/provider-only-passthrough',
+                'method' => 'PUT',
+                'body' => json_decode('{"objectID":"provider-only-passthrough","name":"Provider-only passthrough","behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider"}}}}}'),
+            ],
+        ]);
+    }
+
+    #[TestDox('puts mixed injection and passthrough feeds')]
+    public function testPutComposition12(): void
+    {
+        $client = $this->getClient();
+        $client->putComposition(
+            'winter-storefront',
+            ['objectID' => 'winter-storefront',
+                'name' => 'Winter storefront',
+                'behavior' => ['multifeed' => ['feeds' => ['products' => ['injection' => ['main' => ['source' => ['search' => ['index' => 'products',
+                ],
+                ],
+                ],
+                ],
+                ],
+                    'recommendations' => ['passthrough' => ['source' => ['externalProvider' => ['configurationID' => 'recommendations-provider',
+                        'configurationParams' => ['locale' => 'fr-CA',
+                            'campaign' => 'Winter ski sale',
+                        ],
+                        'params' => ['filters' => 'inStock:true',
+                        ],
+                    ],
+                    ],
+                    ],
+                    ],
+                ],
+                    'feedsOrder' => [
+                        'recommendations',
+
+                        'products',
+                    ],
+                ],
+                ],
+            ],
+        );
+
+        $this->assertRequests([
+            [
+                'path' => '/1/compositions/winter-storefront',
+                'method' => 'PUT',
+                'body' => json_decode('{"objectID":"winter-storefront","name":"Winter storefront","behavior":{"multifeed":{"feeds":{"products":{"injection":{"main":{"source":{"search":{"index":"products"}}}}},"recommendations":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}},"feedsOrder":["recommendations","products"]}}}'),
+            ],
+        ]);
+    }
+
     #[TestDox('putCompositionRule')]
     public function testPutCompositionRule(): void
     {
@@ -1505,6 +1604,42 @@ class CompositionTest extends TestCase implements HttpClientInterface
                 'path' => '/1/compositions/compositionID/rules/rule-with-external-provider-source',
                 'method' => 'PUT',
                 'body' => json_decode('{"objectID":"rule-with-external-provider-source","conditions":[{"anchoring":"contains","pattern":"harry"}],"consequence":{"behavior":{"injection":{"main":{"source":{"search":{"index":"my-index"}}},"injectedItems":[{"key":"my-unique-external-provider-group-from-rule-key","source":{"externalProvider":{"index":"my-index","configurationID":"my-rmn-connection","configurationParams":{"campaign_id":"summer-sale"},"ordering":"providerDefined"}},"position":0,"length":3}]}}}}'),
+            ],
+        ]);
+    }
+
+    #[TestDox('puts a passthrough rule consequence')]
+    public function testPutCompositionRule5(): void
+    {
+        $client = $this->getClient();
+        $client->putCompositionRule(
+            'winter-storefront',
+            'recommend-winter-boots',
+            ['objectID' => 'recommend-winter-boots',
+                'conditions' => [
+                    ['anchoring' => 'is',
+                        'pattern' => 'Winter boots',
+                    ],
+                ],
+                'consequence' => ['behavior' => ['passthrough' => ['source' => ['externalProvider' => ['configurationID' => 'recommendations-provider',
+                    'configurationParams' => ['locale' => 'fr-CA',
+                        'campaign' => 'Winter ski sale',
+                    ],
+                    'params' => ['filters' => 'inStock:true',
+                    ],
+                ],
+                ],
+                ],
+                ],
+                ],
+            ],
+        );
+
+        $this->assertRequests([
+            [
+                'path' => '/1/compositions/winter-storefront/rules/recommend-winter-boots',
+                'method' => 'PUT',
+                'body' => json_decode('{"objectID":"recommend-winter-boots","conditions":[{"anchoring":"is","pattern":"Winter boots"}],"consequence":{"behavior":{"passthrough":{"source":{"externalProvider":{"configurationID":"recommendations-provider","configurationParams":{"locale":"fr-CA","campaign":"Winter ski sale"},"params":{"filters":"inStock:true"}}}}}}}'),
             ],
         ]);
     }
@@ -2015,6 +2150,27 @@ class CompositionTest extends TestCase implements HttpClientInterface
                 'path' => '/1/compositions/foo/run',
                 'method' => 'POST',
                 'body' => json_decode('{"params":{"query":"shoes","filters":"brand:acme"},"feeds":{"organic":{"params":{"filters":"brand:acme AND inStock:true","sortBy":"Price (asc)"}},"banner":{"params":{"query":"shoes sale","filters":""}}},"feedsOrder":["banner","organic"]}'),
+            ],
+        ]);
+    }
+
+    #[TestDox('runs with provider overrides and no search parameters')]
+    public function testSearch6(): void
+    {
+        $client = $this->getClient();
+        $client->search(
+            'provider-only-run',
+            ['externalProvider' => ['configurationParams' => ['customer_id' => 'customer123',
+            ],
+            ],
+            ],
+        );
+
+        $this->assertRequests([
+            [
+                'path' => '/1/compositions/provider-only-run/run',
+                'method' => 'POST',
+                'body' => json_decode('{"externalProvider":{"configurationParams":{"customer_id":"customer123"}}}'),
             ],
         ]);
     }

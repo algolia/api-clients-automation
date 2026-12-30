@@ -1,0 +1,61 @@
+get:
+  tags:
+    - goals
+  operationId: listGoalSuggestions
+  x-mcp-tool: true
+  # TODO: provisional ACL, from the sact service. Confirm with the sact team.
+  x-acl:
+    - settings
+  summary: List the suggestions of a goal
+  description: Lists the suggestions linked to a goal.
+  parameters:
+    - $ref: '../common/parameters.yml#/GoalID'
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: '../common/schemas/ListSuggestionsResponse.yml'
+    '401':
+      $ref: '../common/responses/Unauthorized.yml'
+    '403':
+      $ref: '../common/responses/Forbidden.yml'
+    '404':
+      $ref: '../common/responses/NotFound.yml'
+put:
+  tags:
+    - goals
+  operationId: replaceGoalSuggestions
+  x-mcp-tool: true
+  # TODO: provisional ACL, from the sact service. Confirm with the sact team.
+  x-acl:
+    - editSettings
+  summary: Replace the suggestions of a goal
+  description: |
+    Replaces the suggestions linked to a goal, and records that they were just generated.
+    The suggestions must already exist, must not be withdrawn, and must belong to the goal's application and index, or to no index.
+    If one doesn't qualify, the request fails and nothing changes.
+  parameters:
+    - $ref: '../common/parameters.yml#/GoalID'
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../common/schemas/ReplaceGoalSuggestionsParams.yml'
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: '../common/schemas/ReplaceGoalSuggestionsResponse.yml'
+    '400':
+      $ref: '../common/responses/BadRequest.yml'
+    '401':
+      $ref: '../common/responses/Unauthorized.yml'
+    '403':
+      $ref: '../common/responses/Forbidden.yml'
+    '404':
+      $ref: '../common/responses/NotFound.yml'

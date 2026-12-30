@@ -20,8 +20,10 @@ import kotlinx.serialization.json.*
  * - [AnthropicProviderInput]
  * - [AzureOpenAIProviderInput]
  * - [BaseProviderInput]
+ * - [MistralProviderInput]
  * - [OpenAICompatibleProviderInput]
  * - [OpenAIProviderInput]
+ * - [VertexAIProviderInput]
  * - [XAIProviderInput]
  */
 @Serializable(ProviderInputSerializer::class)
@@ -54,6 +56,16 @@ public sealed interface ProviderInput {
   @JvmInline
   public value class XAIProviderInputValue(public val value: XAIProviderInput) : ProviderInput
 
+  @Serializable
+  @JvmInline
+  public value class MistralProviderInputValue(public val value: MistralProviderInput) :
+    ProviderInput
+
+  @Serializable
+  @JvmInline
+  public value class VertexAIProviderInputValue(public val value: VertexAIProviderInput) :
+    ProviderInput
+
   public companion object {
 
     public fun of(value: AzureOpenAIProviderInput): ProviderInput =
@@ -69,6 +81,10 @@ public sealed interface ProviderInput {
     public fun of(value: AnthropicProviderInput): ProviderInput = AnthropicProviderInputValue(value)
 
     public fun of(value: XAIProviderInput): ProviderInput = XAIProviderInputValue(value)
+
+    public fun of(value: MistralProviderInput): ProviderInput = MistralProviderInputValue(value)
+
+    public fun of(value: VertexAIProviderInput): ProviderInput = VertexAIProviderInputValue(value)
   }
 }
 
@@ -86,6 +102,8 @@ internal class ProviderInputSerializer :
       element is JsonObject -> BaseProviderInput.serializer()
       element is JsonObject -> AnthropicProviderInput.serializer()
       element is JsonObject -> XAIProviderInput.serializer()
+      element is JsonObject -> MistralProviderInput.serializer()
+      element is JsonObject -> VertexAIProviderInput.serializer()
       else -> throw AlgoliaClientException("Failed to deserialize json element: $element")
     }
   }

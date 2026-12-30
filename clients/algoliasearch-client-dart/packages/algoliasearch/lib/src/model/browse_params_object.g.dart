@@ -160,6 +160,10 @@ BrowseParamsObject _$BrowseParamsObjectFromJson(Map<String, dynamic> json) =>
               $checkedConvert('enableReRanking', (v) => v as bool?),
           reRankingApplyFilter:
               $checkedConvert('reRankingApplyFilter', (v) => v),
+          allowReRankingOnPersonalization: $checkedConvert(
+              'allowReRankingOnPersonalization', (v) => v as bool?),
+          disableNeuralSearch:
+              $checkedConvert('disableNeuralSearch', (v) => v as bool?),
           cursor: $checkedConvert('cursor', (v) => v as String?),
         );
         return val;
@@ -261,6 +265,9 @@ Map<String, dynamic> _$BrowseParamsObjectToJson(BrowseParamsObject instance) {
   writeNotNull('renderingContent', instance.renderingContent?.toJson());
   writeNotNull('enableReRanking', instance.enableReRanking);
   writeNotNull('reRankingApplyFilter', instance.reRankingApplyFilter);
+  writeNotNull('allowReRankingOnPersonalization',
+      instance.allowReRankingOnPersonalization);
+  writeNotNull('disableNeuralSearch', instance.disableNeuralSearch);
   writeNotNull('cursor', instance.cursor);
   return val;
 }

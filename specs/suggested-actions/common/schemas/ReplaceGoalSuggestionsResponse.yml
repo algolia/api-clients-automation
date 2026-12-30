@@ -1,0 +1,10 @@
+type: object
+additionalProperties: false
+properties:
+  goal:
+    $ref: './Goal.yml'
+  suggestions:
+    type: array
+    description: The suggestions linked to the goal.
+    items:
+      $ref: './Suggestion.yml'

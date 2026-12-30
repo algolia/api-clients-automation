@@ -211,6 +211,12 @@ module Algolia
 
       attr_accessor :re_ranking_apply_filter
 
+      # Whether [Dynamic Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking) runs concurrently with Personalization.  Dynamic Re-Ranking isn't applied when `distinct` > 1, even if `allowReRankingOnPersonalization` is `true`.
+      attr_accessor :allow_re_ranking_on_personalization
+
+      # Whether to disable NeuralSearch for this search.
+      attr_accessor :disable_neural_search
+
       # Attribute mapping from ruby-style variable name to JSON key.
       def self.attribute_map
         {
@@ -287,7 +293,9 @@ module Algolia
           :attribute_criteria_computed_by => :attributeCriteriaComputedBy,
           :rendering_content => :renderingContent,
           :enable_re_ranking => :enableReRanking,
-          :re_ranking_apply_filter => :reRankingApplyFilter
+          :re_ranking_apply_filter => :reRankingApplyFilter,
+          :allow_re_ranking_on_personalization => :allowReRankingOnPersonalization,
+          :disable_neural_search => :disableNeuralSearch
         }
       end
 
@@ -367,7 +375,9 @@ module Algolia
           :attribute_criteria_computed_by => :"AttributeCriteriaComputedBy",
           :rendering_content => :"RenderingContent",
           :enable_re_ranking => :"Boolean",
-          :re_ranking_apply_filter => :"ReRankingApplyFilter"
+          :re_ranking_apply_filter => :"ReRankingApplyFilter",
+          :allow_re_ranking_on_personalization => :"Boolean",
+          :disable_neural_search => :"Boolean"
         }
       end
 
@@ -386,7 +396,9 @@ module Algolia
       def self.openapi_all_of
         [
           :"BaseSearchParams",
-          :"IndexSettingsAsSearchParams"
+          :"IndexSettingsAsSearchParams",
+          :"SearchParamsAllowReRanking",
+          :"SearchParamsDisableNeuralSearch"
         ]
       end
 
@@ -740,6 +752,14 @@ module Algolia
         if attributes.key?(:re_ranking_apply_filter)
           self.re_ranking_apply_filter = attributes[:re_ranking_apply_filter]
         end
+
+        if attributes.key?(:allow_re_ranking_on_personalization)
+          self.allow_re_ranking_on_personalization = attributes[:allow_re_ranking_on_personalization]
+        end
+
+        if attributes.key?(:disable_neural_search)
+          self.disable_neural_search = attributes[:disable_neural_search]
+        end
       end
 
       # Checks equality by comparing each attribute.
@@ -820,7 +840,9 @@ module Algolia
           attribute_criteria_computed_by == other.attribute_criteria_computed_by &&
           rendering_content == other.rendering_content &&
           enable_re_ranking == other.enable_re_ranking &&
-          re_ranking_apply_filter == other.re_ranking_apply_filter
+          re_ranking_apply_filter == other.re_ranking_apply_filter &&
+          allow_re_ranking_on_personalization == other.allow_re_ranking_on_personalization &&
+          disable_neural_search == other.disable_neural_search
       end
 
       # @see the `==` method
@@ -906,7 +928,9 @@ module Algolia
           attribute_criteria_computed_by,
           rendering_content,
           enable_re_ranking,
-          re_ranking_apply_filter
+          re_ranking_apply_filter,
+          allow_re_ranking_on_personalization,
+          disable_neural_search
         ].hash
       end
 

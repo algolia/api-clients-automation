@@ -42,8 +42,13 @@ class {{classname}}Serializer extends Serializer[{{classname}}] {
   override def serialize(implicit format: Formats): PartialFunction[Any, JValue] = { case value: {{classname}} =>
     val formats = format - this // remove current serializer from formats to avoid stackoverflow
     {{#vendorExtensions.x-has-unescaped-property}}{{#additionalProperties.isAnyType}}val baseObj = {{/additionalProperties.isAnyType}}{{/vendorExtensions.x-has-unescaped-property}}{{#vendorExtensions.x-has-unescaped-property}}{{^additionalProperties.isAnyType}}val baseObj = {{/additionalProperties.isAnyType}}{{/vendorExtensions.x-has-unescaped-property}}{{#additionalProperties.isAnyType}}{{^vendorExtensions.x-has-unescaped-property}}val baseObj = {{/vendorExtensions.x-has-unescaped-property}}{{/additionalProperties.isAnyType}}Extraction.decompose(value{{#additionalProperties.isAnyType}}.copy(additionalProperties = None){{/additionalProperties.isAnyType}})(formats)
-    {{#vendorExtensions.x-has-unescaped-property}}{{#additionalProperties.isAnyType}}val renamedObj = {{/additionalProperties.isAnyType}}baseObj transformField {
-      case JField(name, value) if renamedFields.exists(_._2 == name) => (renamedFields.find(_._2 == name).get._1, value)
+    {{#vendorExtensions.x-has-unescaped-property}}{{#additionalProperties.isAnyType}}val renamedObj = {{/additionalProperties.isAnyType}}baseObj match {
+      // Only the top-level fields belong to this class: nested objects have their own serializers.
+      case JObject(fields) =>
+        JObject(fields.map { case JField(name, value) =>
+          JField(renamedFields.collectFirst { case (jsonName, `name`) => jsonName }.getOrElse(name), value)
+        })
+      case other => other
     }{{/vendorExtensions.x-has-unescaped-property}}{{#additionalProperties.isAnyType}}
     value.additionalProperties match {
       case Some(fields) => {{#vendorExtensions.x-has-unescaped-property}}renamedObj{{/vendorExtensions.x-has-unescaped-property}}{{^vendorExtensions.x-has-unescaped-property}}baseObj{{/vendorExtensions.x-has-unescaped-property}} merge JObject(fields)

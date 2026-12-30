@@ -27,8 +27,8 @@ public partial class ProviderInput : AbstractSchema
   /// <param name="actualInstance">An instance of AzureOpenAIProviderInput.</param>
   public ProviderInput(AzureOpenAIProviderInput actualInstance)
   {
-    ActualInstance =
-      actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
   }
 
   /// <summary>
@@ -38,8 +38,8 @@ public partial class ProviderInput : AbstractSchema
   /// <param name="actualInstance">An instance of OpenAICompatibleProviderInput.</param>
   public ProviderInput(OpenAICompatibleProviderInput actualInstance)
   {
-    ActualInstance =
-      actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
   }
 
   /// <summary>
@@ -49,8 +49,8 @@ public partial class ProviderInput : AbstractSchema
   /// <param name="actualInstance">An instance of OpenAIProviderInput.</param>
   public ProviderInput(OpenAIProviderInput actualInstance)
   {
-    ActualInstance =
-      actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
   }
 
   /// <summary>
@@ -60,8 +60,8 @@ public partial class ProviderInput : AbstractSchema
   /// <param name="actualInstance">An instance of BaseProviderInput.</param>
   public ProviderInput(BaseProviderInput actualInstance)
   {
-    ActualInstance =
-      actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
   }
 
   /// <summary>
@@ -71,8 +71,8 @@ public partial class ProviderInput : AbstractSchema
   /// <param name="actualInstance">An instance of AnthropicProviderInput.</param>
   public ProviderInput(AnthropicProviderInput actualInstance)
   {
-    ActualInstance =
-      actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
   }
 
   /// <summary>
@@ -82,8 +82,30 @@ public partial class ProviderInput : AbstractSchema
   /// <param name="actualInstance">An instance of XAIProviderInput.</param>
   public ProviderInput(XAIProviderInput actualInstance)
   {
-    ActualInstance =
-      actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+  }
+
+  /// <summary>
+  /// Initializes a new instance of the ProviderInput class
+  /// with a MistralProviderInput
+  /// </summary>
+  /// <param name="actualInstance">An instance of MistralProviderInput.</param>
+  public ProviderInput(MistralProviderInput actualInstance)
+  {
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+  }
+
+  /// <summary>
+  /// Initializes a new instance of the ProviderInput class
+  /// with a VertexAIProviderInput
+  /// </summary>
+  /// <param name="actualInstance">An instance of VertexAIProviderInput.</param>
+  public ProviderInput(VertexAIProviderInput actualInstance)
+  {
+    ActualInstance = actualInstance
+      ?? throw new ArgumentException("Invalid instance found. Must not be null.");
   }
 
   /// <summary>
@@ -152,6 +174,26 @@ public partial class ProviderInput : AbstractSchema
   }
 
   /// <summary>
+  /// Get the actual instance of `MistralProviderInput`. If the actual instance is not `MistralProviderInput`,
+  /// the InvalidClassException will be thrown
+  /// </summary>
+  /// <returns>An instance of MistralProviderInput</returns>
+  public MistralProviderInput AsMistralProviderInput()
+  {
+    return (MistralProviderInput)ActualInstance;
+  }
+
+  /// <summary>
+  /// Get the actual instance of `VertexAIProviderInput`. If the actual instance is not `VertexAIProviderInput`,
+  /// the InvalidClassException will be thrown
+  /// </summary>
+  /// <returns>An instance of VertexAIProviderInput</returns>
+  public VertexAIProviderInput AsVertexAIProviderInput()
+  {
+    return (VertexAIProviderInput)ActualInstance;
+  }
+
+  /// <summary>
   /// Check if the actual instance is of `AzureOpenAIProviderInput` type.
   /// </summary>
   /// <returns>Whether or not the instance is the type</returns>
@@ -203,6 +245,24 @@ public partial class ProviderInput : AbstractSchema
   public bool IsXAIProviderInput()
   {
     return ActualInstance.GetType() == typeof(XAIProviderInput);
+  }
+
+  /// <summary>
+  /// Check if the actual instance is of `MistralProviderInput` type.
+  /// </summary>
+  /// <returns>Whether or not the instance is the type</returns>
+  public bool IsMistralProviderInput()
+  {
+    return ActualInstance.GetType() == typeof(MistralProviderInput);
+  }
+
+  /// <summary>
+  /// Check if the actual instance is of `VertexAIProviderInput` type.
+  /// </summary>
+  /// <returns>Whether or not the instance is the type</returns>
+  public bool IsVertexAIProviderInput()
+  {
+    return ActualInstance.GetType() == typeof(VertexAIProviderInput);
   }
 
   /// <summary>
@@ -383,6 +443,38 @@ public class ProviderInputJsonConverter : JsonConverter<ProviderInput>
         // deserialization failed, try the next one
         System.Diagnostics.Debug.WriteLine(
           $"Failed to deserialize into XAIProviderInput: {exception}"
+        );
+      }
+    }
+    if (root.ValueKind == JsonValueKind.Object)
+    {
+      try
+      {
+        return new ProviderInput(
+          jsonDocument.Deserialize<MistralProviderInput>(JsonConfig.Options)
+        );
+      }
+      catch (Exception exception)
+      {
+        // deserialization failed, try the next one
+        System.Diagnostics.Debug.WriteLine(
+          $"Failed to deserialize into MistralProviderInput: {exception}"
+        );
+      }
+    }
+    if (root.ValueKind == JsonValueKind.Object)
+    {
+      try
+      {
+        return new ProviderInput(
+          jsonDocument.Deserialize<VertexAIProviderInput>(JsonConfig.Options)
+        );
+      }
+      catch (Exception exception)
+      {
+        // deserialization failed, try the next one
+        System.Diagnostics.Debug.WriteLine(
+          $"Failed to deserialize into VertexAIProviderInput: {exception}"
         );
       }
     }

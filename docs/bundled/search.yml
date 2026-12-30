@@ -1263,6 +1263,10 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/searchParams'
+            example:
+              query: myQuery
+              facetFilters:
+                - tags:algolia
       responses:
         '200':
           description: OK
@@ -1293,8 +1297,18 @@ paths:
 
             // Call the API
 
-            var response = await
-            client.SearchSingleIndexAsync<Hit>("<YOUR_INDEX_NAME>");
+            var response = await client.SearchSingleIndexAsync<Hit>(
+              "<YOUR_INDEX_NAME>",
+              new SearchParams(
+                new SearchParamsObject
+                {
+                  Query = "myQuery",
+                  FacetFilters = new FacetFilters(
+                    new List<FacetFilters> { new FacetFilters("tags:algolia") }
+                  ),
+                }
+              )
+            );
 
 
             // print the response
@@ -1310,6 +1324,12 @@ paths:
             // Call the API
             final response = await client.searchSingleIndex(
               indexName: "<YOUR_INDEX_NAME>",
+              searchParams: SearchParamsObject(
+                query: "myQuery",
+                facetFilters: [
+                  "tags:algolia",
+                ],
+              ),
             );
 
             // print the response
@@ -1332,7 +1352,9 @@ paths:
 
             response, err :=
             client.SearchSingleIndex(client.NewApiSearchSingleIndexRequest(
-              "<YOUR_INDEX_NAME>"))
+              "<YOUR_INDEX_NAME>").WithSearchParams(search.SearchParamsObjectAsSearchParams(
+              search.NewEmptySearchParamsObject().SetQuery("myQuery").SetFacetFilters(search.ArrayOfFacetFiltersAsFacetFilters(
+                []search.FacetFilters{*search.StringAsFacetFilters("tags:algolia")})))))
             if err != nil {
               // handle the eventual error
               panic(err)
@@ -1354,8 +1376,11 @@ paths:
 
             // Call the API
 
-            SearchResponse response =
-            client.searchSingleIndex("<YOUR_INDEX_NAME>", Hit.class);
+            SearchResponse response = client.searchSingleIndex(
+              "<YOUR_INDEX_NAME>",
+              new SearchParamsObject().setQuery("myQuery").setFacetFilters(FacetFilters.of(Arrays.asList(FacetFilters.of("tags:algolia")))),
+              Hit.class
+            );
 
 
             // print the response
@@ -1372,8 +1397,10 @@ paths:
 
             // Call the API
 
-            const response = await client.searchSingleIndex({ indexName:
-            'indexName' });
+            const response = await client.searchSingleIndex({
+              indexName: 'indexName',
+              searchParams: { query: 'myQuery', facetFilters: ['tags:algolia'] },
+            });
 
 
 
@@ -1391,9 +1418,15 @@ paths:
 
             // Call the API
 
-            var response = client.searchSingleIndex(indexName =
-            "<YOUR_INDEX_NAME>")
-
+            var response =
+              client.searchSingleIndex(
+                indexName = "<YOUR_INDEX_NAME>",
+                searchParams =
+                  SearchParamsObject(
+                    query = "myQuery",
+                    facetFilters = FacetFilters.of(listOf(FacetFilters.of("tags:algolia"))),
+                  ),
+              )
 
 
             // print the response
@@ -1412,6 +1445,11 @@ paths:
 
             $response = $client->searchSingleIndex(
                 '<YOUR_INDEX_NAME>',
+                ['query' => 'myQuery',
+                    'facetFilters' => [
+                        'tags:algolia',
+                    ],
+                ],
             );
 
 
@@ -1435,6 +1473,12 @@ paths:
 
             response = client.search_single_index(
                 index_name="<YOUR_INDEX_NAME>",
+                search_params={
+                    "query": "myQuery",
+                    "facetFilters": [
+                        "tags:algolia",
+                    ],
+                },
             )
 
 
@@ -1453,7 +1497,10 @@ paths:
 
             # Call the API
 
-            response = client.search_single_index("<YOUR_INDEX_NAME>")
+            response = client.search_single_index(
+              "<YOUR_INDEX_NAME>",
+              Algolia::Search::SearchParamsObject.new(query: "myQuery", facet_filters: ["tags:algolia"])
+            )
 
 
 
@@ -1473,7 +1520,13 @@ paths:
 
             val response = Await.result(
               client.searchSingleIndex(
-                indexName = "<YOUR_INDEX_NAME>"
+                indexName = "<YOUR_INDEX_NAME>",
+                searchParams = Some(
+                  SearchParamsObject(
+                    query = Some("myQuery"),
+                    facetFilters = Some(FacetFilters(Seq(FacetFilters("tags:algolia"))))
+                  )
+                )
               ),
               Duration(100, "sec")
             )
@@ -1494,7 +1547,13 @@ paths:
             // Call the API
 
             let response: SearchResponse<Hit> = try await
-            client.searchSingleIndex(indexName: "<YOUR_INDEX_NAME>")
+            client.searchSingleIndex(
+                indexName: "<YOUR_INDEX_NAME>",
+                searchParams: SearchSearchParams.searchSearchParamsObject(SearchSearchParamsObject(
+                    query: "myQuery",
+                    facetFilters: SearchFacetFilters.arrayOfSearchFacetFilters([SearchFacetFilters.string("tags:algolia")])
+                ))
+            )
 
 
             // print the response
@@ -1511,7 +1570,10 @@ paths:
               --header 'x-algolia-application-id: ALGOLIA_APPLICATION_ID' \
               --data '
             {
-              "params": "hitsPerPage=2&getRankingInfo=1"
+              "query": "myQuery",
+              "facetFilters": [
+                "tags:algolia"
+              ]
             }
             '
   /1/indexes/*/queries:
@@ -1561,6 +1623,19 @@ paths:
                   $ref: '#/components/schemas/searchStrategy'
               required:
                 - requests
+            example:
+              requests:
+                - indexName: theIndexName
+                  type: facet
+                  facet: theFacet
+                  facetQuery: theFacetQuery
+                  query: theQuery
+                  maxFacetHits: 50
+                - indexName: theIndexName
+                  query: myQuery
+                  hitsPerPage: 50
+                  type: default
+              strategy: stopIfEnoughMatches
       responses:
         '200':
           description: OK
@@ -1605,19 +1680,23 @@ paths:
               {
                 Requests = new List<SearchQuery>
                 {
-                  new SearchQuery(new SearchForHits { IndexName = "<YOUR_INDEX_NAME>" }),
                   new SearchQuery(
                     new SearchForFacets
                     {
                       IndexName = "<YOUR_INDEX_NAME>",
                       Type = Enum.Parse<SearchTypeFacet>("Facet"),
                       Facet = "theFacet",
+                      FacetQuery = "theFacetQuery",
+                      Query = "theQuery",
+                      MaxFacetHits = 50,
                     }
                   ),
                   new SearchQuery(
                     new SearchForHits
                     {
                       IndexName = "<YOUR_INDEX_NAME>",
+                      Query = "myQuery",
+                      HitsPerPage = 50,
                       Type = Enum.Parse<SearchTypeDefault>("Default"),
                     }
                   ),
@@ -1641,16 +1720,18 @@ paths:
             final response = await client.search(
               searchMethodParams: SearchMethodParams(
                 requests: [
-                  SearchForHits(
-                    indexName: "<YOUR_INDEX_NAME>",
-                  ),
                   SearchForFacets(
                     indexName: "<YOUR_INDEX_NAME>",
                     type: SearchTypeFacet.fromJson("facet"),
                     facet: "theFacet",
+                    facetQuery: "theFacetQuery",
+                    query: "theQuery",
+                    maxFacetHits: 50,
                   ),
                   SearchForHits(
                     indexName: "<YOUR_INDEX_NAME>",
+                    query: "myQuery",
+                    hitsPerPage: 50,
                     type: SearchTypeDefault.fromJson("default"),
                   ),
                 ],
@@ -1679,10 +1760,9 @@ paths:
             response, err := client.Search(client.NewApiSearchRequest(
 
               search.NewEmptySearchMethodParams().SetRequests(
-                []search.SearchQuery{*search.SearchForHitsAsSearchQuery(
-                  search.NewEmptySearchForHits().SetIndexName("<YOUR_INDEX_NAME>")), *search.SearchForFacetsAsSearchQuery(
-                  search.NewEmptySearchForFacets().SetIndexName("<YOUR_INDEX_NAME>").SetType(search.SearchTypeFacet("facet")).SetFacet("theFacet")), *search.SearchForHitsAsSearchQuery(
-                  search.NewEmptySearchForHits().SetIndexName("<YOUR_INDEX_NAME>").SetType(search.SearchTypeDefault("default")))}).SetStrategy(search.SearchStrategy("stopIfEnoughMatches"))))
+                []search.SearchQuery{*search.SearchForFacetsAsSearchQuery(
+                  search.NewEmptySearchForFacets().SetIndexName("<YOUR_INDEX_NAME>").SetType(search.SearchTypeFacet("facet")).SetFacet("theFacet").SetFacetQuery("theFacetQuery").SetQuery("theQuery").SetMaxFacetHits(50)), *search.SearchForHitsAsSearchQuery(
+                  search.NewEmptySearchForHits().SetIndexName("<YOUR_INDEX_NAME>").SetQuery("myQuery").SetHitsPerPage(50).SetType(search.SearchTypeDefault("default")))}).SetStrategy(search.SearchStrategy("stopIfEnoughMatches"))))
             if err != nil {
               // handle the eventual error
               panic(err)
@@ -1705,9 +1785,20 @@ paths:
             // Call the API
 
             SearchResponses response = client.search(
-              new SearchMethodParams().setRequests(
-                Arrays.asList(new SearchForHits().setIndexName("<YOUR_INDEX_NAME>").setQuery("<YOUR_QUERY>").setHitsPerPage(50))
-              ),
+              new SearchMethodParams()
+                .setRequests(
+                  Arrays.asList(
+                    new SearchForFacets()
+                      .setIndexName("<YOUR_INDEX_NAME>")
+                      .setType(SearchTypeFacet.FACET)
+                      .setFacet("theFacet")
+                      .setFacetQuery("theFacetQuery")
+                      .setQuery("theQuery")
+                      .setMaxFacetHits(50),
+                    new SearchForHits().setIndexName("<YOUR_INDEX_NAME>").setQuery("myQuery").setHitsPerPage(50).setType(SearchTypeDefault.DEFAULT)
+                  )
+                )
+                .setStrategy(SearchStrategy.STOP_IF_ENOUGH_MATCHES),
               Hit.class
             );
 
@@ -1728,9 +1819,15 @@ paths:
 
             const response = await client.search({
               requests: [
-                { indexName: 'theIndexName' },
-                { indexName: 'theIndexName2', type: 'facet', facet: 'theFacet' },
-                { indexName: 'theIndexName', type: 'default' },
+                {
+                  indexName: 'theIndexName',
+                  type: 'facet',
+                  facet: 'theFacet',
+                  facetQuery: 'theFacetQuery',
+                  query: 'theQuery',
+                  maxFacetHits: 50,
+                },
+                { indexName: 'theIndexName', query: 'myQuery', hitsPerPage: 50, type: 'default' },
               ],
               strategy: 'stopIfEnoughMatches',
             });
@@ -1757,12 +1854,22 @@ paths:
                   SearchMethodParams(
                     requests =
                       listOf(
+                        SearchForFacets(
+                          indexName = "<YOUR_INDEX_NAME>",
+                          type = SearchTypeFacet.entries.first { it.value == "facet" },
+                          facet = "theFacet",
+                          facetQuery = "theFacetQuery",
+                          query = "theQuery",
+                          maxFacetHits = 50,
+                        ),
                         SearchForHits(
                           indexName = "<YOUR_INDEX_NAME>",
-                          query = "<YOUR_QUERY>",
+                          query = "myQuery",
                           hitsPerPage = 50,
-                        )
-                      )
+                          type = SearchTypeDefault.entries.first { it.value == "default" },
+                        ),
+                      ),
+                    strategy = SearchStrategy.entries.first { it.value == "stopIfEnoughMatches" },
                   )
               )
 
@@ -1784,14 +1891,16 @@ paths:
             $response = $client->search(
                 ['requests' => [
                     ['indexName' => '<YOUR_INDEX_NAME>',
-                    ],
-
-                    ['indexName' => '<YOUR_INDEX_NAME>',
                         'type' => 'facet',
                         'facet' => 'theFacet',
+                        'facetQuery' => 'theFacetQuery',
+                        'query' => 'theQuery',
+                        'maxFacetHits' => 50,
                     ],
 
                     ['indexName' => '<YOUR_INDEX_NAME>',
+                        'query' => 'myQuery',
+                        'hitsPerPage' => 50,
                         'type' => 'default',
                     ],
                 ],
@@ -1823,14 +1932,16 @@ paths:
                     "requests": [
                         {
                             "indexName": "<YOUR_INDEX_NAME>",
-                        },
-                        {
-                            "indexName": "<YOUR_INDEX_NAME>",
                             "type": "facet",
                             "facet": "theFacet",
+                            "facetQuery": "theFacetQuery",
+                            "query": "theQuery",
+                            "maxFacetHits": 50,
                         },
                         {
                             "indexName": "<YOUR_INDEX_NAME>",
+                            "query": "myQuery",
+                            "hitsPerPage": 50,
                             "type": "default",
                         },
                     ],
@@ -1857,9 +1968,20 @@ paths:
             response = client.search(
               Algolia::Search::SearchMethodParams.new(
                 requests: [
-                  Algolia::Search::SearchForHits.new(index_name: "<YOUR_INDEX_NAME>"),
-                  Algolia::Search::SearchForFacets.new(index_name: "<YOUR_INDEX_NAME>", type: "facet", facet: "theFacet"),
-                  Algolia::Search::SearchForHits.new(index_name: "<YOUR_INDEX_NAME>", type: "default")
+                  Algolia::Search::SearchForFacets.new(
+                    index_name: "<YOUR_INDEX_NAME>",
+                    type: "facet",
+                    facet: "theFacet",
+                    facet_query: "theFacetQuery",
+                    query: "theQuery",
+                    max_facet_hits: 50
+                  ),
+                  Algolia::Search::SearchForHits.new(
+                    index_name: "<YOUR_INDEX_NAME>",
+                    query: "myQuery",
+                    hits_per_page: 50,
+                    type: "default"
+                  )
                 ],
                 strategy: "stopIfEnoughMatches"
               )
@@ -1885,16 +2007,18 @@ paths:
               client.search(
                 searchMethodParams = SearchMethodParams(
                   requests = Seq(
-                    SearchForHits(
-                      indexName = "<YOUR_INDEX_NAME>"
-                    ),
                     SearchForFacets(
                       indexName = "<YOUR_INDEX_NAME>",
                       `type` = SearchTypeFacet.withName("facet"),
-                      facet = "theFacet"
+                      facet = "theFacet",
+                      facetQuery = Some("theFacetQuery"),
+                      query = Some("theQuery"),
+                      maxFacetHits = Some(50)
                     ),
                     SearchForHits(
                       indexName = "<YOUR_INDEX_NAME>",
+                      query = Some("myQuery"),
+                      hitsPerPage = Some(50),
                       `type` = Some(SearchTypeDefault.withName("default"))
                     )
                   ),
@@ -1921,18 +2045,19 @@ paths:
 
             let response: SearchResponses<Hit> = try await
             client.search(searchMethodParams: SearchMethodParams(
-                requests: [
-                    SearchQuery.searchForHits(SearchForHits(indexName: "<YOUR_INDEX_NAME>")),
-                    SearchQuery.searchForFacets(SearchForFacets(
-                        facet: "theFacet",
-                        indexName: "<YOUR_INDEX_NAME>",
-                        type: SearchTypeFacet.facet
-                    )),
-                    SearchQuery.searchForHits(SearchForHits(
-                        indexName: "<YOUR_INDEX_NAME>",
-                        type: SearchTypeDefault.`default`
-                    )),
-                ],
+                requests: [SearchQuery.searchForFacets(SearchForFacets(
+                    query: "theQuery",
+                    facet: "theFacet",
+                    indexName: "<YOUR_INDEX_NAME>",
+                    facetQuery: "theFacetQuery",
+                    maxFacetHits: 50,
+                    type: SearchTypeFacet.facet
+                )), SearchQuery.searchForHits(SearchForHits(
+                    query: "myQuery",
+                    hitsPerPage: 50,
+                    indexName: "<YOUR_INDEX_NAME>",
+                    type: SearchTypeDefault.`default`
+                ))],
                 strategy: SearchStrategy.stopIfEnoughMatches
             ))
 
@@ -1953,18 +2078,21 @@ paths:
             {
               "requests": [
                 {
-                  "params": "hitsPerPage=2&getRankingInfo=1",
-                  "indexName": "products",
-                  "type": "default",
-                  "extensions": {
-                    "queryCategorization": {
-                      "enableCategoriesRetrieval": false,
-                      "enableAutoFiltering": false
-                    }
-                  }
+                  "indexName": "theIndexName",
+                  "type": "facet",
+                  "facet": "theFacet",
+                  "facetQuery": "theFacetQuery",
+                  "query": "theQuery",
+                  "maxFacetHits": 50
+                },
+                {
+                  "indexName": "theIndexName",
+                  "query": "myQuery",
+                  "hitsPerPage": 50,
+                  "type": "default"
                 }
               ],
-              "strategy": "none"
+              "strategy": "stopIfEnoughMatches"
             }
             '
   /1/indexes/{indexName}/facets/{facetName}/query:
@@ -2012,6 +2140,8 @@ paths:
                   $ref: '#/components/schemas/maxFacetHits'
                 params:
                   $ref: '#/components/schemas/paramsAsString'
+            example:
+              facetQuery: stephen
       responses:
         '200':
           description: OK
@@ -2042,8 +2172,11 @@ paths:
 
             // Call the API
 
-            var response = await
-            client.SearchForFacetValuesAsync("<YOUR_INDEX_NAME>", "facetName");
+            var response = await client.SearchForFacetValuesAsync(
+              "<YOUR_INDEX_NAME>",
+              "author",
+              new SearchForFacetValuesRequest { FacetQuery = "stephen" }
+            );
 
 
             // print the response
@@ -2059,7 +2192,10 @@ paths:
             // Call the API
             final response = await client.searchForFacetValues(
               indexName: "<YOUR_INDEX_NAME>",
-              facetName: "facetName",
+              facetName: "author",
+              searchForFacetValuesRequest: SearchForFacetValuesRequest(
+                facetQuery: "stephen",
+              ),
             );
 
             // print the response
@@ -2082,7 +2218,8 @@ paths:
 
             response, err :=
             client.SearchForFacetValues(client.NewApiSearchForFacetValuesRequest(
-              "<YOUR_INDEX_NAME>", "facetName"))
+              "<YOUR_INDEX_NAME>", "author").WithSearchForFacetValuesRequest(
+              search.NewEmptySearchForFacetValuesRequest().SetFacetQuery("stephen")))
             if err != nil {
               // handle the eventual error
               panic(err)
@@ -2104,8 +2241,11 @@ paths:
 
             // Call the API
 
-            SearchForFacetValuesResponse response =
-            client.searchForFacetValues("<YOUR_INDEX_NAME>", "facetName");
+            SearchForFacetValuesResponse response = client.searchForFacetValues(
+              "<YOUR_INDEX_NAME>",
+              "author",
+              new SearchForFacetValuesRequest().setFacetQuery("stephen")
+            );
 
 
             // print the response
@@ -2122,8 +2262,11 @@ paths:
 
             // Call the API
 
-            const response = await client.searchForFacetValues({ indexName:
-            'indexName', facetName: 'facetName' });
+            const response = await client.searchForFacetValues({
+              indexName: 'indexName',
+              facetName: 'author',
+              searchForFacetValuesRequest: { facetQuery: 'stephen' },
+            });
 
 
 
@@ -2142,7 +2285,11 @@ paths:
             // Call the API
 
             var response =
-              client.searchForFacetValues(indexName = "<YOUR_INDEX_NAME>", facetName = "facetName")
+              client.searchForFacetValues(
+                indexName = "<YOUR_INDEX_NAME>",
+                facetName = "author",
+                searchForFacetValuesRequest = SearchForFacetValuesRequest(facetQuery = "stephen"),
+              )
 
 
             // print the response
@@ -2161,7 +2308,9 @@ paths:
 
             $response = $client->searchForFacetValues(
                 '<YOUR_INDEX_NAME>',
-                'facetName',
+                'author',
+                ['facetQuery' => 'stephen',
+                ],
             );
 
 
@@ -2185,7 +2334,10 @@ paths:
 
             response = client.search_for_facet_values(
                 index_name="<YOUR_INDEX_NAME>",
-                facet_name="facetName",
+                facet_name="author",
+                search_for_facet_values_request={
+                    "facetQuery": "stephen",
+                },
             )
 
 
@@ -2204,8 +2356,11 @@ paths:
 
             # Call the API
 
-            response = client.search_for_facet_values("<YOUR_INDEX_NAME>",
-            "facetName")
+            response = client.search_for_facet_values(
+              "<YOUR_INDEX_NAME>",
+              "author",
+              Algolia::Search::SearchForFacetValuesRequest.new(facet_query: "stephen")
+            )
 
 
 
@@ -2226,7 +2381,12 @@ paths:
             val response = Await.result(
               client.searchForFacetValues(
                 indexName = "<YOUR_INDEX_NAME>",
-                facetName = "facetName"
+                facetName = "author",
+                searchForFacetValuesRequest = Some(
+                  SearchForFacetValuesRequest(
+                    facetQuery = Some("stephen")
+                  )
+                )
               ),
               Duration(100, "sec")
             )
@@ -2246,8 +2406,11 @@ paths:
 
             // Call the API
 
-            let response = try await client.searchForFacetValues(indexName:
-            "<YOUR_INDEX_NAME>", facetName: "facetName")
+            let response = try await client.searchForFacetValues(
+                indexName: "<YOUR_INDEX_NAME>",
+                facetName: "author",
+                searchForFacetValuesRequest: SearchForFacetValuesRequest(facetQuery: "stephen")
+            )
 
 
             // print the response
@@ -2264,9 +2427,7 @@ paths:
               --header 'x-algolia-application-id: ALGOLIA_APPLICATION_ID' \
               --data '
             {
-              "params": "hitsPerPage=2&getRankingInfo=1",
-              "facetQuery": "george",
-              "maxFacetHits": 10
+              "facetQuery": "stephen"
             }
             '
   /1/indexes/{indexName}/browse:
@@ -2333,6 +2494,10 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/browseParams'
+            example:
+              query: myQuery
+              facetFilters:
+                - tags:algolia
       responses:
         '200':
           description: OK
@@ -2363,7 +2528,18 @@ paths:
 
             // Call the API
 
-            var response = await client.BrowseAsync<Hit>("<YOUR_INDEX_NAME>");
+            var response = await client.BrowseAsync<Hit>(
+              "<YOUR_INDEX_NAME>",
+              new BrowseParams(
+                new BrowseParamsObject
+                {
+                  Query = "myQuery",
+                  FacetFilters = new FacetFilters(
+                    new List<FacetFilters> { new FacetFilters("tags:algolia") }
+                  ),
+                }
+              )
+            );
 
 
             // print the response
@@ -2379,6 +2555,12 @@ paths:
             // Call the API
             final response = await client.browse(
               indexName: "<YOUR_INDEX_NAME>",
+              browseParams: BrowseParamsObject(
+                query: "myQuery",
+                facetFilters: [
+                  "tags:algolia",
+                ],
+              ),
             );
 
             // print the response
@@ -2400,7 +2582,9 @@ paths:
             // Call the API
 
             response, err := client.Browse(client.NewApiBrowseRequest(
-              "<YOUR_INDEX_NAME>"))
+              "<YOUR_INDEX_NAME>").WithBrowseParams(search.BrowseParamsObjectAsBrowseParams(
+              search.NewEmptyBrowseParamsObject().SetQuery("myQuery").SetFacetFilters(search.ArrayOfFacetFiltersAsFacetFilters(
+                []search.FacetFilters{*search.StringAsFacetFilters("tags:algolia")})))))
             if err != nil {
               // handle the eventual error
               panic(err)
@@ -2422,8 +2606,11 @@ paths:
 
             // Call the API
 
-            BrowseResponse response = client.browse("<YOUR_INDEX_NAME>",
-            Hit.class);
+            BrowseResponse response = client.browse(
+              "<YOUR_INDEX_NAME>",
+              new BrowseParamsObject().setQuery("myQuery").setFacetFilters(FacetFilters.of(Arrays.asList(FacetFilters.of("tags:algolia")))),
+              Hit.class
+            );
 
 
             // print the response
@@ -2440,7 +2627,9 @@ paths:
 
             // Call the API
 
-            const response = await client.browse({ indexName: 'cts_e2e_browse'
+            const response = await client.browse({
+              indexName: 'indexName',
+              browseParams: { query: 'myQuery', facetFilters: ['tags:algolia'] },
             });
 
 
@@ -2459,8 +2648,15 @@ paths:
 
             // Call the API
 
-            var response = client.browse(indexName = "<YOUR_INDEX_NAME>")
-
+            var response =
+              client.browse(
+                indexName = "<YOUR_INDEX_NAME>",
+                browseParams =
+                  BrowseParamsObject(
+                    query = "myQuery",
+                    facetFilters = FacetFilters.of(listOf(FacetFilters.of("tags:algolia"))),
+                  ),
+              )
 
 
             // print the response
@@ -2479,6 +2675,11 @@ paths:
 
             $response = $client->browse(
                 '<YOUR_INDEX_NAME>',
+                ['query' => 'myQuery',
+                    'facetFilters' => [
+                        'tags:algolia',
+                    ],
+                ],
             );
 
 
@@ -2502,6 +2703,12 @@ paths:
 
             response = client.browse(
                 index_name="<YOUR_INDEX_NAME>",
+                browse_params={
+                    "query": "myQuery",
+                    "facetFilters": [
+                        "tags:algolia",
+                    ],
+                },
             )
 
 
@@ -2520,7 +2727,10 @@ paths:
 
             # Call the API
 
-            response = client.browse("<YOUR_INDEX_NAME>")
+            response = client.browse(
+              "<YOUR_INDEX_NAME>",
+              Algolia::Search::BrowseParamsObject.new(query: "myQuery", facet_filters: ["tags:algolia"])
+            )
 
 
 
@@ -2540,7 +2750,13 @@ paths:
 
             val response = Await.result(
               client.browse(
-                indexName = "<YOUR_INDEX_NAME>"
+                indexName = "<YOUR_INDEX_NAME>",
+                browseParams = Some(
+                  BrowseParamsObject(
+                    query = Some("myQuery"),
+                    facetFilters = Some(FacetFilters(Seq(FacetFilters("tags:algolia"))))
+                  )
+                )
               ),
               Duration(100, "sec")
             )
@@ -2560,8 +2776,13 @@ paths:
 
             // Call the API
 
-            let response: BrowseResponse<Hit> = try await
-            client.browse(indexName: "<YOUR_INDEX_NAME>")
+            let response: BrowseResponse<Hit> = try await client.browse(
+                indexName: "<YOUR_INDEX_NAME>",
+                browseParams: BrowseParams.browseParamsObject(BrowseParamsObject(
+                    query: "myQuery",
+                    facetFilters: SearchFacetFilters.arrayOfSearchFacetFilters([SearchFacetFilters.string("tags:algolia")])
+                ))
+            )
 
 
             // print the response
@@ -2578,224 +2799,10 @@ paths:
               --header 'x-algolia-application-id: ALGOLIA_APPLICATION_ID' \
               --data '
             {
-              "query": "",
-              "similarQuery": "comedy drama crime Macy Buscemi",
-              "filters": "(category:Book OR category:Ebook) AND _tags:published",
+              "query": "myQuery",
               "facetFilters": [
-                [
-                  "category:Book",
-                  "category:-Movie"
-                ],
-                "author:John Doe"
-              ],
-              "optionalFilters": [
-                "category:Book",
-                "author:John Doe"
-              ],
-              "numericFilters": [
-                [
-                  "inStock = 1",
-                  "deliveryDate < 1441755506"
-                ],
-                "price < 1000"
-              ],
-              "tagFilters": [
-                [
-                  "Book",
-                  "Movie"
-                ],
-                "SciFi"
-              ],
-              "sumOrFiltersScores": false,
-              "restrictSearchableAttributes": [
-                "title",
-                "author"
-              ],
-              "facets": [
-                "*"
-              ],
-              "facetingAfterDistinct": false,
-              "page": 0,
-              "offset": 42,
-              "length": 0,
-              "aroundLatLng": "40.71,-74.01",
-              "aroundLatLngViaIP": false,
-              "aroundRadius": 1,
-              "aroundPrecision": 10,
-              "minimumAroundRadius": 1,
-              "insideBoundingBox": "lorem",
-              "insidePolygon": [
-                [
-                  47.3165,
-                  4.9665,
-                  47.3424,
-                  5.0201,
-                  47.32,
-                  4.9
-                ],
-                [
-                  40.9234,
-                  2.1185,
-                  38.643,
-                  1.9916,
-                  39.2587,
-                  2.0104
-                ]
-              ],
-              "naturalLanguages": [],
-              "ruleContexts": [
-                "mobile"
-              ],
-              "personalizationImpact": 100,
-              "userToken": "test-user-123",
-              "getRankingInfo": false,
-              "synonyms": true,
-              "clickAnalytics": false,
-              "analytics": true,
-              "analyticsTags": [],
-              "percentileComputation": true,
-              "enableABTest": true,
-              "attributesToRetrieve": [
-                "author",
-                "title",
-                "content"
-              ],
-              "ranking": [
-                "typo",
-                "geo",
-                "words",
-                "filters",
-                "proximity",
-                "attribute",
-                "exact",
-                "custom"
-              ],
-              "relevancyStrictness": 90,
-              "attributesToHighlight": [
-                "author",
-                "title",
-                "conten",
-                "content"
-              ],
-              "attributesToSnippet": [
-                "content:80",
-                "description"
-              ],
-              "highlightPreTag": "<em>",
-              "highlightPostTag": "</em>",
-              "snippetEllipsisText": "…",
-              "restrictHighlightAndSnippetArrays": false,
-              "hitsPerPage": 20,
-              "minWordSizefor1Typo": 4,
-              "minWordSizefor2Typos": 8,
-              "typoTolerance": true,
-              "allowTyposOnNumericTokens": true,
-              "disableTypoToleranceOnAttributes": [
-                "sku"
-              ],
-              "ignorePlurals": [
-                "ca",
-                "es"
-              ],
-              "removeStopWords": [
-                "ca",
-                "es"
-              ],
-              "queryLanguages": [
-                "es"
-              ],
-              "decompoundQuery": true,
-              "enableRules": true,
-              "enablePersonalization": false,
-              "queryType": "prefixLast",
-              "removeWordsIfNoResults": "firstWords",
-              "mode": "keywordSearch",
-              "semanticSearch": {
-                "eventSources": [
-                  "lorem"
-                ]
-              },
-              "advancedSyntax": false,
-              "optionalWords": "lorem",
-              "disableExactOnAttributes": [
-                "description"
-              ],
-              "exactOnSingleWordQuery": "attribute",
-              "alternativesAsExact": [
-                "ignorePlurals",
-                "singleWordSynonym"
-              ],
-              "advancedSyntaxFeatures": [
-                "exactPhrase",
-                "excludeWords"
-              ],
-              "distinct": 1,
-              "replaceSynonymsInHighlight": false,
-              "minProximity": 1,
-              "responseFields": [
-                "*"
-              ],
-              "maxValuesPerFacet": 100,
-              "sortFacetValuesBy": "count",
-              "attributeCriteriaComputedByMinProximity": false,
-              "attributeCriteriaComputedBy": "best",
-              "renderingContent": {
-                "facetOrdering": {
-                  "facets": {
-                    "order": [
-                      "lorem"
-                    ]
-                  },
-                  "values": {
-                    "property1": {
-                      "order": [
-                        "lorem"
-                      ],
-                      "sortRemainingBy": "count",
-                      "hide": [
-                        "lorem"
-                      ]
-                    },
-                    "property2": {
-                      "order": [
-                        "lorem"
-                      ],
-                      "sortRemainingBy": "count",
-                      "hide": [
-                        "lorem"
-                      ]
-                    }
-                  }
-                },
-                "redirect": {
-                  "url": "lorem"
-                },
-                "widgets": {
-                  "banners": [
-                    {
-                      "image": {
-                        "urls": [
-                          {
-                            "url": "lorem"
-                          }
-                        ],
-                        "title": "lorem"
-                      },
-                      "link": {
-                        "url": "lorem"
-                      }
-                    }
-                  ],
-                  "resultCard": {
-                    "enabled": true
-                  }
-                }
-              },
-              "enableReRanking": true,
-              "reRankingApplyFilter": [
-                []
-              ],
-              "cursor": "jMDY3M2MwM2QwMWUxMmQwYWI0ZTN"
+                "tags:algolia"
+              ]
             }
             '
   /1/indexes/{indexName}:
@@ -6873,6 +6880,19 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/indexSettings'
+            example:
+              searchableAttributes:
+                - brand
+                - name
+                - categories
+                - unordered(description)
+              customRanking:
+                - desc(popularity)
+              attributesForFaceting:
+                - searchable(brand)
+                - type
+                - categories
+                - price
       responses:
         '200':
           $ref: '#/components/responses/UpdatedAt'
@@ -6900,10 +6920,22 @@ paths:
               "<YOUR_INDEX_NAME>",
               new IndexSettings
               {
-                PaginationLimitedTo = 10L,
-                TypoTolerance = new TypoTolerance(Enum.Parse<TypoToleranceEnum>("False")),
-              },
-              true
+                SearchableAttributes = new List<string>
+                {
+                  "brand",
+                  "name",
+                  "categories",
+                  "unordered(description)",
+                },
+                CustomRanking = new List<string> { "desc(popularity)" },
+                AttributesForFaceting = new List<string>
+                {
+                  "searchable(brand)",
+                  "type",
+                  "categories",
+                  "price",
+                },
+              }
             );
 
 
@@ -6921,10 +6953,22 @@ paths:
             final response = await client.setSettings(
               indexName: "<YOUR_INDEX_NAME>",
               indexSettings: IndexSettings(
-                paginationLimitedTo: 10,
-                typoTolerance: TypoToleranceEnum.fromJson("false"),
+                searchableAttributes: [
+                  "brand",
+                  "name",
+                  "categories",
+                  "unordered(description)",
+                ],
+                customRanking: [
+                  "desc(popularity)",
+                ],
+                attributesForFaceting: [
+                  "searchable(brand)",
+                  "type",
+                  "categories",
+                  "price",
+                ],
               ),
-              forwardToReplicas: true,
             );
 
             // print the response
@@ -6947,11 +6991,10 @@ paths:
 
             response, err := client.SetSettings(client.NewApiSetSettingsRequest(
               "<YOUR_INDEX_NAME>",
-              search.NewEmptyIndexSettings().
-                SetPaginationLimitedTo(10).
-                SetTypoTolerance(search.TypoToleranceEnumAsTypoTolerance(search.TypoToleranceEnum("false"))),
-            ).WithForwardToReplicas(true))
-
+              search.NewEmptyIndexSettings().SetSearchableAttributes(
+                []string{"brand", "name", "categories", "unordered(description)"}).SetCustomRanking(
+                []string{"desc(popularity)"}).SetAttributesForFaceting(
+                []string{"searchable(brand)", "type", "categories", "price"})))
             if err != nil {
               // handle the eventual error
               panic(err)
@@ -6975,8 +7018,10 @@ paths:
 
             UpdatedAtResponse response = client.setSettings(
               "<YOUR_INDEX_NAME>",
-              new IndexSettings().setPaginationLimitedTo(10L).setTypoTolerance(TypoToleranceEnum.FALSE),
-              true
+              new IndexSettings()
+                .setSearchableAttributes(Arrays.asList("brand", "name", "categories", "unordered(description)"))
+                .setCustomRanking(Arrays.asList("desc(popularity)"))
+                .setAttributesForFaceting(Arrays.asList("searchable(brand)", "type", "categories", "price"))
             );
 
 
@@ -6995,9 +7040,12 @@ paths:
             // Call the API
 
             const response = await client.setSettings({
-              indexName: 'cts_e2e_settings',
-              indexSettings: { paginationLimitedTo: 10, typoTolerance: 'false' },
-              forwardToReplicas: true,
+              indexName: 'theIndexName',
+              indexSettings: {
+                searchableAttributes: ['brand', 'name', 'categories', 'unordered(description)'],
+                customRanking: ['desc(popularity)'],
+                attributesForFaceting: ['searchable(brand)', 'type', 'categories', 'price'],
+              },
             });
 
 
@@ -7021,10 +7069,10 @@ paths:
                 indexName = "<YOUR_INDEX_NAME>",
                 indexSettings =
                   IndexSettings(
-                    paginationLimitedTo = 10L,
-                    typoTolerance = TypoToleranceEnum.entries.first { it.value == "false" },
+                    searchableAttributes = listOf("brand", "name", "categories", "unordered(description)"),
+                    customRanking = listOf("desc(popularity)"),
+                    attributesForFaceting = listOf("searchable(brand)", "type", "categories", "price"),
                   ),
-                forwardToReplicas = true,
               )
 
 
@@ -7044,10 +7092,28 @@ paths:
 
             $response = $client->setSettings(
                 '<YOUR_INDEX_NAME>',
-                ['paginationLimitedTo' => 10,
-                    'typoTolerance' => 'false',
+                ['searchableAttributes' => [
+                    'brand',
+
+                    'name',
+
+                    'categories',
+
+                    'unordered(description)',
                 ],
-                true,
+                    'customRanking' => [
+                        'desc(popularity)',
+                    ],
+                    'attributesForFaceting' => [
+                        'searchable(brand)',
+
+                        'type',
+
+                        'categories',
+
+                        'price',
+                    ],
+                ],
             );
 
 
@@ -7072,10 +7138,22 @@ paths:
             response = client.set_settings(
                 index_name="<YOUR_INDEX_NAME>",
                 index_settings={
-                    "paginationLimitedTo": 10,
-                    "typoTolerance": "false",
+                    "searchableAttributes": [
+                        "brand",
+                        "name",
+                        "categories",
+                        "unordered(description)",
+                    ],
+                    "customRanking": [
+                        "desc(popularity)",
+                    ],
+                    "attributesForFaceting": [
+                        "searchable(brand)",
+                        "type",
+                        "categories",
+                        "price",
+                    ],
                 },
-                forward_to_replicas=True,
             )
 
 
@@ -7096,8 +7174,11 @@ paths:
 
             response = client.set_settings(
               "<YOUR_INDEX_NAME>",
-              Algolia::Search::IndexSettings.new(pagination_limited_to: 10, typo_tolerance: "false"),
-              true
+              Algolia::Search::IndexSettings.new(
+                searchable_attributes: ["brand", "name", "categories", "unordered(description)"],
+                custom_ranking: ["desc(popularity)"],
+                attributes_for_faceting: ["searchable(brand)", "type", "categories", "price"]
+              )
             )
 
 
@@ -7120,10 +7201,10 @@ paths:
               client.setSettings(
                 indexName = "<YOUR_INDEX_NAME>",
                 indexSettings = IndexSettings(
-                  paginationLimitedTo = Some(10L),
-                  typoTolerance = Some(TypoToleranceEnum.withName("false"))
-                ),
-                forwardToReplicas = Some(true)
+                  searchableAttributes = Some(Seq("brand", "name", "categories", "unordered(description)")),
+                  customRanking = Some(Seq("desc(popularity)")),
+                  attributesForFaceting = Some(Seq("searchable(brand)", "type", "categories", "price"))
+                )
               ),
               Duration(100, "sec")
             )
@@ -7146,10 +7227,10 @@ paths:
             let response = try await client.setSettings(
                 indexName: "<YOUR_INDEX_NAME>",
                 indexSettings: IndexSettings(
-                    paginationLimitedTo: Int64(10),
-                    typoTolerance: SearchTypoTolerance.searchTypoToleranceEnum(SearchTypoToleranceEnum.`false`)
-                ),
-                forwardToReplicas: true
+                    attributesForFaceting: ["searchable(brand)", "type", "categories", "price"],
+                    searchableAttributes: ["brand", "name", "categories", "unordered(description)"],
+                    customRanking: ["desc(popularity)"]
+                )
             )
 
 
@@ -7167,211 +7248,20 @@ paths:
               --header 'x-algolia-application-id: ALGOLIA_APPLICATION_ID' \
               --data '
             {
-              "attributesForFaceting": [
-                "author",
-                "filterOnly(isbn)",
-                "searchable(edition)",
-                "afterDistinct(category)",
-                "afterDistinct(searchable(publisher))"
-              ],
-              "replicas": [
-                "virtual(prod_products_price_asc)",
-                "dev_products_replica"
-              ],
-              "paginationLimitedTo": 100,
-              "unretrievableAttributes": [
-                "total_sales"
-              ],
-              "disableTypoToleranceOnWords": [
-                "wheel",
-                "1X2BCD"
-              ],
-              "attributesToTransliterate": [
-                "name",
-                "description"
-              ],
-              "camelCaseAttributes": [
-                "description"
-              ],
-              "decompoundedAttributes": {
-                "de": [
-                  "name"
-                ]
-              },
-              "indexLanguages": [
-                "ja"
-              ],
-              "disablePrefixOnAttributes": [
-                "sku"
-              ],
-              "allowCompressionOfIntegerArray": false,
-              "numericAttributesForFiltering": [
-                "equalOnly(quantity)",
-                "popularity"
-              ],
-              "separatorsToIndex": "+#",
               "searchableAttributes": [
-                "title,alternative_title",
-                "author",
-                "unordered(text)",
-                "emails.personal"
+                "brand",
+                "name",
+                "categories",
+                "unordered(description)"
               ],
-              "userData": {
-                "settingID": "f2a7b51e3503acc6a39b3784ffb84300",
-                "pluginVersion": "1.6.0"
-              },
-              "customNormalization": {
-                "default": {
-                  "ä": "ae",
-                  "ü": "ue"
-                }
-              },
-              "attributeForDistinct": "url",
-              "maxFacetHits": 10,
-              "keepDiacriticsOnCharacters": "øé",
               "customRanking": [
-                "desc(popularity)",
-                "asc(price)"
+                "desc(popularity)"
               ],
-              "attributesToRetrieve": [
-                "author",
-                "title",
-                "content"
-              ],
-              "ranking": [
-                "typo",
-                "geo",
-                "words",
-                "filters",
-                "proximity",
-                "attribute",
-                "exact",
-                "custom"
-              ],
-              "relevancyStrictness": 90,
-              "attributesToHighlight": [
-                "author",
-                "title",
-                "conten",
-                "content"
-              ],
-              "attributesToSnippet": [
-                "content:80",
-                "description"
-              ],
-              "highlightPreTag": "<em>",
-              "highlightPostTag": "</em>",
-              "snippetEllipsisText": "…",
-              "restrictHighlightAndSnippetArrays": false,
-              "hitsPerPage": 20,
-              "minWordSizefor1Typo": 4,
-              "minWordSizefor2Typos": 8,
-              "typoTolerance": true,
-              "allowTyposOnNumericTokens": true,
-              "disableTypoToleranceOnAttributes": [
-                "sku"
-              ],
-              "ignorePlurals": [
-                "ca",
-                "es"
-              ],
-              "removeStopWords": [
-                "ca",
-                "es"
-              ],
-              "queryLanguages": [
-                "es"
-              ],
-              "decompoundQuery": true,
-              "enableRules": true,
-              "enablePersonalization": false,
-              "queryType": "prefixLast",
-              "removeWordsIfNoResults": "firstWords",
-              "mode": "keywordSearch",
-              "semanticSearch": {
-                "eventSources": [
-                  "lorem"
-                ]
-              },
-              "advancedSyntax": false,
-              "optionalWords": "lorem",
-              "disableExactOnAttributes": [
-                "description"
-              ],
-              "exactOnSingleWordQuery": "attribute",
-              "alternativesAsExact": [
-                "ignorePlurals",
-                "singleWordSynonym"
-              ],
-              "advancedSyntaxFeatures": [
-                "exactPhrase",
-                "excludeWords"
-              ],
-              "distinct": 1,
-              "replaceSynonymsInHighlight": false,
-              "minProximity": 1,
-              "responseFields": [
-                "*"
-              ],
-              "maxValuesPerFacet": 100,
-              "sortFacetValuesBy": "count",
-              "attributeCriteriaComputedByMinProximity": false,
-              "attributeCriteriaComputedBy": "best",
-              "renderingContent": {
-                "facetOrdering": {
-                  "facets": {
-                    "order": [
-                      "lorem"
-                    ]
-                  },
-                  "values": {
-                    "property1": {
-                      "order": [
-                        "lorem"
-                      ],
-                      "sortRemainingBy": "count",
-                      "hide": [
-                        "lorem"
-                      ]
-                    },
-                    "property2": {
-                      "order": [
-                        "lorem"
-                      ],
-                      "sortRemainingBy": "count",
-                      "hide": [
-                        "lorem"
-                      ]
-                    }
-                  }
-                },
-                "redirect": {
-                  "url": "lorem"
-                },
-                "widgets": {
-                  "banners": [
-                    {
-                      "image": {
-                        "urls": [
-                          {
-                            "url": "lorem"
-                          }
-                        ],
-                        "title": "lorem"
-                      },
-                      "link": {
-                        "url": "lorem"
-                      }
-                    }
-                  ],
-                  "resultCard": {
-                    "enabled": true
-                  }
-                }
-              },
-              "enableReRanking": true,
-              "reRankingApplyFilter": [
-                []
+              "attributesForFaceting": [
+                "searchable(brand)",
+                "type",
+                "categories",
+                "price"
               ]
             }
             '
@@ -11658,7 +11548,10 @@ paths:
                   "anchoring": "is",
                   "alternatives": false,
                   "context": "mobile",
-                  "filters": "genre:comedy"
+                  "filters": "genre:comedy",
+                  "excludeContexts": [
+                    "womens_sale"
+                  ]
                 }
               ],
               "consequence": {
@@ -11904,7 +11797,9 @@ paths:
                       "score": 1,
                       "disjunctive": false
                     }
-                  ]
+                  ],
+                  "allowReRankingOnPersonalization": false,
+                  "disableNeuralSearch": false
                 },
                 "promote": [
                   {
@@ -11945,7 +11840,10 @@ paths:
                 "anchoring": "is",
                 "alternatives": false,
                 "context": "mobile",
-                "filters": "genre:comedy"
+                "filters": "genre:comedy",
+                "excludeContexts": [
+                  "womens_sale"
+                ]
               }
             }
             '
@@ -12746,7 +12644,10 @@ paths:
                     "anchoring": "is",
                     "alternatives": false,
                     "context": "mobile",
-                    "filters": "genre:comedy"
+                    "filters": "genre:comedy",
+                    "excludeContexts": [
+                      "womens_sale"
+                    ]
                   }
                 ],
                 "consequence": {
@@ -12992,7 +12893,9 @@ paths:
                         "score": 1,
                         "disjunctive": false
                       }
-                    ]
+                    ],
+                    "allowReRankingOnPersonalization": false,
+                    "disableNeuralSearch": false
                   },
                   "promote": [
                     {
@@ -13033,7 +12936,10 @@ paths:
                   "anchoring": "is",
                   "alternatives": false,
                   "context": "mobile",
-                  "filters": "genre:comedy"
+                  "filters": "genre:comedy",
+                  "excludeContexts": [
+                    "womens_sale"
+                  ]
                 }
               }
             ]
@@ -22597,6 +22503,37 @@ components:
           $ref: '#/components/schemas/sortFacetValuesBy'
         typoTolerance:
           $ref: '#/components/schemas/typoTolerance'
+    allowReRankingOnPersonalization:
+      type: boolean
+      description: >
+        Whether [Dynamic
+        Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking)
+        runs concurrently with Personalization.
+
+
+        Dynamic Re-Ranking isn't applied when `distinct` > 1, even if
+        `allowReRankingOnPersonalization` is `true`.
+      default: false
+      x-categories:
+        - Personalization
+    searchParamsAllowReRanking:
+      type: object
+      additionalProperties: false
+      properties:
+        allowReRankingOnPersonalization:
+          $ref: '#/components/schemas/allowReRankingOnPersonalization'
+    disableNeuralSearch:
+      type: boolean
+      description: Whether to disable NeuralSearch for this search.
+      default: false
+      x-categories:
+        - Query strategy
+    searchParamsDisableNeuralSearch:
+      type: object
+      additionalProperties: false
+      properties:
+        disableNeuralSearch:
+          $ref: '#/components/schemas/disableNeuralSearch'
     searchParamsObject:
       type: object
       properties:
@@ -22604,6 +22541,8 @@ components:
           $ref: '#/components/schemas/advancedSyntax'
         advancedSyntaxFeatures:
           $ref: '#/components/schemas/IndexSettings_advancedSyntaxFeatures'
+        allowReRankingOnPersonalization:
+          $ref: '#/components/schemas/allowReRankingOnPersonalization'
         allowTyposOnNumericTokens:
           $ref: '#/components/schemas/allowTyposOnNumericTokens'
         alternativesAsExact:
@@ -22638,6 +22577,8 @@ components:
           $ref: '#/components/schemas/decompoundQuery'
         disableExactOnAttributes:
           $ref: '#/components/schemas/disableExactOnAttributes'
+        disableNeuralSearch:
+          $ref: '#/components/schemas/disableNeuralSearch'
         disableTypoToleranceOnAttributes:
           $ref: '#/components/schemas/disableTypoToleranceOnAttributes'
         distinct:
@@ -23663,6 +23604,8 @@ components:
           $ref: '#/components/schemas/advancedSyntax'
         advancedSyntaxFeatures:
           $ref: '#/components/schemas/IndexSettings_advancedSyntaxFeatures'
+        allowReRankingOnPersonalization:
+          $ref: '#/components/schemas/allowReRankingOnPersonalization'
         allowTyposOnNumericTokens:
           $ref: '#/components/schemas/allowTyposOnNumericTokens'
         alternativesAsExact:
@@ -23708,6 +23651,8 @@ components:
           $ref: '#/components/schemas/decompoundQuery'
         disableExactOnAttributes:
           $ref: '#/components/schemas/disableExactOnAttributes'
+        disableNeuralSearch:
+          $ref: '#/components/schemas/disableNeuralSearch'
         disableTypoToleranceOnAttributes:
           $ref: '#/components/schemas/disableTypoToleranceOnAttributes'
         distinct:
@@ -24120,14 +24065,22 @@ components:
             Attribute names are case-sensitive.
 
 
+            Without a modifier, an attribute works for both filtering and
+            faceting.
+
+
             **Modifiers**
 
 
             - `filterOnly("ATTRIBUTE")`.
-              Allows the attribute to be used as a filter but doesn't evaluate the facet values.
+              Allows filtering only: facet values and counts aren't returned.
+              Use it for attributes you don't display, such as a user ID.
+              It also reduces the index size.
+              Can't be combined with `searchable`.
 
             - `searchable("ATTRIBUTE")`.
               Allows searching for facet values.
+              Can't be combined with `filterOnly`.
 
             - `afterDistinct("ATTRIBUTE")`.
               Evaluates the facet count _after_ deduplication with `distinct`.
@@ -24591,14 +24544,22 @@ components:
             Attribute names are case-sensitive.
 
 
+            Without a modifier, an attribute works for both filtering and
+            faceting.
+
+
             **Modifiers**
 
 
             - `filterOnly("ATTRIBUTE")`.
-              Allows the attribute to be used as a filter but doesn't evaluate the facet values.
+              Allows filtering only: facet values and counts aren't returned.
+              Use it for attributes you don't display, such as a user ID.
+              It also reduces the index size.
+              Can't be combined with `searchable`.
 
             - `searchable("ATTRIBUTE")`.
               Allows searching for facet values.
+              Can't be combined with `filterOnly`.
 
             - `afterDistinct("ATTRIBUTE")`.
               Evaluates the facet count _after_ deduplication with `distinct`.
@@ -25190,14 +25151,22 @@ components:
             Attribute names are case-sensitive.
 
 
+            Without a modifier, an attribute works for both filtering and
+            faceting.
+
+
             **Modifiers**
 
 
             - `filterOnly("ATTRIBUTE")`.
-              Allows the attribute to be used as a filter but doesn't evaluate the facet values.
+              Allows filtering only: facet values and counts aren't returned.
+              Use it for attributes you don't display, such as a user ID.
+              It also reduces the index size.
+              Can't be combined with `searchable`.
 
             - `searchable("ATTRIBUTE")`.
               Allows searching for facet values.
+              Can't be combined with `filterOnly`.
 
             - `afterDistinct("ATTRIBUTE")`.
               Evaluates the facet count _after_ deduplication with `distinct`.
@@ -26171,6 +26140,22 @@ components:
           $ref: '#/components/schemas/anchoring'
         context:
           $ref: '#/components/schemas/context'
+        excludeContexts:
+          type: array
+          maxItems: 25
+          description: >
+            Rule contexts that stop the condition from matching.
+
+
+            If the search's `ruleContexts` include one of these values, the
+            condition doesn't match, even if `context` matches.
+
+            Requires `context`.
+          items:
+            type: string
+            pattern: '[A-Za-z0-9_-]+'
+          example:
+            - womens_sale
         filters:
           type: string
           description: >
@@ -26323,6 +26308,8 @@ components:
           $ref: '#/components/schemas/advancedSyntax'
         advancedSyntaxFeatures:
           $ref: '#/components/schemas/IndexSettings_advancedSyntaxFeatures'
+        allowReRankingOnPersonalization:
+          $ref: '#/components/schemas/allowReRankingOnPersonalization'
         allowTyposOnNumericTokens:
           $ref: '#/components/schemas/allowTyposOnNumericTokens'
         alternativesAsExact:
@@ -26361,6 +26348,8 @@ components:
           $ref: '#/components/schemas/decompoundQuery'
         disableExactOnAttributes:
           $ref: '#/components/schemas/disableExactOnAttributes'
+        disableNeuralSearch:
+          $ref: '#/components/schemas/disableNeuralSearch'
         disableTypoToleranceOnAttributes:
           $ref: '#/components/schemas/disableTypoToleranceOnAttributes'
         distinct:
@@ -27034,6 +27023,13 @@ components:
       properties:
         status:
           $ref: '#/components/schemas/taskStatus'
+        pendingTask:
+          type: boolean
+          deprecated: true
+          default: false
+          description: >-
+            Indicates whether the index has pending tasks. This value is
+            deprecated and always `false`. Don't use it.
       required:
         - status
     operationType:

@@ -1,6 +1,6 @@
-# version must stay in sync with config/.swift-version, CI checks the drift
-FROM ghcr.io/nicklockwood/swiftformat:0.63.1@sha256:da830ccad5ccc3c82610d1fb42817029a77ad42dfa3d6782a43101a5beecba63 AS swift_format
-FROM swift:5.9-jammy@sha256:006635153a77dfc9d096dfc954b362d9017f1560d74c357100b50429bf5174c7
+# version must stay in sync with config/.swift-ci-version, CI checks the drift
+FROM ghcr.io/nicklockwood/swiftformat:0.64.8@sha256:92c0604a382324aa0df61abb3fbc006cc629c6da85580ae9eb5f1fe883cac3b8 AS swift_format
+FROM swift:6.4.3-jammy@sha256:a76121ceda0315af40b7c15e71a8447248a318787b0d8b41b212a2812279542f
 
 COPY --from=swift_format /usr/bin/swiftformat /usr/bin/swiftformat
 

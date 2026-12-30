@@ -28,6 +28,9 @@ public class Composition implements BatchCompositionAction {
   @JsonProperty("sortingStrategy")
   private Map<String, String> sortingStrategy;
 
+  @JsonProperty("_metadata")
+  private CompositionMetadata metadata;
+
   public Composition setObjectID(String objectID) {
     this.objectID = objectID;
     return this;
@@ -100,6 +103,17 @@ public class Composition implements BatchCompositionAction {
     return sortingStrategy;
   }
 
+  public Composition setMetadata(CompositionMetadata metadata) {
+    this.metadata = metadata;
+    return this;
+  }
+
+  /** Get metadata */
+  @javax.annotation.Nullable
+  public CompositionMetadata getMetadata() {
+    return metadata;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -114,13 +128,14 @@ public class Composition implements BatchCompositionAction {
       Objects.equals(this.name, composition.name) &&
       Objects.equals(this.description, composition.description) &&
       Objects.equals(this.behavior, composition.behavior) &&
-      Objects.equals(this.sortingStrategy, composition.sortingStrategy)
+      Objects.equals(this.sortingStrategy, composition.sortingStrategy) &&
+      Objects.equals(this.metadata, composition.metadata)
     );
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(objectID, name, description, behavior, sortingStrategy);
+    return Objects.hash(objectID, name, description, behavior, sortingStrategy, metadata);
   }
 
   @Override
@@ -132,6 +147,7 @@ public class Composition implements BatchCompositionAction {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    behavior: ").append(toIndentedString(behavior)).append("\n");
     sb.append("    sortingStrategy: ").append(toIndentedString(sortingStrategy)).append("\n");
+    sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
     sb.append("}");
     return sb.toString();
   }

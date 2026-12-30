@@ -30,6 +30,96 @@ class TestRecommendClient:
         assert _req.headers.items() >= {}.items()
         assert loads(_req.data) == loads("""{}""")
 
+    async def test_batch_recommend_rules_1(self):
+        """
+        batch recommend rules for trending items with request scopes
+        """
+        _req = await self._client.batch_recommend_rules_with_http_info(
+            index_name="indexName",
+            model="trending-items",
+            recommend_rule=[
+                {
+                    "objectID": "global-rule",
+                    "condition": {
+                        "requestScope": {
+                            "global": True,
+                        },
+                    },
+                    "consequence": {
+                        "promote": [
+                            {
+                                "objectID": "item-1",
+                                "position": 0,
+                            },
+                        ],
+                    },
+                },
+                {
+                    "objectID": "facet-rule",
+                    "condition": {
+                        "context": "mobile",
+                        "requestScope": {
+                            "facetName": "brand",
+                            "facetValue": "acme",
+                        },
+                    },
+                    "consequence": {
+                        "hide": [
+                            {
+                                "objectID": "item-2",
+                            },
+                        ],
+                        "params": {
+                            "filters": "inStock:true",
+                        },
+                    },
+                },
+            ],
+        )
+
+        assert _req.path == "/1/indexes/indexName/trending-items/recommend/rules/batch"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """[{"objectID":"global-rule","condition":{"requestScope":{"global":true}},"consequence":{"promote":[{"objectID":"item-1","position":0}]}},{"objectID":"facet-rule","condition":{"context":"mobile","requestScope":{"facetName":"brand","facetValue":"acme"}},"consequence":{"hide":[{"objectID":"item-2"}],"params":{"filters":"inStock:true"}}}]"""
+        )
+
+    async def test_batch_recommend_rules_2(self):
+        """
+        batch recommend rules for looking similar
+        """
+        _req = await self._client.batch_recommend_rules_with_http_info(
+            index_name="indexName",
+            model="looking-similar",
+            recommend_rule=[
+                {
+                    "objectID": "looking-similar-rule",
+                    "condition": {
+                        "filters": "brand:acme",
+                    },
+                    "consequence": {
+                        "params": {
+                            "automaticFacetFilters": [
+                                {
+                                    "facet": "category",
+                                    "negative": False,
+                                },
+                            ],
+                        },
+                    },
+                },
+            ],
+        )
+
+        assert _req.path == "/1/indexes/indexName/looking-similar/recommend/rules/batch"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """[{"objectID":"looking-similar-rule","condition":{"filters":"brand:acme"},"consequence":{"params":{"automaticFacetFilters":[{"facet":"category","negative":false}]}}}]"""
+        )
+
     async def test_custom_delete_(self):
         """
         allow del method for a custom path with minimal parameters
@@ -455,6 +545,42 @@ class TestRecommendClient:
         assert _req.headers.items() >= {}.items()
         assert _req.data is None
 
+    async def test_get_recommend_rule_1(self):
+        """
+        get recommend rule for trending items
+        """
+        _req = await self._client.get_recommend_rule_with_http_info(
+            index_name="indexName",
+            model="trending-items",
+            object_id="objectID",
+        )
+
+        assert (
+            _req.path == "/1/indexes/indexName/trending-items/recommend/rules/objectID"
+        )
+        assert _req.verb == "GET"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert _req.data is None
+
+    async def test_get_recommend_rule_2(self):
+        """
+        get recommend rule for looking similar
+        """
+        _req = await self._client.get_recommend_rule_with_http_info(
+            index_name="indexName",
+            model="looking-similar",
+            object_id="objectID",
+        )
+
+        assert (
+            _req.path == "/1/indexes/indexName/looking-similar/recommend/rules/objectID"
+        )
+        assert _req.verb == "GET"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert _req.data is None
+
     async def test_get_recommend_status_(self):
         """
         getRecommendStatus
@@ -630,6 +756,85 @@ class TestRecommendClient:
 
     async def test_get_recommendations_5(self):
         """
+        get recommendations for recommended-for-you model with minimal parameters
+        """
+        _req = await self._client.get_recommendations_with_http_info(
+            get_recommendations_params={
+                "requests": [
+                    {
+                        "indexName": "indexName",
+                        "model": "recommended-for-you",
+                        "threshold": 0.0,
+                        "queryParameters": {
+                            "userToken": "user-1",
+                        },
+                    },
+                ],
+            },
+        )
+
+        assert _req.path == "/1/indexes/*/recommendations"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":0.0,"queryParameters":{"userToken":"user-1"}}]}"""
+        )
+
+    async def test_get_recommendations_6(self):
+        """
+        get recommendations for recommended-for-you model with all parameters
+        """
+        _req = await self._client.get_recommendations_with_http_info(
+            get_recommendations_params={
+                "requests": [
+                    {
+                        "indexName": "indexName",
+                        "model": "recommended-for-you",
+                        "threshold": 42.1,
+                        "maxRecommendations": 10,
+                        "queryParameters": {
+                            "userToken": "user-1",
+                            "filters": "category:shoes",
+                            "facetFilters": [
+                                "brand:apple",
+                            ],
+                            "numericFilters": [
+                                "price<100",
+                            ],
+                            "tagFilters": [
+                                "new",
+                            ],
+                            "attributesToRetrieve": [
+                                "name",
+                                "price",
+                            ],
+                            "analytics": True,
+                            "clickAnalytics": True,
+                            "analyticsTags": [
+                                "home-page",
+                            ],
+                            "enableRules": True,
+                            "ruleContexts": [
+                                "home-page",
+                            ],
+                            "getRankingInfo": True,
+                        },
+                    },
+                ],
+            },
+        )
+
+        assert _req.path == "/1/indexes/*/recommendations"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"],"enableRules":true,"ruleContexts":["home-page"],"getRankingInfo":true}}]}"""
+        )
+
+    async def test_get_recommendations_7(self):
+        """
         get multiple recommendations with minimal parameters
         """
         _req = await self._client.get_recommendations_with_http_info(
@@ -659,7 +864,7 @@ class TestRecommendClient:
             """{"requests":[{"indexName":"indexName1","objectID":"objectID1","model":"related-products","threshold":21.7},{"indexName":"indexName2","objectID":"objectID2","model":"related-products","threshold":21.7}]}"""
         )
 
-    async def test_get_recommendations_6(self):
+    async def test_get_recommendations_8(self):
         """
         get multiple recommendations with all parameters
         """
@@ -716,7 +921,7 @@ class TestRecommendClient:
             """{"requests":[{"indexName":"indexName1","objectID":"objectID1","model":"related-products","threshold":21.7,"maxRecommendations":10,"queryParameters":{"query":"myQuery","optionalFilters":["brand:apple"]},"fallbackParameters":{"query":"myQuery","optionalFilters":["brand:samsung"]}},{"indexName":"indexName2","objectID":"objectID2","model":"related-products","threshold":21.7,"maxRecommendations":10,"queryParameters":{"query":"myQuery","optionalFilters":["brand:google"]},"fallbackParameters":{"query":"myQuery","optionalFilters":["brand:microsoft"]}}]}"""
         )
 
-    async def test_get_recommendations_7(self):
+    async def test_get_recommendations_9(self):
         """
         get frequently bought together recommendations
         """
@@ -758,6 +963,38 @@ class TestRecommendClient:
         assert _req.headers.items() >= {}.items()
         assert loads(_req.data) == loads("""{}""")
 
+    async def test_search_recommend_rules_1(self):
+        """
+        search recommend rules for trending items
+        """
+        _req = await self._client.search_recommend_rules_with_http_info(
+            index_name="indexName",
+            model="trending-items",
+        )
+
+        assert _req.path == "/1/indexes/indexName/trending-items/recommend/rules/search"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads("""{}""")
+
+    async def test_search_recommend_rules_2(self):
+        """
+        search recommend rules for looking similar
+        """
+        _req = await self._client.search_recommend_rules_with_http_info(
+            index_name="indexName",
+            model="looking-similar",
+        )
+
+        assert (
+            _req.path == "/1/indexes/indexName/looking-similar/recommend/rules/search"
+        )
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads("""{}""")
+
 
 class TestRecommendClientSync:
     _config = RecommendConfig("test_app_id", "test_api_key")
@@ -781,6 +1018,96 @@ class TestRecommendClientSync:
         assert _req.query_parameters.items() == {}.items()
         assert _req.headers.items() >= {}.items()
         assert loads(_req.data) == loads("""{}""")
+
+    def test_batch_recommend_rules_1(self):
+        """
+        batch recommend rules for trending items with request scopes
+        """
+        _req = self._client.batch_recommend_rules_with_http_info(
+            index_name="indexName",
+            model="trending-items",
+            recommend_rule=[
+                {
+                    "objectID": "global-rule",
+                    "condition": {
+                        "requestScope": {
+                            "global": True,
+                        },
+                    },
+                    "consequence": {
+                        "promote": [
+                            {
+                                "objectID": "item-1",
+                                "position": 0,
+                            },
+                        ],
+                    },
+                },
+                {
+                    "objectID": "facet-rule",
+                    "condition": {
+                        "context": "mobile",
+                        "requestScope": {
+                            "facetName": "brand",
+                            "facetValue": "acme",
+                        },
+                    },
+                    "consequence": {
+                        "hide": [
+                            {
+                                "objectID": "item-2",
+                            },
+                        ],
+                        "params": {
+                            "filters": "inStock:true",
+                        },
+                    },
+                },
+            ],
+        )
+
+        assert _req.path == "/1/indexes/indexName/trending-items/recommend/rules/batch"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """[{"objectID":"global-rule","condition":{"requestScope":{"global":true}},"consequence":{"promote":[{"objectID":"item-1","position":0}]}},{"objectID":"facet-rule","condition":{"context":"mobile","requestScope":{"facetName":"brand","facetValue":"acme"}},"consequence":{"hide":[{"objectID":"item-2"}],"params":{"filters":"inStock:true"}}}]"""
+        )
+
+    def test_batch_recommend_rules_2(self):
+        """
+        batch recommend rules for looking similar
+        """
+        _req = self._client.batch_recommend_rules_with_http_info(
+            index_name="indexName",
+            model="looking-similar",
+            recommend_rule=[
+                {
+                    "objectID": "looking-similar-rule",
+                    "condition": {
+                        "filters": "brand:acme",
+                    },
+                    "consequence": {
+                        "params": {
+                            "automaticFacetFilters": [
+                                {
+                                    "facet": "category",
+                                    "negative": False,
+                                },
+                            ],
+                        },
+                    },
+                },
+            ],
+        )
+
+        assert _req.path == "/1/indexes/indexName/looking-similar/recommend/rules/batch"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """[{"objectID":"looking-similar-rule","condition":{"filters":"brand:acme"},"consequence":{"params":{"automaticFacetFilters":[{"facet":"category","negative":false}]}}}]"""
+        )
 
     def test_custom_delete_(self):
         """
@@ -1207,6 +1534,42 @@ class TestRecommendClientSync:
         assert _req.headers.items() >= {}.items()
         assert _req.data is None
 
+    def test_get_recommend_rule_1(self):
+        """
+        get recommend rule for trending items
+        """
+        _req = self._client.get_recommend_rule_with_http_info(
+            index_name="indexName",
+            model="trending-items",
+            object_id="objectID",
+        )
+
+        assert (
+            _req.path == "/1/indexes/indexName/trending-items/recommend/rules/objectID"
+        )
+        assert _req.verb == "GET"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert _req.data is None
+
+    def test_get_recommend_rule_2(self):
+        """
+        get recommend rule for looking similar
+        """
+        _req = self._client.get_recommend_rule_with_http_info(
+            index_name="indexName",
+            model="looking-similar",
+            object_id="objectID",
+        )
+
+        assert (
+            _req.path == "/1/indexes/indexName/looking-similar/recommend/rules/objectID"
+        )
+        assert _req.verb == "GET"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert _req.data is None
+
     def test_get_recommend_status_(self):
         """
         getRecommendStatus
@@ -1382,6 +1745,85 @@ class TestRecommendClientSync:
 
     def test_get_recommendations_5(self):
         """
+        get recommendations for recommended-for-you model with minimal parameters
+        """
+        _req = self._client.get_recommendations_with_http_info(
+            get_recommendations_params={
+                "requests": [
+                    {
+                        "indexName": "indexName",
+                        "model": "recommended-for-you",
+                        "threshold": 0.0,
+                        "queryParameters": {
+                            "userToken": "user-1",
+                        },
+                    },
+                ],
+            },
+        )
+
+        assert _req.path == "/1/indexes/*/recommendations"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":0.0,"queryParameters":{"userToken":"user-1"}}]}"""
+        )
+
+    def test_get_recommendations_6(self):
+        """
+        get recommendations for recommended-for-you model with all parameters
+        """
+        _req = self._client.get_recommendations_with_http_info(
+            get_recommendations_params={
+                "requests": [
+                    {
+                        "indexName": "indexName",
+                        "model": "recommended-for-you",
+                        "threshold": 42.1,
+                        "maxRecommendations": 10,
+                        "queryParameters": {
+                            "userToken": "user-1",
+                            "filters": "category:shoes",
+                            "facetFilters": [
+                                "brand:apple",
+                            ],
+                            "numericFilters": [
+                                "price<100",
+                            ],
+                            "tagFilters": [
+                                "new",
+                            ],
+                            "attributesToRetrieve": [
+                                "name",
+                                "price",
+                            ],
+                            "analytics": True,
+                            "clickAnalytics": True,
+                            "analyticsTags": [
+                                "home-page",
+                            ],
+                            "enableRules": True,
+                            "ruleContexts": [
+                                "home-page",
+                            ],
+                            "getRankingInfo": True,
+                        },
+                    },
+                ],
+            },
+        )
+
+        assert _req.path == "/1/indexes/*/recommendations"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads(
+            """{"requests":[{"indexName":"indexName","model":"recommended-for-you","threshold":42.1,"maxRecommendations":10,"queryParameters":{"userToken":"user-1","filters":"category:shoes","facetFilters":["brand:apple"],"numericFilters":["price<100"],"tagFilters":["new"],"attributesToRetrieve":["name","price"],"analytics":true,"clickAnalytics":true,"analyticsTags":["home-page"],"enableRules":true,"ruleContexts":["home-page"],"getRankingInfo":true}}]}"""
+        )
+
+    def test_get_recommendations_7(self):
+        """
         get multiple recommendations with minimal parameters
         """
         _req = self._client.get_recommendations_with_http_info(
@@ -1411,7 +1853,7 @@ class TestRecommendClientSync:
             """{"requests":[{"indexName":"indexName1","objectID":"objectID1","model":"related-products","threshold":21.7},{"indexName":"indexName2","objectID":"objectID2","model":"related-products","threshold":21.7}]}"""
         )
 
-    def test_get_recommendations_6(self):
+    def test_get_recommendations_8(self):
         """
         get multiple recommendations with all parameters
         """
@@ -1468,7 +1910,7 @@ class TestRecommendClientSync:
             """{"requests":[{"indexName":"indexName1","objectID":"objectID1","model":"related-products","threshold":21.7,"maxRecommendations":10,"queryParameters":{"query":"myQuery","optionalFilters":["brand:apple"]},"fallbackParameters":{"query":"myQuery","optionalFilters":["brand:samsung"]}},{"indexName":"indexName2","objectID":"objectID2","model":"related-products","threshold":21.7,"maxRecommendations":10,"queryParameters":{"query":"myQuery","optionalFilters":["brand:google"]},"fallbackParameters":{"query":"myQuery","optionalFilters":["brand:microsoft"]}}]}"""
         )
 
-    def test_get_recommendations_7(self):
+    def test_get_recommendations_9(self):
         """
         get frequently bought together recommendations
         """
@@ -1504,6 +1946,38 @@ class TestRecommendClientSync:
 
         assert (
             _req.path == "/1/indexes/indexName/related-products/recommend/rules/search"
+        )
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads("""{}""")
+
+    def test_search_recommend_rules_1(self):
+        """
+        search recommend rules for trending items
+        """
+        _req = self._client.search_recommend_rules_with_http_info(
+            index_name="indexName",
+            model="trending-items",
+        )
+
+        assert _req.path == "/1/indexes/indexName/trending-items/recommend/rules/search"
+        assert _req.verb == "POST"
+        assert _req.query_parameters.items() == {}.items()
+        assert _req.headers.items() >= {}.items()
+        assert loads(_req.data) == loads("""{}""")
+
+    def test_search_recommend_rules_2(self):
+        """
+        search recommend rules for looking similar
+        """
+        _req = self._client.search_recommend_rules_with_http_info(
+            index_name="indexName",
+            model="looking-similar",
+        )
+
+        assert (
+            _req.path == "/1/indexes/indexName/looking-similar/recommend/rules/search"
         )
         assert _req.verb == "POST"
         assert _req.query_parameters.items() == {}.items()

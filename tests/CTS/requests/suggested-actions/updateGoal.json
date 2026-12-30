@@ -1,0 +1,20 @@
+[
+  {
+    "testName": "updateGoal",
+    "parameters": {
+      "goalID": "76710f1b-8231-42e5-b0d1-f43aac618e15",
+      "updateGoalParams": {
+        "refinedGoal": "Increase the conversion rate of shoes by 5%",
+        "target": "5%"
+      }
+    },
+    "request": {
+      "path": "/2/goals/76710f1b-8231-42e5-b0d1-f43aac618e15",
+      "method": "PATCH",
+      "body": {
+        "refinedGoal": "Increase the conversion rate of shoes by 5%",
+        "target": "5%"
+      }
+    }
+  }
+]

@@ -672,6 +672,45 @@
     }
   },
   {
+    "testName": "disable neural search in consequence params",
+    "parameters": {
+      "indexName": "indexName",
+      "objectID": "neural-rule",
+      "rule": {
+        "objectID": "neural-rule",
+        "conditions": [
+          {
+            "pattern": "neural",
+            "anchoring": "startsWith"
+          }
+        ],
+        "consequence": {
+          "params": {
+            "disableNeuralSearch": true
+          }
+        }
+      }
+    },
+    "request": {
+      "path": "/1/indexes/indexName/rules/neural-rule",
+      "method": "PUT",
+      "body": {
+        "objectID": "neural-rule",
+        "conditions": [
+          {
+            "pattern": "neural",
+            "anchoring": "startsWith"
+          }
+        ],
+        "consequence": {
+          "params": {
+            "disableNeuralSearch": true
+          }
+        }
+      }
+    }
+  },
+  {
     "testName": "query match",
     "parameters": {
       "indexName": "indexName",

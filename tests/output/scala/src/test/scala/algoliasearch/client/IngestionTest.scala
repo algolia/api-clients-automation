@@ -3,7 +3,7 @@ package algoliasearch.client
 
 import algoliasearch.api.IngestionClient
 import algoliasearch.config.*
-import algoliasearch.{EchoInterceptor, assertError}
+import algoliasearch.{EchoInterceptor, assertError, assertErrorMatches}
 import algoliasearch.ingestion.*
 import algoliasearch.exception.*
 import org.json4s.*
@@ -190,7 +190,7 @@ class IngestionTest extends AnyFunSuite {
       ),
       Duration.Inf
     )
-    val regexp = """^Algolia for Scala \(2.49.0\).*""".r
+    val regexp = """^Algolia for Scala \(2.56.0\).*""".r
     val header = echo.lastResponse.get.headers("user-agent")
     assert(header.matches(regexp.regex), s"Expected $header to match the following regex: ${regexp.regex}")
   }

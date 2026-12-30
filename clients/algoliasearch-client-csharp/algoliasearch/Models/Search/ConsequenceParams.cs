@@ -531,6 +531,20 @@ public partial class ConsequenceParams
   public AutomaticFacetFilters AutomaticOptionalFacetFilters { get; set; }
 
   /// <summary>
+  /// Whether [Dynamic Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking) runs concurrently with Personalization.  Dynamic Re-Ranking isn't applied when `distinct` > 1, even if `allowReRankingOnPersonalization` is `true`.
+  /// </summary>
+  /// <value>Whether [Dynamic Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking) runs concurrently with Personalization.  Dynamic Re-Ranking isn't applied when `distinct` > 1, even if `allowReRankingOnPersonalization` is `true`. </value>
+  [JsonPropertyName("allowReRankingOnPersonalization")]
+  public bool? AllowReRankingOnPersonalization { get; set; }
+
+  /// <summary>
+  /// Whether to disable NeuralSearch for this search.
+  /// </summary>
+  /// <value>Whether to disable NeuralSearch for this search.</value>
+  [JsonPropertyName("disableNeuralSearch")]
+  public bool? DisableNeuralSearch { get; set; }
+
+  /// <summary>
   /// Returns the string presentation of the object
   /// </summary>
   /// <returns>String presentation of the object</returns>
@@ -622,6 +636,10 @@ public partial class ConsequenceParams
     sb.Append("  AutomaticOptionalFacetFilters: ")
       .Append(AutomaticOptionalFacetFilters)
       .Append("\n");
+    sb.Append("  AllowReRankingOnPersonalization: ")
+      .Append(AllowReRankingOnPersonalization)
+      .Append("\n");
+    sb.Append("  DisableNeuralSearch: ").Append(DisableNeuralSearch).Append("\n");
     sb.Append("}\n");
     return sb.ToString();
   }
@@ -925,6 +943,14 @@ public partial class ConsequenceParams
           AutomaticOptionalFacetFilters != null
           && AutomaticOptionalFacetFilters.Equals(input.AutomaticOptionalFacetFilters)
         )
+      )
+      && (
+        AllowReRankingOnPersonalization == input.AllowReRankingOnPersonalization
+        || AllowReRankingOnPersonalization.Equals(input.AllowReRankingOnPersonalization)
+      )
+      && (
+        DisableNeuralSearch == input.DisableNeuralSearch
+        || DisableNeuralSearch.Equals(input.DisableNeuralSearch)
       );
   }
 
@@ -1139,6 +1165,8 @@ public partial class ConsequenceParams
       {
         hashCode = (hashCode * 59) + AutomaticOptionalFacetFilters.GetHashCode();
       }
+      hashCode = (hashCode * 59) + AllowReRankingOnPersonalization.GetHashCode();
+      hashCode = (hashCode * 59) + DisableNeuralSearch.GetHashCode();
       return hashCode;
     }
   }

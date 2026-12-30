@@ -657,10 +657,10 @@ def snippet_for_multiple_batch2
                       hits: Algolia::Composition::InjectedItemHitsMetadata.new(
                         add_item_key: true,
                         extra: {
-                          :"my-string" => "string",
-                          :"my-bool" => true,
-                          :"my-number" => 42,
-                          :"my-object" => {:"sub-key" => "sub-value"}
+                          'my-string': "string",
+                          'my-bool': true,
+                          'my-number': 42,
+                          'my-object': {'sub-key': "sub-value"}
                         }
                       )
                     )
@@ -679,10 +679,10 @@ def snippet_for_multiple_batch2
                       hits: Algolia::Composition::InjectedItemHitsMetadata.new(
                         add_item_key: true,
                         extra: {
-                          :"my-string" => "string",
-                          :"my-bool" => true,
-                          :"my-number" => 42,
-                          :"my-object" => {:"sub-key" => "sub-value"}
+                          'my-string': "string",
+                          'my-bool': true,
+                          'my-number': 42,
+                          'my-object': {'sub-key': "sub-value"}
                         }
                       )
                     )
@@ -878,10 +878,10 @@ def snippet_for_put_composition2
                 hits: Algolia::Composition::InjectedItemHitsMetadata.new(
                   add_item_key: true,
                   extra: {
-                    :"my-string" => "string",
-                    :"my-bool" => true,
-                    :"my-number" => 42,
-                    :"my-object" => {:"sub-key" => "sub-value"}
+                    'my-string': "string",
+                    'my-bool': true,
+                    'my-number': 42,
+                    'my-object': {'sub-key': "sub-value"}
                   }
                 )
               )
@@ -900,10 +900,10 @@ def snippet_for_put_composition2
                 hits: Algolia::Composition::InjectedItemHitsMetadata.new(
                   add_item_key: true,
                   extra: {
-                    :"my-string" => "string",
-                    :"my-bool" => true,
-                    :"my-number" => 42,
-                    :"my-object" => {:"sub-key" => "sub-value"}
+                    'my-string': "string",
+                    'my-bool': true,
+                    'my-number': 42,
+                    'my-object': {'sub-key': "sub-value"}
                   }
                 )
               )
@@ -980,7 +980,7 @@ def snippet_for_put_composition4
     Algolia::Composition::Composition.new(
       algolia_object_id: "my-compo",
       name: "my composition",
-      sorting_strategy: {:"Price-asc" => "products-low-to-high", :"Price-desc" => "products-high-to-low"},
+      sorting_strategy: {'Price-asc': "products-low-to-high", 'Price-desc': "products-high-to-low"},
       behavior: Algolia::Composition::CompositionInjectionBehavior.new(
         injection: Algolia::Composition::Injection.new(
           main: Algolia::Composition::InjectionMain.new(
@@ -1294,6 +1294,122 @@ def snippet_for_put_composition9
   # SEPARATOR<
 end
 
+# Snippet for the putComposition method.
+#
+# puts a passthrough composition
+def snippet_for_put_composition10
+  # >SEPARATOR putComposition puts a passthrough composition
+  # Initialize the client
+  client = Algolia::CompositionClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+  # Call the API
+  response = client.put_composition(
+    "winter-recommendations",
+    Algolia::Composition::Composition.new(
+      algolia_object_id: "winter-recommendations",
+      name: "Winter recommendations",
+      behavior: Algolia::Composition::CompositionPassthroughBehavior.new(
+        passthrough: Algolia::Composition::Passthrough.new(
+          source: Algolia::Composition::PassthroughSource.new(
+            external_provider: Algolia::Composition::PassthroughExternalProvider.new(
+              configuration_id: "recommendations-provider",
+              configuration_params: {locale: "fr-CA", campaign: "Winter ski sale"},
+              params: Algolia::Composition::MainInjectionQueryParameters.new(filters: "inStock:true")
+            )
+          )
+        )
+      )
+    )
+  )
+
+  # >LOG
+  # print the response
+  puts(response)
+  # SEPARATOR<
+end
+
+# Snippet for the putComposition method.
+#
+# puts passthrough with only the required provider configuration
+def snippet_for_put_composition11
+  # >SEPARATOR putComposition puts passthrough with only the required provider configuration
+  # Initialize the client
+  client = Algolia::CompositionClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+  # Call the API
+  response = client.put_composition(
+    "provider-only-passthrough",
+    Algolia::Composition::Composition.new(
+      algolia_object_id: "provider-only-passthrough",
+      name: "Provider-only passthrough",
+      behavior: Algolia::Composition::CompositionPassthroughBehavior.new(
+        passthrough: Algolia::Composition::Passthrough.new(
+          source: Algolia::Composition::PassthroughSource.new(
+            external_provider: Algolia::Composition::PassthroughExternalProvider.new(
+              configuration_id: "recommendations-provider"
+            )
+          )
+        )
+      )
+    )
+  )
+
+  # >LOG
+  # print the response
+  puts(response)
+  # SEPARATOR<
+end
+
+# Snippet for the putComposition method.
+#
+# puts mixed injection and passthrough feeds
+def snippet_for_put_composition12
+  # >SEPARATOR putComposition puts mixed injection and passthrough feeds
+  # Initialize the client
+  client = Algolia::CompositionClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+  # Call the API
+  response = client.put_composition(
+    "winter-storefront",
+    Algolia::Composition::Composition.new(
+      algolia_object_id: "winter-storefront",
+      name: "Winter storefront",
+      behavior: Algolia::Composition::CompositionMultifeedBehavior.new(
+        multifeed: Algolia::Composition::Multifeed.new(
+          feeds: {
+            products: Algolia::Composition::FeedInjection.new(
+              injection: Algolia::Composition::Injection.new(
+                main: Algolia::Composition::InjectionMain.new(
+                  source: Algolia::Composition::InjectionMainSearchSource.new(
+                    search: Algolia::Composition::InjectionMainSearch.new(index: "products")
+                  )
+                )
+              )
+            ),
+            recommendations: Algolia::Composition::FeedPassthrough.new(
+              passthrough: Algolia::Composition::Passthrough.new(
+                source: Algolia::Composition::PassthroughSource.new(
+                  external_provider: Algolia::Composition::PassthroughExternalProvider.new(
+                    configuration_id: "recommendations-provider",
+                    configuration_params: {locale: "fr-CA", campaign: "Winter ski sale"},
+                    params: Algolia::Composition::MainInjectionQueryParameters.new(filters: "inStock:true")
+                  )
+                )
+              )
+            )
+          },
+          feeds_order: ["recommendations", "products"]
+        )
+      )
+    )
+  )
+
+  # >LOG
+  # print the response
+  puts(response)
+  # SEPARATOR<
+end
+
 # Snippet for the putCompositionRule method.
 #
 # putCompositionRule
@@ -1377,10 +1493,10 @@ def snippet_for_put_composition_rule1
                   hits: Algolia::Composition::InjectedItemHitsMetadata.new(
                     add_item_key: true,
                     extra: {
-                      :"my-string" => "string",
-                      :"my-bool" => true,
-                      :"my-number" => 42,
-                      :"my-object" => {:"sub-key" => "sub-value"}
+                      'my-string': "string",
+                      'my-bool': true,
+                      'my-number': 42,
+                      'my-object': {'sub-key': "sub-value"}
                     }
                   )
                 )
@@ -1555,6 +1671,43 @@ def snippet_for_put_composition_rule4
   # SEPARATOR<
 end
 
+# Snippet for the putCompositionRule method.
+#
+# puts a passthrough rule consequence
+def snippet_for_put_composition_rule5
+  # >SEPARATOR putCompositionRule puts a passthrough rule consequence
+  # Initialize the client
+  client = Algolia::CompositionClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+  # Call the API
+  response = client.put_composition_rule(
+    "winter-storefront",
+    "recommend-winter-boots",
+    Algolia::Composition::CompositionRule.new(
+      algolia_object_id: "recommend-winter-boots",
+      conditions: [Algolia::Composition::Condition.new(anchoring: "is", pattern: "Winter boots")],
+      consequence: Algolia::Composition::CompositionRuleConsequence.new(
+        behavior: Algolia::Composition::CompositionPassthroughBehavior.new(
+          passthrough: Algolia::Composition::Passthrough.new(
+            source: Algolia::Composition::PassthroughSource.new(
+              external_provider: Algolia::Composition::PassthroughExternalProvider.new(
+                configuration_id: "recommendations-provider",
+                configuration_params: {locale: "fr-CA", campaign: "Winter ski sale"},
+                params: Algolia::Composition::MainInjectionQueryParameters.new(filters: "inStock:true")
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+
+  # >LOG
+  # print the response
+  puts(response)
+  # SEPARATOR<
+end
+
 # Snippet for the saveRules method.
 #
 # saveRules
@@ -1637,10 +1790,10 @@ def snippet_for_save_rules1
                         hits: Algolia::Composition::InjectedItemHitsMetadata.new(
                           add_item_key: true,
                           extra: {
-                            :"my-string" => "string",
-                            :"my-bool" => true,
-                            :"my-number" => 42,
-                            :"my-object" => {:"sub-key" => "sub-value"}
+                            'my-string': "string",
+                            'my-bool': true,
+                            'my-number': 42,
+                            'my-object': {'sub-key': "sub-value"}
                           }
                         )
                       )
@@ -1990,16 +2143,16 @@ def snippet_for_search1
       params: Algolia::Composition::Params.new(
         query: "batman",
         injected_items: {
-          :"my-unique-external-group-key" => Algolia::Composition::ExternalInjectedItem.new(
+          'my-unique-external-group-key': Algolia::Composition::ExternalInjectedItem.new(
             items: [
               Algolia::Composition::ExternalInjection.new(algolia_object_id: "my-object-1"),
               Algolia::Composition::ExternalInjection.new(
                 algolia_object_id: "my-object-2",
                 metadata: {
-                  :"my-string" => "string",
-                  :"my-bool" => true,
-                  :"my-number" => 42,
-                  :"my-object" => {:"sub-key" => "sub-value"}
+                  'my-string': "string",
+                  'my-bool': true,
+                  'my-number': 42,
+                  'my-object': {'sub-key': "sub-value"}
                 }
               )
             ]
@@ -2114,6 +2267,28 @@ def snippet_for_search5
   # SEPARATOR<
 end
 
+# Snippet for the search method.
+#
+# runs with provider overrides and no search parameters
+def snippet_for_search6
+  # >SEPARATOR search runs with provider overrides and no search parameters
+  # Initialize the client
+  client = Algolia::CompositionClient.create("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY")
+
+  # Call the API
+  response = client.search(
+    "provider-only-run",
+    Algolia::Composition::RequestBody.new(
+      external_provider: Algolia::Composition::ExternalProvider.new(configuration_params: {customer_id: "customer123"})
+    )
+  )
+
+  # >LOG
+  # print the response
+  puts(response)
+  # SEPARATOR<
+end
+
 # Snippet for the searchCompositionRules method.
 #
 # searchCompositionRules
@@ -2182,7 +2357,7 @@ def snippet_for_update_sorting_strategy_composition
   # Call the API
   response = client.update_sorting_strategy_composition(
     "my-compo",
-    {:"Price-asc" => "products-low-to-high", :"Price-desc" => "products-high-to-low"}
+    {'Price-asc': "products-low-to-high", 'Price-desc': "products-high-to-low"}
   )
 
   # >LOG

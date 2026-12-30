@@ -48,7 +48,7 @@ final class MetricResult {
   @JsonKey(name: r'pValue')
   final double? pValue;
 
-  /// Dimension defined during test creation. For revenue metrics, including `revenue_per_search`, this is the currency.
+  /// Dimension defined during test creation. For revenue metrics, including `revenue_per_search` and `winsorized_revenue_per_user`, this is the currency.
   @JsonKey(name: r'dimension')
   final String? dimension;
 
@@ -84,6 +84,7 @@ final class MetricResult {
 
   @override
   int get hashCode =>
+      0 +
       name.hashCode +
       updatedAt.hashCode +
       value.hashCode +

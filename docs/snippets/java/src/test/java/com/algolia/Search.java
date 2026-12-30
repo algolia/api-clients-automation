@@ -2388,7 +2388,8 @@ class SnippetSearchClient {
   //
   // call replaceAllObjectsWithTransformation without error
   void snippetForReplaceAllObjectsWithTransformation() throws Exception {
-    // >SEPARATOR replaceAllObjectsWithTransformation default
+    // >SEPARATOR replaceAllObjectsWithTransformation call replaceAllObjectsWithTransformation
+    // without error
     // Initialize the client
     SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
 
@@ -2458,6 +2459,40 @@ class SnippetSearchClient {
         }
       ),
       3
+    );
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the replaceAllObjectsWithTransformation method.
+  //
+  // replaceAllObjectsWithTransformation should not move the tmp index when ingestion fails
+  void snippetForReplaceAllObjectsWithTransformation1() throws Exception {
+    // >SEPARATOR replaceAllObjectsWithTransformation replaceAllObjectsWithTransformation should not
+    // move the tmp index when ingestion fails
+    // Initialize the client
+    SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    ReplaceAllObjectsWithTransformationResponse response = client.replaceAllObjectsWithTransformation(
+      "<YOUR_INDEX_NAME>",
+      Arrays.asList(
+        new HashMap() {
+          {
+            put("objectID", "1");
+            put("name", "Adam");
+          }
+        },
+        new HashMap() {
+          {
+            put("objectID", "2");
+            put("name", "Benoit");
+          }
+        }
+      ),
+      2
     );
     // >LOG
     // print the response
@@ -3305,8 +3340,31 @@ class SnippetSearchClient {
 
   // Snippet for the saveRule method.
   //
-  // query match
+  // disable neural search in consequence params
   void snippetForSaveRule12() throws Exception {
+    // >SEPARATOR saveRule disable neural search in consequence params
+    // Initialize the client
+    SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    UpdatedAtResponse response = client.saveRule(
+      "<YOUR_INDEX_NAME>",
+      "neural-rule",
+      new Rule()
+        .setObjectID("neural-rule")
+        .setConditions(Arrays.asList(new Condition().setPattern("neural").setAnchoring(Anchoring.STARTS_WITH)))
+        .setConsequence(new Consequence().setParams(new ConsequenceParams().setDisableNeuralSearch(true)))
+    );
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the saveRule method.
+  //
+  // query match
+  void snippetForSaveRule13() throws Exception {
     // >SEPARATOR saveRule query match
     // Initialize the client
     SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -3340,7 +3398,7 @@ class SnippetSearchClient {
   // Snippet for the saveRule method.
   //
   // dynamic filtering
-  void snippetForSaveRule13() throws Exception {
+  void snippetForSaveRule14() throws Exception {
     // >SEPARATOR saveRule dynamic filtering
     // Initialize the client
     SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -3369,7 +3427,7 @@ class SnippetSearchClient {
   // Snippet for the saveRule method.
   //
   // hide hits
-  void snippetForSaveRule14() throws Exception {
+  void snippetForSaveRule15() throws Exception {
     // >SEPARATOR saveRule hide hits
     // Initialize the client
     SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -3392,7 +3450,7 @@ class SnippetSearchClient {
   // Snippet for the saveRule method.
   //
   // one rule per facet
-  void snippetForSaveRule15() throws Exception {
+  void snippetForSaveRule16() throws Exception {
     // >SEPARATOR saveRule one rule per facet
     // Initialize the client
     SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -3419,7 +3477,7 @@ class SnippetSearchClient {
   // Snippet for the saveRule method.
   //
   // numerical filters
-  void snippetForSaveRule16() throws Exception {
+  void snippetForSaveRule17() throws Exception {
     // >SEPARATOR saveRule numerical filters
     // Initialize the client
     SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -3446,7 +3504,7 @@ class SnippetSearchClient {
   // Snippet for the saveRule method.
   //
   // negative filters
-  void snippetForSaveRule17() throws Exception {
+  void snippetForSaveRule18() throws Exception {
     // >SEPARATOR saveRule negative filters
     // Initialize the client
     SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -3475,7 +3533,7 @@ class SnippetSearchClient {
   // Snippet for the saveRule method.
   //
   // positive filters
-  void snippetForSaveRule18() throws Exception {
+  void snippetForSaveRule19() throws Exception {
     // >SEPARATOR saveRule positive filters
     // Initialize the client
     SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -3504,7 +3562,7 @@ class SnippetSearchClient {
   // Snippet for the saveRule method.
   //
   // conditionless
-  void snippetForSaveRule19() throws Exception {
+  void snippetForSaveRule20() throws Exception {
     // >SEPARATOR saveRule conditionless
     // Initialize the client
     SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -3532,7 +3590,7 @@ class SnippetSearchClient {
   // Snippet for the saveRule method.
   //
   // contextual
-  void snippetForSaveRule20() throws Exception {
+  void snippetForSaveRule21() throws Exception {
     // >SEPARATOR saveRule contextual
     // Initialize the client
     SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -3555,7 +3613,7 @@ class SnippetSearchClient {
   // Snippet for the saveRule method.
   //
   // saveRule always active rule
-  void snippetForSaveRule21() throws Exception {
+  void snippetForSaveRule22() throws Exception {
     // >SEPARATOR saveRule saveRule always active rule
     // Initialize the client
     SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -3578,7 +3636,7 @@ class SnippetSearchClient {
   // Snippet for the saveRule method.
   //
   // one sided validity
-  void snippetForSaveRule22() throws Exception {
+  void snippetForSaveRule23() throws Exception {
     // >SEPARATOR saveRule one sided validity
     // Initialize the client
     SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -7329,8 +7387,28 @@ class SnippetSearchClient {
 
   // Snippet for the searchSingleIndex method.
   //
-  // with algolia user id
+  // set_disable_neural_search
   void snippetForSearchSingleIndex135() throws Exception {
+    // >SEPARATOR searchSingleIndex set_disable_neural_search
+    // Initialize the client
+    SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    SearchResponse response = client.searchSingleIndex(
+      "<YOUR_INDEX_NAME>",
+      new SearchParamsObject().setQuery("query").setDisableNeuralSearch(true),
+      Hit.class
+    );
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the searchSingleIndex method.
+  //
+  // with algolia user id
+  void snippetForSearchSingleIndex136() throws Exception {
     // >SEPARATOR searchSingleIndex with algolia user id
     // Initialize the client
     SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -7351,7 +7429,7 @@ class SnippetSearchClient {
   // Snippet for the searchSingleIndex method.
   //
   // mcm with algolia user id
-  void snippetForSearchSingleIndex136() throws Exception {
+  void snippetForSearchSingleIndex137() throws Exception {
     // >SEPARATOR searchSingleIndex mcm with algolia user id
     // Initialize the client
     SearchClient client = new SearchClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");

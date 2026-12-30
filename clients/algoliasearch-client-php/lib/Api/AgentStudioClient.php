@@ -21,6 +21,7 @@ use Algolia\AlgoliaSearch\Model\AgentStudio\ContextCompactRequest;
 use Algolia\AlgoliaSearch\Model\AgentStudio\ContextResponse;
 use Algolia\AlgoliaSearch\Model\AgentStudio\ContextTrimRequest;
 use Algolia\AlgoliaSearch\Model\AgentStudio\ConversationFullResponse;
+use Algolia\AlgoliaSearch\Model\AgentStudio\ConversationUsageResponse;
 use Algolia\AlgoliaSearch\Model\AgentStudio\FeedbackCreationRequest;
 use Algolia\AlgoliaSearch\Model\AgentStudio\FeedbackResponse;
 use Algolia\AlgoliaSearch\Model\AgentStudio\FeedbackUpdateRequest;
@@ -51,7 +52,7 @@ use GuzzleHttp\Psr7\Query;
  */
 class AgentStudioClient
 {
-    public const VERSION = '4.51.0';
+    public const VERSION = '4.58.0';
 
     /**
      * @var ApiWrapperInterface
@@ -286,13 +287,14 @@ class AgentStudioClient
      * @param bool   $memory                  Set to false to disable memory (enabled by default). (optional)
      * @param bool   $analytics               Set to false to skip analytics for this completion (default: true). Disables Agent Studio BigQuery analytics, Algolia search analytics, click analytics, and query-suggestions training. Useful for offline-eval workflows. (optional, default to true)
      * @param string $xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token. (optional)
+     * @param bool   $ephemeral               Set to true to not retain the conversation: it is processed and analyzed like any other, but removed by the next cleanup run instead of being kept in the history. Overrides the agent's ephemeralConversations setting; omit to use it. (optional)
      * @param array  $requestOptions          the requestOptions to send along with the query, they will be merged with the transporter requestOptions
      *
      * @return array<string, mixed>|array<string,mixed>
      */
-    public function createAgentCompletion($agentId, $compatibilityMode, $agentCompletionRequest, $stream = null, $cache = null, $memory = null, $analytics = null, $xAlgoliaSecureUserToken = null, $requestOptions = [])
+    public function createAgentCompletion($agentId, $compatibilityMode, $agentCompletionRequest, $stream = null, $cache = null, $memory = null, $analytics = null, $xAlgoliaSecureUserToken = null, $ephemeral = null, $requestOptions = [])
     {
-        $response = $this->createAgentCompletionWithHttpInfo($agentId, $compatibilityMode, $agentCompletionRequest, $stream, $cache, $memory, $analytics, $xAlgoliaSecureUserToken, $requestOptions);
+        $response = $this->createAgentCompletionWithHttpInfo($agentId, $compatibilityMode, $agentCompletionRequest, $stream, $cache, $memory, $analytics, $xAlgoliaSecureUserToken, $ephemeral, $requestOptions);
 
         return $response->getData();
     }
@@ -490,11 +492,12 @@ class AgentStudioClient
      * @param string $agentId        The agentId. (required)
      * @param string $startDate      Filter conversations created after this date (format: YYYY-MM-DD). (optional)
      * @param string $endDate        Filter conversations created before this date (format: YYYY-MM-DD). (optional)
+     * @param bool   $ephemeral      Filter by ephemeral (not retained) conversations; omit to include both. (optional)
      * @param array  $requestOptions the requestOptions to send along with the query, they will be merged with the transporter requestOptions
      */
-    public function deleteAgentConversations($agentId, $startDate = null, $endDate = null, $requestOptions = [])
+    public function deleteAgentConversations($agentId, $startDate = null, $endDate = null, $ephemeral = null, $requestOptions = [])
     {
-        $response = $this->deleteAgentConversationsWithHttpInfo($agentId, $startDate, $endDate, $requestOptions);
+        $response = $this->deleteAgentConversationsWithHttpInfo($agentId, $startDate, $endDate, $ephemeral, $requestOptions);
 
         return $response->getData();
     }
@@ -587,16 +590,18 @@ class AgentStudioClient
      * Required API Key ACLs:
      *  - logs
      *
-     * @param string $agentId        The agentId. (required)
-     * @param string $startDate      Filter conversations created after this date (format: YYYY-MM-DD). (optional)
-     * @param string $endDate        Filter conversations created before this date (format: YYYY-MM-DD). (optional)
-     * @param array  $requestOptions the requestOptions to send along with the query, they will be merged with the transporter requestOptions
+     * @param string $agentId                 The agentId. (required)
+     * @param string $startDate               Filter conversations created after this date (format: YYYY-MM-DD). (optional)
+     * @param string $endDate                 Filter conversations created before this date (format: YYYY-MM-DD). (optional)
+     * @param bool   $ephemeral               Filter by ephemeral (not retained) conversations; omit to include both. (optional)
+     * @param string $xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token. (optional)
+     * @param array  $requestOptions          the requestOptions to send along with the query, they will be merged with the transporter requestOptions
      *
      * @return array<string, mixed>|ConversationFullResponse[]
      */
-    public function exportConversations($agentId, $startDate = null, $endDate = null, $requestOptions = [])
+    public function exportConversations($agentId, $startDate = null, $endDate = null, $ephemeral = null, $xAlgoliaSecureUserToken = null, $requestOptions = [])
     {
-        $response = $this->exportConversationsWithHttpInfo($agentId, $startDate, $endDate, $requestOptions);
+        $response = $this->exportConversationsWithHttpInfo($agentId, $startDate, $endDate, $ephemeral, $xAlgoliaSecureUserToken, $requestOptions);
 
         return $response->getData();
     }
@@ -605,7 +610,7 @@ class AgentStudioClient
      * Retrieve details of the specified agent.
      *
      * Required API Key ACLs:
-     *  - settings
+     *  - editSettings
      *
      * @param string $agentId        The agentId. (required)
      * @param array  $requestOptions the requestOptions to send along with the query, they will be merged with the transporter requestOptions
@@ -623,7 +628,7 @@ class AgentStudioClient
      * Get a single allowed domain by id.
      *
      * Required API Key ACLs:
-     *  - settings
+     *  - editSettings
      *
      * @param string $domainId       The domainId. (required)
      * @param string $agentId        The agentId. (required)
@@ -682,7 +687,7 @@ class AgentStudioClient
      * Get Provider.
      *
      * Required API Key ACLs:
-     *  - settings
+     *  - editSettings
      *
      * @param string $providerId     The providerId. (required)
      * @param array  $requestOptions the requestOptions to send along with the query, they will be merged with the transporter requestOptions
@@ -753,7 +758,7 @@ class AgentStudioClient
      * List all allowed domain patterns for this agent.
      *
      * Required API Key ACLs:
-     *  - settings
+     *  - editSettings
      *
      * @param string $agentId        The agentId. (required)
      * @param array  $requestOptions the requestOptions to send along with the query, they will be merged with the transporter requestOptions
@@ -785,13 +790,14 @@ class AgentStudioClient
      * @param bool   $converted               Filter by conversations with at least one conversion. (optional)
      * @param bool   $hasAlgoliaSearch        Filter by conversations where the search tool was used. (optional)
      * @param string $xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token. (optional)
+     * @param bool   $ephemeral               Filter by ephemeral (not retained) conversations; omit to include both. (optional)
      * @param array  $requestOptions          the requestOptions to send along with the query, they will be merged with the transporter requestOptions
      *
      * @return array<string, mixed>|PaginatedConversationsResponse
      */
-    public function listAgentConversations($agentId, $startDate = null, $endDate = null, $includeFeedback = null, $feedbackVote = null, $page = null, $limit = null, $includeImpactAnalytics = null, $clicked = null, $converted = null, $hasAlgoliaSearch = null, $xAlgoliaSecureUserToken = null, $requestOptions = [])
+    public function listAgentConversations($agentId, $startDate = null, $endDate = null, $includeFeedback = null, $feedbackVote = null, $page = null, $limit = null, $includeImpactAnalytics = null, $clicked = null, $converted = null, $hasAlgoliaSearch = null, $xAlgoliaSecureUserToken = null, $ephemeral = null, $requestOptions = [])
     {
-        $response = $this->listAgentConversationsWithHttpInfo($agentId, $startDate, $endDate, $includeFeedback, $feedbackVote, $page, $limit, $includeImpactAnalytics, $clicked, $converted, $hasAlgoliaSearch, $xAlgoliaSecureUserToken, $requestOptions);
+        $response = $this->listAgentConversationsWithHttpInfo($agentId, $startDate, $endDate, $includeFeedback, $feedbackVote, $page, $limit, $includeImpactAnalytics, $clicked, $converted, $hasAlgoliaSearch, $xAlgoliaSecureUserToken, $ephemeral, $requestOptions);
 
         return $response->getData();
     }
@@ -800,7 +806,7 @@ class AgentStudioClient
      * List all agents with pagination and filtering.
      *
      * Required API Key ACLs:
-     *  - settings
+     *  - editSettings
      *
      * @param int    $page           Page number. (optional, default to 1)
      * @param int    $limit          Items per page. (optional, default to 10)
@@ -812,6 +818,23 @@ class AgentStudioClient
     public function listAgents($page = null, $limit = null, $providerId = null, $requestOptions = [])
     {
         $response = $this->listAgentsWithHttpInfo($page, $limit, $providerId, $requestOptions);
+
+        return $response->getData();
+    }
+
+    /**
+     * Live conversations counted against the per-application limit.
+     *
+     * Required API Key ACLs:
+     *  - logs
+     *
+     * @param array $requestOptions the requestOptions to send along with the query, they will be merged with the transporter requestOptions
+     *
+     * @return array<string, mixed>|ConversationUsageResponse
+     */
+    public function listConversationUsage($requestOptions = [])
+    {
+        $response = $this->listConversationUsageWithHttpInfo($requestOptions);
 
         return $response->getData();
     }
@@ -837,7 +860,7 @@ class AgentStudioClient
      * Get available models for a specific provider.
      *
      * Required API Key ACLs:
-     *  - settings
+     *  - editSettings
      *
      * @param string $providerId     The providerId. (required)
      * @param array  $requestOptions the requestOptions to send along with the query, they will be merged with the transporter requestOptions
@@ -855,7 +878,7 @@ class AgentStudioClient
      * List Providers.
      *
      * Required API Key ACLs:
-     *  - settings
+     *  - editSettings
      *
      * @param int   $page           Page number. (optional, default to 1)
      * @param int   $limit          Items per page. (optional, default to 10)
@@ -1309,11 +1332,12 @@ class AgentStudioClient
      * @param bool                              $memory                  Set to false to disable memory (enabled by default). (optional)
      * @param bool                              $analytics               Set to false to skip analytics for this completion (default: true). Disables Agent Studio BigQuery analytics, Algolia search analytics, click analytics, and query-suggestions training. Useful for offline-eval workflows. (optional)
      * @param string                            $xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token. (optional)
+     * @param bool                              $ephemeral               Set to true to not retain the conversation: it is processed and analyzed like any other, but removed by the next cleanup run instead of being kept in the history. Overrides the agent's ephemeralConversations setting; omit to use it. (optional)
      * @param array                             $requestOptions          Request options
      *
      * @return AlgoliaResponse
      */
-    public function createAgentCompletionWithHttpInfo($agentId, $compatibilityMode, $agentCompletionRequest, $stream = null, $cache = null, $memory = null, $analytics = null, $xAlgoliaSecureUserToken = null, $requestOptions = [])
+    public function createAgentCompletionWithHttpInfo($agentId, $compatibilityMode, $agentCompletionRequest, $stream = null, $cache = null, $memory = null, $analytics = null, $xAlgoliaSecureUserToken = null, $ephemeral = null, $requestOptions = [])
     {
         // verify the required parameter 'agentId' is set
         if (!isset($agentId)) {
@@ -1363,6 +1387,10 @@ class AgentStudioClient
 
         if (null !== $analytics) {
             $queryParameters['analytics'] = $analytics;
+        }
+
+        if (null !== $ephemeral) {
+            $queryParameters['ephemeral'] = $ephemeral;
         }
 
         // path params
@@ -1786,11 +1814,12 @@ class AgentStudioClient
      * @param string $agentId        The agentId. (required)
      * @param string $startDate      Filter conversations created after this date (format: YYYY-MM-DD). (optional)
      * @param string $endDate        Filter conversations created before this date (format: YYYY-MM-DD). (optional)
+     * @param bool   $ephemeral      Filter by ephemeral (not retained) conversations; omit to include both. (optional)
      * @param array  $requestOptions Request options
      *
      * @return AlgoliaResponse
      */
-    public function deleteAgentConversationsWithHttpInfo($agentId, $startDate = null, $endDate = null, $requestOptions = [])
+    public function deleteAgentConversationsWithHttpInfo($agentId, $startDate = null, $endDate = null, $ephemeral = null, $requestOptions = [])
     {
         // verify the required parameter 'agentId' is set
         if (!isset($agentId)) {
@@ -1816,6 +1845,10 @@ class AgentStudioClient
 
         if (null !== $endDate) {
             $queryParameters['endDate'] = $endDate;
+        }
+
+        if (null !== $ephemeral) {
+            $queryParameters['ephemeral'] = $ephemeral;
         }
 
         // path params
@@ -2107,14 +2140,16 @@ class AgentStudioClient
      * Required API Key ACLs:
      *  - logs
      *
-     * @param string $agentId        The agentId. (required)
-     * @param string $startDate      Filter conversations created after this date (format: YYYY-MM-DD). (optional)
-     * @param string $endDate        Filter conversations created before this date (format: YYYY-MM-DD). (optional)
-     * @param array  $requestOptions Request options
+     * @param string $agentId                 The agentId. (required)
+     * @param string $startDate               Filter conversations created after this date (format: YYYY-MM-DD). (optional)
+     * @param string $endDate                 Filter conversations created before this date (format: YYYY-MM-DD). (optional)
+     * @param bool   $ephemeral               Filter by ephemeral (not retained) conversations; omit to include both. (optional)
+     * @param string $xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token. (optional)
+     * @param array  $requestOptions          Request options
      *
      * @return AlgoliaResponse
      */
-    public function exportConversationsWithHttpInfo($agentId, $startDate = null, $endDate = null, $requestOptions = [])
+    public function exportConversationsWithHttpInfo($agentId, $startDate = null, $endDate = null, $ephemeral = null, $xAlgoliaSecureUserToken = null, $requestOptions = [])
     {
         // verify the required parameter 'agentId' is set
         if (!isset($agentId)) {
@@ -2142,6 +2177,10 @@ class AgentStudioClient
             $queryParameters['endDate'] = $endDate;
         }
 
+        if (null !== $ephemeral) {
+            $queryParameters['ephemeral'] = $ephemeral;
+        }
+
         // path params
         if (null !== $agentId) {
             $resourcePath = str_replace(
@@ -2150,6 +2189,8 @@ class AgentStudioClient
                 $resourcePath
             );
         }
+
+        $headers['X-Algolia-Secure-User-Token'] = $xAlgoliaSecureUserToken;
 
         return $this->sendRequestWithHttpInfo('GET', $resourcePath, $headers, $queryParameters, $httpBody, $requestOptions);
     }
@@ -2160,7 +2201,7 @@ class AgentStudioClient
      * Returns the response with HTTP metadata (status code, headers, body)
      * Retrieve details of the specified agent.
      * Required API Key ACLs:
-     *  - settings
+     *  - editSettings
      *
      * @param string $agentId        The agentId. (required)
      * @param array  $requestOptions Request options
@@ -2205,7 +2246,7 @@ class AgentStudioClient
      * Returns the response with HTTP metadata (status code, headers, body)
      * Get a single allowed domain by id.
      * Required API Key ACLs:
-     *  - settings
+     *  - editSettings
      *
      * @param string $domainId       The domainId. (required)
      * @param string $agentId        The agentId. (required)
@@ -2379,7 +2420,7 @@ class AgentStudioClient
      * Returns the response with HTTP metadata (status code, headers, body)
      * Get Provider.
      * Required API Key ACLs:
-     *  - settings
+     *  - editSettings
      *
      * @param string $providerId     The providerId. (required)
      * @param array  $requestOptions Request options
@@ -2564,7 +2605,7 @@ class AgentStudioClient
      * Returns the response with HTTP metadata (status code, headers, body)
      * List all allowed domain patterns for this agent.
      * Required API Key ACLs:
-     *  - settings
+     *  - editSettings
      *
      * @param string $agentId        The agentId. (required)
      * @param array  $requestOptions Request options
@@ -2623,11 +2664,12 @@ class AgentStudioClient
      * @param bool   $converted               Filter by conversations with at least one conversion. (optional)
      * @param bool   $hasAlgoliaSearch        Filter by conversations where the search tool was used. (optional)
      * @param string $xAlgoliaSecureUserToken The X-Algolia-Secure-User-Token. (optional)
+     * @param bool   $ephemeral               Filter by ephemeral (not retained) conversations; omit to include both. (optional)
      * @param array  $requestOptions          Request options
      *
      * @return AlgoliaResponse
      */
-    public function listAgentConversationsWithHttpInfo($agentId, $startDate = null, $endDate = null, $includeFeedback = null, $feedbackVote = null, $page = null, $limit = null, $includeImpactAnalytics = null, $clicked = null, $converted = null, $hasAlgoliaSearch = null, $xAlgoliaSecureUserToken = null, $requestOptions = [])
+    public function listAgentConversationsWithHttpInfo($agentId, $startDate = null, $endDate = null, $includeFeedback = null, $feedbackVote = null, $page = null, $limit = null, $includeImpactAnalytics = null, $clicked = null, $converted = null, $hasAlgoliaSearch = null, $xAlgoliaSecureUserToken = null, $ephemeral = null, $requestOptions = [])
     {
         // verify the required parameter 'agentId' is set
         if (!isset($agentId)) {
@@ -2687,6 +2729,10 @@ class AgentStudioClient
             $queryParameters['hasAlgoliaSearch'] = $hasAlgoliaSearch;
         }
 
+        if (null !== $ephemeral) {
+            $queryParameters['ephemeral'] = $ephemeral;
+        }
+
         // path params
         if (null !== $agentId) {
             $resourcePath = str_replace(
@@ -2707,7 +2753,7 @@ class AgentStudioClient
      * Returns the response with HTTP metadata (status code, headers, body)
      * List all agents with pagination and filtering.
      * Required API Key ACLs:
-     *  - settings
+     *  - editSettings
      *
      * @param int    $page           Page number. (optional)
      * @param int    $limit          Items per page. (optional)
@@ -2734,6 +2780,28 @@ class AgentStudioClient
         if (null !== $providerId) {
             $queryParameters['providerId'] = $providerId;
         }
+
+        return $this->sendRequestWithHttpInfo('GET', $resourcePath, $headers, $queryParameters, $httpBody, $requestOptions);
+    }
+
+    /**
+     * Get Conversation Usage (with HTTP info).
+     *
+     * Returns the response with HTTP metadata (status code, headers, body)
+     * Live conversations counted against the per-application limit.
+     * Required API Key ACLs:
+     *  - logs
+     *
+     * @param array $requestOptions Request options
+     *
+     * @return AlgoliaResponse
+     */
+    public function listConversationUsageWithHttpInfo($requestOptions = [])
+    {
+        $resourcePath = '/agent-studio/1/configuration/conversation-usage';
+        $queryParameters = [];
+        $headers = [];
+        $httpBody = null;
 
         return $this->sendRequestWithHttpInfo('GET', $resourcePath, $headers, $queryParameters, $httpBody, $requestOptions);
     }
@@ -2766,7 +2834,7 @@ class AgentStudioClient
      * Returns the response with HTTP metadata (status code, headers, body)
      * Get available models for a specific provider.
      * Required API Key ACLs:
-     *  - settings
+     *  - editSettings
      *
      * @param string $providerId     The providerId. (required)
      * @param array  $requestOptions Request options
@@ -2811,7 +2879,7 @@ class AgentStudioClient
      * Returns the response with HTTP metadata (status code, headers, body)
      * List Providers.
      * Required API Key ACLs:
-     *  - settings
+     *  - editSettings
      *
      * @param int   $page           Page number. (optional)
      * @param int   $limit          Items per page. (optional)

@@ -1,0 +1,5 @@
+type: string
+description: Status of the goal.
+enum:
+  - GOAL_STATUS_ACTIVE
+  - GOAL_STATUS_DELETED

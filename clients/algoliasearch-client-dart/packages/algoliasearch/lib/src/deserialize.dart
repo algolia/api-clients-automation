@@ -66,6 +66,9 @@ import 'package:algoliasearch/src/model/recommend_index_settings.dart';
 import 'package:algoliasearch/src/model/recommend_search_params.dart';
 import 'package:algoliasearch/src/model/recommendations_hits.dart';
 import 'package:algoliasearch/src/model/recommendations_results.dart';
+import 'package:algoliasearch/src/model/recommended_for_you_model.dart';
+import 'package:algoliasearch/src/model/recommended_for_you_query.dart';
+import 'package:algoliasearch/src/model/recommended_for_you_query_parameters.dart';
 import 'package:algoliasearch/src/model/redirect.dart';
 import 'package:algoliasearch/src/model/redirect_rule_index_data.dart';
 import 'package:algoliasearch/src/model/redirect_rule_index_metadata.dart';
@@ -87,6 +90,8 @@ import 'package:algoliasearch/src/model/search_for_hits_options.dart';
 import 'package:algoliasearch/src/model/search_hits.dart';
 import 'package:algoliasearch/src/model/search_method_params.dart';
 import 'package:algoliasearch/src/model/search_pagination.dart';
+import 'package:algoliasearch/src/model/search_params_allow_re_ranking.dart';
+import 'package:algoliasearch/src/model/search_params_disable_neural_search.dart';
 import 'package:algoliasearch/src/model/search_params_object.dart';
 import 'package:algoliasearch/src/model/search_params_query.dart';
 import 'package:algoliasearch/src/model/search_params_string.dart';
@@ -306,6 +311,14 @@ ReturnType deserialize<ReturnType, BaseType>(dynamic value, String targetType,
     case 'RecommendationsResults':
       return RecommendationsResults.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'RecommendedForYouModel':
+      return RecommendedForYouModel.fromJson(value) as ReturnType;
+    case 'RecommendedForYouQuery':
+      return RecommendedForYouQuery.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'RecommendedForYouQueryParameters':
+      return RecommendedForYouQueryParameters.fromJson(
+          value as Map<String, dynamic>) as ReturnType;
     case 'Redirect':
       return Redirect.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'RedirectRuleIndexData':
@@ -362,6 +375,12 @@ ReturnType deserialize<ReturnType, BaseType>(dynamic value, String targetType,
     case 'SearchPagination':
       return SearchPagination.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'SearchParamsAllowReRanking':
+      return SearchParamsAllowReRanking.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'SearchParamsDisableNeuralSearch':
+      return SearchParamsDisableNeuralSearch.fromJson(
+          value as Map<String, dynamic>) as ReturnType;
     case 'SearchParamsObject':
       return SearchParamsObject.fromJson(value as Map<String, dynamic>)
           as ReturnType;

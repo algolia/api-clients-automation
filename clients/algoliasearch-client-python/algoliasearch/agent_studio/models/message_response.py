@@ -22,6 +22,9 @@ from algoliasearch.agent_studio.models.guardrail_outcome import GuardrailOutcome
 from algoliasearch.agent_studio.models.message_event import MessageEvent
 from algoliasearch.agent_studio.models.message_part import MessagePart
 from algoliasearch.agent_studio.models.message_role import MessageRole
+from algoliasearch.agent_studio.models.prompt_shortcut_response import (
+    PromptShortcutResponse,
+)
 
 _ALIASES = {
     "id": "id",
@@ -40,6 +43,8 @@ _ALIASES = {
     "turn_context": "turnContext",
     "events": "events",
     "guardrail": "guardrail",
+    "metadata": "metadata",
+    "prompt_shortcut": "promptShortcut",
 }
 
 
@@ -68,6 +73,8 @@ class MessageResponse(BaseModel):
     turn_context: Optional[Dict[str, object]] = None
     events: Optional[List[MessageEvent]] = None
     guardrail: Optional[GuardrailOutcome] = None
+    metadata: Optional[Dict[str, object]] = None
+    prompt_shortcut: Optional[PromptShortcutResponse] = None
 
     model_config = ConfigDict(
         strict=False,
@@ -118,6 +125,11 @@ class MessageResponse(BaseModel):
         obj["guardrail"] = (
             GuardrailOutcome.from_dict(obj["guardrail"])
             if obj.get("guardrail") is not None
+            else None
+        )
+        obj["promptShortcut"] = (
+            PromptShortcutResponse.from_dict(obj["promptShortcut"])
+            if obj.get("promptShortcut") is not None
             else None
         )
 

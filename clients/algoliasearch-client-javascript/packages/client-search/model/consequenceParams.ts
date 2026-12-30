@@ -3,5 +3,11 @@
 import type { BaseSearchParamsWithoutQuery } from './baseSearchParamsWithoutQuery';
 import type { IndexSettingsAsSearchParams } from './indexSettingsAsSearchParams';
 import type { Params } from './params';
+import type { SearchParamsAllowReRanking } from './searchParamsAllowReRanking';
+import type { SearchParamsDisableNeuralSearch } from './searchParamsDisableNeuralSearch';
 
-export type ConsequenceParams = BaseSearchParamsWithoutQuery & IndexSettingsAsSearchParams & Params;
+export type ConsequenceParams = BaseSearchParamsWithoutQuery &
+  IndexSettingsAsSearchParams &
+  Params &
+  SearchParamsAllowReRanking &
+  SearchParamsDisableNeuralSearch;

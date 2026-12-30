@@ -13,12 +13,76 @@ class SnippetRecommendClient {
   //
   // batch recommend rules
   void snippetForBatchRecommendRules() throws Exception {
-    // >SEPARATOR batchRecommendRules default
+    // >SEPARATOR batchRecommendRules batch recommend rules
     // Initialize the client
     RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
 
     // Call the API
     RecommendUpdatedAtResponse response = client.batchRecommendRules("<YOUR_INDEX_NAME>", RecommendModels.RELATED_PRODUCTS);
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the batchRecommendRules method.
+  //
+  // batch recommend rules for trending items with request scopes
+  void snippetForBatchRecommendRules1() throws Exception {
+    // >SEPARATOR batchRecommendRules batch recommend rules for trending items with request scopes
+    // Initialize the client
+    RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    RecommendUpdatedAtResponse response = client.batchRecommendRules(
+      "<YOUR_INDEX_NAME>",
+      RecommendModels.TRENDING_ITEMS,
+      Arrays.asList(
+        new RecommendRule()
+          .setObjectID("global-rule")
+          .setCondition(new Condition().setRequestScope(new GlobalRequestScope().setGlobal(true)))
+          .setConsequence(new Consequence().setPromote(Arrays.asList(new PromoteConsequenceObject().setObjectID("item-1").setPosition(0)))),
+        new RecommendRule()
+          .setObjectID("facet-rule")
+          .setCondition(
+            new Condition().setContext("mobile").setRequestScope(new FacetRequestScope().setFacetName("brand").setFacetValue("acme"))
+          )
+          .setConsequence(
+            new Consequence()
+              .setHide(Arrays.asList(new HideConsequenceObject().setObjectID("item-2")))
+              .setParams(new ParamsConsequence().setFilters("inStock:true"))
+          )
+      )
+    );
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the batchRecommendRules method.
+  //
+  // batch recommend rules for looking similar
+  void snippetForBatchRecommendRules2() throws Exception {
+    // >SEPARATOR batchRecommendRules batch recommend rules for looking similar
+    // Initialize the client
+    RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    RecommendUpdatedAtResponse response = client.batchRecommendRules(
+      "<YOUR_INDEX_NAME>",
+      RecommendModels.LOOKING_SIMILAR,
+      Arrays.asList(
+        new RecommendRule()
+          .setObjectID("looking-similar-rule")
+          .setCondition(new Condition().setFilters("brand:acme"))
+          .setConsequence(
+            new Consequence().setParams(
+              new ParamsConsequence().setAutomaticFacetFilters(Arrays.asList(new AutoFacetFilter().setFacet("category").setNegative(false)))
+            )
+          )
+      )
+    );
     // >LOG
     // print the response
     System.out.println(response);
@@ -499,12 +563,44 @@ class SnippetRecommendClient {
   //
   // getRecommendRule
   void snippetForGetRecommendRule() throws Exception {
-    // >SEPARATOR getRecommendRule default
+    // >SEPARATOR getRecommendRule getRecommendRule
     // Initialize the client
     RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
 
     // Call the API
     RecommendRule response = client.getRecommendRule("<YOUR_INDEX_NAME>", RecommendModels.RELATED_PRODUCTS, "objectID");
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the getRecommendRule method.
+  //
+  // get recommend rule for trending items
+  void snippetForGetRecommendRule1() throws Exception {
+    // >SEPARATOR getRecommendRule get recommend rule for trending items
+    // Initialize the client
+    RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    RecommendRule response = client.getRecommendRule("<YOUR_INDEX_NAME>", RecommendModels.TRENDING_ITEMS, "objectID");
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the getRecommendRule method.
+  //
+  // get recommend rule for looking similar
+  void snippetForGetRecommendRule2() throws Exception {
+    // >SEPARATOR getRecommendRule get recommend rule for looking similar
+    // Initialize the client
+    RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    RecommendRule response = client.getRecommendRule("<YOUR_INDEX_NAME>", RecommendModels.LOOKING_SIMILAR, "objectID");
     // >LOG
     // print the response
     System.out.println(response);
@@ -685,8 +781,77 @@ class SnippetRecommendClient {
 
   // Snippet for the getRecommendations method.
   //
-  // get multiple recommendations with minimal parameters
+  // get recommendations for recommended-for-you model with minimal parameters
   void snippetForGetRecommendations5() throws Exception {
+    // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with minimal
+    // parameters
+    // Initialize the client
+    RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    GetRecommendationsResponse response = client.getRecommendations(
+      new GetRecommendationsParams().setRequests(
+        Arrays.asList(
+          new RecommendedForYouQuery()
+            .setIndexName("<YOUR_INDEX_NAME>")
+            .setModel(RecommendedForYouModel.RECOMMENDED_FOR_YOU)
+            .setThreshold(0.0)
+            .setQueryParameters(new RecommendedForYouQueryParameters().setUserToken("user-1"))
+        )
+      )
+    );
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the getRecommendations method.
+  //
+  // get recommendations for recommended-for-you model with all parameters
+  void snippetForGetRecommendations6() throws Exception {
+    // >SEPARATOR getRecommendations get recommendations for recommended-for-you model with all
+    // parameters
+    // Initialize the client
+    RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    GetRecommendationsResponse response = client.getRecommendations(
+      new GetRecommendationsParams().setRequests(
+        Arrays.asList(
+          new RecommendedForYouQuery()
+            .setIndexName("<YOUR_INDEX_NAME>")
+            .setModel(RecommendedForYouModel.RECOMMENDED_FOR_YOU)
+            .setThreshold(42.1)
+            .setMaxRecommendations(10)
+            .setQueryParameters(
+              new RecommendedForYouQueryParameters()
+                .setUserToken("user-1")
+                .setFilters("category:shoes")
+                .setFacetFilters(FacetFilters.of(Arrays.asList(FacetFilters.of("brand:apple"))))
+                .setNumericFilters(NumericFilters.of(Arrays.asList(NumericFilters.of("price<100"))))
+                .setTagFilters(TagFilters.of(Arrays.asList(TagFilters.of("new"))))
+                .setAttributesToRetrieve(Arrays.asList("name", "price"))
+                .setAnalytics(true)
+                .setClickAnalytics(true)
+                .setAnalyticsTags(Arrays.asList("home-page"))
+                .setEnableRules(true)
+                .setRuleContexts(Arrays.asList("home-page"))
+                .setGetRankingInfo(true)
+            )
+        )
+      )
+    );
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the getRecommendations method.
+  //
+  // get multiple recommendations with minimal parameters
+  void snippetForGetRecommendations7() throws Exception {
     // >SEPARATOR getRecommendations get multiple recommendations with minimal parameters
     // Initialize the client
     RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -717,7 +882,7 @@ class SnippetRecommendClient {
   // Snippet for the getRecommendations method.
   //
   // get multiple recommendations with all parameters
-  void snippetForGetRecommendations6() throws Exception {
+  void snippetForGetRecommendations8() throws Exception {
     // >SEPARATOR getRecommendations get multiple recommendations with all parameters
     // Initialize the client
     RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -770,7 +935,7 @@ class SnippetRecommendClient {
   // Snippet for the getRecommendations method.
   //
   // get frequently bought together recommendations
-  void snippetForGetRecommendations7() throws Exception {
+  void snippetForGetRecommendations9() throws Exception {
     // >SEPARATOR getRecommendations get frequently bought together recommendations
     // Initialize the client
     RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
@@ -797,12 +962,44 @@ class SnippetRecommendClient {
   //
   // searchRecommendRules
   void snippetForSearchRecommendRules() throws Exception {
-    // >SEPARATOR searchRecommendRules default
+    // >SEPARATOR searchRecommendRules searchRecommendRules
     // Initialize the client
     RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
 
     // Call the API
     SearchRecommendRulesResponse response = client.searchRecommendRules("<YOUR_INDEX_NAME>", RecommendModels.RELATED_PRODUCTS);
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the searchRecommendRules method.
+  //
+  // search recommend rules for trending items
+  void snippetForSearchRecommendRules1() throws Exception {
+    // >SEPARATOR searchRecommendRules search recommend rules for trending items
+    // Initialize the client
+    RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    SearchRecommendRulesResponse response = client.searchRecommendRules("<YOUR_INDEX_NAME>", RecommendModels.TRENDING_ITEMS);
+    // >LOG
+    // print the response
+    System.out.println(response);
+    // SEPARATOR<
+  }
+
+  // Snippet for the searchRecommendRules method.
+  //
+  // search recommend rules for looking similar
+  void snippetForSearchRecommendRules2() throws Exception {
+    // >SEPARATOR searchRecommendRules search recommend rules for looking similar
+    // Initialize the client
+    RecommendClient client = new RecommendClient("ALGOLIA_APPLICATION_ID", "ALGOLIA_API_KEY");
+
+    // Call the API
+    SearchRecommendRulesResponse response = client.searchRecommendRules("<YOUR_INDEX_NAME>", RecommendModels.LOOKING_SIMILAR);
     // >LOG
     // print the response
     System.out.println(response);

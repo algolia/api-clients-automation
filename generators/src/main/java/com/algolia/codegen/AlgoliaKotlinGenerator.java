@@ -5,6 +5,8 @@ import com.samskivert.mustache.Mustache;
 import com.samskivert.mustache.Template;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.Operation;
+import io.swagger.v3.oas.models.media.Schema;
+import io.swagger.v3.oas.models.media.StringSchema;
 import io.swagger.v3.oas.models.servers.Server;
 import java.io.File;
 import java.io.IOException;
@@ -24,12 +26,24 @@ import org.openapitools.codegen.languages.KotlinClientCodegen;
 import org.openapitools.codegen.model.ModelMap;
 import org.openapitools.codegen.model.ModelsMap;
 import org.openapitools.codegen.model.OperationsMap;
+import org.openapitools.codegen.utils.ModelUtils;
 
 public class AlgoliaKotlinGenerator extends KotlinClientCodegen {
 
   @Override
   public String getName() {
     return "algolia-kotlin";
+  }
+
+  @Override
+  public io.swagger.v3.oas.models.media.Schema unaliasSchema(io.swagger.v3.oas.models.media.Schema schema) {
+    return EmptyObject.unalias(openAPI, schema, super::unaliasSchema);
+  }
+
+  @Override
+  public void preprocessOpenAPI(io.swagger.v3.oas.models.OpenAPI openAPI) {
+    EmptyObject.markNotFreeForm(openAPI);
+    super.preprocessOpenAPI(openAPI);
   }
 
   @Override
@@ -209,6 +223,7 @@ public class AlgoliaKotlinGenerator extends KotlinClientCodegen {
     }
 
     Map<String, ModelsMap> models = super.postProcessAllModels(objs);
+    EmptyObject.markModels(openAPI, models);
 
     // Restore discriminator properties stripped by KotlinClientCodegen
     for (var entry : models.entrySet()) {
@@ -565,6 +580,29 @@ public class AlgoliaKotlinGenerator extends KotlinClientCodegen {
     Helpers.removeHelpers(operations);
     GenericPropagator.propagateGenericsToOperations(operations, models);
     return operations;
+  }
+
+  @Override
+  public String getTypeDeclaration(Schema p) {
+    Schema<?> schema = unaliasSchema(p);
+    Schema<?> target = ModelUtils.isGenerateAliasAsModel() ? p : schema;
+    if (ModelUtils.isArraySchema(target)) {
+      Schema<?> items = ModelUtils.getSchemaItems(schema);
+      return getSchemaType(target) + "<" + getItemsTypeDeclaration(items) + ">";
+    } else if (ModelUtils.isMapSchema(target)) {
+      Schema<?> inner = ModelUtils.getAdditionalProperties(target);
+      if (inner == null) {
+        inner = new StringSchema().description("TODO default missing map inner type to string");
+        p.setAdditionalProperties(inner);
+      }
+      return getSchemaType(target) + "<kotlin.String, " + getItemsTypeDeclaration(inner) + ">";
+    }
+    return super.getTypeDeclaration(target);
+  }
+
+  private String getItemsTypeDeclaration(Schema<?> items) {
+    String declaration = getTypeDeclaration(items);
+    return declaration + (Boolean.TRUE.equals(items.getNullable()) && !declaration.endsWith("?") ? "?" : "");
   }
 
   @Override

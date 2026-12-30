@@ -2536,7 +2536,44 @@ class SearchTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
-  test("query match12") {
+  test("disable neural search in consequence params12") {
+    val (client, echo) = testClient()
+    val future = client.saveRule(
+      indexName = "indexName",
+      objectID = "neural-rule",
+      rule = Rule(
+        objectID = "neural-rule",
+        conditions = Some(
+          Seq(
+            Condition(
+              pattern = Some("neural"),
+              anchoring = Some(Anchoring.withName("startsWith"))
+            )
+          )
+        ),
+        consequence = Consequence(
+          params = Some(
+            ConsequenceParams(
+              disableNeuralSearch = Some(true)
+            )
+          )
+        )
+      )
+    )
+
+    Await.ready(future, Duration.Inf)
+    val res = echo.lastResponse.get
+
+    assert(res.path == "/1/indexes/indexName/rules/neural-rule")
+    assert(res.method == "PUT")
+    val expectedBody = parse(
+      """{"objectID":"neural-rule","conditions":[{"pattern":"neural","anchoring":"startsWith"}],"consequence":{"params":{"disableNeuralSearch":true}}}"""
+    )
+    val actualBody = parse(res.body.get)
+    assert(actualBody == expectedBody)
+  }
+
+  test("query match13") {
     val (client, echo) = testClient()
     val future = client.saveRule(
       indexName = "indexName",
@@ -2588,7 +2625,7 @@ class SearchTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
-  test("dynamic filtering13") {
+  test("dynamic filtering14") {
     val (client, echo) = testClient()
     val future = client.saveRule(
       indexName = "indexName",
@@ -2632,7 +2669,7 @@ class SearchTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
-  test("hide hits14") {
+  test("hide hits15") {
     val (client, echo) = testClient()
     val future = client.saveRule(
       indexName = "indexName",
@@ -2671,7 +2708,7 @@ class SearchTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
-  test("one rule per facet15") {
+  test("one rule per facet16") {
     val (client, echo) = testClient()
     val future = client.saveRule(
       indexName = "indexName",
@@ -2713,7 +2750,7 @@ class SearchTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
-  test("numerical filters16") {
+  test("numerical filters17") {
     val (client, echo) = testClient()
     val future = client.saveRule(
       indexName = "indexName",
@@ -2755,7 +2792,7 @@ class SearchTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
-  test("negative filters17") {
+  test("negative filters18") {
     val (client, echo) = testClient()
     val future = client.saveRule(
       indexName = "indexName",
@@ -2804,7 +2841,7 @@ class SearchTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
-  test("positive filters18") {
+  test("positive filters19") {
     val (client, echo) = testClient()
     val future = client.saveRule(
       indexName = "indexName",
@@ -2853,7 +2890,7 @@ class SearchTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
-  test("conditionless19") {
+  test("conditionless20") {
     val (client, echo) = testClient()
     val future = client.saveRule(
       indexName = "indexName",
@@ -2894,7 +2931,7 @@ class SearchTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
-  test("contextual20") {
+  test("contextual21") {
     val (client, echo) = testClient()
     val future = client.saveRule(
       indexName = "indexName",
@@ -2930,7 +2967,7 @@ class SearchTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
-  test("saveRule always active rule21") {
+  test("saveRule always active rule22") {
     val (client, echo) = testClient()
     val future = client.saveRule(
       indexName = "indexName",
@@ -2967,7 +3004,7 @@ class SearchTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
-  test("one sided validity22") {
+  test("one sided validity23") {
     val (client, echo) = testClient()
     val future = client.saveRule(
       indexName = "indexName",
@@ -7211,7 +7248,29 @@ class SearchTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
-  test("with algolia user id135") {
+  test("set_disable_neural_search135") {
+    val (client, echo) = testClient()
+    val future = client.searchSingleIndex(
+      indexName = "indexName",
+      searchParams = Some(
+        SearchParamsObject(
+          query = Some("query"),
+          disableNeuralSearch = Some(true)
+        )
+      )
+    )
+
+    Await.ready(future, Duration.Inf)
+    val res = echo.lastResponse.get
+
+    assert(res.path == "/1/indexes/indexName/query")
+    assert(res.method == "POST")
+    val expectedBody = parse("""{"query":"query","disableNeuralSearch":true}""")
+    val actualBody = parse(res.body.get)
+    assert(actualBody == expectedBody)
+  }
+
+  test("with algolia user id136") {
     val (client, echo) = testClient()
     val future = client.searchSingleIndex(
       indexName = "indexName",
@@ -7238,7 +7297,7 @@ class SearchTest extends AnyFunSuite {
     assert(actualBody == expectedBody)
   }
 
-  test("mcm with algolia user id136") {
+  test("mcm with algolia user id137") {
     val (client, echo) = testClient()
     val future = client.searchSingleIndex(
       indexName = "playlists",
