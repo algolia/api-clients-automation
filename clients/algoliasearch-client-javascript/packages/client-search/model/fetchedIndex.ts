@@ -34,17 +34,17 @@ export type FetchedIndex = {
   fileSize: number;
 
   /**
-   * Last build time.
+   * Last build time.  This property is deprecated. On dynamic scaling infrastructure, it\'s always `-1`.
    */
   lastBuildTimeS: number;
 
   /**
-   * Number of pending indexing operations. This value is deprecated and should not be used.
+   * Number of pending indexing operations.  This property is deprecated. On dynamic scaling infrastructure, it\'s always `-1`. To check whether an indexing operation is complete, use the `getTask` operation.
    */
   numberOfPendingTasks: number;
 
   /**
-   * A boolean which says whether the index has pending tasks. This value is deprecated and should not be used.
+   * Whether the index has pending tasks.  This property is deprecated. On dynamic scaling infrastructure, it\'s always false. To check whether an indexing operation is complete, use the `getTask` operation.
    */
   pendingTask: boolean;
 

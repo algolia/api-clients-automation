@@ -26,12 +26,15 @@ type FetchedIndex struct {
 	// Number of bytes of the index binary file.
 	// Example: 112927
 	FileSize int64 `json:"fileSize"`
-	// Last build time.
+	// Last build time.  This property is deprecated. On dynamic scaling infrastructure, it's always `-1`.
 	// Example: 3
+	// Deprecated
 	LastBuildTimeS int32 `json:"lastBuildTimeS"`
-	// Number of pending indexing operations. This value is deprecated and should not be used.
+	// Number of pending indexing operations.  This property is deprecated. On dynamic scaling infrastructure, it's always `-1`. To check whether an indexing operation is complete, use the `getTask` operation.
+	// Deprecated
 	NumberOfPendingTasks int32 `json:"numberOfPendingTasks"`
-	// A boolean which says whether the index has pending tasks. This value is deprecated and should not be used.
+	// Whether the index has pending tasks.  This property is deprecated. On dynamic scaling infrastructure, it's always false. To check whether an indexing operation is complete, use the `getTask` operation.
+	// Deprecated
 	PendingTask bool `json:"pendingTask"`
 	// Only present if the index is a replica. Contains the name of the related primary index.
 	// Example: T02
@@ -287,6 +290,7 @@ func (o *FetchedIndex) SetFileSize(v int64) *FetchedIndex {
 }
 
 // GetLastBuildTimeS returns the LastBuildTimeS field value.
+// Deprecated.
 func (o *FetchedIndex) GetLastBuildTimeS() int32 {
 	if o == nil {
 		var ret int32
@@ -299,6 +303,7 @@ func (o *FetchedIndex) GetLastBuildTimeS() int32 {
 
 // GetLastBuildTimeSOk returns a tuple with the LastBuildTimeS field value
 // and a boolean to check if the value has been set.
+// Deprecated.
 func (o *FetchedIndex) GetLastBuildTimeSOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
@@ -308,6 +313,7 @@ func (o *FetchedIndex) GetLastBuildTimeSOk() (*int32, bool) {
 }
 
 // SetLastBuildTimeS sets field value.
+// Deprecated.
 func (o *FetchedIndex) SetLastBuildTimeS(v int32) *FetchedIndex {
 	o.LastBuildTimeS = v
 
@@ -315,6 +321,7 @@ func (o *FetchedIndex) SetLastBuildTimeS(v int32) *FetchedIndex {
 }
 
 // GetNumberOfPendingTasks returns the NumberOfPendingTasks field value.
+// Deprecated.
 func (o *FetchedIndex) GetNumberOfPendingTasks() int32 {
 	if o == nil {
 		var ret int32
@@ -327,6 +334,7 @@ func (o *FetchedIndex) GetNumberOfPendingTasks() int32 {
 
 // GetNumberOfPendingTasksOk returns a tuple with the NumberOfPendingTasks field value
 // and a boolean to check if the value has been set.
+// Deprecated.
 func (o *FetchedIndex) GetNumberOfPendingTasksOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
@@ -336,6 +344,7 @@ func (o *FetchedIndex) GetNumberOfPendingTasksOk() (*int32, bool) {
 }
 
 // SetNumberOfPendingTasks sets field value.
+// Deprecated.
 func (o *FetchedIndex) SetNumberOfPendingTasks(v int32) *FetchedIndex {
 	o.NumberOfPendingTasks = v
 
@@ -343,6 +352,7 @@ func (o *FetchedIndex) SetNumberOfPendingTasks(v int32) *FetchedIndex {
 }
 
 // GetPendingTask returns the PendingTask field value.
+// Deprecated.
 func (o *FetchedIndex) GetPendingTask() bool {
 	if o == nil {
 		var ret bool
@@ -355,6 +365,7 @@ func (o *FetchedIndex) GetPendingTask() bool {
 
 // GetPendingTaskOk returns a tuple with the PendingTask field value
 // and a boolean to check if the value has been set.
+// Deprecated.
 func (o *FetchedIndex) GetPendingTaskOk() (*bool, bool) {
 	if o == nil {
 		return nil, false
@@ -364,6 +375,7 @@ func (o *FetchedIndex) GetPendingTaskOk() (*bool, bool) {
 }
 
 // SetPendingTask sets field value.
+// Deprecated.
 func (o *FetchedIndex) SetPendingTask(v bool) *FetchedIndex {
 	o.PendingTask = v
 
@@ -642,9 +654,9 @@ var FetchedIndexFieldDescriptions = map[string]string{
 	"entries":              "Number of records contained in the index.",
 	"dataSize":             "Number of bytes of the index in minified format.",
 	"fileSize":             "Number of bytes of the index binary file.",
-	"lastBuildTimeS":       "Last build time.",
-	"numberOfPendingTasks": "Number of pending indexing operations. This value is deprecated and should not be used.",
-	"pendingTask":          "A boolean which says whether the index has pending tasks. This value is deprecated and should not be used.",
+	"lastBuildTimeS":       "Last build time.\n\nThis property is deprecated.\nOn dynamic scaling infrastructure, it's always `-1`.\n",
+	"numberOfPendingTasks": "Number of pending indexing operations.\n\nThis property is deprecated.\nOn dynamic scaling infrastructure, it's always `-1`.\nTo check whether an indexing operation is complete, use the `getTask` operation.\n",
+	"pendingTask":          "Whether the index has pending tasks.\n\nThis property is deprecated.\nOn dynamic scaling infrastructure, it's always false.\nTo check whether an indexing operation is complete, use the `getTask` operation.\n",
 	"primary":              "Only present if the index is a replica. Contains the name of the related primary index.",
 	"replicas":             "Only present if the index is a primary index with replicas. Contains the names of all linked replicas.",
 	"virtual":              "Only present if the index is a [virtual replica](https://www.algolia.com/doc/guides/managing-results/refine-results/sorting/how-to/sort-an-index-alphabetically/#virtual-replicas).",

@@ -9522,18 +9522,19 @@
           },
           "lastBuildTimeS": {
             "type": "integer",
-            "description": "Last build time.",
+            "deprecated": true,
+            "description": "Last build time.\n\nThis property is deprecated.\nOn dynamic scaling infrastructure, it's always `-1`.\n",
             "example": 3
           },
           "numberOfPendingTasks": {
             "type": "integer",
-            "default": 0,
-            "description": "Number of pending indexing operations. This value is deprecated and should not be used."
+            "deprecated": true,
+            "description": "Number of pending indexing operations.\n\nThis property is deprecated.\nOn dynamic scaling infrastructure, it's always `-1`.\nTo check whether an indexing operation is complete, use the `getTask` operation.\n"
           },
           "pendingTask": {
             "type": "boolean",
-            "default": false,
-            "description": "A boolean which says whether the index has pending tasks. This value is deprecated and should not be used."
+            "deprecated": true,
+            "description": "Whether the index has pending tasks.\n\nThis property is deprecated.\nOn dynamic scaling infrastructure, it's always false.\nTo check whether an indexing operation is complete, use the `getTask` operation.\n"
           },
           "primary": {
             "type": "string",

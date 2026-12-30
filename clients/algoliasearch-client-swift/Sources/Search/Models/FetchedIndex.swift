@@ -19,11 +19,16 @@ public struct FetchedIndex: Codable, JSONEncodable {
     public var dataSize: Int64
     /// Number of bytes of the index binary file.
     public var fileSize: Int64
-    /// Last build time.
+    /// Last build time.  This property is deprecated. On dynamic scaling infrastructure, it's always `-1`.
+    @available(*, deprecated, message: "This property is deprecated.")
     public var lastBuildTimeS: Int
-    /// Number of pending indexing operations. This value is deprecated and should not be used.
+    /// Number of pending indexing operations.  This property is deprecated. On dynamic scaling infrastructure, it's
+    /// always `-1`. To check whether an indexing operation is complete, use the `getTask` operation.
+    @available(*, deprecated, message: "This property is deprecated.")
     public var numberOfPendingTasks: Int
-    /// A boolean which says whether the index has pending tasks. This value is deprecated and should not be used.
+    /// Whether the index has pending tasks.  This property is deprecated. On dynamic scaling infrastructure, it's
+    /// always false. To check whether an indexing operation is complete, use the `getTask` operation.
+    @available(*, deprecated, message: "This property is deprecated.")
     public var pendingTask: Bool
     /// Only present if the index is a replica. Contains the name of the related primary index.
     public var primary: String?

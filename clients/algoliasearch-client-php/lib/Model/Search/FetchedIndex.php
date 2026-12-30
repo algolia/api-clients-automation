@@ -433,6 +433,8 @@ class FetchedIndex extends AbstractModel implements ModelInterface, \ArrayAccess
      * Gets lastBuildTimeS.
      *
      * @return int
+     *
+     * @deprecated
      */
     public function getLastBuildTimeS()
     {
@@ -442,9 +444,11 @@ class FetchedIndex extends AbstractModel implements ModelInterface, \ArrayAccess
     /**
      * Sets lastBuildTimeS.
      *
-     * @param int $lastBuildTimeS last build time
+     * @param int $lastBuildTimeS Last build time.  This property is deprecated. On dynamic scaling infrastructure, it's always `-1`.
      *
      * @return self
+     *
+     * @deprecated
      */
     public function setLastBuildTimeS($lastBuildTimeS)
     {
@@ -457,6 +461,8 @@ class FetchedIndex extends AbstractModel implements ModelInterface, \ArrayAccess
      * Gets numberOfPendingTasks.
      *
      * @return int
+     *
+     * @deprecated
      */
     public function getNumberOfPendingTasks()
     {
@@ -466,9 +472,11 @@ class FetchedIndex extends AbstractModel implements ModelInterface, \ArrayAccess
     /**
      * Sets numberOfPendingTasks.
      *
-     * @param int $numberOfPendingTasks Number of pending indexing operations. This value is deprecated and should not be used.
+     * @param int $numberOfPendingTasks Number of pending indexing operations.  This property is deprecated. On dynamic scaling infrastructure, it's always `-1`. To check whether an indexing operation is complete, use the `getTask` operation.
      *
      * @return self
+     *
+     * @deprecated
      */
     public function setNumberOfPendingTasks($numberOfPendingTasks)
     {
@@ -481,6 +489,8 @@ class FetchedIndex extends AbstractModel implements ModelInterface, \ArrayAccess
      * Gets pendingTask.
      *
      * @return bool
+     *
+     * @deprecated
      */
     public function getPendingTask()
     {
@@ -490,9 +500,11 @@ class FetchedIndex extends AbstractModel implements ModelInterface, \ArrayAccess
     /**
      * Sets pendingTask.
      *
-     * @param bool $pendingTask A boolean which says whether the index has pending tasks. This value is deprecated and should not be used.
+     * @param bool $pendingTask Whether the index has pending tasks.  This property is deprecated. On dynamic scaling infrastructure, it's always false. To check whether an indexing operation is complete, use the `getTask` operation.
      *
      * @return self
+     *
+     * @deprecated
      */
     public function setPendingTask($pendingTask)
     {

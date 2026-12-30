@@ -50,15 +50,18 @@ final class FetchedIndex {
   @JsonKey(name: r'fileSize')
   final int fileSize;
 
-  /// Last build time.
+  /// Last build time.  This property is deprecated. On dynamic scaling infrastructure, it's always `-1`.
+  @Deprecated('lastBuildTimeS has been deprecated')
   @JsonKey(name: r'lastBuildTimeS')
   final int lastBuildTimeS;
 
-  /// Number of pending indexing operations. This value is deprecated and should not be used.
+  /// Number of pending indexing operations.  This property is deprecated. On dynamic scaling infrastructure, it's always `-1`. To check whether an indexing operation is complete, use the `getTask` operation.
+  @Deprecated('numberOfPendingTasks has been deprecated')
   @JsonKey(name: r'numberOfPendingTasks')
   final int numberOfPendingTasks;
 
-  /// A boolean which says whether the index has pending tasks. This value is deprecated and should not be used.
+  /// Whether the index has pending tasks.  This property is deprecated. On dynamic scaling infrastructure, it's always false. To check whether an indexing operation is complete, use the `getTask` operation.
+  @Deprecated('pendingTask has been deprecated')
   @JsonKey(name: r'pendingTask')
   final bool pendingTask;
 
@@ -91,9 +94,6 @@ final class FetchedIndex {
           other.entries == entries &&
           other.dataSize == dataSize &&
           other.fileSize == fileSize &&
-          other.lastBuildTimeS == lastBuildTimeS &&
-          other.numberOfPendingTasks == numberOfPendingTasks &&
-          other.pendingTask == pendingTask &&
           other.primary == primary &&
           other.replicas == replicas &&
           other.virtual == virtual &&
@@ -109,9 +109,6 @@ final class FetchedIndex {
       entries.hashCode +
       dataSize.hashCode +
       fileSize.hashCode +
-      lastBuildTimeS.hashCode +
-      numberOfPendingTasks.hashCode +
-      pendingTask.hashCode +
       primary.hashCode +
       replicas.hashCode +
       virtual.hashCode +

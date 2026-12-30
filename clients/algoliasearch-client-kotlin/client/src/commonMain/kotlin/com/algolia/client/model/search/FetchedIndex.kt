@@ -16,11 +16,14 @@ import kotlinx.serialization.json.*
  * @param entries Number of records contained in the index.
  * @param dataSize Number of bytes of the index in minified format.
  * @param fileSize Number of bytes of the index binary file.
- * @param lastBuildTimeS Last build time.
- * @param numberOfPendingTasks Number of pending indexing operations. This value is deprecated and
- *   should not be used.
- * @param pendingTask A boolean which says whether the index has pending tasks. This value is
- *   deprecated and should not be used.
+ * @param lastBuildTimeS Last build time. This property is deprecated. On dynamic scaling
+ *   infrastructure, it's always `-1`.
+ * @param numberOfPendingTasks Number of pending indexing operations. This property is deprecated.
+ *   On dynamic scaling infrastructure, it's always `-1`. To check whether an indexing operation is
+ *   complete, use the `getTask` operation.
+ * @param pendingTask Whether the index has pending tasks. This property is deprecated. On dynamic
+ *   scaling infrastructure, it's always false. To check whether an indexing operation is complete,
+ *   use the `getTask` operation.
  * @param primary Only present if the index is a replica. Contains the name of the related primary
  *   index.
  * @param replicas Only present if the index is a primary index with replicas. Contains the names of
@@ -52,17 +55,31 @@ public data class FetchedIndex(
   /** Number of bytes of the index binary file. */
   @SerialName(value = "fileSize") val fileSize: Long,
 
-  /** Last build time. */
-  @SerialName(value = "lastBuildTimeS") val lastBuildTimeS: Int,
-
-  /** Number of pending indexing operations. This value is deprecated and should not be used. */
-  @SerialName(value = "numberOfPendingTasks") val numberOfPendingTasks: Int,
+  /**
+   * Last build time. This property is deprecated. On dynamic scaling infrastructure, it's always
+   * `-1`.
+   */
+  @Deprecated(message = "This property is deprecated.")
+  @SerialName(value = "lastBuildTimeS")
+  val lastBuildTimeS: Int,
 
   /**
-   * A boolean which says whether the index has pending tasks. This value is deprecated and should
-   * not be used.
+   * Number of pending indexing operations. This property is deprecated. On dynamic scaling
+   * infrastructure, it's always `-1`. To check whether an indexing operation is complete, use the
+   * `getTask` operation.
    */
-  @SerialName(value = "pendingTask") val pendingTask: Boolean,
+  @Deprecated(message = "This property is deprecated.")
+  @SerialName(value = "numberOfPendingTasks")
+  val numberOfPendingTasks: Int,
+
+  /**
+   * Whether the index has pending tasks. This property is deprecated. On dynamic scaling
+   * infrastructure, it's always false. To check whether an indexing operation is complete, use the
+   * `getTask` operation.
+   */
+  @Deprecated(message = "This property is deprecated.")
+  @SerialName(value = "pendingTask")
+  val pendingTask: Boolean,
 
   /** Only present if the index is a replica. Contains the name of the related primary index. */
   @SerialName(value = "primary") val primary: String? = null,

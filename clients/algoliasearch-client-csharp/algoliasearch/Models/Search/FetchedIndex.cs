@@ -31,9 +31,9 @@ public partial class FetchedIndex
   /// <param name="entries">Number of records contained in the index. (required).</param>
   /// <param name="dataSize">Number of bytes of the index in minified format. (required).</param>
   /// <param name="fileSize">Number of bytes of the index binary file. (required).</param>
-  /// <param name="lastBuildTimeS">Last build time. (required).</param>
-  /// <param name="numberOfPendingTasks">Number of pending indexing operations. This value is deprecated and should not be used. (required) (default to 0).</param>
-  /// <param name="pendingTask">A boolean which says whether the index has pending tasks. This value is deprecated and should not be used. (required) (default to false).</param>
+  /// <param name="lastBuildTimeS">Last build time.  This property is deprecated. On dynamic scaling infrastructure, it's always `-1`.  (required).</param>
+  /// <param name="numberOfPendingTasks">Number of pending indexing operations.  This property is deprecated. On dynamic scaling infrastructure, it's always `-1`. To check whether an indexing operation is complete, use the `getTask` operation.  (required).</param>
+  /// <param name="pendingTask">Whether the index has pending tasks.  This property is deprecated. On dynamic scaling infrastructure, it's always false. To check whether an indexing operation is complete, use the `getTask` operation.  (required).</param>
   public FetchedIndex(
     string name,
     string createdAt,
@@ -100,24 +100,27 @@ public partial class FetchedIndex
   public long FileSize { get; set; }
 
   /// <summary>
-  /// Last build time.
+  /// Last build time.  This property is deprecated. On dynamic scaling infrastructure, it's always `-1`.
   /// </summary>
-  /// <value>Last build time.</value>
+  /// <value>Last build time.  This property is deprecated. On dynamic scaling infrastructure, it's always `-1`. </value>
   [JsonPropertyName("lastBuildTimeS")]
+  [Obsolete]
   public int LastBuildTimeS { get; set; }
 
   /// <summary>
-  /// Number of pending indexing operations. This value is deprecated and should not be used.
+  /// Number of pending indexing operations.  This property is deprecated. On dynamic scaling infrastructure, it's always `-1`. To check whether an indexing operation is complete, use the `getTask` operation.
   /// </summary>
-  /// <value>Number of pending indexing operations. This value is deprecated and should not be used.</value>
+  /// <value>Number of pending indexing operations.  This property is deprecated. On dynamic scaling infrastructure, it's always `-1`. To check whether an indexing operation is complete, use the `getTask` operation. </value>
   [JsonPropertyName("numberOfPendingTasks")]
+  [Obsolete]
   public int NumberOfPendingTasks { get; set; }
 
   /// <summary>
-  /// A boolean which says whether the index has pending tasks. This value is deprecated and should not be used.
+  /// Whether the index has pending tasks.  This property is deprecated. On dynamic scaling infrastructure, it's always false. To check whether an indexing operation is complete, use the `getTask` operation.
   /// </summary>
-  /// <value>A boolean which says whether the index has pending tasks. This value is deprecated and should not be used.</value>
+  /// <value>Whether the index has pending tasks.  This property is deprecated. On dynamic scaling infrastructure, it's always false. To check whether an indexing operation is complete, use the `getTask` operation. </value>
   [JsonPropertyName("pendingTask")]
+  [Obsolete]
   public bool PendingTask { get; set; }
 
   /// <summary>

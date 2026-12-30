@@ -26,13 +26,13 @@ module Algolia
       # Number of bytes of the index binary file.
       attr_accessor :file_size
 
-      # Last build time.
+      # Last build time.  This property is deprecated. On dynamic scaling infrastructure, it's always `-1`.
       attr_accessor :last_build_time_s
 
-      # Number of pending indexing operations. This value is deprecated and should not be used.
+      # Number of pending indexing operations.  This property is deprecated. On dynamic scaling infrastructure, it's always `-1`. To check whether an indexing operation is complete, use the `getTask` operation.
       attr_accessor :number_of_pending_tasks
 
-      # A boolean which says whether the index has pending tasks. This value is deprecated and should not be used.
+      # Whether the index has pending tasks.  This property is deprecated. On dynamic scaling infrastructure, it's always false. To check whether an indexing operation is complete, use the `getTask` operation.
       attr_accessor :pending_task
 
       # Only present if the index is a replica. Contains the name of the related primary index.
