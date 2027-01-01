@@ -6368,14 +6368,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"js-yaml@npm:5.6.1":
-  version: 5.6.1
-  resolution: "js-yaml@npm:5.6.1"
+"js-yaml@npm:5.6.2":
+  version: 5.6.2
+  resolution: "js-yaml@npm:5.6.2"
   dependencies:
     argparse: "npm:^3.0.3"
   bin:
     js-yaml: bin/js-yaml.mjs
-  checksum: 10/a2d9d8fb61c9d169b998631db10437a71c8825b9ab769ce445b5edb5733223258992e332de2291d35f2d7b59b543a548ebce4e62942ca3c6057d1ca55b41d36f
+  checksum: 10/5b75f65c238a6f46dc1c0ca6ef226d8e45aeb9fc6e9cb679908e51f7279445ba46a42b23974b05a0aa532030f4412ec2c68059e6152cc68313f58da58524b16c
   languageName: node
   linkType: hard
 
@@ -8492,7 +8492,7 @@ __metadata:
     express: "npm:5.3.0"
     folder-hash: "npm:6.0.0"
     fs-extra: "npm:11.4.1"
-    js-yaml: "npm:5.6.1"
+    js-yaml: "npm:5.6.2"
     knip: "npm:6.58.0"
     micromatch: "npm:4.0.8"
     semver: "npm:7.8.6"
