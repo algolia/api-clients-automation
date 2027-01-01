@@ -5,9 +5,13 @@ export function stackTraceWithoutCredentials(stackTrace: StackFrame[]): StackFra
 }
 
 export function stackFrameWithoutCredentials(stackFrame: StackFrame): StackFrame {
-  const modifiedHeaders: Headers = stackFrame.request.headers['x-algolia-api-key']
-    ? { 'x-algolia-api-key': '*****' }
-    : {};
+  const modifiedHeaders: Headers = {};
+
+  for (const key of Object.keys(stackFrame.request.headers)) {
+    if (key.toLowerCase() === 'x-algolia-api-key' && stackFrame.request.headers[key]) {
+      modifiedHeaders[key] = '*****';
+    }
+  }
 
   return {
     ...stackFrame,
