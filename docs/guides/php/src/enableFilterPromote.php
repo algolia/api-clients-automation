@@ -19,4 +19,5 @@ $consequence = (new Consequence())
 $rule = (new Rule())
     ->setObjectID('rule_with_filterPromotes')
     ->setConditions([$condition])
-    ->setConsequence($consequence);
+    ->setConsequence($consequence)
+;
