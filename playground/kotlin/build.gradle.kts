@@ -12,7 +12,7 @@ dependencies {
     implementation("com.algolia:algoliasearch-client-kotlin")
     implementation("io.ktor:ktor-client-okhttp:3.6.2")
     implementation("ch.qos.logback:logback-classic:1.6.8")
-    implementation("io.github.cdimascio:dotenv-kotlin:6.5.1")
+    implementation("io.github.cdimascio:dotenv-kotlin:6.6.0")
 }
 
 tasks.test {
